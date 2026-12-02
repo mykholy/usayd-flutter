@@ -1,8 +1,23 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Release signing: android/key.properties locally (git-ignored), or the
+// USAYD_KEYSTORE_* environment variables in CI. Without either, release
+// builds stay unsigned — debug keys are never used for release.
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("key.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+fun signingValue(key: String, env: String): String? =
+    keystoreProperties.getProperty(key) ?: System.getenv(env)
+
+val releaseStoreFile = signingValue("storeFile", "USAYD_KEYSTORE_PATH")
 
 android {
     namespace = "academy.usayd.usayd_flutter"
@@ -46,9 +61,21 @@ android {
         }
     }
 
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = signingValue("storePassword", "USAYD_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "USAYD_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "USAYD_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Release signing is supplied by the publishing pipeline. Never use debug keys.
+            // Upload key (Play App Signing). Never fall back to debug keys.
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 }

@@ -1,0 +1,19 @@
+# App icon from the official Usayd brand assets (assets/icons/*.svg rendered
+# to PNG in assets/launcher). Regenerate with: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: "ic_launcher"
+  image_path: "assets/launcher/app_icon_rounded.png"
+  adaptive_icon_background: "#0F2529"
+  adaptive_icon_foreground: "assets/launcher/app_icon_foreground.png"
+  adaptive_icon_monochrome: "assets/launcher/app_icon_foreground.png"
+  min_sdk_android: 21
+  ios: true
+  image_path_ios: "assets/launcher/app_icon_ios.png"
+  remove_alpha_ios: true
+  background_color_ios: "#0F2529"
+  web:
+    generate: false
+  windows:
+    generate: false
+  macos:
+    generate: false

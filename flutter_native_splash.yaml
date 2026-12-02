@@ -1,0 +1,14 @@
+# UX-MOBILE-000 native layer (02_design_system/SPLASH_SCREEN.md):
+# night background #0F2529 + centred reverse mark, no text (cannot be localised reliably).
+# Regenerate with: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#0F2529"
+  image: assets/splash/splash_mark_640.png
+  android_12:
+    color: "#0F2529"
+    # 1152 px = 288 dp @4x; the mark sits inside the 768 px (192 dp) safe circle.
+    image: assets/splash/splash_android12_1152.png
+  android: true
+  ios: true
+  web: false
+  fullscreen: false
