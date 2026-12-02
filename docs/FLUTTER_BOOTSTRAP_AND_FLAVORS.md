@@ -63,8 +63,7 @@ productFlavors {
 | Mode Key | Mode Name (AR) | Target Age | Target Audience | Key UX Characteristics |
 |---|---|---|---|---|
 | `kids` | الوضع الطفولي | 6–12 | الناشئة والأطفال | Gamified visual tokens, badge reward indicators, high vibrant contrast |
-| `pro` | الوضع المتقدم | 13–59 | الحُفّاظ والبالغون | Full tajweed analytics, precision audio waveforms, dark/light themes |
-| `simple` | الوضع البسيط | 60+ | كبار السن | Extra-large typography, clear high-contrast borders, minimal distraction |
+| `pro` | الوضع المتقدم | 13+ | الحُفّاظ والبالغون | Full tajweed analytics, precision audio waveforms, dark/light themes |
 
 Defined in `lib/core/config/interface_mode.dart`.
 
@@ -82,7 +81,7 @@ Defined in `lib/core/config/interface_mode.dart`.
 - `test/widget/app_widget_test.dart`:
   - Validates RTL layout direction, Arabic brand title «أكاديمية أُسَيْد», and tagline rendering.
 - `test/widget/mode_toggle_test.dart`:
-  - Validates interactive mode selection between Kids, Pro, and Simple modes with state preservation.
+  - Validates interactive mode selection between Kids and Pro modes with state preservation.
 
 ### Commands
 ```bash
@@ -99,7 +98,7 @@ flutter test
 ## 5. Native builds and environment isolation
 
 - Android: three product flavors, unique app IDs and launcher names, INTERNET permission in all builds; HTTP opt-in only for devDebug.
-- iOS: shared dev/staging/prod schemes with Debug/Profile/Release configurations, unique bundle IDs matching Android, and flavor-aware CocoaPods configuration. Local networking exception is limited to Debug-dev.
+- iOS: shared dev/staging/prod schemes with Debug/Profile/Release configurations, unique bundle IDs matching Android, and Swift Package Manager plugin integration (no CocoaPods). Local networking exception is limited to Debug-dev.
 - Use Flutter CLI to ensure the native flavor is passed to Dart. The legacy Runner scheme is removed; use the Flutter CLI with explicit flavor for release archives.
 - Physical devices: pass a reachable development URL with `--dart-define=DEV_API_BASE_URL=https://your-dev-host/api/v1`. This option does not change staging or production URLs. Local HTTP is intended for development debug only.
 - The staging and production URLs are existing project defaults, not proof of deployed servers. Confirm connectivity separately.

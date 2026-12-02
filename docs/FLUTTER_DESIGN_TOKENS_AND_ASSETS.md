@@ -10,7 +10,7 @@ The design system for Usayd Academy mobile app adheres strictly to:
 - `02_design_system/tokens.color.v0.4.json`: Authoritative light and dark color values.
 - `02_design_system/tokens.json`: Primitives for spacing, radii, typography, and elevation.
 - `02_design_system/BRAND.md`: Brand identity, ratio rules (~60% parchment, 30% night, 10% lamp gold), sacred name («أُسَيْد») and tagline («اقرأ بصوتٍ تدنو له الملائكة»).
-- `02_design_system/AGE_ADAPTIVE_UI.md`: Specifications for Kids (6–12), Professional (13–59), and Simple (60+) modes.
+- `02_design_system/AGE_ADAPTIVE_UI.md`: Specifications for Kids (6–12) and Professional (13+) modes. The app no longer ships the spec's Simple (60+) mode.
 
 ---
 
@@ -58,8 +58,9 @@ Implemented as a `ThemeExtension<UsaydColorScheme>` in `lib/core/theme/usayd_col
 
 ## 4. Typography (`UsaydTypography`)
 
-- **Heading & Display Font**: `Reem Kufi` (with fallbacks `Noto Sans Arabic`, `sans-serif`)
-- **Body & Content Font**: `IBM Plex Sans Arabic` (with fallbacks `Noto Sans Arabic`, `sans-serif`)
+- **Heading & Display Font**: `Amiri` 400/700 — classical Naskh (Bulaq-press revival) so headings carry the printed-Mushaf identity; Latin glyphs are a book serif. Replaced `Reem Kufi` (2026-11-30, owner request). Display line-heights are ~1.6 for Naskh ascenders and harakat; `numeric` uses the body sans for tabular figures.
+- **Body & Content Font**: `Readex Pro` (Arabic + Latin in one family; 400/500/600/700) — Naskh is not used for small UI text. `IBM Plex Sans Arabic` / `IBM Plex Sans` remain bundled only as glyph fallbacks.
+- **Quran text only**: `Amiri Quran` (O-06), never UI copy.
 - **Type Scale**:
   - `displayL` (56/68 SemiBold), `displayM` (44/58 SemiBold), `displayS` (36/48 SemiBold)
   - `headingL` (26/38 Medium), `headingM` (20/32 SemiBold), `headingS` (17/28 SemiBold)
@@ -72,15 +73,14 @@ Implemented as a `ThemeExtension<UsaydColorScheme>` in `lib/core/theme/usayd_col
 
 Implemented in `lib/core/theme/usayd_mode_theme.dart` conforming to `AGE_ADAPTIVE_UI.md`:
 
-| Attribute | Kids Mode (6–12 yrs) | Professional Mode (13–59 yrs) | Simple Mode (60+ yrs) |
-|---|---|---|---|
-| `bodyTextSize` | 16.0 px | 15.5 px | 19.5 px |
-| `buttonHeight` | 56.0 px | 48.0 px | 60.0 px |
-| `cardRadius` | 24.0 px | 20.0 px | 20.0 px |
-| `cardBorderWidth` | 0.0 px | 0.0 px | 1.5 px (high contrast) |
-| `tabCount` | 4 (Mission, Path, Stars, Me) | 5 (Home, Study, Recite, Progress, Profile) | 3 (Today, Lessons, Help) |
-| `hasMotion` | `true` (gentle animation) | `true` (standard) | `false` (motion disabled) |
-| `minTouchTarget` | 56.0 px | 44.0 px | 60.0 px |
+| Attribute | Kids Mode (6–12 yrs) | Professional Mode (13+ yrs) |
+|---|---|---|
+| `bodyTextSize` | 16.0 px | 15.5 px |
+| `buttonHeight` | 56.0 px | 48.0 px |
+| `cardRadius` | 24.0 px | 20.0 px |
+| `tabCount` | 4 (Mission, Path, Stars, Me) | 5 (Home, Study, Recite, Progress, Profile) |
+| `hasMotion` | `true` (gentle animation) | `true` (standard) |
+| `minTouchTarget` | 56.0 px | 44.0 px |
 
 ---
 

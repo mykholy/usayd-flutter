@@ -1,6 +1,6 @@
 # Usayd Academy — Mobile Application (Flutter)
 
-Independent Flutter mobile application for **أكاديمية أُسَيْد (Usayd Academy)** supporting Android and iOS with age-adaptive interfaces (Kids, Pro, Simple) and offline-first synchronization.
+Independent Flutter mobile application for **أكاديمية أُسَيْد (Usayd Academy)** supporting Android and iOS with age-adaptive interfaces (Kids, Pro) and offline-first synchronization.
 
 ---
 
