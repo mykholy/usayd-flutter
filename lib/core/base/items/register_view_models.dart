@@ -8,6 +8,7 @@ void _registerViewModels() {
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl()))
     ..registerFactory(() => MemoryMapViewModel(getMemoryMap: sl()))
+    ..registerFactory(() => CoachViewModel(getSuggestions: sl()))
     ..registerFactory(() => ClassroomViewModel(joinLesson: sl()))
     ..registerFactory(
       () => RegionViewModel(getOptions: sl(), updatePreferences: sl()),

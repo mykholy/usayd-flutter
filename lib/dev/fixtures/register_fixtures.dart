@@ -2,6 +2,7 @@ import 'package:get_it/get_it.dart';
 
 import '../../core/common/clock.dart';
 import '../../core/config/feature_flags.dart';
+import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
@@ -39,6 +40,7 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<MemoryMapRemoteDataSource>(
         FixtureMemoryMapDataSource(s),
       )
+      ..registerSingleton<CoachRemoteDataSource>(FixtureCoachDataSource(s))
       ..registerSingleton<ClassroomRemoteDataSource>(
         FixtureClassroomDataSource(s, time),
       )

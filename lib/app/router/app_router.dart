@@ -5,6 +5,7 @@ import '../../core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../../core/config/feature_flags.dart';
 import '../../core/design_system/design_system.dart';
 import '../../core/routing/app_route.dart';
+import '../../features/ai_coach/presentation/coach_screen.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';

@@ -10,6 +10,7 @@ void _registerRepositories() {
     ..registerLazySingleton<MemoryMapRepository>(
       () => MemoryMapRepositoryImpl(sl()),
     )
+    ..registerLazySingleton<CoachRepository>(() => CoachRepositoryImpl(sl()))
     ..registerLazySingleton<ClassroomRepository>(
       () => ClassroomRepositoryImpl(sl()),
     )
