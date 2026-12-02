@@ -1,0 +1,902 @@
+{
+  "@@locale": "en",
+  "appName": "Usayd Academy",
+  "commonBack": "Back",
+  "commonThemeToggle": "Dark / light mode",
+  "commonNotificationsSettings": "Notifications & settings",
+  "commonHelpSupport": "Help & support",
+  "commonBottomNav": "Bottom navigation",
+  "commonProgress": "Progress",
+  "commonSampleData": "Sample data",
+  "commonOwnerContent": "owner content",
+  "commonCancel": "Cancel",
+  "commonConfirm": "Confirm",
+  "commonClose": "Close",
+  "commonOn": "On",
+  "commonOff": "Off",
+  "commonChange": "Change",
+  "commonEdit": "Edit",
+  "commonSave": "Save",
+  "commonRequiredMark": "*",
+  "commonToday": "today",
+  "commonSeparator": " · ",
+  "commonTimeWithOffset": "{time} ({offset})",
+  "@commonTimeWithOffset": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "commonZoneWithOffset": "{city} ({offset})",
+  "@commonZoneWithOffset": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonJoinWindowNote": "The button works ten minutes before the lesson.",
+  "tabToday": "Today",
+  "tabMemory": "Memory",
+  "tabLessons": "Lessons",
+  "tabChallenges": "Challenges",
+  "tabAccount": "Account",
+  "tabReports": "Reports",
+  "tabKidsMission": "Mission",
+  "tabKidsPath": "My path",
+  "tabKidsStars": "My stars",
+  "tabKidsMe": "Me",
+  "stateLoading": "Loading…",
+  "stateEmptyTitle": "Nothing here yet",
+  "stateEmptyBody": "New items will appear here. You can start from the primary action.",
+  "stateErrorTitle": "We couldn’t load this",
+  "stateErrorBody": "Check your connection and retry. Saved input is kept. Error code: {code}",
+  "@stateErrorBody": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "stateRetry": "Retry",
+  "stateDeniedTitleLearner": "This page isn’t available on your account",
+  "stateDeniedBodyLearner": "If you are a minor, some sections open after guardian consent. Contact support if you think this is a mistake.",
+  "stateDeniedTitleTeacher": "This action is outside your permissions",
+  "stateDeniedBodyTeacher": "Permissions are decided server-side by your role and assigned learners. Ask your supervisor for access with a reason.",
+  "stateBackToHome": "Back to home",
+  "stateContactSupport": "Contact support",
+  "stateOfflineTitle": "You’re offline",
+  "stateOfflineBodyLearner": "We show your last saved wird and plan. Recordings and answers stay on your device and are sent when you reconnect. No payments offline.",
+  "stateOfflineBodyTeacher": "Report drafts autosave on this device and upload when you reconnect. You can’t start a lesson or approve a plan offline.",
+  "stateReconnect": "Reconnect",
+  "stateUpToDate": "This view is up to date",
+  "stateSaved": "Your changes were saved",
+  "stateReady": "Ready",
+  "stateRateLimited": "Too many attempts. Try again in {seconds} s.",
+  "@stateRateLimited": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "stateConflictTitle": "Someone else changed this",
+  "@stateConflictTitle": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "stateConflictBody": "Compare both versions and keep the right value for each field.",
+  "@stateConflictBody": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "stateConflictMine": "Mine",
+  "@stateConflictMine": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "stateConflictTheirs": "Server",
+  "@stateConflictTheirs": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "slideHint": "Slide to confirm, or tap twice",
+  "slideArmed": "Press again to confirm",
+  "slideConfirmed": "Confirmed",
+  "splashSubtitle": "QURAN ACADEMY",
+  "splashTagline": "Recite with a voice the angels draw near to",
+  "@splashTagline": {
+    "description": "D-44: tagline wording awaits academic approval."
+  },
+  "splashPreparing": "Preparing your wird…",
+  "splashVersion": "Version {version}",
+  "@splashVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "loginTitle": "Sign in",
+  "loginHero": "Memorize Quran with a teacher who knows you",
+  "loginWelcome": "Welcome back",
+  "loginSubtitle": "Sign in to continue your wird and lessons.",
+  "loginSecure": "Secure sign-in",
+  "loginContactLabel": "Email or phone",
+  "loginContactHint": "name@example.com",
+  "loginPasswordLabel": "Password",
+  "loginShowPassword": "Show password",
+  "passwordHide": "Hide password",
+  "@passwordHide": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "passwordCapsLock": "Caps Lock is on",
+  "@passwordCapsLock": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "passwordRulesTitle": "Your password needs",
+  "@passwordRulesTitle": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "passwordRuleLength": "At least 8 characters",
+  "@passwordRuleLength": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "passwordRuleDigit": "At least one number",
+  "@passwordRuleDigit": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "loginRememberMe": "Remember me",
+  "loginForgot": "Forgot password?",
+  "loginSubmit": "Sign in",
+  "loginOr": "or continue with",
+  "loginPhoneCode": "Phone code",
+  "loginBiometrics": "Biometrics",
+  "loginNewHere": "New here?",
+  "loginCreateAccount": "Create a learner account",
+  "loginTeacher": "Teacher sign-in",
+  "loginPhoneInvalid": "Enter a valid phone number.",
+  "@loginPhoneInvalid": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "phoneSearchCountry": "Search by country or code",
+  "phonePickerTitle": "Choose a country code",
+  "@phonePickerTitle": {
+    "description": "COPY-PENDING: country picker sheet title; not in the design exports."
+  },
+  "phoneSuggested": "Most used",
+  "@phoneSuggested": {
+    "description": "COPY-PENDING: picker section for the academy's main markets."
+  },
+  "phoneAllCountries": "All countries",
+  "@phoneAllCountries": {
+    "description": "COPY-PENDING: picker section with every country A–Z."
+  },
+  "phoneNoMatch": "No country matches your search",
+  "@phoneNoMatch": {
+    "description": "COPY-PENDING: empty search result in the country picker."
+  },
+  "phoneCountryCode": "Country code: {country} {code}. Change",
+  "@phoneCountryCode": {
+    "description": "COPY-PENDING: screen-reader label of the country code button.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@phoneSearchCountry": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "loginFieldRequired": "This field is required",
+  "@loginFieldRequired": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "registerTitle": "Create learner account",
+  "registerSubtitle": "One account for all ages. For minors we ask for guardian approval next.",
+  "registerName": "Name",
+  "registerEmail": "Email",
+  "registerPhone": "Phone",
+  "registerPhoneHint": "We’ll send a 6-digit code.",
+  "registerPasswordHint": "At least 8 characters including a number.",
+  "registerCountry": "Country",
+  "registerCountryHint": "Suggested from your location — you can change it.",
+  "registerAgeBand": "Age band",
+  "registerAgeAdult": "18+",
+  "registerAgeTeen": "13–17",
+  "registerAgeChild": "Under 13",
+  "registerTerms": "I agree to the Terms and Privacy Policy",
+  "registerReminders": "Send me optional learning reminders",
+  "registerSubmit": "Create account",
+  "registerHaveAccount": "Have an account?",
+  "registerLogin": "Log in",
+  "registerCodeSent": "Verification code sent",
+  "registerEmailInvalid": "Enter a valid email address.",
+  "@registerEmailInvalid": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "registerTermsRequired": "Please accept the Terms and Privacy Policy to continue.",
+  "@registerTermsRequired": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "registerSectionAccount": "Account details",
+  "@registerSectionAccount": {
+    "description": "COPY-PENDING: register form section heading (name, email, phone, password); needs copy review."
+  },
+  "registerSectionProfile": "About you",
+  "@registerSectionProfile": {
+    "description": "COPY-PENDING: register form section heading (country, age band); needs copy review."
+  },
+  "registerEmailHelper": "We’ll send a 6-digit verification code here.",
+  "@registerEmailHelper": {
+    "description": "COPY-PENDING: helper under the register email field; needs copy review."
+  },
+  "countryAe": "UAE",
+  "countryKw": "Kuwait",
+  "countryQa": "Qatar",
+  "countryBh": "Bahrain",
+  "countryOm": "Oman",
+  "otpTitle": "Verification code sent",
+  "otpSubtitle": "We’ll send a verification code.",
+  "otpEnterCode": "Enter the 6-digit code sent to {contact}",
+  "@otpEnterCode": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "otpCodeLabel": "Verification code",
+  "@otpCodeLabel": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "otpVerify": "Verify",
+  "@otpVerify": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "otpInvalid": "That code is not correct. Try again.",
+  "@otpInvalid": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "otpResend": "Resend code",
+  "@otpResend": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "otpResendIn": "Resend in {seconds} s",
+  "@otpResendIn": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review.",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "otpVerified": "Your account is verified",
+  "@otpVerified": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "otpChangeContact": "Change email or phone",
+  "@otpChangeContact": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "todayGreeting": "Assalamu alaykum, {name}",
+  "@todayGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todaySubtitle": "Today’s wird is ready. One steady step.",
+  "todayNextLesson": "Next lesson · {when}",
+  "@todayNextLesson": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "todayLessonMeta": "{program} · T. {teacher}",
+  "@todayLessonMeta": {
+    "placeholders": {
+      "program": {
+        "type": "String"
+      },
+      "teacher": {
+        "type": "String"
+      }
+    }
+  },
+  "todaySlideJoin": "Slide to join lesson",
+  "todayStartHere": "Start here",
+  "todayWirdTitle": "Today’s wird",
+  "todayWirdDue": "Due today",
+  "todayWirdFromPlan": "From your plan",
+  "todayWirdReview": "Review: {surah} {from}–{to}",
+  "@todayWirdReview": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "todayWirdNew": "New: {surah} {from}–{to}",
+  "@todayWirdNew": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "todayStartTask": "Review {surah} {from}–{to} · {minutes} min",
+  "@todayStartTask": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "todayCoachLink": "AI coach",
+  "todayExamLink": "Tajweed test",
+  "aiAwaiting": "Suggestion — awaiting teacher",
+  "aiApproved": "Approved by teacher",
+  "aiDeclined": "Declined by teacher",
+  "aiWhyThis": "Why this?",
+  "aiDismiss": "Dismiss",
+  "aiSource": "Source: lesson report {ref} · illustrative model",
+  "@aiSource": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "aiSuggestionsOnly": "Suggestions only — your teacher approves",
+  "classroomTitle": "Live lesson",
+  "classroomCallTitle": "Back after a phone call",
+  "classroomCallBody": "Microphone is paused. Turn it on to continue.",
+  "classroomVideoArea": "Video area",
+  "classroomTeacherVideo": "Teacher video",
+  "classroomYou": "You",
+  "classroomUnmute": "Unmute",
+  "classroomCamera": "Camera",
+  "classroomReader": "Reader",
+  "classroomRaiseHand": "Raise hand",
+  "classroomLeave": "Leave lesson",
+  "classroomReconnecting": "Reconnecting",
+  "classroomConnectionLost": "Connection lost",
+  "classroomConnecting": "Connecting…",
+  "@classroomConnecting": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "classroomConsentOff": "Recording and AI analysis are off until consent and provider support are confirmed.",
+  "@classroomConsentOff": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "quranLicensedPending": "Licensed text — pending approval",
+  "quranAyahPlaceholder": "Ayah text from the licensed Quran source",
+  "quranSourceNote": "Source: Quran content service (Tanzil/KFGQPC — decision O-06). Never typed by hand or AI-generated.",
+  "scheduleUpcoming": "Upcoming",
+  "schedulePast": "Past",
+  "scheduleInApp": "in-app",
+  "scheduleExternal": "{provider} (external)",
+  "@scheduleExternal": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleBook": "Book a lesson",
+  "scheduleEmpty": "No upcoming lessons",
+  "memoryTitle": "Memory map",
+  "memoryVerified": "Verified",
+  "memoryReviewDue": "Review due",
+  "memoryInProgress": "In progress",
+  "memoryStrengthen": "Strengthen",
+  "memoryNotStarted": "Not started",
+  "memoryJuz": "Juz {number}",
+  "@memoryJuz": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "memoryHighlight": "Juz {number} · review due",
+  "@memoryHighlight": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "memoryReviewNow": "Review now",
+  "coachBannerTitle": "Your study companion",
+  "coachBannerBody": "Suggests, never decides.",
+  "examOfflineTitle": "Offline — answers saved on this device",
+  "examOfflineBody": "They sync when you reconnect. Final submission needs a connection.",
+  "examQuestion": "Question {number}",
+  "@examQuestion": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "examSubmit": "Submit exam",
+  "examSubmitOffline": "Submit enables when online.",
+  "examLeaveTitle": "Leave the test?",
+  "@examLeaveTitle": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "examLeaveBody": "Your answers stay saved on this device.",
+  "@examLeaveBody": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "examTimerLabel": "Time remaining",
+  "@examTimerLabel": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "compBannerTitle": "Your challenges",
+  "compBannerBody": "Opt-in; your result is private.",
+  "compMatches": "Matches your level",
+  "compDetails": "Details",
+  "compProvisional": "Provisional",
+  "compScore": "Your score: {score} — private",
+  "@compScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "compRequestReview": "Request review",
+  "teacherTitle": "My day",
+  "teacherLearnersTitle": "Today’s learners",
+  "teacherLessonCount": "{count, plural, =1{{n} lesson} other{{n} lessons}}",
+  "@teacherLessonCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "teacherFirstIn": "first in {n} min",
+  "@teacherFirstIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "teacherParticipants": "Participants",
+  "teacherTodayCard": "Today",
+  "teacherStart": "Start",
+  "teacherRowTitle": "{time} · {learner}",
+  "@teacherRowTitle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "learner": {
+        "type": "String"
+      }
+    }
+  },
+  "teacherMinor": "(minor)",
+  "teacherReportFor": "Report: {learner}",
+  "@teacherReportFor": {
+    "placeholders": {
+      "learner": {
+        "type": "String"
+      }
+    }
+  },
+  "teacherReportDue": "Due within 24 h",
+  "teacherWrite": "Write",
+  "reportTitle": "Lesson report",
+  "reportAttendance": "Attendance",
+  "reportAttended": "Attended fully",
+  "reportPartial": "Partial",
+  "reportNoShow": "No-show",
+  "reportNote": "Note to learner",
+  "reportDraftSaved": "Saved as a draft on this device",
+  "reportSlidePublish": "Slide to publish",
+  "reportPublished": "Report published",
+  "accountAppStyle": "App style by age",
+  "accountAppStyleModes": "Kids · Professional · Simple",
+  "accountAppearance": "Appearance",
+  "accountThemeAuto": "Auto (device)",
+  "accountThemeLight": "Light",
+  "accountThemeDark": "Dark",
+  "accountThemeNote": "Auto follows your system setting; your choice is saved on this device and account.",
+  "accountRegion": "Region & language",
+  "accountNotifications": "Notifications",
+  "accountNotificationsSub": "Reminders & quiet hours",
+  "accountPermissions": "Device permissions",
+  "accountPrivacy": "Privacy & consents",
+  "accountLogout": "Log out",
+  "accountLogoutConfirm": "You will need to sign in again on this device.",
+  "@accountLogoutConfirm": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "styleTitle": "App style",
+  "styleHeading": "Choose the style that suits you",
+  "styleSub": "You can change it any time in Account.",
+  "styleKidsTitle": "Kids — memorization adventure",
+  "styleKidsBody": "Short daily missions, private stars and badges, a glowing memorization path. Guardian-controlled.",
+  "styleProTitle": "Professional",
+  "styleProBody": "All tools: your plan, memory map, lessons, challenges and reports.",
+  "styleSuggested": "Suggested for your age",
+  "styleAgeRange": "{from}–{to}",
+  "@styleAgeRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "styleAgeFrom": "{from}+",
+  "@styleAgeFrom": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "styleUnder13Title": "For learners under 13",
+  "styleUnder13Body": "The guardian chooses and changes the style.",
+  "styleSave": "Save choice",
+  "regionLanguage": "Language",
+  "regionCountry": "Country",
+  "regionTimezone": "Timezone",
+  "regionIndependent": "Each setting is independent",
+  "regionSaved": "Saved · your lessons didn’t move",
+  "languageArabic": "Arabic",
+  "languageEnglish": "English",
+  "countrySa": "Saudi Arabia",
+  "countrySaShort": "Saudi",
+  "countryEg": "Egypt",
+  "currencySar": "SAR",
+  "currencyEgp": "EGP",
+  "@currencyEgp": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "cityRiyadh": "Riyadh",
+  "cityCairo": "Cairo",
+  "regionCountryOption": "{country} · {currency}",
+  "@regionCountryOption": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "regionZoneOption": "{zoneId} — {city}",
+  "@regionZoneOption": {
+    "placeholders": {
+      "zoneId": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsMissionTitle": "My mission",
+  "kidsHi": "Hi {name}!",
+  "@kidsHi": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsStars": "{count, plural, =1{{n} star} other{{n} stars}}",
+  "@kidsStars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsBadges": "{count, plural, =1{{n} badge} other{{n} badges}}",
+  "@kidsBadges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsTodayMission": "Today’s mission",
+  "kidsMissionSteps": "Listen → repeat with the reciter → recite to your teacher",
+  "kidsStartMission": "Start mission",
+  "kidsLessonCard": "Your lesson with your teacher",
+  "kidsLessonAt": "Today at {time}",
+  "@kidsLessonAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsJoin": "Join",
+  "kidsWeekTitle": "This week’s lanterns",
+  "kidsWeekLit": "{count, plural, =1{You lit {n} lantern this week. Each day you read lights one.} other{You lit {n} lanterns this week. Each day you read lights one.}}",
+  "@kidsWeekLit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsDaySa": "Sa",
+  "kidsDaySu": "Su",
+  "kidsDayMo": "Mo",
+  "kidsDayTu": "Tu",
+  "kidsDayWe": "We",
+  "kidsDayTh": "Th",
+  "kidsDayFr": "Fr",
+  "kidsNoteTitle": "A note from your teacher",
+  "kidsPathTitle": "The {surah} path",
+  "@kidsPathTitle": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsPathProgress": "{done} of {total} stations",
+  "@kidsPathProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsPathStations": "Memorization stations",
+  "kidsPathAyat": "Ayat {from}–{to}",
+  "@kidsPathAyat": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsPathMastered": "Mastered",
+  "kidsPathHere": "You are here",
+  "kidsPathComing": "Coming up",
+  "kidsPathSurahReview": "Surah review",
+  "kidsPathFinish": "At the end of the path: the “{badge}” badge",
+  "@kidsPathFinish": {
+    "placeholders": {
+      "badge": {
+        "type": "String"
+      }
+    }
+  },
+  "kidsPathContinue": "Continue this station",
+  "kidsStarsTitle": "My stars and badges",
+  "kidsBadgesLabel": "Badges",
+  "kidsBadgeLocked": "Not yet earned",
+  "kidsPrivateTitle": "Your stars are just for you",
+  "kidsPrivateBody": "Only you, your guardian and your teacher see them. No ranking, no competition.",
+  "kidsEarnStar": "Earn a star today",
+  "kidsStarsEmpty": "Your stars will appear here",
+  "@kidsStarsEmpty": {
+    "description": "D-36 empty state (EN from build prompt; AR pending review)."
+  },
+  "kidsLanternTitle": "My lantern colour",
+  "kidsLanternGold": "Gold",
+  "kidsLanternMint": "Mint",
+  "kidsLanternSky": "Sky",
+  "kidsLanternCoral": "Coral",
+  "kidsReadAloud": "Read instructions aloud",
+  "kidsReadAloudSub": "Helpful while learning to read",
+  "kidsSounds": "Celebration sounds",
+  "kidsSoundsSub": "When you finish a mission",
+  "kidsGuardianTitle": "Guardian settings",
+  "kidsGuardianBody": "App style, consents and lessons — need the guardian PIN.",
+  "kidsGuardianOpen": "Open with guardian PIN",
+  "kidsPinLabel": "Guardian PIN",
+  "@kidsPinLabel": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "kidsPinWrong": "That PIN didn’t match.",
+  "@kidsPinWrong": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "webFallbackBody": "This step is available on the Usayd Academy website for now.",
+  "@webFallbackBody": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "homeShortcuts": "Shortcuts",
+  "homeShortcutReview": "Today’s review",
+  "homeShortcutMemory": "Memory map",
+  "homeShortcutCoach": "AI coach",
+  "homeShortcutExam": "Tajweed test",
+  "homeShortcutLessons": "My lessons",
+  "homeShortcutChallenges": "Challenges",
+  "homeWirdDone": "{percent}% of today’s wird done",
+  "@homeWirdDone": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "homePercent": "{percent}%",
+  "@homePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "homePlansTitle": "Plans",
+  "homePlansAll": "All plans",
+  "homePlansNote": "Prices from your country’s approved price book.",
+  "homePlanLessons": "{count, plural, =1{{n} lesson a month · {minutes} min} other{{n} lessons a month · {minutes} min}}",
+  "@homePlanLessons": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "homePlanPriceSoon": "Prices coming soon in your country",
+  "homePlanTax": "Tax included where applicable",
+  "homePlanYours": "Your plan",
+  "homePlanSwitch": "Switch to this plan",
+  "homePlanIncludes": "Every plan includes",
+  "homePlanInclude1": "A memorization and review plan your teacher approves",
+  "homePlanInclude2": "A report after every lesson",
+  "homePlanInclude3": "Memory map and review reminders",
+  "homePlanInclude4": "Times in your own time zone",
+  "homeSubscriptionTitle": "My subscription",
+  "homeYourPlanNamed": "Your plan: {plan}",
+  "@homeYourPlanNamed": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "homePlanOther": "Want a different plan?",
+  "homePlanChange": "Change your plan",
+  "homeTeachersTitle": "Featured teachers",
+  "homeTeachersAll": "All teachers",
+  "homeTeachersNote": "Chosen by academic supervision — never paid placement.",
+  "homeTeachersNoRatings": "We don’t show unverified ratings or learner counts.",
+  "homeTeacherVerified": "Verified credentials",
+  "homeTeacherIjazah": "Ijazah track",
+  "homeTeacherViewProfile": "View profile",
+  "homeTeacherTeachesChildren": "Teaches: children",
+  "homeTeacherTeachesAdults": "Teaches: adults",
+  "homeTeacherTeachesAll": "Teaches: children · adults",
+  "homePlanPerMonth": "/ month",
+  "homePlanUsageLabel": "Lessons this month",
+  "homePlanUsage": "{used} of {total}",
+  "@homePlanUsage": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "homePlanLeft": "{count, plural, =1{You have {left} of {total} lessons left this month.} other{You have {left} of {total} lessons left this month.}}",
+  "@homePlanLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "left": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "teacherProfileTitle": "Teacher profile",
+  "teacherSafeguardingBadge": "Safeguarding check done",
+  "teacherFactLanguages": "Languages",
+  "teacherFactRiwayah": "Riwayah",
+  "teacherFactTeaches": "Teaches",
+  "teacherFactLength": "Lesson length",
+  "teacherMinutes": "{n} min",
+  "@teacherMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "teacherAudienceChildren": "Children",
+  "teacherAudienceAdults": "Adults",
+  "teacherAudienceAll": "Children · adults",
+  "teacherAbout": "About",
+  "teacherCredentials": "Credentials",
+  "teacherIjazahChain": "Ijazah and chain",
+  "teacherIjazahPending": "Issuer and date after verification",
+  "teacherVerifiedChip": "Verified",
+  "teacherSafeguardingCheck": "Safeguarding check",
+  "teacherCompleted": "Completed",
+  "teacherSpecialties": "Specialties",
+  "teacherApproach": "Teaching approach",
+  "teacherBook": "Book a level assessment with this teacher",
+  "homePlanRenews": "Renews on {date}.",
+  "@homePlanRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

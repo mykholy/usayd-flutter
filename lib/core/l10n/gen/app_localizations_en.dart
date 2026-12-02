@@ -1,0 +1,1311 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Usayd Academy';
+
+  @override
+  String get commonBack => 'Back';
+
+  @override
+  String get commonThemeToggle => 'Dark / light mode';
+
+  @override
+  String get commonNotificationsSettings => 'Notifications & settings';
+
+  @override
+  String get commonHelpSupport => 'Help & support';
+
+  @override
+  String get commonBottomNav => 'Bottom navigation';
+
+  @override
+  String get commonProgress => 'Progress';
+
+  @override
+  String get commonSampleData => 'Sample data';
+
+  @override
+  String get commonOwnerContent => 'owner content';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonConfirm => 'Confirm';
+
+  @override
+  String get commonClose => 'Close';
+
+  @override
+  String get commonOn => 'On';
+
+  @override
+  String get commonOff => 'Off';
+
+  @override
+  String get commonChange => 'Change';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonRequiredMark => '*';
+
+  @override
+  String get commonToday => 'today';
+
+  @override
+  String get commonSeparator => ' · ';
+
+  @override
+  String commonTimeWithOffset(String time, String offset) {
+    return '$time ($offset)';
+  }
+
+  @override
+  String commonZoneWithOffset(String city, String offset) {
+    return '$city ($offset)';
+  }
+
+  @override
+  String get lessonJoinWindowNote =>
+      'The button works ten minutes before the lesson.';
+
+  @override
+  String get tabToday => 'Today';
+
+  @override
+  String get tabMemory => 'Memory';
+
+  @override
+  String get tabLessons => 'Lessons';
+
+  @override
+  String get tabChallenges => 'Challenges';
+
+  @override
+  String get tabAccount => 'Account';
+
+  @override
+  String get tabReports => 'Reports';
+
+  @override
+  String get tabKidsMission => 'Mission';
+
+  @override
+  String get tabKidsPath => 'My path';
+
+  @override
+  String get tabKidsStars => 'My stars';
+
+  @override
+  String get tabKidsMe => 'Me';
+
+  @override
+  String get stateLoading => 'Loading…';
+
+  @override
+  String get stateEmptyTitle => 'Nothing here yet';
+
+  @override
+  String get stateEmptyBody =>
+      'New items will appear here. You can start from the primary action.';
+
+  @override
+  String get stateErrorTitle => 'We couldn’t load this';
+
+  @override
+  String stateErrorBody(String code) {
+    return 'Check your connection and retry. Saved input is kept. Error code: $code';
+  }
+
+  @override
+  String get stateRetry => 'Retry';
+
+  @override
+  String get stateDeniedTitleLearner =>
+      'This page isn’t available on your account';
+
+  @override
+  String get stateDeniedBodyLearner =>
+      'If you are a minor, some sections open after guardian consent. Contact support if you think this is a mistake.';
+
+  @override
+  String get stateDeniedTitleTeacher =>
+      'This action is outside your permissions';
+
+  @override
+  String get stateDeniedBodyTeacher =>
+      'Permissions are decided server-side by your role and assigned learners. Ask your supervisor for access with a reason.';
+
+  @override
+  String get stateBackToHome => 'Back to home';
+
+  @override
+  String get stateContactSupport => 'Contact support';
+
+  @override
+  String get stateOfflineTitle => 'You’re offline';
+
+  @override
+  String get stateOfflineBodyLearner =>
+      'We show your last saved wird and plan. Recordings and answers stay on your device and are sent when you reconnect. No payments offline.';
+
+  @override
+  String get stateOfflineBodyTeacher =>
+      'Report drafts autosave on this device and upload when you reconnect. You can’t start a lesson or approve a plan offline.';
+
+  @override
+  String get stateReconnect => 'Reconnect';
+
+  @override
+  String get stateUpToDate => 'This view is up to date';
+
+  @override
+  String get stateSaved => 'Your changes were saved';
+
+  @override
+  String get stateReady => 'Ready';
+
+  @override
+  String stateRateLimited(String seconds) {
+    return 'Too many attempts. Try again in $seconds s.';
+  }
+
+  @override
+  String get stateConflictTitle => 'Someone else changed this';
+
+  @override
+  String get stateConflictBody =>
+      'Compare both versions and keep the right value for each field.';
+
+  @override
+  String get stateConflictMine => 'Mine';
+
+  @override
+  String get stateConflictTheirs => 'Server';
+
+  @override
+  String get slideHint => 'Slide to confirm, or tap twice';
+
+  @override
+  String get slideArmed => 'Press again to confirm';
+
+  @override
+  String get slideConfirmed => 'Confirmed';
+
+  @override
+  String get splashSubtitle => 'QURAN ACADEMY';
+
+  @override
+  String get splashTagline => 'Recite with a voice the angels draw near to';
+
+  @override
+  String get splashPreparing => 'Preparing your wird…';
+
+  @override
+  String splashVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get loginTitle => 'Sign in';
+
+  @override
+  String get loginHero => 'Memorize Quran with a teacher who knows you';
+
+  @override
+  String get loginWelcome => 'Welcome back';
+
+  @override
+  String get loginSubtitle => 'Sign in to continue your wird and lessons.';
+
+  @override
+  String get loginSecure => 'Secure sign-in';
+
+  @override
+  String get loginContactLabel => 'Email or phone';
+
+  @override
+  String get loginContactHint => 'name@example.com';
+
+  @override
+  String get loginPasswordLabel => 'Password';
+
+  @override
+  String get loginShowPassword => 'Show password';
+
+  @override
+  String get passwordHide => 'Hide password';
+
+  @override
+  String get passwordCapsLock => 'Caps Lock is on';
+
+  @override
+  String get passwordRulesTitle => 'Your password needs';
+
+  @override
+  String get passwordRuleLength => 'At least 8 characters';
+
+  @override
+  String get passwordRuleDigit => 'At least one number';
+
+  @override
+  String get loginRememberMe => 'Remember me';
+
+  @override
+  String get loginForgot => 'Forgot password?';
+
+  @override
+  String get loginSubmit => 'Sign in';
+
+  @override
+  String get loginOr => 'or continue with';
+
+  @override
+  String get loginPhoneCode => 'Phone code';
+
+  @override
+  String get loginBiometrics => 'Biometrics';
+
+  @override
+  String get loginNewHere => 'New here?';
+
+  @override
+  String get loginCreateAccount => 'Create a learner account';
+
+  @override
+  String get loginTeacher => 'Teacher sign-in';
+
+  @override
+  String get loginPhoneInvalid => 'Enter a valid phone number.';
+
+  @override
+  String get phoneSearchCountry => 'Search by country or code';
+
+  @override
+  String get phonePickerTitle => 'Choose a country code';
+
+  @override
+  String get phoneSuggested => 'Most used';
+
+  @override
+  String get phoneAllCountries => 'All countries';
+
+  @override
+  String get phoneNoMatch => 'No country matches your search';
+
+  @override
+  String phoneCountryCode(String country, String code) {
+    return 'Country code: $country $code. Change';
+  }
+
+  @override
+  String get loginFieldRequired => 'This field is required';
+
+  @override
+  String get registerTitle => 'Create learner account';
+
+  @override
+  String get registerSubtitle =>
+      'One account for all ages. For minors we ask for guardian approval next.';
+
+  @override
+  String get registerName => 'Name';
+
+  @override
+  String get registerEmail => 'Email';
+
+  @override
+  String get registerPhone => 'Phone';
+
+  @override
+  String get registerPhoneHint => 'We’ll send a 6-digit code.';
+
+  @override
+  String get registerPasswordHint =>
+      'At least 8 characters including a number.';
+
+  @override
+  String get registerCountry => 'Country';
+
+  @override
+  String get registerCountryHint =>
+      'Suggested from your location — you can change it.';
+
+  @override
+  String get registerAgeBand => 'Age band';
+
+  @override
+  String get registerAgeAdult => '18+';
+
+  @override
+  String get registerAgeTeen => '13–17';
+
+  @override
+  String get registerAgeChild => 'Under 13';
+
+  @override
+  String get registerTerms => 'I agree to the Terms and Privacy Policy';
+
+  @override
+  String get registerReminders => 'Send me optional learning reminders';
+
+  @override
+  String get registerSubmit => 'Create account';
+
+  @override
+  String get registerHaveAccount => 'Have an account?';
+
+  @override
+  String get registerLogin => 'Log in';
+
+  @override
+  String get registerCodeSent => 'Verification code sent';
+
+  @override
+  String get registerEmailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get registerTermsRequired =>
+      'Please accept the Terms and Privacy Policy to continue.';
+
+  @override
+  String get registerSectionAccount => 'Account details';
+
+  @override
+  String get registerSectionProfile => 'About you';
+
+  @override
+  String get registerEmailHelper =>
+      'We’ll send a 6-digit verification code here.';
+
+  @override
+  String get countryAe => 'UAE';
+
+  @override
+  String get countryKw => 'Kuwait';
+
+  @override
+  String get countryQa => 'Qatar';
+
+  @override
+  String get countryBh => 'Bahrain';
+
+  @override
+  String get countryOm => 'Oman';
+
+  @override
+  String get otpTitle => 'Verification code sent';
+
+  @override
+  String get otpSubtitle => 'We’ll send a verification code.';
+
+  @override
+  String otpEnterCode(String contact) {
+    return 'Enter the 6-digit code sent to $contact';
+  }
+
+  @override
+  String get otpCodeLabel => 'Verification code';
+
+  @override
+  String get otpVerify => 'Verify';
+
+  @override
+  String get otpInvalid => 'That code is not correct. Try again.';
+
+  @override
+  String get otpResend => 'Resend code';
+
+  @override
+  String otpResendIn(String seconds) {
+    return 'Resend in $seconds s';
+  }
+
+  @override
+  String get otpVerified => 'Your account is verified';
+
+  @override
+  String get otpChangeContact => 'Change email or phone';
+
+  @override
+  String todayGreeting(String name) {
+    return 'Assalamu alaykum, $name';
+  }
+
+  @override
+  String get todaySubtitle => 'Today’s wird is ready. One steady step.';
+
+  @override
+  String todayNextLesson(String when) {
+    return 'Next lesson · $when';
+  }
+
+  @override
+  String todayLessonMeta(String program, String teacher) {
+    return '$program · T. $teacher';
+  }
+
+  @override
+  String get todaySlideJoin => 'Slide to join lesson';
+
+  @override
+  String get todayStartHere => 'Start here';
+
+  @override
+  String get todayWirdTitle => 'Today’s wird';
+
+  @override
+  String get todayWirdDue => 'Due today';
+
+  @override
+  String get todayWirdFromPlan => 'From your plan';
+
+  @override
+  String todayWirdReview(String surah, String from, String to) {
+    return 'Review: $surah $from–$to';
+  }
+
+  @override
+  String todayWirdNew(String surah, String from, String to) {
+    return 'New: $surah $from–$to';
+  }
+
+  @override
+  String todayStartTask(String surah, String from, String to, String minutes) {
+    return 'Review $surah $from–$to · $minutes min';
+  }
+
+  @override
+  String get todayCoachLink => 'AI coach';
+
+  @override
+  String get todayExamLink => 'Tajweed test';
+
+  @override
+  String get aiAwaiting => 'Suggestion — awaiting teacher';
+
+  @override
+  String get aiApproved => 'Approved by teacher';
+
+  @override
+  String get aiDeclined => 'Declined by teacher';
+
+  @override
+  String get aiWhyThis => 'Why this?';
+
+  @override
+  String get aiDismiss => 'Dismiss';
+
+  @override
+  String aiSource(String ref) {
+    return 'Source: lesson report $ref · illustrative model';
+  }
+
+  @override
+  String get aiSuggestionsOnly => 'Suggestions only — your teacher approves';
+
+  @override
+  String get classroomTitle => 'Live lesson';
+
+  @override
+  String get classroomCallTitle => 'Back after a phone call';
+
+  @override
+  String get classroomCallBody =>
+      'Microphone is paused. Turn it on to continue.';
+
+  @override
+  String get classroomVideoArea => 'Video area';
+
+  @override
+  String get classroomTeacherVideo => 'Teacher video';
+
+  @override
+  String get classroomYou => 'You';
+
+  @override
+  String get classroomUnmute => 'Unmute';
+
+  @override
+  String get classroomCamera => 'Camera';
+
+  @override
+  String get classroomReader => 'Reader';
+
+  @override
+  String get classroomRaiseHand => 'Raise hand';
+
+  @override
+  String get classroomLeave => 'Leave lesson';
+
+  @override
+  String get classroomReconnecting => 'Reconnecting';
+
+  @override
+  String get classroomConnectionLost => 'Connection lost';
+
+  @override
+  String get classroomConnecting => 'Connecting…';
+
+  @override
+  String get classroomConsentOff =>
+      'Recording and AI analysis are off until consent and provider support are confirmed.';
+
+  @override
+  String get quranLicensedPending => 'Licensed text — pending approval';
+
+  @override
+  String get quranAyahPlaceholder => 'Ayah text from the licensed Quran source';
+
+  @override
+  String get quranSourceNote =>
+      'Source: Quran content service (Tanzil/KFGQPC — decision O-06). Never typed by hand or AI-generated.';
+
+  @override
+  String get scheduleUpcoming => 'Upcoming';
+
+  @override
+  String get schedulePast => 'Past';
+
+  @override
+  String get scheduleInApp => 'in-app';
+
+  @override
+  String scheduleExternal(String provider) {
+    return '$provider (external)';
+  }
+
+  @override
+  String get scheduleBook => 'Book a lesson';
+
+  @override
+  String get scheduleEmpty => 'No upcoming lessons';
+
+  @override
+  String get memoryTitle => 'Memory map';
+
+  @override
+  String get memoryVerified => 'Verified';
+
+  @override
+  String get memoryReviewDue => 'Review due';
+
+  @override
+  String get memoryInProgress => 'In progress';
+
+  @override
+  String get memoryStrengthen => 'Strengthen';
+
+  @override
+  String get memoryNotStarted => 'Not started';
+
+  @override
+  String memoryJuz(String number) {
+    return 'Juz $number';
+  }
+
+  @override
+  String memoryHighlight(String number) {
+    return 'Juz $number · review due';
+  }
+
+  @override
+  String get memoryReviewNow => 'Review now';
+
+  @override
+  String get coachBannerTitle => 'Your study companion';
+
+  @override
+  String get coachBannerBody => 'Suggests, never decides.';
+
+  @override
+  String get examOfflineTitle => 'Offline — answers saved on this device';
+
+  @override
+  String get examOfflineBody =>
+      'They sync when you reconnect. Final submission needs a connection.';
+
+  @override
+  String examQuestion(String number) {
+    return 'Question $number';
+  }
+
+  @override
+  String get examSubmit => 'Submit exam';
+
+  @override
+  String get examSubmitOffline => 'Submit enables when online.';
+
+  @override
+  String get examLeaveTitle => 'Leave the test?';
+
+  @override
+  String get examLeaveBody => 'Your answers stay saved on this device.';
+
+  @override
+  String get examTimerLabel => 'Time remaining';
+
+  @override
+  String get compBannerTitle => 'Your challenges';
+
+  @override
+  String get compBannerBody => 'Opt-in; your result is private.';
+
+  @override
+  String get compMatches => 'Matches your level';
+
+  @override
+  String get compDetails => 'Details';
+
+  @override
+  String get compProvisional => 'Provisional';
+
+  @override
+  String compScore(String score) {
+    return 'Your score: $score — private';
+  }
+
+  @override
+  String get compRequestReview => 'Request review';
+
+  @override
+  String get teacherTitle => 'My day';
+
+  @override
+  String get teacherLearnersTitle => 'Today’s learners';
+
+  @override
+  String teacherLessonCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n lessons',
+      one: '$n lesson',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teacherFirstIn(int count, String n) {
+    return 'first in $n min';
+  }
+
+  @override
+  String get teacherParticipants => 'Participants';
+
+  @override
+  String get teacherTodayCard => 'Today';
+
+  @override
+  String get teacherStart => 'Start';
+
+  @override
+  String teacherRowTitle(String time, String learner) {
+    return '$time · $learner';
+  }
+
+  @override
+  String get teacherMinor => '(minor)';
+
+  @override
+  String teacherReportFor(String learner) {
+    return 'Report: $learner';
+  }
+
+  @override
+  String get teacherReportDue => 'Due within 24 h';
+
+  @override
+  String get teacherWrite => 'Write';
+
+  @override
+  String get reportTitle => 'Lesson report';
+
+  @override
+  String get reportAttendance => 'Attendance';
+
+  @override
+  String get reportAttended => 'Attended fully';
+
+  @override
+  String get reportPartial => 'Partial';
+
+  @override
+  String get reportNoShow => 'No-show';
+
+  @override
+  String get reportNote => 'Note to learner';
+
+  @override
+  String get reportDraftSaved => 'Saved as a draft on this device';
+
+  @override
+  String get reportSlidePublish => 'Slide to publish';
+
+  @override
+  String get reportPublished => 'Report published';
+
+  @override
+  String get accountAppStyle => 'App style by age';
+
+  @override
+  String get accountAppStyleModes => 'Kids · Professional · Simple';
+
+  @override
+  String get accountAppearance => 'Appearance';
+
+  @override
+  String get accountThemeAuto => 'Auto (device)';
+
+  @override
+  String get accountThemeLight => 'Light';
+
+  @override
+  String get accountThemeDark => 'Dark';
+
+  @override
+  String get accountThemeNote =>
+      'Auto follows your system setting; your choice is saved on this device and account.';
+
+  @override
+  String get accountRegion => 'Region & language';
+
+  @override
+  String get accountNotifications => 'Notifications';
+
+  @override
+  String get accountNotificationsSub => 'Reminders & quiet hours';
+
+  @override
+  String get accountPermissions => 'Device permissions';
+
+  @override
+  String get accountPrivacy => 'Privacy & consents';
+
+  @override
+  String get accountLogout => 'Log out';
+
+  @override
+  String get accountLogoutConfirm =>
+      'You will need to sign in again on this device.';
+
+  @override
+  String get styleTitle => 'App style';
+
+  @override
+  String get styleHeading => 'Choose the style that suits you';
+
+  @override
+  String get styleSub => 'You can change it any time in Account.';
+
+  @override
+  String get styleKidsTitle => 'Kids — memorization adventure';
+
+  @override
+  String get styleKidsBody =>
+      'Short daily missions, private stars and badges, a glowing memorization path. Guardian-controlled.';
+
+  @override
+  String get styleProTitle => 'Professional';
+
+  @override
+  String get styleProBody =>
+      'All tools: your plan, memory map, lessons, challenges and reports.';
+
+  @override
+  String get styleSuggested => 'Suggested for your age';
+
+  @override
+  String styleAgeRange(String from, String to) {
+    return '$from–$to';
+  }
+
+  @override
+  String styleAgeFrom(String from) {
+    return '$from+';
+  }
+
+  @override
+  String get styleUnder13Title => 'For learners under 13';
+
+  @override
+  String get styleUnder13Body => 'The guardian chooses and changes the style.';
+
+  @override
+  String get styleSave => 'Save choice';
+
+  @override
+  String get regionLanguage => 'Language';
+
+  @override
+  String get regionCountry => 'Country';
+
+  @override
+  String get regionTimezone => 'Timezone';
+
+  @override
+  String get regionIndependent => 'Each setting is independent';
+
+  @override
+  String get regionSaved => 'Saved · your lessons didn’t move';
+
+  @override
+  String get languageArabic => 'Arabic';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get countrySa => 'Saudi Arabia';
+
+  @override
+  String get countrySaShort => 'Saudi';
+
+  @override
+  String get countryEg => 'Egypt';
+
+  @override
+  String get currencySar => 'SAR';
+
+  @override
+  String get currencyEgp => 'EGP';
+
+  @override
+  String get cityRiyadh => 'Riyadh';
+
+  @override
+  String get cityCairo => 'Cairo';
+
+  @override
+  String regionCountryOption(String country, String currency) {
+    return '$country · $currency';
+  }
+
+  @override
+  String regionZoneOption(String zoneId, String city) {
+    return '$zoneId — $city';
+  }
+
+  @override
+  String get kidsMissionTitle => 'My mission';
+
+  @override
+  String kidsHi(String name) {
+    return 'Hi $name!';
+  }
+
+  @override
+  String kidsStars(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n stars',
+      one: '$n star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kidsBadges(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n badges',
+      one: '$n badge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kidsTodayMission => 'Today’s mission';
+
+  @override
+  String get kidsMissionSteps =>
+      'Listen → repeat with the reciter → recite to your teacher';
+
+  @override
+  String get kidsStartMission => 'Start mission';
+
+  @override
+  String get kidsLessonCard => 'Your lesson with your teacher';
+
+  @override
+  String kidsLessonAt(String time) {
+    return 'Today at $time';
+  }
+
+  @override
+  String get kidsJoin => 'Join';
+
+  @override
+  String get kidsWeekTitle => 'This week’s lanterns';
+
+  @override
+  String kidsWeekLit(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You lit $n lanterns this week. Each day you read lights one.',
+      one: 'You lit $n lantern this week. Each day you read lights one.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kidsDaySa => 'Sa';
+
+  @override
+  String get kidsDaySu => 'Su';
+
+  @override
+  String get kidsDayMo => 'Mo';
+
+  @override
+  String get kidsDayTu => 'Tu';
+
+  @override
+  String get kidsDayWe => 'We';
+
+  @override
+  String get kidsDayTh => 'Th';
+
+  @override
+  String get kidsDayFr => 'Fr';
+
+  @override
+  String get kidsNoteTitle => 'A note from your teacher';
+
+  @override
+  String kidsPathTitle(String surah) {
+    return 'The $surah path';
+  }
+
+  @override
+  String kidsPathProgress(String done, String total) {
+    return '$done of $total stations';
+  }
+
+  @override
+  String get kidsPathStations => 'Memorization stations';
+
+  @override
+  String kidsPathAyat(String from, String to) {
+    return 'Ayat $from–$to';
+  }
+
+  @override
+  String get kidsPathMastered => 'Mastered';
+
+  @override
+  String get kidsPathHere => 'You are here';
+
+  @override
+  String get kidsPathComing => 'Coming up';
+
+  @override
+  String get kidsPathSurahReview => 'Surah review';
+
+  @override
+  String kidsPathFinish(String badge) {
+    return 'At the end of the path: the “$badge” badge';
+  }
+
+  @override
+  String get kidsPathContinue => 'Continue this station';
+
+  @override
+  String get kidsStarsTitle => 'My stars and badges';
+
+  @override
+  String get kidsBadgesLabel => 'Badges';
+
+  @override
+  String get kidsBadgeLocked => 'Not yet earned';
+
+  @override
+  String get kidsPrivateTitle => 'Your stars are just for you';
+
+  @override
+  String get kidsPrivateBody =>
+      'Only you, your guardian and your teacher see them. No ranking, no competition.';
+
+  @override
+  String get kidsEarnStar => 'Earn a star today';
+
+  @override
+  String get kidsStarsEmpty => 'Your stars will appear here';
+
+  @override
+  String get kidsLanternTitle => 'My lantern colour';
+
+  @override
+  String get kidsLanternGold => 'Gold';
+
+  @override
+  String get kidsLanternMint => 'Mint';
+
+  @override
+  String get kidsLanternSky => 'Sky';
+
+  @override
+  String get kidsLanternCoral => 'Coral';
+
+  @override
+  String get kidsReadAloud => 'Read instructions aloud';
+
+  @override
+  String get kidsReadAloudSub => 'Helpful while learning to read';
+
+  @override
+  String get kidsSounds => 'Celebration sounds';
+
+  @override
+  String get kidsSoundsSub => 'When you finish a mission';
+
+  @override
+  String get kidsGuardianTitle => 'Guardian settings';
+
+  @override
+  String get kidsGuardianBody =>
+      'App style, consents and lessons — need the guardian PIN.';
+
+  @override
+  String get kidsGuardianOpen => 'Open with guardian PIN';
+
+  @override
+  String get kidsPinLabel => 'Guardian PIN';
+
+  @override
+  String get kidsPinWrong => 'That PIN didn’t match.';
+
+  @override
+  String get webFallbackBody =>
+      'This step is available on the Usayd Academy website for now.';
+
+  @override
+  String get homeShortcuts => 'Shortcuts';
+
+  @override
+  String get homeShortcutReview => 'Today’s review';
+
+  @override
+  String get homeShortcutMemory => 'Memory map';
+
+  @override
+  String get homeShortcutCoach => 'AI coach';
+
+  @override
+  String get homeShortcutExam => 'Tajweed test';
+
+  @override
+  String get homeShortcutLessons => 'My lessons';
+
+  @override
+  String get homeShortcutChallenges => 'Challenges';
+
+  @override
+  String homeWirdDone(String percent) {
+    return '$percent% of today’s wird done';
+  }
+
+  @override
+  String homePercent(String percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get homePlansTitle => 'Plans';
+
+  @override
+  String get homePlansAll => 'All plans';
+
+  @override
+  String get homePlansNote => 'Prices from your country’s approved price book.';
+
+  @override
+  String homePlanLessons(int count, String n, String minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n lessons a month · $minutes min',
+      one: '$n lesson a month · $minutes min',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePlanPriceSoon => 'Prices coming soon in your country';
+
+  @override
+  String get homePlanTax => 'Tax included where applicable';
+
+  @override
+  String get homePlanYours => 'Your plan';
+
+  @override
+  String get homePlanSwitch => 'Switch to this plan';
+
+  @override
+  String get homePlanIncludes => 'Every plan includes';
+
+  @override
+  String get homePlanInclude1 =>
+      'A memorization and review plan your teacher approves';
+
+  @override
+  String get homePlanInclude2 => 'A report after every lesson';
+
+  @override
+  String get homePlanInclude3 => 'Memory map and review reminders';
+
+  @override
+  String get homePlanInclude4 => 'Times in your own time zone';
+
+  @override
+  String get homeSubscriptionTitle => 'My subscription';
+
+  @override
+  String homeYourPlanNamed(String plan) {
+    return 'Your plan: $plan';
+  }
+
+  @override
+  String get homePlanOther => 'Want a different plan?';
+
+  @override
+  String get homePlanChange => 'Change your plan';
+
+  @override
+  String get homeTeachersTitle => 'Featured teachers';
+
+  @override
+  String get homeTeachersAll => 'All teachers';
+
+  @override
+  String get homeTeachersNote =>
+      'Chosen by academic supervision — never paid placement.';
+
+  @override
+  String get homeTeachersNoRatings =>
+      'We don’t show unverified ratings or learner counts.';
+
+  @override
+  String get homeTeacherVerified => 'Verified credentials';
+
+  @override
+  String get homeTeacherIjazah => 'Ijazah track';
+
+  @override
+  String get homeTeacherViewProfile => 'View profile';
+
+  @override
+  String get homeTeacherTeachesChildren => 'Teaches: children';
+
+  @override
+  String get homeTeacherTeachesAdults => 'Teaches: adults';
+
+  @override
+  String get homeTeacherTeachesAll => 'Teaches: children · adults';
+
+  @override
+  String get homePlanPerMonth => '/ month';
+
+  @override
+  String get homePlanUsageLabel => 'Lessons this month';
+
+  @override
+  String homePlanUsage(String used, String total) {
+    return '$used of $total';
+  }
+
+  @override
+  String homePlanLeft(int count, String left, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $left of $total lessons left this month.',
+      one: 'You have $left of $total lessons left this month.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teacherProfileTitle => 'Teacher profile';
+
+  @override
+  String get teacherSafeguardingBadge => 'Safeguarding check done';
+
+  @override
+  String get teacherFactLanguages => 'Languages';
+
+  @override
+  String get teacherFactRiwayah => 'Riwayah';
+
+  @override
+  String get teacherFactTeaches => 'Teaches';
+
+  @override
+  String get teacherFactLength => 'Lesson length';
+
+  @override
+  String teacherMinutes(String n) {
+    return '$n min';
+  }
+
+  @override
+  String get teacherAudienceChildren => 'Children';
+
+  @override
+  String get teacherAudienceAdults => 'Adults';
+
+  @override
+  String get teacherAudienceAll => 'Children · adults';
+
+  @override
+  String get teacherAbout => 'About';
+
+  @override
+  String get teacherCredentials => 'Credentials';
+
+  @override
+  String get teacherIjazahChain => 'Ijazah and chain';
+
+  @override
+  String get teacherIjazahPending => 'Issuer and date after verification';
+
+  @override
+  String get teacherVerifiedChip => 'Verified';
+
+  @override
+  String get teacherSafeguardingCheck => 'Safeguarding check';
+
+  @override
+  String get teacherCompleted => 'Completed';
+
+  @override
+  String get teacherSpecialties => 'Specialties';
+
+  @override
+  String get teacherApproach => 'Teaching approach';
+
+  @override
+  String get teacherBook => 'Book a level assessment with this teacher';
+
+  @override
+  String homePlanRenews(String date) {
+    return 'Renews on $date.';
+  }
+}

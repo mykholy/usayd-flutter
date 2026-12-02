@@ -1,0 +1,1315 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appName => 'أكاديمية أُسَيْد';
+
+  @override
+  String get commonBack => 'رجوع';
+
+  @override
+  String get commonThemeToggle => 'الوضع الليلي/النهاري';
+
+  @override
+  String get commonNotificationsSettings => 'الإشعارات والإعدادات';
+
+  @override
+  String get commonHelpSupport => 'المساعدة والدعم';
+
+  @override
+  String get commonBottomNav => 'التنقل السفلي';
+
+  @override
+  String get commonProgress => 'نسبة التقدّم';
+
+  @override
+  String get commonSampleData => 'بيانات توضيحية';
+
+  @override
+  String get commonOwnerContent => 'مطلوب من الأكاديمية';
+
+  @override
+  String get commonCancel => 'إلغاء';
+
+  @override
+  String get commonConfirm => 'التأكيد';
+
+  @override
+  String get commonClose => 'إغلاق';
+
+  @override
+  String get commonOn => 'مفعّل';
+
+  @override
+  String get commonOff => 'مغلق';
+
+  @override
+  String get commonChange => 'غيّر';
+
+  @override
+  String get commonEdit => 'تعديل';
+
+  @override
+  String get commonSave => 'احفظ';
+
+  @override
+  String get commonRequiredMark => '*';
+
+  @override
+  String get commonToday => 'اليوم';
+
+  @override
+  String get commonSeparator => ' · ';
+
+  @override
+  String commonTimeWithOffset(String time, String offset) {
+    return '$time (⁦$offset⁩)';
+  }
+
+  @override
+  String commonZoneWithOffset(String city, String offset) {
+    return '$city (⁦$offset⁩)';
+  }
+
+  @override
+  String get lessonJoinWindowNote => 'الزر يعمل قبل الحصة بعشر دقائق.';
+
+  @override
+  String get tabToday => 'اليوم';
+
+  @override
+  String get tabMemory => 'الحفظ';
+
+  @override
+  String get tabLessons => 'الحصص';
+
+  @override
+  String get tabChallenges => 'التحديات';
+
+  @override
+  String get tabAccount => 'حسابي';
+
+  @override
+  String get tabReports => 'التقارير';
+
+  @override
+  String get tabKidsMission => 'مهمتي';
+
+  @override
+  String get tabKidsPath => 'طريقي';
+
+  @override
+  String get tabKidsStars => 'نجومي';
+
+  @override
+  String get tabKidsMe => 'أنا';
+
+  @override
+  String get stateLoading => 'جارٍ التحميل…';
+
+  @override
+  String get stateEmptyTitle => 'لا توجد بيانات لعرضها بعد';
+
+  @override
+  String get stateEmptyBody =>
+      'عند توفر عناصر جديدة ستظهر هنا. يمكنك البدء من الإجراء الرئيسي.';
+
+  @override
+  String get stateErrorTitle => 'تعذّر تحميل البيانات';
+
+  @override
+  String stateErrorBody(String code) {
+    return 'تحقق من الاتصال ثم أعد المحاولة. لن يضيع أي إدخال محفوظ. رمز الخطأ: ⁦$code⁩';
+  }
+
+  @override
+  String get stateRetry => 'أعد المحاولة';
+
+  @override
+  String get stateDeniedTitleLearner => 'هذه الصفحة غير متاحة لحسابك';
+
+  @override
+  String get stateDeniedBodyLearner =>
+      'إن كنت قاصرًا، تُفتح بعض الأقسام بعد موافقة ولي الأمر. تواصل مع الدعم إن رأيت أن هذا خطأ.';
+
+  @override
+  String get stateDeniedTitleTeacher => 'هذا الإجراء خارج صلاحياتك';
+
+  @override
+  String get stateDeniedBodyTeacher =>
+      'الصلاحيات تُحدَّد من الخادم حسب دورك والمتعلمين المسندين إليك. اطلب الوصول من مشرفك مع ذكر السبب.';
+
+  @override
+  String get stateBackToHome => 'العودة للرئيسية';
+
+  @override
+  String get stateContactSupport => 'تواصل مع الدعم';
+
+  @override
+  String get stateOfflineTitle => 'أنت غير متصل';
+
+  @override
+  String get stateOfflineBodyLearner =>
+      'نعرض آخر نسخة محفوظة من وِردك وخطتك. التسجيلات والإجابات تبقى على جهازك وتُرسل عند عودة الاتصال. لا دفع دون اتصال.';
+
+  @override
+  String get stateOfflineBodyTeacher =>
+      'تُحفظ مسودات التقارير على هذا الجهاز تلقائيًا وتُرفع عند عودة الاتصال. لا يمكن بدء حصة أو اعتماد خطة دون اتصال.';
+
+  @override
+  String get stateReconnect => 'أعد الاتصال';
+
+  @override
+  String get stateUpToDate => 'البيانات محدَّثة الآن';
+
+  @override
+  String get stateSaved => 'تم حفظ التغييرات';
+
+  @override
+  String get stateReady => 'جاهز';
+
+  @override
+  String stateRateLimited(String seconds) {
+    return 'محاولات كثيرة. أعد المحاولة بعد ⁦$seconds⁩ ث.';
+  }
+
+  @override
+  String get stateConflictTitle => 'غيّر شخص آخر هذه البيانات';
+
+  @override
+  String get stateConflictBody =>
+      'قارن النسختين واحتفظ بالقيمة الصحيحة لكل حقل.';
+
+  @override
+  String get stateConflictMine => 'نسختي';
+
+  @override
+  String get stateConflictTheirs => 'نسخة الخادم';
+
+  @override
+  String get slideHint => 'اسحب للتأكيد، أو اضغط مرتين';
+
+  @override
+  String get slideArmed => 'اضغط مرة أخرى للتأكيد';
+
+  @override
+  String get slideConfirmed => 'تم التأكيد';
+
+  @override
+  String get splashSubtitle => 'لتحفيظ القرآن الكريم';
+
+  @override
+  String get splashTagline => 'اقرأ بصوتٍ تدنو له الملائكة';
+
+  @override
+  String get splashPreparing => 'جارٍ تجهيز وِردك…';
+
+  @override
+  String splashVersion(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get loginTitle => 'تسجيل الدخول';
+
+  @override
+  String get loginHero => 'احفظ القرآن مع معلمٍ يعرفك';
+
+  @override
+  String get loginWelcome => 'مرحبًا بعودتك';
+
+  @override
+  String get loginSubtitle => 'سجّل الدخول لتكمل وِردك وحصصك.';
+
+  @override
+  String get loginSecure => 'دخول آمن';
+
+  @override
+  String get loginContactLabel => 'البريد أو الهاتف';
+
+  @override
+  String get loginContactHint => 'name@example.com';
+
+  @override
+  String get loginPasswordLabel => 'كلمة المرور';
+
+  @override
+  String get loginShowPassword => 'إظهار كلمة المرور';
+
+  @override
+  String get passwordHide => 'إخفاء كلمة المرور';
+
+  @override
+  String get passwordCapsLock => 'مفتاح الأحرف الكبيرة (Caps Lock) مفعّل';
+
+  @override
+  String get passwordRulesTitle => 'كلمة المرور تحتاج إلى';
+
+  @override
+  String get passwordRuleLength => '٨ أحرف على الأقل';
+
+  @override
+  String get passwordRuleDigit => 'رقم واحد على الأقل';
+
+  @override
+  String get loginRememberMe => 'تذكّرني';
+
+  @override
+  String get loginForgot => 'نسيت كلمة المرور؟';
+
+  @override
+  String get loginSubmit => 'دخول';
+
+  @override
+  String get loginOr => 'أو تابع باستخدام';
+
+  @override
+  String get loginPhoneCode => 'رمز على الهاتف';
+
+  @override
+  String get loginBiometrics => 'البصمة';
+
+  @override
+  String get loginNewHere => 'ليس لديك حساب؟';
+
+  @override
+  String get loginCreateAccount => 'أنشئ حساب متعلم';
+
+  @override
+  String get loginTeacher => 'دخول المعلم';
+
+  @override
+  String get loginPhoneInvalid => 'أدخل رقم هاتف صحيحًا.';
+
+  @override
+  String get phoneSearchCountry => 'ابحث باسم الدولة أو الرمز';
+
+  @override
+  String get phonePickerTitle => 'اختر رمز الدولة';
+
+  @override
+  String get phoneSuggested => 'الأكثر استخدامًا';
+
+  @override
+  String get phoneAllCountries => 'كل الدول';
+
+  @override
+  String get phoneNoMatch => 'لا توجد دولة تطابق بحثك';
+
+  @override
+  String phoneCountryCode(String country, String code) {
+    return 'رمز الدولة: $country $code. تغيير';
+  }
+
+  @override
+  String get loginFieldRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get registerTitle => 'أنشئ حساب متعلم';
+
+  @override
+  String get registerSubtitle =>
+      'حساب واحد لكل الأعمار. للقُصّر نطلب موافقة ولي الأمر لاحقًا.';
+
+  @override
+  String get registerName => 'الاسم';
+
+  @override
+  String get registerEmail => 'البريد الإلكتروني';
+
+  @override
+  String get registerPhone => 'رقم الهاتف';
+
+  @override
+  String get registerPhoneHint => 'سنرسل رمز تحقق من ٦ أرقام.';
+
+  @override
+  String get registerPasswordHint => '٨ أحرف على الأقل، منها رقم.';
+
+  @override
+  String get registerCountry => 'البلد';
+
+  @override
+  String get registerCountryHint => 'اقتراح من موقعك — يمكنك تغييره.';
+
+  @override
+  String get registerAgeBand => 'الفئة العمرية';
+
+  @override
+  String get registerAgeAdult => '١٨ فأكثر';
+
+  @override
+  String get registerAgeTeen => '١٣–١٧';
+
+  @override
+  String get registerAgeChild => 'أقل من ١٣';
+
+  @override
+  String get registerTerms => 'أوافق على الشروط وسياسة الخصوصية';
+
+  @override
+  String get registerReminders => 'أرغب في تلقي تذكيرات تعليمية اختيارية';
+
+  @override
+  String get registerSubmit => 'أنشئ الحساب';
+
+  @override
+  String get registerHaveAccount => 'لديك حساب؟';
+
+  @override
+  String get registerLogin => 'سجّل الدخول';
+
+  @override
+  String get registerCodeSent => 'أرسلنا رمز التحقق';
+
+  @override
+  String get registerEmailInvalid => 'أدخل بريدًا إلكترونيًا صحيحًا.';
+
+  @override
+  String get registerTermsRequired =>
+      'يلزم قبول الشروط وسياسة الخصوصية للمتابعة.';
+
+  @override
+  String get registerSectionAccount => 'بيانات الحساب';
+
+  @override
+  String get registerSectionProfile => 'معلومات عنك';
+
+  @override
+  String get registerEmailHelper => 'سنرسل رمز تحقق من ٦ أرقام إلى هذا البريد.';
+
+  @override
+  String get countryAe => 'الإمارات';
+
+  @override
+  String get countryKw => 'الكويت';
+
+  @override
+  String get countryQa => 'قطر';
+
+  @override
+  String get countryBh => 'البحرين';
+
+  @override
+  String get countryOm => 'عُمان';
+
+  @override
+  String get otpTitle => 'أرسلنا رمز التحقق';
+
+  @override
+  String get otpSubtitle => 'سنرسل رمز تحقق.';
+
+  @override
+  String otpEnterCode(String contact) {
+    return 'أدخل الرمز المكوّن من ٦ أرقام المرسل إلى ⁦$contact⁩';
+  }
+
+  @override
+  String get otpCodeLabel => 'رمز التحقق';
+
+  @override
+  String get otpVerify => 'تحقّق';
+
+  @override
+  String get otpInvalid => 'الرمز غير صحيح. حاول مرة أخرى.';
+
+  @override
+  String get otpResend => 'أعد إرسال الرمز';
+
+  @override
+  String otpResendIn(String seconds) {
+    return 'إعادة الإرسال بعد ⁦$seconds⁩ ث';
+  }
+
+  @override
+  String get otpVerified => 'تم التحقق من حسابك';
+
+  @override
+  String get otpChangeContact => 'تغيير البريد أو الهاتف';
+
+  @override
+  String todayGreeting(String name) {
+    return 'السلام عليكم، $name';
+  }
+
+  @override
+  String get todaySubtitle => 'وِرد اليوم جاهز. خطوة ثابتة.';
+
+  @override
+  String todayNextLesson(String when) {
+    return 'حصتك القادمة · $when';
+  }
+
+  @override
+  String todayLessonMeta(String program, String teacher) {
+    return '$program · أ. $teacher';
+  }
+
+  @override
+  String get todaySlideJoin => 'اسحب لدخول الحصة';
+
+  @override
+  String get todayStartHere => 'ابدأ من هنا';
+
+  @override
+  String get todayWirdTitle => 'وِرد اليوم';
+
+  @override
+  String get todayWirdDue => 'مستحقة اليوم';
+
+  @override
+  String get todayWirdFromPlan => 'من خطتك';
+
+  @override
+  String todayWirdReview(String surah, String from, String to) {
+    return 'مراجعة: $surah $from–$to';
+  }
+
+  @override
+  String todayWirdNew(String surah, String from, String to) {
+    return 'حفظ: $surah $from–$to';
+  }
+
+  @override
+  String todayStartTask(String surah, String from, String to, String minutes) {
+    return 'مراجعة $surah $from–$to · $minutes دقائق';
+  }
+
+  @override
+  String get todayCoachLink => 'المرافق الذكي';
+
+  @override
+  String get todayExamLink => 'اختبار تجويد';
+
+  @override
+  String get aiAwaiting => 'اقتراح — بانتظار المعلم';
+
+  @override
+  String get aiApproved => 'اعتمده المعلم';
+
+  @override
+  String get aiDeclined => 'رفضه المعلم';
+
+  @override
+  String get aiWhyThis => 'لماذا هذا الاقتراح؟';
+
+  @override
+  String get aiDismiss => 'إخفاء';
+
+  @override
+  String aiSource(String ref) {
+    return 'المصدر: تقرير الحصة ⁦$ref⁩ · نموذج توضيحي';
+  }
+
+  @override
+  String get aiSuggestionsOnly => 'اقتراحات فقط — يعتمدها معلمك';
+
+  @override
+  String get classroomTitle => 'الحصة المباشرة';
+
+  @override
+  String get classroomCallTitle => 'عُدنا بعد مكالمة هاتفية';
+
+  @override
+  String get classroomCallBody => 'الميكروفون متوقف. فعّله للمتابعة.';
+
+  @override
+  String get classroomVideoArea => 'منطقة الفيديو';
+
+  @override
+  String get classroomTeacherVideo => 'فيديو المعلم';
+
+  @override
+  String get classroomYou => 'أنت';
+
+  @override
+  String get classroomUnmute => 'تشغيل الميكروفون';
+
+  @override
+  String get classroomCamera => 'الكاميرا';
+
+  @override
+  String get classroomReader => 'القارئ';
+
+  @override
+  String get classroomRaiseHand => 'رفع اليد';
+
+  @override
+  String get classroomLeave => 'إنهاء الحصة';
+
+  @override
+  String get classroomReconnecting => 'إعادة اتصال';
+
+  @override
+  String get classroomConnectionLost => 'فقد الاتصال';
+
+  @override
+  String get classroomConnecting => 'جارٍ الاتصال…';
+
+  @override
+  String get classroomConsentOff =>
+      'التسجيل وتحليل الذكاء الاصطناعي متوقفان حتى تأكيد الموافقة ودعم المزوّد.';
+
+  @override
+  String get quranLicensedPending => 'نص مرخّص — قيد الاعتماد';
+
+  @override
+  String get quranAyahPlaceholder => 'نص الآية من المصدر القرآني المعتمد';
+
+  @override
+  String get quranSourceNote =>
+      'المصدر: خدمة المحتوى القرآني (Tanzil/KFGQPC — قرار O-06). لا يُكتب يدويًا ولا يولّده الذكاء الاصطناعي.';
+
+  @override
+  String get scheduleUpcoming => 'القادمة';
+
+  @override
+  String get schedulePast => 'السابقة';
+
+  @override
+  String get scheduleInApp => 'داخل التطبيق';
+
+  @override
+  String scheduleExternal(String provider) {
+    return '$provider (خارجي)';
+  }
+
+  @override
+  String get scheduleBook => 'احجز حصة';
+
+  @override
+  String get scheduleEmpty => 'لا حصص قادمة';
+
+  @override
+  String get memoryTitle => 'خريطة الحفظ';
+
+  @override
+  String get memoryVerified => 'مُثبت';
+
+  @override
+  String get memoryReviewDue => 'مراجعة مستحقة';
+
+  @override
+  String get memoryInProgress => 'قيد الحفظ';
+
+  @override
+  String get memoryStrengthen => 'يحتاج تقوية';
+
+  @override
+  String get memoryNotStarted => 'لم يبدأ';
+
+  @override
+  String memoryJuz(String number) {
+    return 'الجزء $number';
+  }
+
+  @override
+  String memoryHighlight(String number) {
+    return 'الجزء $number · مراجعة مستحقة';
+  }
+
+  @override
+  String get memoryReviewNow => 'راجع الآن';
+
+  @override
+  String get coachBannerTitle => 'مرافقك الدراسي';
+
+  @override
+  String get coachBannerBody => 'يقترح ولا يقرر.';
+
+  @override
+  String get examOfflineTitle => 'أنت غير متصل — إجاباتك محفوظة على الجهاز';
+
+  @override
+  String get examOfflineBody =>
+      'سنزامنها عند عودة الاتصال. التسليم النهائي يتطلب اتصالًا.';
+
+  @override
+  String examQuestion(String number) {
+    return 'السؤال $number';
+  }
+
+  @override
+  String get examSubmit => 'سلّم الاختبار';
+
+  @override
+  String get examSubmitOffline => 'يتفعّل التسليم عند الاتصال.';
+
+  @override
+  String get examLeaveTitle => 'مغادرة الاختبار؟';
+
+  @override
+  String get examLeaveBody => 'تبقى إجاباتك محفوظة على هذا الجهاز.';
+
+  @override
+  String get examTimerLabel => 'الوقت المتبقي';
+
+  @override
+  String get compBannerTitle => 'تحدياتك';
+
+  @override
+  String get compBannerBody => 'اختيارية ونتيجتك خاصة بك.';
+
+  @override
+  String get compMatches => 'مناسبة لمستواك';
+
+  @override
+  String get compDetails => 'التفاصيل';
+
+  @override
+  String get compProvisional => 'نتائج مبدئية';
+
+  @override
+  String compScore(String score) {
+    return 'نتيجتك: $score — خاصة بك';
+  }
+
+  @override
+  String get compRequestReview => 'طلب مراجعة';
+
+  @override
+  String get teacherTitle => 'يومي';
+
+  @override
+  String get teacherLearnersTitle => 'متعلمو اليوم';
+
+  @override
+  String teacherLessonCount(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n حصة',
+      few: '$n حصص',
+      two: '$n حصتان',
+      one: '$n حصة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String teacherFirstIn(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أولها خلال $n دقيقة',
+      few: 'أولها خلال $n دقائق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teacherParticipants => 'المشاركون';
+
+  @override
+  String get teacherTodayCard => 'حصص اليوم';
+
+  @override
+  String get teacherStart => 'ابدأ';
+
+  @override
+  String teacherRowTitle(String time, String learner) {
+    return '$time · $learner';
+  }
+
+  @override
+  String get teacherMinor => '(قاصر)';
+
+  @override
+  String teacherReportFor(String learner) {
+    return 'تقرير $learner';
+  }
+
+  @override
+  String get teacherReportDue => 'مستحق خلال ٢٤ ساعة';
+
+  @override
+  String get teacherWrite => 'اكتب';
+
+  @override
+  String get reportTitle => 'تقرير الحصة';
+
+  @override
+  String get reportAttendance => 'الحضور';
+
+  @override
+  String get reportAttended => 'حضر كاملًا';
+
+  @override
+  String get reportPartial => 'حضر جزئيًا';
+
+  @override
+  String get reportNoShow => 'لم يحضر';
+
+  @override
+  String get reportNote => 'ملاحظة للمتعلم';
+
+  @override
+  String get reportDraftSaved => 'محفوظ كمسودة على الجهاز';
+
+  @override
+  String get reportSlidePublish => 'اسحب للنشر';
+
+  @override
+  String get reportPublished => 'نُشر التقرير';
+
+  @override
+  String get accountAppStyle => 'شكل التطبيق حسب العمر';
+
+  @override
+  String get accountAppStyleModes => 'الأطفال · الاحترافي · المبسّط';
+
+  @override
+  String get accountAppearance => 'المظهر';
+
+  @override
+  String get accountThemeAuto => 'تلقائي (حسب الجهاز)';
+
+  @override
+  String get accountThemeLight => 'فاتح';
+
+  @override
+  String get accountThemeDark => 'داكن';
+
+  @override
+  String get accountThemeNote =>
+      'الوضع التلقائي يتبع إعداد النظام، ويُحفظ اختيارك على هذا الجهاز وحسابك.';
+
+  @override
+  String get accountRegion => 'المنطقة واللغة';
+
+  @override
+  String get accountNotifications => 'الإشعارات';
+
+  @override
+  String get accountNotificationsSub => 'التذكيرات وساعات الهدوء';
+
+  @override
+  String get accountPermissions => 'أذونات الجهاز';
+
+  @override
+  String get accountPrivacy => 'الخصوصية والموافقات';
+
+  @override
+  String get accountLogout => 'تسجيل الخروج';
+
+  @override
+  String get accountLogoutConfirm =>
+      'ستحتاج إلى تسجيل الدخول مجددًا على هذا الجهاز.';
+
+  @override
+  String get styleTitle => 'شكل التطبيق';
+
+  @override
+  String get styleHeading => 'اختر شكل التطبيق المناسب';
+
+  @override
+  String get styleSub => 'يمكنك تغييره في أي وقت من «حسابي».';
+
+  @override
+  String get styleKidsTitle => 'الأطفال — مغامرة الحفظ';
+
+  @override
+  String get styleKidsBody =>
+      'مهام يومية قصيرة، نجوم وشارات خاصة بك، وطريق حفظ مضيء. بإشراف ولي الأمر.';
+
+  @override
+  String get styleProTitle => 'الاحترافي';
+
+  @override
+  String get styleProBody =>
+      'كل الأدوات: خطتك، خريطة الحفظ، الحصص، التحديات والتقارير.';
+
+  @override
+  String get styleSuggested => 'مقترح لعمرك';
+
+  @override
+  String styleAgeRange(String from, String to) {
+    return '$from–$to';
+  }
+
+  @override
+  String styleAgeFrom(String from) {
+    return '+$from';
+  }
+
+  @override
+  String get styleUnder13Title => 'للمتعلمين دون ١٣ عامًا';
+
+  @override
+  String get styleUnder13Body => 'ولي الأمر هو من يختار شكل التطبيق ويغيّره.';
+
+  @override
+  String get styleSave => 'حفظ الاختيار';
+
+  @override
+  String get regionLanguage => 'لغة الواجهة';
+
+  @override
+  String get regionCountry => 'البلد';
+
+  @override
+  String get regionTimezone => 'المنطقة الزمنية';
+
+  @override
+  String get regionIndependent => 'كل إعداد مستقل عن الآخر';
+
+  @override
+  String get regionSaved => 'حُفظ · لم تتغير مواعيدك';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get countrySa => 'السعودية';
+
+  @override
+  String get countrySaShort => 'السعودية';
+
+  @override
+  String get countryEg => 'مصر';
+
+  @override
+  String get currencySar => 'ر.س';
+
+  @override
+  String get currencyEgp => 'ج.م';
+
+  @override
+  String get cityRiyadh => 'الرياض';
+
+  @override
+  String get cityCairo => 'القاهرة';
+
+  @override
+  String regionCountryOption(String country, String currency) {
+    return '$country · $currency';
+  }
+
+  @override
+  String regionZoneOption(String zoneId, String city) {
+    return '⁦$zoneId⁩ — $city';
+  }
+
+  @override
+  String get kidsMissionTitle => 'مهمتي';
+
+  @override
+  String kidsHi(String name) {
+    return 'أهلًا يا $name!';
+  }
+
+  @override
+  String kidsStars(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n نجمة',
+      few: '$n نجوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kidsBadges(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n شارة',
+      few: '$n شارات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kidsTodayMission => 'مهمة اليوم';
+
+  @override
+  String get kidsMissionSteps => 'استمع ← كرّر مع القارئ ← سمّع لمعلمك';
+
+  @override
+  String get kidsStartMission => 'ابدأ المهمة';
+
+  @override
+  String get kidsLessonCard => 'حصتك مع المعلم';
+
+  @override
+  String kidsLessonAt(String time) {
+    return 'اليوم الساعة $time';
+  }
+
+  @override
+  String get kidsJoin => 'ادخل';
+
+  @override
+  String get kidsWeekTitle => 'قناديل الأسبوع';
+
+  @override
+  String kidsWeekLit(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أنرت $n قنديلًا هذا الأسبوع. كل يوم تقرأ فيه يضيء قنديلًا.',
+      few: 'أنرت $n قناديل هذا الأسبوع. كل يوم تقرأ فيه يضيء قنديلًا.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kidsDaySa => 'س';
+
+  @override
+  String get kidsDaySu => 'ح';
+
+  @override
+  String get kidsDayMo => 'ن';
+
+  @override
+  String get kidsDayTu => 'ث';
+
+  @override
+  String get kidsDayWe => 'ر';
+
+  @override
+  String get kidsDayTh => 'خ';
+
+  @override
+  String get kidsDayFr => 'ج';
+
+  @override
+  String get kidsNoteTitle => 'رسالة من معلمك';
+
+  @override
+  String kidsPathTitle(String surah) {
+    return 'طريق سورة $surah';
+  }
+
+  @override
+  String kidsPathProgress(String done, String total) {
+    return '$done من $total محطات';
+  }
+
+  @override
+  String get kidsPathStations => 'محطات الحفظ';
+
+  @override
+  String kidsPathAyat(String from, String to) {
+    return 'الآيات $from–$to';
+  }
+
+  @override
+  String get kidsPathMastered => 'أتقنتها';
+
+  @override
+  String get kidsPathHere => 'أنت هنا';
+
+  @override
+  String get kidsPathComing => 'قريبًا';
+
+  @override
+  String get kidsPathSurahReview => 'مراجعة السورة';
+
+  @override
+  String kidsPathFinish(String badge) {
+    return 'في نهاية الطريق: شارة «$badge»';
+  }
+
+  @override
+  String get kidsPathContinue => 'أكمل المحطة الحالية';
+
+  @override
+  String get kidsStarsTitle => 'نجومي وشاراتي';
+
+  @override
+  String get kidsBadgesLabel => 'الشارات';
+
+  @override
+  String get kidsBadgeLocked => 'لم تُفتح بعد';
+
+  @override
+  String get kidsPrivateTitle => 'نجومك لك وحدك';
+
+  @override
+  String get kidsPrivateBody =>
+      'لا يراها أحد غيرك وولي أمرك ومعلمك. لا ترتيب ولا منافسة.';
+
+  @override
+  String get kidsEarnStar => 'اكسب نجمة اليوم';
+
+  @override
+  String get kidsStarsEmpty => 'ستظهر نجومك هنا';
+
+  @override
+  String get kidsLanternTitle => 'لون قنديلي';
+
+  @override
+  String get kidsLanternGold => 'ذهبي';
+
+  @override
+  String get kidsLanternMint => 'نعناعي';
+
+  @override
+  String get kidsLanternSky => 'سماوي';
+
+  @override
+  String get kidsLanternCoral => 'مرجاني';
+
+  @override
+  String get kidsReadAloud => 'اقرأ لي التعليمات بصوت عالٍ';
+
+  @override
+  String get kidsReadAloudSub => 'مفيد لمن يتعلم القراءة';
+
+  @override
+  String get kidsSounds => 'أصوات الاحتفال';
+
+  @override
+  String get kidsSoundsSub => 'عند إنهاء مهمة';
+
+  @override
+  String get kidsGuardianTitle => 'إعدادات ولي الأمر';
+
+  @override
+  String get kidsGuardianBody =>
+      'شكل التطبيق، الموافقات، والحصص — تحتاج رمز ولي الأمر.';
+
+  @override
+  String get kidsGuardianOpen => 'افتح بإذن ولي الأمر';
+
+  @override
+  String get kidsPinLabel => 'رمز ولي الأمر';
+
+  @override
+  String get kidsPinWrong => 'الرمز غير صحيح.';
+
+  @override
+  String get webFallbackBody =>
+      'هذه الخطوة متاحة حاليًا على موقع أكاديمية أُسَيْد.';
+
+  @override
+  String get homeShortcuts => 'اختصارات';
+
+  @override
+  String get homeShortcutReview => 'مراجعة اليوم';
+
+  @override
+  String get homeShortcutMemory => 'خريطة الحفظ';
+
+  @override
+  String get homeShortcutCoach => 'المرافق الذكي';
+
+  @override
+  String get homeShortcutExam => 'اختبار تجويد';
+
+  @override
+  String get homeShortcutLessons => 'حصصي';
+
+  @override
+  String get homeShortcutChallenges => 'التحديات';
+
+  @override
+  String homeWirdDone(String percent) {
+    return 'أنجزت $percent٪ من وِرد اليوم';
+  }
+
+  @override
+  String homePercent(String percent) {
+    return '$percent٪';
+  }
+
+  @override
+  String get homePlansTitle => 'الباقات';
+
+  @override
+  String get homePlansAll => 'كل الباقات';
+
+  @override
+  String get homePlansNote => 'الأسعار من قائمة أسعار بلدك المعتمدة.';
+
+  @override
+  String homePlanLessons(int count, String n, String minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n حصة شهريًا · $minutes دقيقة',
+      few: '$n حصص شهريًا · $minutes دقيقة',
+      two: 'حصتان شهريًا · $minutes دقيقة',
+      one: 'حصة واحدة شهريًا · $minutes دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePlanPriceSoon => 'الأسعار قريبًا في بلدك';
+
+  @override
+  String get homePlanTax => 'شامل الضريبة إن وُجدت';
+
+  @override
+  String get homePlanYours => 'باقتك الحالية';
+
+  @override
+  String get homePlanSwitch => 'غيّر إلى هذه الباقة';
+
+  @override
+  String get homePlanIncludes => 'كل الباقات تشمل';
+
+  @override
+  String get homePlanInclude1 => 'خطة حفظ ومراجعة يعتمدها معلمك';
+
+  @override
+  String get homePlanInclude2 => 'تقرير بعد كل حصة';
+
+  @override
+  String get homePlanInclude3 => 'خريطة الحفظ وتذكير المراجعة';
+
+  @override
+  String get homePlanInclude4 => 'مواعيد بتوقيتك المحلي';
+
+  @override
+  String get homeSubscriptionTitle => 'اشتراكي';
+
+  @override
+  String homeYourPlanNamed(String plan) {
+    return 'باقتك: $plan';
+  }
+
+  @override
+  String get homePlanOther => 'تريد باقة أخرى؟';
+
+  @override
+  String get homePlanChange => 'غيّر باقتك';
+
+  @override
+  String get homeTeachersTitle => 'معلمون مميزون';
+
+  @override
+  String get homeTeachersAll => 'كل المعلمين';
+
+  @override
+  String get homeTeachersNote =>
+      'يختارهم الإشراف الأكاديمي — ليست إعلانات مدفوعة.';
+
+  @override
+  String get homeTeachersNoRatings =>
+      'لا نعرض تقييمات أو أعداد طلاب غير موثّقة.';
+
+  @override
+  String get homeTeacherVerified => 'مؤهلات موثّقة';
+
+  @override
+  String get homeTeacherIjazah => 'مسار الإجازة';
+
+  @override
+  String get homeTeacherViewProfile => 'عرض الملف';
+
+  @override
+  String get homeTeacherTeachesChildren => 'يدرّس: أطفال';
+
+  @override
+  String get homeTeacherTeachesAdults => 'يدرّس: بالغين';
+
+  @override
+  String get homeTeacherTeachesAll => 'يدرّس: أطفال · بالغين';
+
+  @override
+  String get homePlanPerMonth => '/ شهريًا';
+
+  @override
+  String get homePlanUsageLabel => 'الحصص هذا الشهر';
+
+  @override
+  String homePlanUsage(String used, String total) {
+    return '$used من $total';
+  }
+
+  @override
+  String homePlanLeft(int count, String left, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقي لك هذا الشهر $left حصة من $total.',
+      few: 'بقي لك هذا الشهر $left حصص من $total.',
+      two: 'بقيت لك هذا الشهر حصتان من $total.',
+      one: 'بقيت لك هذا الشهر حصة واحدة من $total.',
+      zero: 'لم يبقَ لك هذا الشهر أي حصة من $total.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get teacherProfileTitle => 'ملف المعلم';
+
+  @override
+  String get teacherSafeguardingBadge => 'فحص الحماية مكتمل';
+
+  @override
+  String get teacherFactLanguages => 'اللغات';
+
+  @override
+  String get teacherFactRiwayah => 'الرواية';
+
+  @override
+  String get teacherFactTeaches => 'يدرّس';
+
+  @override
+  String get teacherFactLength => 'مدة الحصة';
+
+  @override
+  String teacherMinutes(String n) {
+    return '$n دقيقة';
+  }
+
+  @override
+  String get teacherAudienceChildren => 'أطفال';
+
+  @override
+  String get teacherAudienceAdults => 'بالغون';
+
+  @override
+  String get teacherAudienceAll => 'أطفال · بالغون';
+
+  @override
+  String get teacherAbout => 'نبذة';
+
+  @override
+  String get teacherCredentials => 'المؤهلات';
+
+  @override
+  String get teacherIjazahChain => 'الإجازة والسند';
+
+  @override
+  String get teacherIjazahPending => 'الجهة والتاريخ بعد التحقق';
+
+  @override
+  String get teacherVerifiedChip => 'موثّق';
+
+  @override
+  String get teacherSafeguardingCheck => 'فحص الحماية';
+
+  @override
+  String get teacherCompleted => 'مكتمل';
+
+  @override
+  String get teacherSpecialties => 'التخصصات';
+
+  @override
+  String get teacherApproach => 'أسلوب التدريس';
+
+  @override
+  String get teacherBook => 'احجز تقييم مستوى مع هذا المعلم';
+
+  @override
+  String homePlanRenews(String date) {
+    return 'يتجدد يوم $date.';
+  }
+}
