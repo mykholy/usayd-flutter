@@ -12,6 +12,7 @@ void _registerUseCases() {
     ..registerLazySingleton(() => GetScheduleUseCase(sl()))
     ..registerLazySingleton(() => GetMemoryMapUseCase(sl()))
     ..registerLazySingleton(() => GetCoachSuggestionsUseCase(sl()))
+    ..registerLazySingleton(() => GetCompetitionsUseCase(sl()))
     ..registerLazySingleton(() => JoinLessonUseCase(sl()))
     ..registerLazySingleton(() => LoadExamUseCase(sl()))
     ..registerLazySingleton(() => SaveExamCheckpointUseCase(sl()))

@@ -2,6 +2,8 @@ import '../../core/contracts/api_contract.dart';
 import '../../core/contracts/session_models.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/classroom/domain/entities/classroom_entities.dart';
+import '../../features/competition/data/datasources/competition_remote_data_source.dart';
+import '../../features/competition/domain/entities/competition_entities.dart';
 import '../../features/exam/data/datasources/exam_remote_data_source.dart';
 import '../../features/exam/domain/entities/exam_entities.dart';
 import 'fixture_scenario.dart';
@@ -97,4 +99,35 @@ class FixtureExamDataSource implements ExamRemoteDataSource {
     required List<ExamAnswer> answers,
     required String idempotencyKey,
   }) async => _attempt();
+}
+
+/// SAMPLE challenges; score 92 is illustrative.
+class FixtureCompetitionDataSource implements CompetitionRemoteDataSource {
+  const FixtureCompetitionDataSource(this.scenario);
+
+  final FixtureScenario scenario;
+
+  @override
+  Future<CompetitionView> getCompetitions() => scenario.run(
+    () => const CompetitionView(
+      cards: [
+        CompetitionCard(
+          competition: Competition(
+            id: 'c-29',
+            titleAr: 'مسابقة حفظ الجزء ٢٩',
+            state: 'open',
+            privacyMode: CompetitionPrivacy.private,
+          ),
+          title: LocalizedText(ar: 'مسابقة حفظ الجزء ٢٩', en: 'Juz 29 contest'),
+          schedule: LocalizedText(
+            ar: 'الجولة ١ تبدأ ٢٢ ديسمبر ٩:٠٠ م',
+            en: 'Round 1 starts 22 Dec 9:00 PM',
+          ),
+          matchesLevel: true,
+        ),
+      ],
+      result: CompetitionResult(score: 92, provisional: true),
+    ),
+    empty: () => const CompetitionView(),
+  );
 }

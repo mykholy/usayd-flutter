@@ -11,6 +11,9 @@ void _registerRepositories() {
       () => MemoryMapRepositoryImpl(sl()),
     )
     ..registerLazySingleton<CoachRepository>(() => CoachRepositoryImpl(sl()))
+    ..registerLazySingleton<CompetitionRepository>(
+      () => CompetitionRepositoryImpl(sl()),
+    )
     ..registerLazySingleton<ClassroomRepository>(
       () => ClassroomRepositoryImpl(sl()),
     )

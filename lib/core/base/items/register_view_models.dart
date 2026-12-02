@@ -9,6 +9,7 @@ void _registerViewModels() {
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl()))
     ..registerFactory(() => MemoryMapViewModel(getMemoryMap: sl()))
     ..registerFactory(() => CoachViewModel(getSuggestions: sl()))
+    ..registerFactory(() => CompetitionViewModel(getCompetitions: sl()))
     ..registerFactory(() => ClassroomViewModel(joinLesson: sl()))
     ..registerFactory(
       () => ExamViewModel(
