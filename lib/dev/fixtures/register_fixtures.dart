@@ -5,6 +5,7 @@ import '../../core/config/feature_flags.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
+import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import 'fixture_auth_data_source.dart';
 import 'fixture_learning_data_sources.dart';
@@ -30,6 +31,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<AuthRemoteDataSource>(auth ?? FixtureAuthDataSource())
       ..registerSingleton<TodayRemoteDataSource>(
         FixtureTodayDataSource(s, time),
+      )
+      ..registerSingleton<ScheduleRemoteDataSource>(
+        FixtureScheduleDataSource(s, time),
       )
       ..registerSingleton<ClassroomRemoteDataSource>(
         FixtureClassroomDataSource(s, time),
