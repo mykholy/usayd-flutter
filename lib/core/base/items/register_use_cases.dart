@@ -9,6 +9,7 @@ void _registerUseCases() {
     ..registerLazySingleton(() => VerifyOtpUseCase(sl()))
     ..registerLazySingleton(() => ResendOtpUseCase(sl()))
     ..registerLazySingleton(() => GetTodayUseCase(sl()))
+    ..registerLazySingleton(() => JoinLessonUseCase(sl()))
     ..registerLazySingleton(() => GetPreferencesUseCase(sl()))
     ..registerLazySingleton(() => UpdatePreferencesUseCase(sl()))
     ..registerLazySingleton(() => GetAgeBandUseCase(sl()))

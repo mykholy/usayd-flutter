@@ -9,6 +9,7 @@ import '../../features/auth/presentation/cubits/session_cubit.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
+import '../../features/classroom/presentation/classroom_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/today/domain/entities/today_entities.dart';

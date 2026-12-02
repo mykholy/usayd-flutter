@@ -6,6 +6,7 @@ void _registerViewModels() {
     ..registerFactory(() => RegisterViewModel(register: sl()))
     ..registerFactory(() => OtpViewModel(verify: sl(), resend: sl()))
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
+    ..registerFactory(() => ClassroomViewModel(joinLesson: sl()))
     ..registerFactory(
       () => RegionViewModel(getOptions: sl(), updatePreferences: sl()),
     );

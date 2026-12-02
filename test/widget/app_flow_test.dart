@@ -180,6 +180,7 @@ void main() {
 
   const learnerRoutes = {
     AppRoute.home: 'UX-MOBILE-002',
+    '/lesson/lesson-b1/classroom': 'UX-MOBILE-003',
     AppRoute.region: 'UX-GLOB-017',
     '/web/booking': 'UX-LEARNER-008',
   };

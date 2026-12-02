@@ -13,7 +13,7 @@ List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
   _screen(
     '/lesson/:id/classroom',
     'UX-MOBILE-003',
-    (_) => const _PendingScreen('UX-MOBILE-003'),
+    (s) => ClassroomScreen(lessonId: s.pathParameters['id']!),
     parent: root,
   ),
   _screen(
