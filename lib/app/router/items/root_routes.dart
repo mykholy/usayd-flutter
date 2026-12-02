@@ -45,7 +45,7 @@ List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
   _screen(
     AppRoute.region,
     'UX-GLOB-017',
-    (_) => const _PendingScreen('UX-GLOB-017'),
+    (_) => const RegionScreen(),
     parent: root,
   ),
   _screen(
