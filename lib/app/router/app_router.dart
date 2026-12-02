@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../../core/config/feature_flags.dart';
-import '../../core/design_system/design_system.dart';
 import '../../core/routing/app_route.dart';
 import '../../features/ai_coach/presentation/coach_screen.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
@@ -19,6 +18,7 @@ import '../../features/kids/presentation/kids_path_screen.dart';
 import '../../features/kids/presentation/kids_stars_screen.dart';
 import '../../features/memory_map/presentation/memory_map_screen.dart';
 import '../../features/preferences/presentation/account_screen.dart';
+import '../../features/preferences/presentation/app_style_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
@@ -79,25 +79,3 @@ GoRoute _screen(
   parentNavigatorKey: parent,
   builder: (context, state) => build(state),
 );
-
-/// Route whose screen ships in a later ticket of this PR stack: an honest
-/// empty state, never sample data. Removed once every route has its screen.
-class _PendingScreen extends StatelessWidget {
-  const _PendingScreen(this.screenId);
-
-  final String screenId;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return UsaydMobileScaffold(
-      screenId: 'PENDING-$screenId',
-      header: NightHeader(title: l10n.stateEmptyTitle),
-      body: StatePanel(
-        kind: StatePanelKind.empty,
-        title: l10n.stateEmptyTitle,
-        body: l10n.stateEmptyBody,
-      ),
-    );
-  }
-}

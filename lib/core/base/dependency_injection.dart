@@ -47,6 +47,7 @@ import '../../features/preferences/domain/usecases/get_preferences_usecase.dart'
 import '../../features/preferences/domain/usecases/get_region_options_usecase.dart';
 import '../../features/preferences/domain/usecases/update_preferences_usecase.dart';
 import '../../features/preferences/presentation/view_models/account_view_model.dart';
+import '../../features/preferences/presentation/view_models/app_style_view_model.dart';
 import '../../features/preferences/presentation/view_models/region_view_model.dart';
 import '../../features/schedule/data/repositories/schedule_repository_impl.dart';
 import '../../features/schedule/domain/repositories/schedule_repository.dart';

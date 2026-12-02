@@ -188,6 +188,7 @@ void main() {
     AppRoute.coach: 'UX-MOBILE-006',
     '/lesson/lesson-b1/classroom': 'UX-MOBILE-003',
     '/exam/attempt-sample': 'UX-MOBILE-007',
+    AppRoute.appStyle: 'UX-MOBILE-012',
     AppRoute.region: 'UX-GLOB-017',
     '/web/booking': 'UX-LEARNER-008',
   };
