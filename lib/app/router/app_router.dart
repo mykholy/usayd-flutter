@@ -14,6 +14,7 @@ import '../../features/classroom/presentation/classroom_screen.dart';
 import '../../features/competition/presentation/competition_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
 import '../../features/memory_map/presentation/memory_map_screen.dart';
+import '../../features/preferences/presentation/account_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
