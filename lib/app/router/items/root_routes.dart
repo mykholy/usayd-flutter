@@ -3,20 +3,12 @@ part of '../app_router.dart';
 /// Full-screen and pushed routes outside the tab shells.
 List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
   _screen(AppRoute.splash, 'UX-MOBILE-000', (_) => const SplashScreen()),
-  _screen(
-    AppRoute.auth,
-    'UX-MOBILE-001',
-    (_) => const _PendingScreen('UX-MOBILE-001'),
-  ),
-  _screen(
-    AppRoute.register,
-    'UX-AUTH-001',
-    (_) => const _PendingScreen('UX-AUTH-001'),
-  ),
+  _screen(AppRoute.auth, 'UX-MOBILE-001', (_) => const LoginScreen()),
+  _screen(AppRoute.register, 'UX-AUTH-001', (_) => const RegisterScreen()),
   _screen(
     AppRoute.verify,
     'UX-AUTH-001-OTP',
-    (_) => const _PendingScreen('UX-AUTH-001-OTP'),
+    (s) => OtpScreen(contact: s.uri.queryParameters['contact'] ?? ''),
   ),
   _screen(
     '/lesson/:id/classroom',
