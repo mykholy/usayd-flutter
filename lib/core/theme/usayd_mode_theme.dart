@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../config/interface_mode.dart';
 
 /// Theme extension for Age-Adaptive UI mode parameters
@@ -59,23 +59,6 @@ class UsaydModeTheme extends ThemeExtension<UsaydModeTheme> {
     minTouchTarget: 44.0,
   );
 
-  /// Factory for Simple Mode (60+ years)
-  /// - High legibility (19.5px body text)
-  /// - Button height 60px, touch targets ≥ 60px
-  /// - Card radius 20px with explicit 1.5px high-contrast border
-  /// - 3 tabs (Today, Lessons, Help), zero motion (motion = false)
-  factory UsaydModeTheme.simple() => const UsaydModeTheme(
-    mode: InterfaceMode.simple,
-    bodyTextSize: 19.5,
-    buttonHeight: 60.0,
-    cardRadius: 20.0,
-    cardBorderWidth: 1.5,
-    tabCount: 3,
-    hasMotion: false,
-    hasHeaderPattern: false,
-    minTouchTarget: 60.0,
-  );
-
   /// Helper factory based on mode enum
   factory UsaydModeTheme.forMode(InterfaceMode mode) {
     switch (mode) {
@@ -83,8 +66,6 @@ class UsaydModeTheme extends ThemeExtension<UsaydModeTheme> {
         return UsaydModeTheme.kids();
       case InterfaceMode.pro:
         return UsaydModeTheme.pro();
-      case InterfaceMode.simple:
-        return UsaydModeTheme.simple();
     }
   }
 

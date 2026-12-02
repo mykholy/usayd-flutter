@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:usayd_flutter/core/config/flavor_config.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
@@ -63,27 +63,6 @@ void main() {
     );
 
     testWidgets(
-      'Simple mode renders 3 navigation destinations in NavigationBar',
-      (tester) async {
-        await tester.pumpWidget(
-          authenticatedAppFixture(
-            initialPreferences: const UserPreferences(
-              interfaceMode: InterfaceMode.simple,
-              locale: AppLocale.ar,
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-
-        final navBar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-        expect(navBar.destinations.length, 3);
-        expect(find.text('ورد اليوم'), findsOneWidget);
-        expect(find.text('الدروس'), findsOneWidget);
-        expect(find.text('المساعدة'), findsOneWidget);
-      },
-    );
-
-    testWidgets(
       'Tapping navigation destination switches visible screen content',
       (tester) async {
         await tester.pumpWidget(
@@ -109,40 +88,6 @@ void main() {
 
         // Screen content updates to Recite
         expect(find.textContaining('RECITE'), findsOneWidget);
-      },
-    );
-
-    testWidgets(
-      'Switching mode from Pro to Simple safely clamps active tab index',
-      (tester) async {
-        await tester.pumpWidget(
-          authenticatedAppFixture(
-            initialPreferences: const UserPreferences(
-              interfaceMode: InterfaceMode.pro,
-              locale: AppLocale.ar,
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-
-        // Tap tab 4 (Profile)
-        await tester.tap(find.text('حسابي'));
-        await tester.pumpAndSettle();
-        expect(find.textContaining('PROFILE'), findsOneWidget);
-
-        // Now tap Home tab, switch to Simple mode
-        await tester.tap(find.text('الرئيسية'));
-        await tester.pumpAndSettle();
-
-        // Tap on Simple mode segment in HomeScreen
-        final simpleSegment = find.text(InterfaceMode.simple.displayNameArabic);
-        await tester.ensureVisible(simpleSegment);
-        await tester.tap(simpleSegment);
-        await tester.pumpAndSettle();
-
-        // Ensure NavigationBar clamped to 3 items without throwing index errors
-        final navBar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-        expect(navBar.destinations.length, 3);
       },
     );
 

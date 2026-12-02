@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../config/interface_mode.dart';
 import '../network/problem_details_exception.dart';
 import '../theme/usayd_colors.dart';
@@ -180,9 +180,7 @@ class ScreenStateView extends StatelessWidget {
     final defaultMsg = isArabic
         ? (modeTheme.mode == InterfaceMode.kids
               ? 'جارٍ تجهيز مهامك الجميلة...'
-              : (modeTheme.mode == InterfaceMode.simple
-                    ? 'جارٍ التحميل... يرجى الانتظار'
-                    : 'جارٍ تحميل البيانات...'))
+              : ('جارٍ تحميل البيانات...'))
         : (modeTheme.mode == InterfaceMode.kids
               ? 'Loading your awesome missions...'
               : 'Loading data...');
@@ -213,12 +211,10 @@ class ScreenStateView extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(
-                width: modeTheme.mode == InterfaceMode.simple ? 48 : 36,
-                height: modeTheme.mode == InterfaceMode.simple ? 48 : 36,
+                width: 36,
+                height: 36,
                 child: CircularProgressIndicator(
-                  strokeWidth: modeTheme.mode == InterfaceMode.simple
-                      ? 4.0
-                      : 3.0,
+                  strokeWidth: 3.0,
                   valueColor: AlwaysStoppedAnimation<Color>(
                     modeTheme.mode == InterfaceMode.kids
                         ? colors.lamp
@@ -232,9 +228,7 @@ class ScreenStateView extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: UsaydTypography.bodyM.copyWith(
                   fontSize: modeTheme.bodyTextSize,
-                  fontWeight: modeTheme.mode == InterfaceMode.simple
-                      ? FontWeight.bold
-                      : FontWeight.w500,
+                  fontWeight: FontWeight.w500,
                   color: colors.tx,
                 ),
               ),
@@ -254,9 +248,7 @@ class ScreenStateView extends StatelessWidget {
     final defaultTitle = isArabic
         ? (modeTheme.mode == InterfaceMode.kids
               ? 'لا توجد مهام جديدة اليوم!'
-              : (modeTheme.mode == InterfaceMode.simple
-                    ? 'لا توجد دروس مسجلة'
-                    : 'لا توجد عناصر لعرضها'))
+              : ('لا توجد عناصر لعرضها'))
         : 'No items available';
 
     final defaultMessage = isArabic
@@ -291,7 +283,7 @@ class ScreenStateView extends StatelessWidget {
             children: [
               Icon(
                 icon,
-                size: modeTheme.mode == InterfaceMode.simple ? 64 : 52,
+                size: 52,
                 color: modeTheme.mode == InterfaceMode.kids
                     ? colors.lamp
                     : colors.tx3,
@@ -392,7 +384,7 @@ class ScreenStateView extends StatelessWidget {
             children: [
               Icon(
                 customIcon ?? Icons.error_outline_rounded,
-                size: modeTheme.mode == InterfaceMode.simple ? 56 : 48,
+                size: 48,
                 color: colors.err,
               ),
               const SizedBox(height: UsaydSpacing.md),
@@ -477,7 +469,7 @@ class ScreenStateView extends StatelessWidget {
                         ? 'أنت تعمل في وضع عدم الاتصال — البيانات محفوظة محلياً'
                         : 'You are working offline — data saved locally'),
               style: TextStyle(
-                fontSize: modeTheme.mode == InterfaceMode.simple ? 16 : 13,
+                fontSize: 13,
                 fontWeight: FontWeight.bold,
                 color: colors.warn,
               ),
@@ -538,7 +530,7 @@ class ScreenStateView extends StatelessWidget {
             children: [
               Icon(
                 customIcon ?? Icons.lock_outline_rounded,
-                size: modeTheme.mode == InterfaceMode.simple ? 60 : 48,
+                size: 48,
                 color: colors.warn,
               ),
               const SizedBox(height: UsaydSpacing.md),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../config/interface_mode.dart';
 import 'usayd_colors.dart';
 import 'usayd_mode_theme.dart';

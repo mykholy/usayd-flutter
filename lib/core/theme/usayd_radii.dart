@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Corner radius tokens for Usayd Academy
 /// Source: `tokens.json` (primitives.radius)

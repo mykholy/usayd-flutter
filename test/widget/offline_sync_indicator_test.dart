@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:usayd_flutter/core/network/api_client.dart';
 import 'package:usayd_flutter/core/network/token_storage.dart';
@@ -38,9 +37,7 @@ void main() {
         theme: UsaydTheme.light(),
         locale: locale,
         localizationsDelegates: const [
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
+          ...GlobalMaterialLocalizations.delegates,
         ],
         supportedLocales: const [Locale('ar'), Locale('en')],
         home: Scaffold(

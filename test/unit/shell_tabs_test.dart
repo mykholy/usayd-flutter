@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
@@ -20,14 +20,6 @@ void main() {
 
       final ids = tabs.map((t) => t.id).toList();
       expect(ids, ['home', 'lessons', 'recite', 'progress', 'profile']);
-    });
-
-    test('Simple mode defines exactly 3 canonical tabs for seniors', () {
-      final tabs = ShellTab.tabsForMode(InterfaceMode.simple);
-      expect(tabs.length, 3);
-
-      final ids = tabs.map((t) => t.id).toList();
-      expect(ids, ['today', 'lessons', 'help']);
     });
 
     test('ShellTab localizedLabel provides Arabic and English labels', () {

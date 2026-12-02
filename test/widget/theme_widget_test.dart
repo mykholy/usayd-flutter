@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:usayd_flutter/core/config/flavor_config.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
@@ -78,44 +78,26 @@ void main() {
       expect(find.text('Mode: pro'), findsOneWidget);
     });
 
-    testWidgets(
-      'UsaydApp renders with complete theme extensions and mode toggle',
-      (tester) async {
-        await tester.pumpWidget(
-          authenticatedAppFixture(initialMode: InterfaceMode.pro),
-        );
-        await tester.pumpAndSettle();
+    testWidgets('UsaydApp renders with complete theme extensions', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        authenticatedAppFixture(initialMode: InterfaceMode.pro),
+      );
+      await tester.pumpAndSettle();
 
-        // Check brand name and sacred tagline
-        expect(
-          find.text('أكاديمية أُسَيْد'),
-          findsNWidgets(2),
-        ); // AppBar + Canopy
-        expect(find.text('«اقرأ بصوتٍ تدنو له الملائكة»'), findsOneWidget);
+      // Check brand name and sacred tagline
+      expect(
+        find.text('أكاديمية أُسَيْد'),
+        findsNWidgets(2),
+      ); // AppBar + Canopy
+      expect(find.text('«اقرأ بصوتٍ تدنو له الملائكة»'), findsOneWidget);
 
-        // Verify theme extension was loaded
-        final BuildContext context = tester.element(
-          find.byType(Scaffold).first,
-        );
-        final colors = Theme.of(context).extension<UsaydColorScheme>();
-        expect(colors, isNotNull);
-        expect(colors?.bgBrand, const Color(0xFF0F2529));
-
-        // Toggle to Simple mode
-        final simpleBtn = find.text('النمط الميسر (كبار السن)');
-        await tester.ensureVisible(simpleBtn);
-        await tester.tap(simpleBtn);
-        await tester.pumpAndSettle();
-
-        expect(
-          find.textContaining('النمط النشط: النمط الميسر (كبار السن)'),
-          findsOneWidget,
-        );
-        expect(
-          find.textContaining('الفئة المستهدفة: كبار السن'),
-          findsOneWidget,
-        );
-      },
-    );
+      // Verify theme extension was loaded
+      final BuildContext context = tester.element(find.byType(Scaffold).first);
+      final colors = Theme.of(context).extension<UsaydColorScheme>();
+      expect(colors, isNotNull);
+      expect(colors?.bgBrand, const Color(0xFF0F2529));
+    });
   });
 }

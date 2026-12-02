@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'app_locale.dart';
 
 /// Bilingual localized strings dictionary for Usayd Academy

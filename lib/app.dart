@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'core/config/flavor_config.dart';
 import 'core/config/interface_mode.dart';
@@ -80,9 +79,7 @@ class _UsaydAppState extends State<UsaydApp> {
           supportedLocales: const [Locale('ar'), Locale('en')],
           localizationsDelegates: const [
             UsaydLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
           ],
           builder: (context, child) {
             return Directionality(
