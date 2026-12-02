@@ -7,11 +7,7 @@ StatefulShellRoute _learnerShell() => StatefulShellRoute.indexedStack(
   branches: [
     StatefulShellBranch(
       routes: [
-        _screen(
-          AppRoute.home,
-          'UX-MOBILE-002',
-          (_) => const _PendingScreen('UX-MOBILE-002'),
-        ),
+        _screen(AppRoute.home, 'UX-MOBILE-002', (_) => const TodayScreen()),
         _screen(
           AppRoute.coach,
           'UX-MOBILE-006',

@@ -1,9 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:usayd_flutter/core/base/dependency_injection.dart';
+import 'package:usayd_flutter/core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
+import 'package:usayd_flutter/core/common/clock.dart';
 import 'package:usayd_flutter/core/design_system/design_system.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
 import 'package:usayd_flutter/core/routing/app_route.dart';
+import 'package:usayd_flutter/dev/fixtures/fixture_scenario.dart';
 
 import '../helpers/test_harness.dart';
 
@@ -17,8 +21,165 @@ Future<void> _go(WidgetTester tester, String location) async {
 
 Finder _screen(String id) => find.byKey(ValueKey('screen-$id'));
 
+/// The page's vertical scroll (the plan/teacher rails scroll horizontally).
+final _page = find
+    .byWidgetPredicate(
+      (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+    )
+    .first;
+
 void main() {
+  testWidgets('signed out: phone is the default; sign-in lands on Today', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(tester, role: null, locale: AppLocale.en);
+    expect(_screen('UX-MOBILE-001'), findsOneWidget);
+    expect(find.byType(PhoneField), findsOneWidget);
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(PhoneField),
+        matching: find.byType(EditableText),
+      ),
+      '0501234567',
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'secret');
+    await tester.ensureVisible(find.text('Sign in').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in').last);
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-002'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('demo account: Egypt +20 stays picked and signs in', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(tester, role: null, locale: AppLocale.en);
+    await tester.tap(find.text('+966'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Egypt');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('intl_country_EG_key')));
+    await tester.pumpAndSettle();
+    final phone = find.descendant(
+      of: find.byType(PhoneField),
+      matching: find.byType(EditableText),
+    );
+    await tester.enterText(phone, '1069103550');
+    await tester.pumpAndSettle();
+    // Focusing the number used to rebuild the field and reset it to +966.
+    expect(find.text('+20'), findsOneWidget);
+    expect(find.text('+966'), findsNothing);
+    // A wrong password shows an error and rebuilds the form: the country
+    // must stay Egypt (it used to jump back to +966).
+    await tester.enterText(find.byType(TextField).last, 'nope');
+    await tester.ensureVisible(find.text('Sign in').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in').last);
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-001'), findsOneWidget);
+    expect(find.text('+20'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, '123456');
+    await tester.ensureVisible(find.text('Sign in').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in').last);
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-002'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  // 09:00 UTC = noon Riyadh, hours before the 19:00 sample lesson.
+  final morning = FixedClock(DateTime.utc(2026, 12, 1, 9));
+  const joinNote = 'The button works ten minutes before the lesson.';
+
+  testWidgets('slide to join: outside the window it says why on screen', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(tester, locale: AppLocale.en, clock: morning);
+    final slide = tester.widget<SlideToConfirm>(find.byType(SlideToConfirm));
+    expect(slide.disabledReason, joinNote);
+    expect(find.text(joinNote), findsOneWidget);
+  });
+
+  testWidgets('dev “lesson starting now” opens the join window', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(
+      tester,
+      locale: AppLocale.en,
+      clock: morning,
+      lessonNow: true,
+    );
+    final slide = tester.widget<SlideToConfirm>(find.byType(SlideToConfirm));
+    expect(slide.disabledReason, isNull);
+    expect(find.text(joinNote), findsNothing);
+  });
+
+  testWidgets('featured teacher → profile (UX-MOBILE-017), a11y', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    final view = find.text('View profile').first;
+    await tester.scrollUntilVisible(view, 300, scrollable: _page);
+    await tester.pumpAndSettle();
+    await tester.tap(view);
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-017'), findsOneWidget);
+    expect(find.text('عبد الرحمن السيد'), findsWidgets);
+    expect(find.text('Credentials'), findsOneWidget);
+    expect(
+      find.text('Book a level assessment with this teacher'),
+      findsOneWidget,
+    );
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    expect(tester.takeException(), isNull);
+    handle.dispose();
+  });
+
+  testWidgets('teacher profile at text scale 2.0', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    final view = find.text('View profile').first;
+    await tester.scrollUntilVisible(view, 300, scrollable: _page);
+    await tester.pumpAndSettle();
+    await tester.tap(view);
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-017'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('teacher profile without data shows TEACHER_NOT_FOUND', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    await _go(tester, AppRoute.teacherProfile('unknown'));
+    expect(_screen('UX-MOBILE-017'), findsOneWidget);
+    expect(find.textContaining('TEACHER_NOT_FOUND'), findsOneWidget);
+  });
+
+  testWidgets('email sign-in is one tap away and lands on Today', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(tester, role: null, locale: AppLocale.en);
+    await tester.tap(find.text('Email'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(0), 'learner@example.com');
+    await tester.enterText(find.byType(TextField).at(1), 'secret');
+    await tester.ensureVisible(find.text('Sign in').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign in').last);
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-002'), findsOneWidget);
+    expect(find.text('Slide to join lesson'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   const learnerRoutes = {
+    AppRoute.home: 'UX-MOBILE-002',
     AppRoute.region: 'UX-GLOB-017',
     '/web/booking': 'UX-LEARNER-008',
   };
@@ -38,4 +199,52 @@ void main() {
       );
     }
   }
+
+  const stateTitles = {
+    FixtureState.empty: 'Nothing here yet',
+    FixtureState.error: 'We couldn’t load this',
+    FixtureState.denied: 'This page isn’t available on your account',
+    FixtureState.offline: 'You’re offline',
+    FixtureState.success: 'Assalamu alaykum, يوسف',
+  };
+  for (final e in stateTitles.entries) {
+    testWidgets('Today state: ${e.key.name}', (tester) async {
+      await TestHarness.pumpApp(tester, locale: AppLocale.en, state: e.key);
+      expect(find.text(e.value), findsWidgets);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets(
+    'denied on home offers Contact support (no request-access button)',
+    (tester) async {
+      await TestHarness.pumpApp(
+        tester,
+        locale: AppLocale.en,
+        state: FixtureState.denied,
+      );
+      expect(find.text('Contact support'), findsOneWidget);
+      expect(find.textContaining('Request access'), findsNothing);
+    },
+  );
+
+  testWidgets('language switch keeps the lesson time (no shift)', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    expect(find.textContaining('7:00'), findsWidgets);
+    sl<AppPreferencesCubit>().setLocale(AppLocale.ar);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('٧:٠٠'), findsWidgets);
+    expect(sl<AppPreferencesCubit>().state.data.timezone, 'Asia/Riyadh');
+  });
+
+  testWidgets('a11y guidelines on Today and Login', (tester) async {
+    final handle = tester.ensureSemantics();
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+    handle.dispose();
+  });
 }
