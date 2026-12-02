@@ -21,6 +21,8 @@ dependencies:
   go_router: ^17.5.0
   crypto: ^3.0.8
   encrypt: ^5.0.3
+  intl_phone_number_input:
+    path: intl_phone_number_input
 
 dev_dependencies:
   flutter_test:
