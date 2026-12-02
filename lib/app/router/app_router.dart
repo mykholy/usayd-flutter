@@ -11,6 +11,7 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/classroom/presentation/classroom_screen.dart';
+import '../../features/exam/presentation/exam_screen.dart';
 import '../../features/memory_map/presentation/memory_map_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';

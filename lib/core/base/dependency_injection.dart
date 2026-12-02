@@ -19,6 +19,12 @@ import '../../features/classroom/data/repositories/classroom_repository_impl.dar
 import '../../features/classroom/domain/repositories/classroom_repository.dart';
 import '../../features/classroom/domain/usecases/join_lesson_usecase.dart';
 import '../../features/classroom/presentation/view_models/classroom_view_model.dart';
+import '../../features/exam/data/repositories/exam_repository_impl.dart';
+import '../../features/exam/domain/repositories/exam_repository.dart';
+import '../../features/exam/domain/usecases/load_exam_usecase.dart';
+import '../../features/exam/domain/usecases/save_exam_checkpoint_usecase.dart';
+import '../../features/exam/domain/usecases/submit_exam_usecase.dart';
+import '../../features/exam/presentation/view_models/exam_view_model.dart';
 import '../../features/memory_map/data/repositories/memory_map_repository_impl.dart';
 import '../../features/memory_map/domain/repositories/memory_map_repository.dart';
 import '../../features/memory_map/domain/usecases/get_memory_map_usecase.dart';

@@ -11,6 +11,14 @@ void _registerViewModels() {
     ..registerFactory(() => CoachViewModel(getSuggestions: sl()))
     ..registerFactory(() => ClassroomViewModel(joinLesson: sl()))
     ..registerFactory(
+      () => ExamViewModel(
+        loadExam: sl(),
+        saveCheckpoint: sl(),
+        submitExam: sl(),
+        clock: sl(),
+      ),
+    )
+    ..registerFactory(
       () => RegionViewModel(getOptions: sl(), updatePreferences: sl()),
     );
 }
