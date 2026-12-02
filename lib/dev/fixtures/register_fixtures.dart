@@ -4,9 +4,12 @@ import '../../core/common/clock.dart';
 import '../../core/config/feature_flags.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
+import '../../features/today/data/datasources/today_remote_data_source.dart';
 import 'fixture_auth_data_source.dart';
+import 'fixture_learning_data_sources.dart';
 import 'fixture_profile_data_sources.dart';
 import 'fixture_scenario.dart';
+import 'fixture_time.dart';
 
 /// Binds SAMPLE data sources (dev flavor, tests, goldens).
 DataSourceRegistrarFn registerFixtureDataSources({
@@ -17,11 +20,15 @@ DataSourceRegistrarFn registerFixtureDataSources({
 }) {
   return (GetIt sl) {
     final s = scenario ?? FixtureScenario();
+    final time = FixtureTime(clock);
     sl
       ..registerSingleton<FixtureScenario>(s)
       ..registerSingleton<Clock>(clock)
       ..registerSingleton<FeatureFlags>(flags)
       ..registerSingleton<AuthRemoteDataSource>(auth ?? FixtureAuthDataSource())
+      ..registerSingleton<TodayRemoteDataSource>(
+        FixtureTodayDataSource(s, time),
+      )
       ..registerSingleton<PreferencesRemoteDataSource>(
         FixturePreferencesDataSource(s),
       );

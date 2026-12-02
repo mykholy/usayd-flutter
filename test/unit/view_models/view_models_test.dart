@@ -1,13 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit.dart';
+import 'package:usayd_flutter/core/common/clock.dart';
 import 'package:usayd_flutter/core/common/models/failure.dart';
 import 'package:usayd_flutter/core/common/usecase/usecase.dart';
+import 'package:usayd_flutter/core/contracts/learning_models.dart';
+import 'package:usayd_flutter/core/contracts/shared_views.dart';
 import 'package:usayd_flutter/core/contracts/user_profile.dart';
 import 'package:usayd_flutter/features/auth/domain/usecases/sign_in_usecase.dart';
 import 'package:usayd_flutter/features/auth/presentation/view_models/login_view_model.dart';
+import 'package:usayd_flutter/features/today/domain/usecases/get_today_usecase.dart';
+import 'package:usayd_flutter/features/today/presentation/view_models/today_view_model.dart';
 
 class MockSignIn extends Mock implements SignInUseCase {}
+
+class MockGetToday extends Mock implements GetTodayUseCase {}
 
 const _user = UserProfile(
   id: 1,
@@ -18,6 +25,7 @@ const _user = UserProfile(
   timezone: 'Asia/Riyadh',
   status: 'active',
 );
+final _now = DateTime.utc(2026, 12, 1, 15, 55);
 
 void main() {
   setUpAll(() {
@@ -63,6 +71,29 @@ void main() {
       );
       vm.dispose();
       vm.dispose(); // double dispose is safe
+    });
+  });
+
+  group('TodayViewModel join window', () {
+    LessonEntry at(DateTime start) => LessonEntry(
+      booking: Booking(
+        id: 'b',
+        learnerId: 'l',
+        teacherId: 't',
+        startAt: start,
+        status: BookingStatus.confirmed,
+      ),
+    );
+
+    test('opens 10 minutes before the start and closes at the end', () {
+      final vm = TodayViewModel(
+        getToday: MockGetToday(),
+        clock: FixedClock(_now),
+      );
+      expect(vm.canJoin(at(_now.add(const Duration(minutes: 5)))), isTrue);
+      expect(vm.canJoin(at(_now.add(const Duration(minutes: 11)))), isFalse);
+      expect(vm.canJoin(at(_now.subtract(const Duration(hours: 2)))), isFalse);
+      vm.dispose();
     });
   });
 }

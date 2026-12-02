@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
+import '../../features/today/data/datasources/today_remote_data_source.dart';
 import '../common/clock.dart';
 import '../config/feature_flags.dart';
 import '../config/flavor_config.dart';
@@ -24,6 +25,9 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<AuthRemoteDataSource>(
       () => AuthApiDataSource(client: sl(), storage: sl()),
+    )
+    ..registerLazySingleton<TodayRemoteDataSource>(
+      () => const PendingTodayRemoteDataSource(),
     )
     ..registerLazySingleton<PreferencesRemoteDataSource>(
       () => const PendingPreferencesRemoteDataSource(),
