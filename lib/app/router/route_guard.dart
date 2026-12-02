@@ -1,0 +1,85 @@
+import '../../core/config/interface_mode.dart';
+import '../../core/routing/app_route.dart';
+import '../../features/auth/presentation/cubits/session_cubit.dart';
+
+/// Redirect logic (§7.3). Client guards are UX only; the server authorizes
+/// every request. `ui_mode` is presentation only and never unlocks routes.
+abstract final class RouteGuard {
+  /// Home for the role and effective mode.
+  static String homeFor(SessionValue session, InterfaceMode mode) {
+    if (session.isTeacher) return AppRoute.teacher;
+    return switch (mode) {
+      InterfaceMode.kids => AppRoute.kidsToday,
+      InterfaceMode.pro => AppRoute.home,
+    };
+  }
+
+  /// Support destination used by the denied state on the home screen.
+  static String supportFor(SessionValue session, InterfaceMode mode) {
+    if (session.isTeacher) return AppRoute.teacherSettings;
+    return switch (mode) {
+      InterfaceMode.kids => AppRoute.kidsMe,
+      InterfaceMode.pro => AppRoute.settings,
+    };
+  }
+
+  /// Without the `kids_mode` flag every learner gets Professional.
+  static InterfaceMode effectiveMode(InterfaceMode saved, bool kidsModeFlag) =>
+      kidsModeFlag ? saved : InterfaceMode.pro;
+
+  static bool _isPublic(String location) =>
+      location == AppRoute.auth ||
+      location == AppRoute.register ||
+      location == AppRoute.verify ||
+      location.startsWith('/web/');
+
+  static bool _isShared(String location) =>
+      location.startsWith('/lesson/') ||
+      location.startsWith('/exam/') ||
+      location.startsWith('/profiles/') ||
+      location == AppRoute.appStyle ||
+      location == AppRoute.region ||
+      location.startsWith('/web/');
+
+  /// Learner shell owning [location], or null for shared/teacher paths.
+  static InterfaceMode? _learnerShell(String location) {
+    if (AppRoute.proShell.contains(location)) return InterfaceMode.pro;
+    if (location.startsWith('/kids/')) return InterfaceMode.kids;
+    return null;
+  }
+
+  /// Returns the redirect target, or null to allow [location].
+  static String? evaluate(
+    String location,
+    SessionValue session, {
+    required InterfaceMode mode,
+  }) {
+    switch (session.status) {
+      case SessionStatus.bootstrapping:
+        return location == AppRoute.splash ? null : AppRoute.splash;
+      case SessionStatus.signedOut:
+        return _isPublic(location) ? null : AppRoute.auth;
+      case SessionStatus.signedIn:
+        break;
+    }
+    final user = session.user;
+    final valid =
+        user != null && user.role.isNotEmpty && user.status == 'active';
+    if (!valid) return location == AppRoute.auth ? null : AppRoute.auth;
+
+    final home = homeFor(session, mode);
+    if (location == AppRoute.splash ||
+        location == AppRoute.auth ||
+        location == AppRoute.register) {
+      return home;
+    }
+    if (_isShared(location)) return null;
+    if (location.startsWith('/teacher')) {
+      return session.isTeacher ? null : home;
+    }
+    if (session.isTeacher) return home;
+    final shell = _learnerShell(location);
+    if (shell != null && shell != mode) return home;
+    return null;
+  }
+}

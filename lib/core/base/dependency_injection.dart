@@ -1,0 +1,38 @@
+import 'package:get_it/get_it.dart';
+import '../../features/auth/data/repositories/auth_repository_impl.dart';
+import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/bootstrap_session_usecase.dart';
+import '../../features/auth/domain/usecases/sign_out_usecase.dart';
+import '../../features/auth/presentation/cubits/session_cubit.dart';
+import '../blocs/app_preferences_cubit/app_preferences_cubit.dart';
+import '../blocs/status_banner_cubit/status_banner_cubit.dart';
+
+part 'items/register_repositories.dart';
+part 'items/register_use_cases.dart';
+part 'items/register_view_models.dart';
+
+/// Service locator.
+final GetIt sl = GetIt.instance;
+
+/// Binds data sources, `Clock`, `FeatureFlags` and `GuardianPinVerifier`.
+/// Production: `registerProductionDataSources`; dev: fixtures in lib/dev.
+typedef DataSourceRegistrar = void Function(GetIt sl);
+
+/// Composition root: data sources → repositories → use cases → cubits /
+/// ViewModels. Per-screen ViewModels are factories; app-wide cubits are
+/// lazy singletons provided once in main_app.dart.
+Future<void> configureDependencies(
+  DataSourceRegistrar registerDataSources,
+) async {
+  await sl.reset();
+  registerDataSources(sl);
+  _registerRepositories();
+  _registerUseCases();
+  sl
+    ..registerLazySingleton(() => AppPreferencesCubit())
+    ..registerLazySingleton(() => StatusBannerCubit())
+    ..registerLazySingleton(
+      () => SessionCubit(bootstrapSession: sl(), signOutUseCase: sl()),
+    );
+  _registerViewModels();
+}

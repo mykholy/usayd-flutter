@@ -1,0 +1,83 @@
+part of '../dev_menu.dart';
+
+/// Dev sheet (English-only developer tool, not product UI).
+class _DevMenuSheet extends StatelessWidget {
+  const _DevMenuSheet({required this.onState, required this.onLessonNow});
+
+  final ValueChanged<FixtureState> onState;
+
+  /// Moves the sample next lesson into the join window (slide-to-join).
+  final ValueChanged<bool> onLessonNow;
+
+  @override
+  Widget build(BuildContext context) {
+    final prefs = sl<AppPreferencesCubit>();
+    final scenario = sl<FixtureScenario>();
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxHeight: 360),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(UsaydSpace.gutter),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: UsaydSpace.s12,
+          children: [
+            Text('Screen state (sample data)', style: context.type.title),
+            Wrap(
+              spacing: UsaydSpace.s8,
+              runSpacing: UsaydSpace.s8,
+              children: [
+                for (final s in FixtureState.values)
+                  ChoiceChip(
+                    label: Text(s.name),
+                    selected: scenario.value == s,
+                    onSelected: (_) {
+                      onState(s);
+                    },
+                  ),
+              ],
+            ),
+            FilterChip(
+              label: const Text('Lesson starting now (slide to join)'),
+              selected: scenario.lessonNow,
+              onSelected: onLessonNow,
+            ),
+            Text('Language · theme · style', style: context.type.title),
+            BlocBuilder<
+              AppPreferencesCubit,
+              GenericCubitState<UserPreferences>
+            >(
+              bloc: prefs,
+              builder: (context, _) {
+                final p = prefs.state.data;
+                return Wrap(
+                  spacing: UsaydSpace.s8,
+                  runSpacing: UsaydSpace.s8,
+                  children: [
+                    for (final l in AppLocale.values)
+                      ChoiceChip(
+                        label: Text(l.name),
+                        selected: p.locale == l,
+                        onSelected: (_) => prefs.setLocale(l),
+                      ),
+                    for (final m in ThemeMode.values)
+                      ChoiceChip(
+                        label: Text(m.name),
+                        selected: p.themeMode == m,
+                        onSelected: (_) => prefs.setThemeMode(m),
+                      ),
+                    for (final m in InterfaceMode.values)
+                      ChoiceChip(
+                        label: Text(m.name),
+                        selected: p.interfaceMode == m,
+                        onSelected: (_) => prefs.setInterfaceMode(m),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

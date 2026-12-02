@@ -1,13 +1,24 @@
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:timezone/data/latest_10y.dart' as tzdata;
 
-import 'app.dart';
+import 'core/base/dependency_injection.dart';
+import 'core/base/main_app.dart';
+import 'core/base/production_data_sources.dart';
 import 'core/config/environment.dart';
 import 'core/config/flavor_config.dart';
+import 'core/constants/image_credits.dart';
 
-void bootstrap({AppFlavor? requested}) {
+Future<void> bootstrap({
+  AppFlavor? requested,
+  DataSourceRegistrar dataSources = registerProductionDataSources,
+  bool showSampleMarkers = false,
+  Widget Function(BuildContext context, Widget child)? overlayBuilder,
+  Listenable? reload,
+}) async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerImageCredits();
   final flavor = resolveEnvironment(
     nativeFlavor: appFlavor,
     requested: requested,
@@ -18,5 +29,13 @@ void bootstrap({AppFlavor? requested}) {
     platform: defaultTargetPlatform,
     devApiBaseUrl: const String.fromEnvironment('DEV_API_BASE_URL'),
   );
-  runApp(const UsaydApp());
+  tzdata.initializeTimeZones();
+  await configureDependencies(dataSources);
+  runApp(
+    UsaydApp(
+      showSampleMarkers: showSampleMarkers,
+      overlayBuilder: overlayBuilder,
+      reload: reload,
+    ),
+  );
 }

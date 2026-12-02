@@ -1,26 +1,33 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:timezone/data/latest_10y.dart' as tzdata;
+import 'package:usayd_flutter/core/base/dependency_injection.dart';
+import 'package:usayd_flutter/core/base/main_app.dart';
+import 'package:usayd_flutter/core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
+import 'package:usayd_flutter/core/blocs/status_banner_cubit/status_banner_cubit.dart';
+import 'package:usayd_flutter/core/common/clock.dart';
+import 'package:usayd_flutter/core/config/feature_flags.dart';
 import 'package:usayd_flutter/core/config/flavor_config.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/config/user_preferences.dart';
+import 'package:usayd_flutter/core/design_system/design_system.dart';
+import 'package:usayd_flutter/core/l10n/gen/app_localizations.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
-import 'package:usayd_flutter/core/localization/usayd_localizations.dart';
 import 'package:usayd_flutter/core/network/api_client.dart';
 import 'package:usayd_flutter/core/network/mock/mock_api_client.dart';
 import 'package:usayd_flutter/core/network/token_storage.dart';
 import 'package:usayd_flutter/core/offline/storage/offline_storage.dart';
-import 'package:usayd_flutter/core/theme/usayd_theme.dart';
+import 'package:usayd_flutter/dev/fixtures/fixture_auth_data_source.dart';
+import 'package:usayd_flutter/dev/fixtures/fixture_scenario.dart';
+import 'package:usayd_flutter/dev/fixtures/register_fixtures.dart';
+import 'package:usayd_flutter/features/auth/presentation/cubits/session_cubit.dart';
 
-/// Screen breakpoint specifications for responsive verification
-/// per Usayd visual guidelines and target device matrix.
+/// Responsive viewports for tests (design widths 360 / 390 / 430).
 enum ScreenBreakpoint {
-  /// 320x640 @2.0x — Compact Phone (iPhone SE 1st gen, small Android)
-  compactPhone(Size(320, 640), 2.0),
-
-  /// 390x844 @3.0x — Standard Phone (iPhone 12/13/14/15, modern Android)
+  compactPhone(Size(360, 740), 2.0),
   standardPhone(Size(390, 844), 3.0),
-
-  /// 768x1024 @2.0x — Tablet (iPad Mini, 7-8" Android tablets)
+  largePhone(Size(430, 932), 3.0),
   tablet(Size(768, 1024), 2.0);
 
   final Size logicalSize;
@@ -32,13 +39,15 @@ enum ScreenBreakpoint {
       Size(logicalSize.width * pixelRatio, logicalSize.height * pixelRatio);
 }
 
-/// Unified Test Harness for Usayd Academy Flutter application.
-/// Provides mock infrastructure, responsive viewport helpers,
-/// and standardized widget pumping with full localization and theme context.
+/// Fixed test clock: Tue 1 Dec 2026, 15:55 UTC — five minutes before the
+/// sample lesson (19:00 Riyadh), so the join window is open.
+final testClock = FixedClock(DateTime.utc(2026, 12, 1, 15, 55));
+
+/// Test infrastructure: flavor, in-memory mocks, fixture DI and pumping.
 class TestHarness {
   static bool _flavorInitialized = false;
 
-  /// Ensures FlavorConfig is initialized cleanly once for test suites.
+  /// Initializes FlavorConfig once per test isolate.
   static void initFlavor({AppFlavor flavor = AppFlavor.dev}) {
     if (_flavorInitialized) return;
     try {
@@ -49,110 +58,144 @@ class TestHarness {
         appIdentifier: 'academy.usayd.learner.test',
         enableLogging: false,
       );
-      _flavorInitialized = true;
     } catch (_) {
-      // FlavorConfig already initialized in a previous test
-      _flavorInitialized = true;
+      // Already initialized by an earlier test.
     }
+    _flavorInitialized = true;
   }
 
-  /// Creates a mock TokenStorage backed by memory.
-  static InMemoryAuthTokenStorage createMockTokenStorage() {
-    return InMemoryAuthTokenStorage();
-  }
+  static InMemoryAuthTokenStorage createMockTokenStorage() =>
+      InMemoryAuthTokenStorage();
 
-  /// Creates a mock OfflineStorage backed by memory.
-  static InMemoryOfflineStorage createMockOfflineStorage() {
-    return InMemoryOfflineStorage();
-  }
+  static InMemoryOfflineStorage createMockOfflineStorage() =>
+      InMemoryOfflineStorage();
 
-  /// Creates a MockApiClient with in-memory storage.
   static MockApiClient createMockApiClient({
     AuthTokenStorage? tokenStorage,
     LocaleProvider? localeProvider,
-  }) {
-    return MockApiClient(
-      tokenStorage: tokenStorage ?? createMockTokenStorage(),
-      localeProvider: localeProvider ?? (() => 'ar'),
+  }) => MockApiClient(
+    tokenStorage: tokenStorage ?? createMockTokenStorage(),
+    localeProvider: localeProvider ?? (() => 'ar'),
+  );
+
+  /// Configures DI with SAMPLE fixtures and the fixed clock.
+  static Future<FixtureScenario> configureFixtures({
+    FixtureAuthDataSource? auth,
+    FeatureFlags flags = const FeatureFlags.designPreview(),
+    FixtureState state = FixtureState.data,
+    Clock? clock,
+    bool lessonNow = false,
+  }) async {
+    initFlavor();
+    tzdata.initializeTimeZones();
+    final scenario = FixtureScenario()
+      ..value = state
+      ..lessonNow = lessonNow;
+    await configureDependencies(
+      registerFixtureDataSources(
+        clock: clock ?? testClock,
+        scenario: scenario,
+        auth: auth,
+        flags: flags,
+      ),
     );
+    return scenario;
   }
 
-  /// Applies a specific responsive breakpoint to the WidgetTester view.
+  /// Turns on reduce-motion so decorative loops (chevrons, shimmer, lamps)
+  /// stop and pumpAndSettle can settle. This is also the reduced-motion path.
+  static void reduceMotion(WidgetTester tester) {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  }
+
+  /// Applies a responsive breakpoint for the current test.
   static void setBreakpoint(WidgetTester tester, ScreenBreakpoint breakpoint) {
     tester.view.physicalSize = breakpoint.physicalSize;
     tester.view.devicePixelRatio = breakpoint.pixelRatio;
-
     addTearDown(() {
       tester.view.resetPhysicalSize();
       tester.view.resetDevicePixelRatio();
     });
   }
 
-  /// Applies custom dimensions to the WidgetTester view.
-  static void setCustomSize(
+  /// Pumps the full app (router, shells, cubits) on fixtures, signed in as
+  /// [role] (or signed out when null), at [location].
+  static Future<void> pumpApp(
     WidgetTester tester, {
-    required Size logicalSize,
-    double pixelRatio = 1.0,
-  }) {
-    tester.view.physicalSize = Size(
-      logicalSize.width * pixelRatio,
-      logicalSize.height * pixelRatio,
+    String? role = 'learner',
+    AppLocale locale = AppLocale.ar,
+    ThemeMode themeMode = ThemeMode.light,
+    InterfaceMode mode = InterfaceMode.pro,
+    FixtureState state = FixtureState.data,
+    ScreenBreakpoint breakpoint = ScreenBreakpoint.standardPhone,
+    bool motion = false,
+    Clock? clock,
+    bool lessonNow = false,
+  }) async {
+    setBreakpoint(tester, breakpoint);
+    if (!motion) reduceMotion(tester);
+    await configureFixtures(
+      auth: FixtureAuthDataSource(
+        startSignedIn: role != null,
+        role: role ?? 'learner',
+      ),
+      state: state,
+      clock: clock,
+      lessonNow: lessonNow,
     );
-    tester.view.devicePixelRatio = pixelRatio;
-
-    addTearDown(() {
-      tester.view.resetPhysicalSize();
-      tester.view.resetDevicePixelRatio();
-    });
+    sl<AppPreferencesCubit>().replace(
+      UserPreferences(
+        locale: locale,
+        themeMode: themeMode,
+        interfaceMode: mode,
+      ),
+    );
+    await tester.pumpWidget(const UsaydApp(showSampleMarkers: true));
+    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pumpAndSettle();
   }
 
-  /// Pumps a widget under test wrapped in the full Usayd environment:
-  /// - MaterialApp with authentic UsaydTheme.light / dark
-  /// - UsaydLocalizations and standard Flutter delegates
-  /// - Correct Directionality (RTL for Arabic, LTR for English)
-  /// - Optional responsive breakpoint viewport setup
+  /// Pumps a single widget inside theme, localization and app cubits.
   static Future<void> pumpUsaydWidget(
     WidgetTester tester,
     Widget child, {
     InterfaceMode mode = InterfaceMode.pro,
-    ThemeMode themeMode = ThemeMode.light,
+    Brightness brightness = Brightness.light,
     AppLocale locale = AppLocale.ar,
     ScreenBreakpoint? breakpoint,
-    Size? customLogicalSize,
-    double? customPixelRatio,
-    UserPreferences? preferences,
     bool settle = true,
+    bool motion = false,
   }) async {
     initFlavor();
-
-    if (breakpoint != null) {
-      setBreakpoint(tester, breakpoint);
-    } else if (customLogicalSize != null) {
-      setCustomSize(
-        tester,
-        logicalSize: customLogicalSize,
-        pixelRatio: customPixelRatio ?? 1.0,
-      );
-    }
-
-    final testApp = MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: UsaydTheme.light(mode),
-      darkTheme: UsaydTheme.dark(mode),
-      themeMode: themeMode,
-      locale: locale.locale,
-      supportedLocales: const [Locale('ar'), Locale('en')],
-      localizationsDelegates: const [
-        UsaydLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
-      home: Directionality(
-        textDirection: locale.isRtl ? TextDirection.rtl : TextDirection.ltr,
-        child: Scaffold(body: child),
+    if (!motion) reduceMotion(tester);
+    if (breakpoint != null) setBreakpoint(tester, breakpoint);
+    if (!sl.isRegistered<SessionCubit>()) await configureFixtures();
+    await tester.pumpWidget(
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: sl<SessionCubit>()),
+          BlocProvider.value(value: sl<AppPreferencesCubit>()),
+          BlocProvider.value(value: sl<StatusBannerCubit>()),
+        ],
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: UsaydTheme.build(
+            brightness: brightness,
+            mode: mode,
+            arabic: locale.isRtl,
+          ),
+          locale: locale.locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          home: Scaffold(body: SingleChildScrollView(child: child)),
+        ),
       ),
     );
-
-    await tester.pumpWidget(testApp);
     if (settle) {
       await tester.pumpAndSettle();
     } else {
