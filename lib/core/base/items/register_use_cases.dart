@@ -3,7 +3,11 @@ part of '../dependency_injection.dart';
 void _registerUseCases() {
   sl
     ..registerLazySingleton(() => BootstrapSessionUseCase(sl()))
+    ..registerLazySingleton(() => SignInUseCase(sl()))
     ..registerLazySingleton(() => SignOutUseCase(sl()))
+    ..registerLazySingleton(() => RegisterUseCase(sl()))
+    ..registerLazySingleton(() => VerifyOtpUseCase(sl()))
+    ..registerLazySingleton(() => ResendOtpUseCase(sl()))
     ..registerLazySingleton(() => GetPreferencesUseCase(sl()))
     ..registerLazySingleton(() => UpdatePreferencesUseCase(sl()))
     ..registerLazySingleton(() => GetAgeBandUseCase(sl()))
