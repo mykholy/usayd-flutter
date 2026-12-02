@@ -4,6 +4,7 @@ import 'package:usayd_flutter/core/common/usecase/usecase.dart';
 import 'package:usayd_flutter/features/kids/domain/entities/kids_entities.dart';
 import 'package:usayd_flutter/features/kids/domain/usecases/get_kids_mission_usecase.dart';
 import 'package:usayd_flutter/features/kids/domain/usecases/get_kids_path_usecase.dart';
+import 'package:usayd_flutter/features/kids/domain/usecases/get_kids_stars_usecase.dart';
 
 /// UX-MOBILE-K02 · getLearnerLearningSummary.
 class KidsMissionViewModel {
@@ -37,5 +38,22 @@ class KidsPathViewModel {
     if (_isDisposed) return;
     _isDisposed = true;
     path.close();
+  }
+}
+
+/// UX-MOBILE-K08 · get__achievements (D-43). Private, no ranking.
+class KidsStarsViewModel {
+  KidsStarsViewModel({required GetKidsStarsUseCase getStars}) : _get = getStars;
+
+  final GetKidsStarsUseCase _get;
+  bool _isDisposed = false;
+  final GenericCubit<KidsStarsView?> stars = GenericCubit(null);
+
+  Future<void> load() => stars.load(() => _get(const NoParams()));
+
+  void dispose() {
+    if (_isDisposed) return;
+    _isDisposed = true;
+    stars.close();
   }
 }

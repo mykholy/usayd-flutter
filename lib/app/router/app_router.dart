@@ -15,6 +15,7 @@ import '../../features/competition/presentation/competition_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
 import '../../features/kids/presentation/kids_mission_screen.dart';
 import '../../features/kids/presentation/kids_path_screen.dart';
+import '../../features/kids/presentation/kids_stars_screen.dart';
 import '../../features/memory_map/presentation/memory_map_screen.dart';
 import '../../features/preferences/presentation/account_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';
