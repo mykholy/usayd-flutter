@@ -33,5 +33,6 @@ void _registerViewModels() {
     )
     ..registerFactory(() => KidsMissionViewModel(getMission: sl()))
     ..registerFactory(() => KidsPathViewModel(getPath: sl()))
-    ..registerFactory(() => KidsStarsViewModel(getStars: sl()));
+    ..registerFactory(() => KidsStarsViewModel(getStars: sl()))
+    ..registerFactory(() => KidsMeViewModel(verifyPin: sl()));
 }
