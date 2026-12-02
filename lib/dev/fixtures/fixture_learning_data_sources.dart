@@ -2,6 +2,8 @@ import '../../core/contracts/api_contract.dart';
 import '../../core/contracts/learning_models.dart';
 import '../../core/contracts/session_models.dart';
 import '../../core/contracts/shared_views.dart';
+import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
+import '../../features/memory_map/domain/entities/memory_map_entities.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/schedule/domain/entities/schedule_entities.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
@@ -143,5 +145,30 @@ class FixtureScheduleDataSource implements ScheduleRemoteDataSource {
       ],
     ),
     empty: () => const ScheduleView(zoneId: 'Asia/Riyadh'),
+  );
+}
+
+/// SAMPLE memory map: juz 30 → 1.
+class FixtureMemoryMapDataSource implements MemoryMapRemoteDataSource {
+  const FixtureMemoryMapDataSource(this.scenario);
+
+  final FixtureScenario scenario;
+
+  static JuzStatus _status(int juz) => switch (juz) {
+    30 || 29 || 28 => JuzStatus.verified,
+    27 => JuzStatus.reviewDue,
+    26 => JuzStatus.inProgress,
+    25 => JuzStatus.strengthen,
+    _ => JuzStatus.notStarted,
+  };
+
+  @override
+  Future<MemoryMapView> getMemoryMap() => scenario.run(
+    () => MemoryMapView(
+      juz: [
+        for (var j = 30; j >= 1; j--) JuzProgress(juz: j, status: _status(j)),
+      ],
+    ),
+    empty: () => const MemoryMapView(juz: []),
   );
 }
