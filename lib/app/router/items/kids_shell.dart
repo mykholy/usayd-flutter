@@ -19,7 +19,7 @@ StatefulShellRoute _kidsShell() => StatefulShellRoute.indexedStack(
         _screen(
           AppRoute.kidsPath,
           'UX-MOBILE-K05',
-          (_) => const _PendingScreen('UX-MOBILE-K05'),
+          (_) => const KidsPathScreen(),
         ),
       ],
     ),

@@ -31,5 +31,6 @@ void _registerViewModels() {
     ..registerFactory(
       () => RegionViewModel(getOptions: sl(), updatePreferences: sl()),
     )
-    ..registerFactory(() => KidsMissionViewModel(getMission: sl()));
+    ..registerFactory(() => KidsMissionViewModel(getMission: sl()))
+    ..registerFactory(() => KidsPathViewModel(getPath: sl()));
 }

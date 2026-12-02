@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
+import 'package:usayd_flutter/core/routing/app_route.dart';
 
 import '../helpers/test_harness.dart';
 import 'golden_helpers.dart';
@@ -50,6 +51,11 @@ void main() {
     testWidgets('home · ar · light', (tester) async {
       await home(tester, mode: InterfaceMode.kids, height: 1700);
       await Goldens.expectScreen(tester, 'home_kids_ar_light');
+    });
+    testWidgets('path · ar · light', (tester) async {
+      await home(tester, mode: InterfaceMode.kids, height: 1900);
+      await Goldens.go(tester, AppRoute.kidsPath);
+      await Goldens.expectScreen(tester, 'kids_path_ar_light');
     });
   });
 

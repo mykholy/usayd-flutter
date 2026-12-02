@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:usayd_flutter/core/base/dependency_injection.dart';
 import 'package:usayd_flutter/core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import 'package:usayd_flutter/core/common/clock.dart';
+import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/design_system/design_system.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
 import 'package:usayd_flutter/core/routing/app_route.dart';
@@ -258,6 +259,25 @@ void main() {
     expect(find.textContaining('٧:٠٠'), findsWidgets);
     expect(sl<AppPreferencesCubit>().state.data.timezone, 'Asia/Riyadh');
   });
+
+  testWidgets(
+    'text scale 2.0: Professional and Kids screens render without overflow',
+    (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await TestHarness.pumpApp(
+        tester,
+        breakpoint: ScreenBreakpoint.compactPhone,
+      );
+      expect(tester.takeException(), isNull);
+      sl<AppPreferencesCubit>().setInterfaceMode(InterfaceMode.kids);
+      await tester.pumpAndSettle();
+      await _go(tester, AppRoute.kidsToday);
+      expect(tester.takeException(), isNull);
+      await _go(tester, AppRoute.kidsPath);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('a11y guidelines on Today and Login', (tester) async {
     final handle = tester.ensureSemantics();

@@ -25,5 +25,6 @@ void _registerUseCases() {
     ..registerLazySingleton(() => UpdatePreferencesUseCase(sl()))
     ..registerLazySingleton(() => GetAgeBandUseCase(sl()))
     ..registerLazySingleton(() => GetRegionOptionsUseCase(sl()))
-    ..registerLazySingleton(() => GetKidsMissionUseCase(sl()));
+    ..registerLazySingleton(() => GetKidsMissionUseCase(sl()))
+    ..registerLazySingleton(() => GetKidsPathUseCase(sl()));
 }
