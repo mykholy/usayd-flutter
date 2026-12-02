@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+
+import '../../../core/design_system/tokens/usayd_colors.dart';
 import '../../../core/offline/sync_engine.dart';
-import '../../../core/theme/usayd_colors.dart';
 
 class OfflineSyncIndicator extends StatelessWidget {
   final OfflineSyncEngine syncEngine;
@@ -23,8 +24,7 @@ class OfflineSyncIndicator extends StatelessWidget {
     }
 
     final colors =
-        Theme.of(context).extension<UsaydColorScheme>() ??
-        UsaydColorScheme.light;
+        Theme.of(context).extension<UsaydColors>() ?? UsaydColors.light;
     final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     if (conflictCount > 0) {

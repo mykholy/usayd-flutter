@@ -51,6 +51,10 @@ void main() {
             final allowed =
                 target.startsWith('${feature}domain/') ||
                 target.startsWith('lib/core/result/') ||
+                // Pure-Dart OpenAPI mirrors and Failure, shared by features.
+                target.startsWith('lib/core/contracts/') ||
+                target.startsWith('lib/core/common/models/') ||
+                target.startsWith('lib/core/common/usecase/') ||
                 (layer == 'application' &&
                     target.startsWith('${feature}application/'));
             if (!allowed) {

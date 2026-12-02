@@ -1,7 +1,7 @@
+import '../api_client.dart';
 import '../models/auth_tokens.dart';
 import '../models/user_profile.dart';
 import '../problem_details_exception.dart';
-import '../api_client.dart';
 
 // ============================================================================
 // FLAG: TEST FIXTURE ONLY - NEVER USE IN PRODUCTION ENVIRONMENT

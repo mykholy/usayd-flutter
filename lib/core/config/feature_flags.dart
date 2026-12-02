@@ -1,0 +1,54 @@
+/// Feature flags from `10_roadmap/FEATURE_FLAGS.csv` (all default off), plus
+/// the local `proposedApiV1` switch that gates PROPOSED operations.
+class FeatureFlags {
+  const FeatureFlags({
+    this.kidsMode = false,
+    this.guardianConsentV1 = false,
+    this.quranSourceV1 = false,
+    this.competitionRewardsV1 = false,
+    this.aiAudioAnalysis = false,
+    this.recordingV1 = false,
+    this.proposedApiV1 = false,
+  });
+
+  /// Dev builds: show every designed experience; integrations stay off.
+  const FeatureFlags.designPreview()
+    : kidsMode = true,
+      guardianConsentV1 = false,
+      quranSourceV1 = false,
+      competitionRewardsV1 = false,
+      aiAudioAnalysis = false,
+      recordingV1 = false,
+      proposedApiV1 = false;
+
+  /// `kids_mode` — Kids app style (D-35, D-36, D-37).
+  /// Off → Professional mode for everyone.
+  final bool kidsMode;
+
+  /// `guardian_consent_v1` (O-04, O-05). Off → minors stay in limited mode.
+  final bool guardianConsentV1;
+
+  /// `quran_source_v1` (O-06). Off → placeholders only.
+  final bool quranSourceV1;
+
+  /// `competition_rewards_v1` (O-07).
+  final bool competitionRewardsV1;
+
+  /// `ai_audio_analysis` (O-05).
+  final bool aiAudioAnalysis;
+
+  /// `recording_v1` (O-05 + provider capability).
+  final bool recordingV1;
+
+  /// Not in FEATURE_FLAGS.csv: gates every `@ProposedApi` call (P-xx, C-04).
+  final bool proposedApiV1;
+}
+
+/// Age bands for the default app style (D-35 proposal, remote config).
+class AgeBandConfig {
+  const AgeBandConfig({this.kidsFrom = 6, this.kidsTo = 12, this.proFrom = 13});
+
+  final int kidsFrom;
+  final int kidsTo;
+  final int proFrom;
+}
