@@ -20,7 +20,7 @@ StatefulShellRoute _teacherShell() => StatefulShellRoute.indexedStack(
         _screen(
           '/teacher/report/:lessonId',
           'UX-MOBILE-010',
-          (_) => const _PendingScreen('UX-MOBILE-010'),
+          (s) => TeacherReportScreen(lessonId: s.pathParameters['lessonId']!),
         ),
       ],
     ),
