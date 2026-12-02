@@ -10,7 +10,7 @@ StatefulShellRoute _teacherShell() => StatefulShellRoute.indexedStack(
         _screen(
           AppRoute.teacher,
           'UX-MOBILE-009',
-          (_) => const _PendingScreen('UX-MOBILE-009'),
+          (_) => const TeacherTodayScreen(),
         ),
       ],
     ),

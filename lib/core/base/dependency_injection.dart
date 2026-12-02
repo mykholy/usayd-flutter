@@ -44,6 +44,10 @@ import '../../features/schedule/data/repositories/schedule_repository_impl.dart'
 import '../../features/schedule/domain/repositories/schedule_repository.dart';
 import '../../features/schedule/domain/usecases/get_schedule_usecase.dart';
 import '../../features/schedule/presentation/view_models/schedule_view_model.dart';
+import '../../features/teacher/data/repositories/teacher_repository_impl.dart';
+import '../../features/teacher/domain/repositories/teacher_repository.dart';
+import '../../features/teacher/domain/usecases/get_teacher_day_usecase.dart';
+import '../../features/teacher/presentation/view_models/teacher_today_view_model.dart';
 import '../../features/today/data/repositories/today_repository_impl.dart';
 import '../../features/today/domain/repositories/today_repository.dart';
 import '../../features/today/domain/usecases/get_today_usecase.dart';

@@ -1,11 +1,15 @@
 import '../../core/contracts/api_contract.dart';
+import '../../core/contracts/learning_models.dart';
 import '../../core/contracts/session_models.dart';
+import '../../core/contracts/shared_views.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/classroom/domain/entities/classroom_entities.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
 import '../../features/competition/domain/entities/competition_entities.dart';
 import '../../features/exam/data/datasources/exam_remote_data_source.dart';
 import '../../features/exam/domain/entities/exam_entities.dart';
+import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
+import '../../features/teacher/domain/entities/teacher_entities.dart';
 import 'fixture_scenario.dart';
 import 'fixture_time.dart';
 
@@ -130,4 +134,111 @@ class FixtureCompetitionDataSource implements CompetitionRemoteDataSource {
     ),
     empty: () => const CompetitionView(),
   );
+}
+
+/// SAMPLE teacher day in Cairo (UTC+02:00).
+class FixtureTeacherDataSource implements TeacherRemoteDataSource {
+  FixtureTeacherDataSource(this.scenario, this.time);
+
+  final FixtureScenario scenario;
+  final FixtureTime time;
+  final Map<String, ReportDraft> _drafts = {};
+
+  TeacherLesson _lesson(
+    String id,
+    int hour,
+    int minute,
+    String label,
+    String initial,
+    LocalizedText program, {
+    String? provider,
+    bool minor = false,
+  }) => TeacherLesson(
+    entry: LessonEntry(
+      booking: Booking(
+        id: id,
+        learnerId: 'l-$id',
+        teacherId: 't',
+        lessonId: 'lesson-$id',
+        startAt: time.todayUtc(hour, minute),
+        timezone: 'Africa/Cairo',
+        status: BookingStatus.confirmed,
+      ),
+      program: program,
+      providerName: provider,
+    ),
+    learnerLabel: label,
+    initial: initial,
+    minor: minor,
+  );
+
+  @override
+  Future<TeacherDayView> getBookings() => scenario.run(
+    () => TeacherDayView(
+      zoneId: 'Africa/Cairo',
+      lessons: [
+        _lesson(
+          'a',
+          15,
+          0,
+          'Learner A',
+          'A',
+          const LocalizedText(ar: 'تجويد', en: 'Tajweed'),
+          provider: 'LiveKit',
+        ),
+        _lesson(
+          'b',
+          15,
+          30,
+          'Learner B',
+          'B',
+          const LocalizedText(ar: 'حفظ', en: 'Memorization'),
+          minor: true,
+        ),
+        _lesson(
+          'c',
+          16,
+          30,
+          'Learner C',
+          'C',
+          const LocalizedText(ar: 'تقييم', en: 'Assessment'),
+          provider: 'Google Meet',
+        ),
+      ],
+      pendingReports: const [
+        PendingReport(lessonId: 'lesson-a', learnerLabel: 'Learner A'),
+      ],
+    ),
+    empty: () => const TeacherDayView(zoneId: 'Africa/Cairo'),
+  );
+
+  @override
+  Future<ReportDraft> loadReport(String lessonId) => scenario.run(
+    () =>
+        _drafts[lessonId] ??
+        ReportDraft(
+          lessonId: lessonId,
+          learnerLabel: 'Learner A',
+          segments: const [
+            ReportSegment(
+              id: 'mulk-1-5',
+              label: LocalizedText(ar: 'الملك ١–٥', en: 'Al-Mulk 1–5'),
+            ),
+          ],
+        ),
+  );
+
+  @override
+  Future<void> saveLocalDraft(ReportDraft draft) async =>
+      _drafts[draft.lessonId] = draft;
+
+  @override
+  Future<ReportDraft> saveLessonReportDraft(ReportDraft draft) async => draft;
+
+  @override
+  Future<void> postLessonReport(
+    String lessonId,
+    LessonReportRequest request, {
+    required String idempotencyKey,
+  }) async => _drafts.remove(lessonId);
 }
