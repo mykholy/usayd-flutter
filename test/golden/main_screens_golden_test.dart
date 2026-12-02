@@ -46,6 +46,13 @@ void main() {
     });
   });
 
+  group('Kids', () {
+    testWidgets('home · ar · light', (tester) async {
+      await home(tester, mode: InterfaceMode.kids, height: 1700);
+      await Goldens.expectScreen(tester, 'home_kids_ar_light');
+    });
+  });
+
   group('Teacher profile', () {
     Future<void> profile(
       WidgetTester tester, {
