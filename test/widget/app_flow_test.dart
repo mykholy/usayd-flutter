@@ -221,6 +221,30 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Kids mode: four tabs; challenges unreachable', (tester) async {
+    await TestHarness.pumpApp(
+      tester,
+      mode: InterfaceMode.kids,
+      locale: AppLocale.en,
+    );
+    expect(_screen('UX-MOBILE-K02'), findsOneWidget);
+    for (final e in {
+      AppRoute.kidsPath: 'K05',
+      AppRoute.kidsStars: 'K08',
+      AppRoute.kidsMe: 'K11',
+    }.entries) {
+      await _go(tester, e.key);
+      expect(_screen('UX-MOBILE-${e.value}'), findsOneWidget);
+    }
+    await _go(tester, AppRoute.competition);
+    expect(
+      _screen('UX-MOBILE-K02'),
+      findsOneWidget,
+      reason: 'mode never unlocks routes',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   const stateTitles = {
     FixtureState.empty: 'Nothing here yet',
     FixtureState.error: 'We couldn’t load this',

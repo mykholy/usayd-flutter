@@ -27,5 +27,6 @@ void _registerUseCases() {
     ..registerLazySingleton(() => GetRegionOptionsUseCase(sl()))
     ..registerLazySingleton(() => GetKidsMissionUseCase(sl()))
     ..registerLazySingleton(() => GetKidsPathUseCase(sl()))
-    ..registerLazySingleton(() => GetKidsStarsUseCase(sl()));
+    ..registerLazySingleton(() => GetKidsStarsUseCase(sl()))
+    ..registerLazySingleton(() => VerifyGuardianPinUseCase(sl()));
 }

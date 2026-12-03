@@ -34,6 +34,7 @@ import '../../features/kids/domain/repositories/kids_repository.dart';
 import '../../features/kids/domain/usecases/get_kids_mission_usecase.dart';
 import '../../features/kids/domain/usecases/get_kids_path_usecase.dart';
 import '../../features/kids/domain/usecases/get_kids_stars_usecase.dart';
+import '../../features/kids/domain/usecases/verify_guardian_pin_usecase.dart';
 import '../../features/kids/presentation/view_models/kids_view_models.dart';
 import '../../features/memory_map/data/repositories/memory_map_repository_impl.dart';
 import '../../features/memory_map/domain/repositories/memory_map_repository.dart';
