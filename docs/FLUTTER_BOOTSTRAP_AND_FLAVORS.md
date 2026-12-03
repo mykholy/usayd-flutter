@@ -102,7 +102,7 @@ flutter test
 - Use Flutter CLI to ensure the native flavor is passed to Dart. The legacy Runner scheme is removed; use the Flutter CLI with explicit flavor for release archives.
 - Physical devices: pass a reachable development URL with `--dart-define=DEV_API_BASE_URL=https://your-dev-host/api/v1`. This option does not change staging or production URLs. Local HTTP is intended for development debug only.
 - The staging and production URLs are existing project defaults, not proof of deployed servers. Confirm connectivity separately.
-- Firebase is not currently a dependency. Register three separate Firebase apps/projects before enabling Firebase integrations. Do not commit private service account keys.
+- Firebase (Crashlytics): each flavor has its own Firebase app in `usayd-academy`. The client config is git-ignored; fetch it with `scripts/firebase/fetch_config.sh`. Builds without it run with Firebase off. See [FIREBASE_CRASHLYTICS.md](FIREBASE_CRASHLYTICS.md). Do not commit private service account keys.
 - Android release signing and Apple provisioning must be configured before distribution; production must never use debug signing.
 
 CI builds all three Android debug APKs and unsigned iOS simulator apps in separate matrix jobs. These are build checks, not a deployment or device-installation test.

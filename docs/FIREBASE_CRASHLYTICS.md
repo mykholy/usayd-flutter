@@ -1,0 +1,83 @@
+# Firebase & Crashlytics (USYD-82 / USYD-T0083)
+
+Crash reporting for the three flavors, built for privacy: off by default,
+gated per flavor, and sanitized before anything leaves the device.
+
+## Firebase apps
+
+Firebase project: `usayd-academy`. Each flavor is a separate Firebase app, so
+reports never mix between environments.
+
+| Flavor | Android package / iOS bundle ID | Firebase apps |
+|---|---|---|
+| dev | `academy.usayd.learner.dev` | Usayd Dev (Android), Usayd Dev (iOS) |
+| staging | `academy.usayd.learner.stg` | Usayd Staging (Android), Usayd Staging (iOS) |
+| prod | `academy.usayd.learner` | Usayd (Android), Usayd (iOS) |
+
+Moving prod to its own Firebase project later only means re-running the
+fetch script against that project (`FIREBASE_PROJECT=<id>`); no code change.
+
+## Local setup
+
+The client config files contain API keys, so they are **git-ignored** (the
+PR review gate blocks `AIza…` keys). Fetch them once with the Firebase CLI:
+
+```bash
+firebase login                      # account with access to usayd-academy
+scripts/firebase/fetch_config.sh    # all flavors, or: ... dev staging
+```
+
+This writes:
+
+- `android/app/src/<flavor>/google-services.json`
+- `ios/config/<flavor>/GoogleService-Info.plist`
+
+Builds without these files still compile (CI does exactly that): Gradle only
+warns (`missingGoogleServicesStrategy = WARN`), the iOS "Copy Firebase config"
+phase prints a warning, and the app starts with Firebase off
+(`connectFirebaseCrashlytics` returns null → `NoopCrashReporter`).
+
+Release builds need the files present (CI secrets are an owner decision).
+On iOS the "Upload Crashlytics symbols" phase uploads dSYMs for Profile and
+Release builds that carry a config.
+
+## When reports are sent
+
+`crashCollectionAllowed` in `lib/core/telemetry/telemetry.dart`:
+
+| Flavor | Debug run (`flutter run`) | Profile / release |
+|---|---|---|
+| dev, staging | off, unless `--dart-define=USAYD_CRASHLYTICS_IN_DEBUG=true` | on (internal builds) |
+| prod | off | **off until user consent** |
+
+Native collection starts off on both platforms
+(`firebase_crashlytics_collection_enabled` in AndroidManifest.xml,
+`FirebaseCrashlyticsCollectionEnabled` in Info.plist), so nothing is sent
+before Dart applies this policy on startup.
+
+**Open owner decision:** prod needs a consent capture (copy, placement, and
+guardian consent for minors under `guardian_consent_v1`). Until then prod
+passes `userConsented: false` and stays off.
+
+## What a report contains
+
+- Uncaught framework errors (`FlutterError.onError`), uncaught async/platform
+  errors (`PlatformDispatcher.onError`) and `reportUnexpectedError` calls.
+- Only a `SanitizedError` (original type name + sanitized message), the stack
+  trace, and Crashlytics device metadata. Never the Flutter diagnostics tree
+  (it holds widget text), never a user ID or custom keys.
+- `sanitizeTelemetryText` redacts Arabic script (Quran text, names), URLs,
+  audio file references, e-mails, tokens and long numbers, and truncates to
+  1000 characters. Breadcrumbs (`Telemetry.log`) go through the same filter.
+
+## Verify on a device
+
+1. Fetch the config, then run the dev flavor in profile mode (or debug with
+   `--dart-define=USAYD_CRASHLYTICS_IN_DEBUG=true`).
+2. Dev menu (gear) → **Crash reporting** → *Send test error* (non-fatal) or
+   *Force test crash* (fatal; relaunch the app so the report uploads).
+3. Firebase console → Crashlytics → *Usayd Dev* app. The first report can
+   take a few minutes to appear.
+
+Unit tests use a fake reporter (`test/unit/telemetry/`); they prove the
+policy and sanitizing, not delivery to Firebase.

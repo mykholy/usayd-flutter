@@ -181,6 +181,8 @@
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
+				F1B000000000000000000001 /* Copy Firebase config */,
+				F1B000000000000000000002 /* Upload Crashlytics symbols */,
 			);
 			buildRules = (
 			);
@@ -288,6 +290,40 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
+		};
+		F1B000000000000000000001 /* Copy Firebase config */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Firebase config";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Copies this flavor's Firebase config (git-ignored; scripts/firebase/fetch_config.sh).\n# Builds without it run with Firebase off. See docs/FIREBASE_CRASHLYTICS.md.\nflavor=\"${CONFIGURATION##*-}\"\nsrc=\"${SRCROOT}/config/${flavor}/GoogleService-Info.plist\"\ndst=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\nif [ -f \"$src\" ]; then\n  cp \"$src\" \"$dst\"\nelse\n  rm -f \"$dst\"\n  echo \"warning: no Firebase config for '${flavor}' (scripts/firebase/fetch_config.sh); Firebase stays off\"\nfi\n";
+		};
+		F1B000000000000000000002 /* Upload Crashlytics symbols */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist",
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+			);
+			name = "Upload Crashlytics symbols";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Uploads dSYMs to Crashlytics for Profile/Release builds that carry a Firebase config.\ncase \"${CONFIGURATION}\" in Debug-*) exit 0 ;; esac\n[ -f \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\" ] || exit 0\nrun=\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\nif [ -x \"$run\" ]; then\n  \"$run\"\nelse\n  echo \"warning: Crashlytics run script not found ($run); dSYMs not uploaded\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

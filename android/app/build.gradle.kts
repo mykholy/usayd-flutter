@@ -2,6 +2,8 @@ import java.util.Properties
 
 plugins {
     id("com.android.application")
+    id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -78,6 +80,14 @@ android {
             signingConfig = signingConfigs.findByName("release")
         }
     }
+}
+
+// Firebase client config is git-ignored: android/app/src/<flavor>/google-services.json
+// from scripts/firebase/fetch_config.sh. Without it (CI) the build still
+// succeeds and the app runs with Firebase off. See docs/FIREBASE_CRASHLYTICS.md.
+googleServices {
+    missingGoogleServicesStrategy =
+        com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy.WARN
 }
 
 kotlin {
