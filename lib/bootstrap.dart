@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +11,7 @@ import 'core/base/production_data_sources.dart';
 import 'core/config/environment.dart';
 import 'core/config/flavor_config.dart';
 import 'core/constants/image_credits.dart';
+import 'core/telemetry/telemetry.dart';
 import 'core/telemetry/telemetry_setup.dart';
 
 Future<void> bootstrap({
@@ -32,6 +35,8 @@ Future<void> bootstrap({
   );
   await initializeTelemetry();
   routeUncaughtErrorsToTelemetry();
+  // Startup after Firebase is ready until the first frame is on screen.
+  final firstFrame = Telemetry.startTrace('flutter_first_frame');
   tzdata.initializeTimeZones();
   await configureDependencies(dataSources);
   runApp(
@@ -39,6 +44,11 @@ Future<void> bootstrap({
       showSampleMarkers: showSampleMarkers,
       overlayBuilder: overlayBuilder,
       reload: reload,
+    ),
+  );
+  unawaited(
+    WidgetsBinding.instance.waitUntilFirstFrameRasterized.then(
+      (_) => firstFrame.stop(),
     ),
   );
 }

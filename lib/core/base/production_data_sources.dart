@@ -17,6 +17,7 @@ import '../config/feature_flags.dart';
 import '../config/flavor_config.dart';
 import '../network/api_client.dart';
 import '../network/token_storage.dart';
+import '../telemetry/performance_http_client.dart';
 
 /// Staging/prod bindings. Auth uses the real ApiClient; feature data
 /// sources fail with NOT_INTEGRATED until their endpoints and DTO mapping
@@ -30,6 +31,7 @@ void registerProductionDataSources(GetIt sl) {
     ..registerLazySingleton(
       () => ApiClient(
         baseUrl: FlavorConfig.instance.apiBaseUrl,
+        httpClient: PerformanceHttpClient(),
         tokenStorage: sl(),
       ),
     )

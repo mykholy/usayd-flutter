@@ -74,6 +74,36 @@ void main() {
     });
   });
 
+  group('sanitizeMetricUrl', () {
+    test('keeps scheme, host, port and allowlisted path segments', () {
+      expect(
+        sanitizeMetricUrl(Uri.parse('http://10.0.2.2:8000/api/v1/auth/login')),
+        'http://10.0.2.2:8000/api/v1/auth/login',
+      );
+    });
+
+    test('drops user info, query and fragment', () {
+      expect(
+        sanitizeMetricUrl(
+          Uri.parse('https://u:p@api.usayd.academy/api/v1/me?token=x#top'),
+        ),
+        'https://api.usayd.academy/api/v1/me',
+      );
+    });
+
+    test('replaces IDs, tokens, e-mails and Arabic segments with {id}', () {
+      expect(
+        sanitizeMetricUrl(
+          Uri.parse(
+            'https://api.usayd.academy/api/v1/students/8812/Ahmed%40x.com/'
+            '%D8%B3%D9%88%D8%B1%D8%A9/eyJhbGciOi/f1c2e4a7-77aa',
+          ),
+        ),
+        'https://api.usayd.academy/api/v1/students/{id}/{id}/{id}/{id}/{id}',
+      );
+    });
+  });
+
   group('SanitizedError', () {
     test('keeps the type name and sanitizes the message', () {
       final error = SanitizedError(StateError('missing آية for سورة'));
