@@ -9,6 +9,7 @@ import 'core/base/production_data_sources.dart';
 import 'core/config/environment.dart';
 import 'core/config/flavor_config.dart';
 import 'core/constants/image_credits.dart';
+import 'core/telemetry/telemetry_setup.dart';
 
 Future<void> bootstrap({
   AppFlavor? requested,
@@ -29,6 +30,8 @@ Future<void> bootstrap({
     platform: defaultTargetPlatform,
     devApiBaseUrl: const String.fromEnvironment('DEV_API_BASE_URL'),
   );
+  await initializeTelemetry();
+  routeUncaughtErrorsToTelemetry();
   tzdata.initializeTimeZones();
   await configureDependencies(dataSources);
   runApp(

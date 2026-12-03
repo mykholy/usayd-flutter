@@ -1,5 +1,5 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:usayd_flutter/core/base/main_app.dart';
 import 'package:usayd_flutter/core/design_system/foundation/usayd_icons.dart';
 import 'package:usayd_flutter/dev/catalog/dev_menu.dart';
@@ -31,6 +31,14 @@ void main() {
     await tester.tap(find.byIcon(UsaydIcons.settings));
     await tester.pumpAndSettle();
     expect(find.text('Screen state (sample data)'), findsOneWidget);
+
+    // Crashlytics test actions stay disabled while nothing is collected.
+    for (final label in ['Send test error', 'Force test crash']) {
+      final chip = tester.widget<ActionChip>(
+        find.widgetWithText(ActionChip, label),
+      );
+      expect(chip.onPressed, isNull, reason: label);
+    }
 
     await tester.tap(find.text('error'));
     await tester.pumpAndSettle();

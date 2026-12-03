@@ -68,5 +68,7 @@
 		<true/>
 		<key>UIStatusBarHidden</key>
 		<false/>
+		<key>FirebaseCrashlyticsCollectionEnabled</key>
+		<false/>
 	</dict>
 </plist>

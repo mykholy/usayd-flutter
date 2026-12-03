@@ -5,9 +5,11 @@
 *.swp
 .DS_Store
 .atom/
+.build/
 .buildlog/
 .history
 .svn/
+.swiftpm/
 migrate_working_dir/
 review_output.json
 test_review_out.json
@@ -77,3 +79,8 @@ test_review_out.json
 
 # Alchemist golden failure diffs
 test/golden/failures/
+
+# Firebase client config per flavor (contains API keys, which the review gate
+# blocks). Fetch locally with scripts/firebase/fetch_config.sh.
+android/app/src/*/google-services.json
+ios/config/*/GoogleService-Info.plist

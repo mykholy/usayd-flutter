@@ -5,10 +5,12 @@ import '../../core/base/dependency_injection.dart';
 import '../../core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../../core/blocs/generic_cubit/generic_cubit.dart';
 import '../../core/blocs/status_banner_cubit/status_banner_cubit.dart';
+import '../../core/common/error_reporter.dart';
 import '../../core/config/interface_mode.dart';
 import '../../core/config/user_preferences.dart';
 import '../../core/design_system/design_system.dart';
 import '../../core/localization/app_locale.dart';
+import '../../core/telemetry/telemetry.dart';
 import '../fixtures/fixture_scenario.dart';
 
 part 'items/dev_menu_sheet.dart';

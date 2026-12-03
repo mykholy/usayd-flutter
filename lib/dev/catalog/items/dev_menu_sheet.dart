@@ -41,6 +41,35 @@ class _DevMenuSheet extends StatelessWidget {
               selected: scenario.lessonNow,
               onSelected: onLessonNow,
             ),
+            Text('Crash reporting', style: context.type.title),
+            Text(
+              Telemetry.isCollecting
+                  ? 'Crashlytics is collecting for this build.'
+                  : 'Crashlytics is off (no Firebase config, or a debug run '
+                        'without USAYD_CRASHLYTICS_IN_DEBUG).',
+              style: context.type.bodyS,
+            ),
+            Wrap(
+              spacing: UsaydSpace.s8,
+              runSpacing: UsaydSpace.s8,
+              children: [
+                ActionChip(
+                  label: const Text('Send test error'),
+                  onPressed: Telemetry.isCollecting
+                      ? () => reportUnexpectedError(
+                          StateError('Crashlytics test error (dev menu)'),
+                          StackTrace.current,
+                        )
+                      : null,
+                ),
+                ActionChip(
+                  label: const Text('Force test crash'),
+                  onPressed: Telemetry.isCollecting
+                      ? Telemetry.testCrash
+                      : null,
+                ),
+              ],
+            ),
             Text('Language · theme · style', style: context.type.title),
             BlocBuilder<
               AppPreferencesCubit,
