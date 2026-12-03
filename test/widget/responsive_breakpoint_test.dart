@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
 import '../fixtures/screen_fixtures.dart';
@@ -50,22 +50,6 @@ void main() {
 
             expect(tester.takeException(), isNull);
             expect(find.text('جلسة الحفظ الأسبوعية'), findsOneWidget);
-          });
-
-          testWidgets('Content state renders without overflow in Simple mode', (
-            tester,
-          ) async {
-            await TestHarness.pumpUsaydWidget(
-              tester,
-              SingleChildScrollView(
-                child: ScreenFixtures.content(mode: InterfaceMode.simple),
-              ),
-              breakpoint: bp,
-              mode: InterfaceMode.simple,
-            );
-
-            expect(tester.takeException(), isNull);
-            expect(find.text('درس اليوم'), findsOneWidget);
           });
 
           testWidgets(
@@ -147,27 +131,6 @@ void main() {
 
         final Size btnSize = tester.getSize(btnFinder);
         expect(btnSize.height, 48.0);
-      });
-
-      testWidgets('Simple mode button has 60px height per AGE_ADAPTIVE_UI', (
-        tester,
-      ) async {
-        await TestHarness.pumpUsaydWidget(
-          tester,
-          ScreenFixtures.empty(
-            mode: InterfaceMode.simple,
-            actionLabel: 'زر الميسر',
-            onAction: () {},
-          ),
-          breakpoint: ScreenBreakpoint.standardPhone,
-          mode: InterfaceMode.simple,
-        );
-
-        final btnFinder = find.widgetWithText(ElevatedButton, 'زر الميسر');
-        expect(btnFinder, findsOneWidget);
-
-        final Size btnSize = tester.getSize(btnFinder);
-        expect(btnSize.height, 60.0);
       });
     });
   });

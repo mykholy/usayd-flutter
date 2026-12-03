@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/config/flavor_config.dart';
 import '../../../../core/config/interface_mode.dart';
@@ -233,11 +233,6 @@ class HomeScreen extends StatelessWidget {
                             label: Text(InterfaceMode.pro.displayNameArabic),
                             icon: const Icon(Icons.workspace_premium_rounded),
                           ),
-                          ButtonSegment<InterfaceMode>(
-                            value: InterfaceMode.simple,
-                            label: Text(InterfaceMode.simple.displayNameArabic),
-                            icon: const Icon(Icons.accessibility_new_rounded),
-                          ),
                         ],
                         selected: {preferences.interfaceMode},
                         onSelectionChanged: (selection) {
@@ -406,7 +401,6 @@ class HomeScreen extends StatelessWidget {
     final String assetPath = switch (mode) {
       InterfaceMode.kids => UsaydAssets.kidsBadgeCrown,
       InterfaceMode.pro => UsaydAssets.spotTajweed,
-      InterfaceMode.simple => UsaydAssets.spotFoundations,
     };
 
     return SvgPicture.asset(assetPath, width: 64, height: 64);

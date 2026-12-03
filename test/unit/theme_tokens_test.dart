@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/theme/usayd_colors.dart';
@@ -148,29 +148,12 @@ void main() {
       expect(pro.minTouchTarget, 44.0);
     });
 
-    test('Simple mode conforms to AGE_ADAPTIVE_UI.md spec for seniors', () {
-      final simple = UsaydModeTheme.simple();
-      expect(simple.mode, InterfaceMode.simple);
-      expect(simple.bodyTextSize, 19.5);
-      expect(simple.buttonHeight, 60.0);
-      expect(simple.cardRadius, 20.0);
-      expect(simple.cardBorderWidth, 1.5); // Explicit high-contrast border
-      expect(simple.tabCount, 3); // Today, Lessons, Help
-      expect(simple.hasMotion, isFalse); // Motion disabled for legibility
-      expect(simple.hasHeaderPattern, isFalse); // Plain night, no pattern
-      expect(simple.minTouchTarget, 60.0); // Touch targets >= 60px
-    });
-
-    test('forMode helper resolves all three interface modes', () {
+    test('forMode helper resolves both interface modes', () {
       expect(
         UsaydModeTheme.forMode(InterfaceMode.kids).mode,
         InterfaceMode.kids,
       );
       expect(UsaydModeTheme.forMode(InterfaceMode.pro).mode, InterfaceMode.pro);
-      expect(
-        UsaydModeTheme.forMode(InterfaceMode.simple).mode,
-        InterfaceMode.simple,
-      );
     });
   });
 }

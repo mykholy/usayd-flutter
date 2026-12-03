@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Authentic color tokens for Usayd Academy (أكاديمية أُسَيْد)
 /// Source: `tokens.color.v0.4.json` & `BRAND.md`

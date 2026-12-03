@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/config/interface_mode.dart';
 import '../../../core/config/user_preferences.dart';
@@ -40,16 +40,6 @@ class RoutedAdaptiveShell extends StatelessWidget {
             return AppRoute.kidsMe;
         }
         return AppRoute.kidsMission;
-      case InterfaceMode.simple:
-        switch (tab.id) {
-          case 'today':
-            return AppRoute.simpleToday;
-          case 'lessons':
-            return AppRoute.simpleLessons;
-          case 'help':
-            return AppRoute.simpleHelp;
-        }
-        return AppRoute.simpleToday;
       case InterfaceMode.pro:
         switch (tab.id) {
           case 'home':
@@ -88,7 +78,6 @@ class RoutedAdaptiveShell extends StatelessWidget {
     final double barHeight = switch (preferences.interfaceMode) {
       InterfaceMode.kids => 70.0,
       InterfaceMode.pro => 64.0,
-      InterfaceMode.simple => 76.0,
     };
 
     return Scaffold(
@@ -97,16 +86,7 @@ class RoutedAdaptiveShell extends StatelessWidget {
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: colors.bgRaised,
-          border: Border(
-            top: BorderSide(
-              color: preferences.interfaceMode == InterfaceMode.simple
-                  ? colors.lineStrong
-                  : colors.line,
-              width: preferences.interfaceMode == InterfaceMode.simple
-                  ? 1.5
-                  : 1.0,
-            ),
-          ),
+          border: Border(top: BorderSide(color: colors.line, width: 1.0)),
         ),
         child: NavigationBarTheme(
           data: NavigationBarThemeData(
@@ -121,9 +101,7 @@ class RoutedAdaptiveShell extends StatelessWidget {
             labelTextStyle: WidgetStateProperty.resolveWith((states) {
               final isSelected = states.contains(WidgetState.selected);
               return TextStyle(
-                fontSize: preferences.interfaceMode == InterfaceMode.simple
-                    ? 14.0
-                    : 12.0,
+                fontSize: 12.0,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 color: isSelected ? colors.txBrand : colors.tx2,
                 fontFamily: UsaydTypography.fontFamilyBody,
@@ -132,9 +110,7 @@ class RoutedAdaptiveShell extends StatelessWidget {
             iconTheme: WidgetStateProperty.resolveWith((states) {
               final isSelected = states.contains(WidgetState.selected);
               return IconThemeData(
-                size: preferences.interfaceMode == InterfaceMode.simple
-                    ? 28.0
-                    : 24.0,
+                size: 24.0,
                 color: isSelected ? colors.act : colors.tx2,
               );
             }),

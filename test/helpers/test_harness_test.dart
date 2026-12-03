@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:usayd_flutter/core/config/flavor_config.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
@@ -164,31 +164,6 @@ void main() {
       expect(find.text('Mode: kids'), findsOneWidget);
       expect(find.text('ButtonHeight: 56.0'), findsOneWidget);
       expect(find.text('Radius: 24.0'), findsOneWidget);
-    });
-
-    testWidgets('pumps widget with Simple Mode tokens attached', (
-      tester,
-    ) async {
-      await TestHarness.pumpUsaydWidget(
-        tester,
-        Builder(
-          builder: (context) {
-            final modeTheme = Theme.of(context).extension<UsaydModeTheme>();
-            return Column(
-              children: [
-                Text('Mode: ${modeTheme?.mode.name}'),
-                Text('ButtonHeight: ${modeTheme?.buttonHeight}'),
-                Text('BorderWidth: ${modeTheme?.cardBorderWidth}'),
-              ],
-            );
-          },
-        ),
-        mode: InterfaceMode.simple,
-      );
-
-      expect(find.text('Mode: simple'), findsOneWidget);
-      expect(find.text('ButtonHeight: 60.0'), findsOneWidget);
-      expect(find.text('BorderWidth: 1.5'), findsOneWidget);
     });
 
     testWidgets('sets responsive breakpoints properly', (tester) async {

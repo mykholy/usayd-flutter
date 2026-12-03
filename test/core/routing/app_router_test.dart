@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/config/user_preferences.dart';
@@ -62,13 +62,6 @@ void main() {
         expect(
           RouteGuard.evaluate(AppRoute.login, auth),
           equals(AppRoute.kidsMission),
-        );
-
-        // In Simple mode, redirects to simpleToday
-        auth.updateMode(InterfaceMode.simple);
-        expect(
-          RouteGuard.evaluate(AppRoute.login, auth),
-          equals(AppRoute.simpleToday),
         );
       },
     );

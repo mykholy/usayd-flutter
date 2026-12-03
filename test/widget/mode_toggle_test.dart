@@ -14,7 +14,7 @@ void main() {
     );
   });
 
-  testWidgets('Interface mode toggle switches between Kids, Pro, and Simple', (
+  testWidgets('Interface mode toggle switches between Kids and Pro', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -33,14 +33,5 @@ void main() {
 
     // Verifies Kids mode is active
     expect(find.textContaining('Kids Mode'), findsOneWidget);
-
-    // Tap on Simple mode segment
-    final simpleBtn = find.text(InterfaceMode.simple.displayNameArabic);
-    await tester.ensureVisible(simpleBtn);
-    await tester.tap(simpleBtn);
-    await tester.pumpAndSettle();
-
-    // Verifies Simple mode is active
-    expect(find.textContaining('Simple Mode'), findsOneWidget);
   });
 }

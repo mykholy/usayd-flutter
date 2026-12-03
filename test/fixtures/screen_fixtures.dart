@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/theme/usayd_colors.dart';
 import 'package:usayd_flutter/core/theme/usayd_mode_theme.dart';
@@ -117,8 +117,6 @@ class SampleContentCard extends StatelessWidget {
         return _buildKidsCard(colors, modeTheme);
       case InterfaceMode.pro:
         return _buildProCard(colors, modeTheme);
-      case InterfaceMode.simple:
-        return _buildSimpleCard(colors, modeTheme);
     }
   }
 
@@ -254,67 +252,6 @@ class SampleContentCard extends StatelessWidget {
                   ),
                 ),
                 child: const Text('متابعة التسميع'),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSimpleCard(UsaydColorScheme colors, UsaydModeTheme modeTheme) {
-    return Card(
-      elevation: 0,
-      color: colors.bgRaised,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(modeTheme.cardRadius),
-        side: BorderSide(
-          color: colors.lineStrong,
-          width: modeTheme.cardBorderWidth,
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(UsaydSpacing.xl),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              'درس اليوم',
-              style: UsaydTypography.headingL.copyWith(
-                color: colors.tx,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: UsaydSpacing.sm),
-            Text(
-              'مراجعة سورة يس مع المعلم في تمام الساعة الرابعة عصراً بتوقيت القاهرة.',
-              style: UsaydTypography.bodyL.copyWith(
-                fontSize: modeTheme.bodyTextSize,
-                color: colors.tx,
-                height: 1.5,
-              ),
-            ),
-            const SizedBox(height: UsaydSpacing.xl),
-            SizedBox(
-              width: double.infinity,
-              height: modeTheme.buttonHeight,
-              child: ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: colors.bgBrand,
-                  foregroundColor: colors.txOnBrand,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: Text(
-                  'دخول حلقة الدرس',
-                  style: TextStyle(
-                    fontSize: modeTheme.bodyTextSize,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
               ),
             ),
           ],

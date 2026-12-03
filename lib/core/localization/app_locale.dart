@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Supported application locales for Usayd Academy
 /// Source: `LOCALIZATION_AR_EN.md`

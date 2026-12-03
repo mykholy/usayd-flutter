@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
@@ -43,21 +43,6 @@ void main() {
         expect(find.byType(CircularProgressIndicator), findsOneWidget);
         expect(find.text('جارٍ تحميل البيانات...'), findsOneWidget);
       });
-
-      testWidgets(
-        'renders loading state in Simple mode with high-contrast indicator',
-        (tester) async {
-          await TestHarness.pumpUsaydWidget(
-            tester,
-            ScreenFixtures.loading(mode: InterfaceMode.simple),
-            mode: InterfaceMode.simple,
-            settle: false,
-          );
-
-          expect(find.byType(CircularProgressIndicator), findsOneWidget);
-          expect(find.text('جارٍ التحميل... يرجى الانتظار'), findsOneWidget);
-        },
-      );
     });
 
     // -------------------------------------------------------------------------
@@ -106,18 +91,6 @@ void main() {
           find.text('يمكنك البدء بحفظ جديد أو تصفح الدروس المتاحة.'),
           findsOneWidget,
         );
-      });
-
-      testWidgets('renders empty state in Simple mode with large target', (
-        tester,
-      ) async {
-        await TestHarness.pumpUsaydWidget(
-          tester,
-          ScreenFixtures.empty(mode: InterfaceMode.simple),
-          mode: InterfaceMode.simple,
-        );
-
-        expect(find.text('لا توجد دروس مسجلة'), findsOneWidget);
       });
     });
 
@@ -203,17 +176,6 @@ void main() {
         expect(find.text('مكتمل ٨٠٪'), findsOneWidget);
         expect(find.text('متابعة التسميع'), findsOneWidget);
       });
-
-      testWidgets('renders Simple mode sample content card', (tester) async {
-        await TestHarness.pumpUsaydWidget(
-          tester,
-          ScreenFixtures.content(mode: InterfaceMode.simple),
-          mode: InterfaceMode.simple,
-        );
-
-        expect(find.text('درس اليوم'), findsOneWidget);
-        expect(find.text('دخول حلقة الدرس'), findsOneWidget);
-      });
     });
 
     // -------------------------------------------------------------------------
@@ -254,10 +216,10 @@ void main() {
         await TestHarness.pumpUsaydWidget(
           tester,
           ScreenFixtures.offlineBanner(
-            mode: InterfaceMode.simple,
+            mode: InterfaceMode.pro,
             pendingActionsCount: 0,
           ),
-          mode: InterfaceMode.simple,
+          mode: InterfaceMode.pro,
         );
 
         expect(

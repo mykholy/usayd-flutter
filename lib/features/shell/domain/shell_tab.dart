@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../core/config/interface_mode.dart';
 import '../../../core/localization/app_locale.dart';
 
@@ -125,8 +125,6 @@ class ShellTab {
         return kidsTabs;
       case InterfaceMode.pro:
         return proTabs;
-      case InterfaceMode.simple:
-        return simpleTabs;
     }
   }
 }

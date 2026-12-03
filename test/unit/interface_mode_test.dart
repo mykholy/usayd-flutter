@@ -9,18 +9,15 @@ void main() {
       expect(InterfaceMode.recommendForAge(12), equals(InterfaceMode.kids));
     });
 
-    test(
-      'Age recommendation recommends Professional mode for ages 13 to 59',
-      () {
-        expect(InterfaceMode.recommendForAge(13), equals(InterfaceMode.pro));
-        expect(InterfaceMode.recommendForAge(25), equals(InterfaceMode.pro));
-        expect(InterfaceMode.recommendForAge(59), equals(InterfaceMode.pro));
-      },
-    );
+    test('Age recommendation recommends Professional mode from age 13', () {
+      expect(InterfaceMode.recommendForAge(13), equals(InterfaceMode.pro));
+      expect(InterfaceMode.recommendForAge(25), equals(InterfaceMode.pro));
+      expect(InterfaceMode.recommendForAge(60), equals(InterfaceMode.pro));
+      expect(InterfaceMode.recommendForAge(75), equals(InterfaceMode.pro));
+    });
 
-    test('Age recommendation recommends Simple mode for ages 60 and above', () {
-      expect(InterfaceMode.recommendForAge(60), equals(InterfaceMode.simple));
-      expect(InterfaceMode.recommendForAge(75), equals(InterfaceMode.simple));
+    test('only Kids and Professional exist', () {
+      expect(InterfaceMode.values, [InterfaceMode.kids, InterfaceMode.pro]);
     });
 
     test('InterfaceMode provides Arabic and English display labels', () {
@@ -29,9 +26,6 @@ void main() {
 
       expect(InterfaceMode.pro.displayNameArabic, contains('المتقدم'));
       expect(InterfaceMode.pro.displayNameEnglish, equals('Professional Mode'));
-
-      expect(InterfaceMode.simple.displayNameArabic, contains('الميسر'));
-      expect(InterfaceMode.simple.displayNameEnglish, equals('Simple Mode'));
     });
   });
 }

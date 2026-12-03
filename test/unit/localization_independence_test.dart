@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/config/user_preferences.dart';
+import 'package:usayd_flutter/core/l10n/gen/app_localizations_ar.dart';
+import 'package:usayd_flutter/core/l10n/gen/app_localizations_en.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
-import 'package:usayd_flutter/core/localization/usayd_localizations.dart';
 
 void main() {
   group(
@@ -65,31 +66,13 @@ void main() {
         expect(AppLocale.en.isRtl, isFalse);
       });
 
-      test('UsaydLocalizations dictionary parity for Arabic and English', () {
-        const ar = UsaydLocalizations(AppLocale.ar);
-        const en = UsaydLocalizations(AppLocale.en);
-
-        // Brand & Sacred names
-        expect(ar.brandName, 'أكاديمية أُسَيْد');
-        expect(en.brandName, 'Usayd Academy');
-        expect(ar.sacredNameWithTashkeel, 'أُسَيْد');
-        expect(en.sacredNameWithTashkeel, 'أُسَيْد');
-
-        // Taglines
-        expect(ar.tagline, contains('الملائكة'));
-        expect(en.tagline, contains('angels'));
-
-        // Navigation & Settings
-        expect(ar.home.isNotEmpty, isTrue);
-        expect(en.home.isNotEmpty, isTrue);
-        expect(ar.lessons.isNotEmpty, isTrue);
-        expect(en.lessons.isNotEmpty, isTrue);
-        expect(ar.themeLight.isNotEmpty, isTrue);
-        expect(en.themeDark.isNotEmpty, isTrue);
-
-        // Quran Policy Invariant
-        expect(ar.quranPolicy, contains('العثماني'));
-        expect(en.quranPolicy, contains('Uthmani'));
+      test('Generated localizations keep the sacred name and tagline', () {
+        final ar = AppLocalizationsAr();
+        final en = AppLocalizationsEn();
+        expect(ar.appName, 'أكاديمية أُسَيْد');
+        expect(en.appName, 'Usayd Academy');
+        expect(ar.splashTagline, contains('الملائكة'));
+        expect(en.splashTagline, contains('angels'));
       });
     },
   );
