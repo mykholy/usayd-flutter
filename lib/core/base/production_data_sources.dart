@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
+import '../../features/exam/data/datasources/exam_remote_data_source.dart';
 import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
@@ -45,6 +46,9 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<ClassroomRemoteDataSource>(
       () => const PendingClassroomRemoteDataSource(),
+    )
+    ..registerLazySingleton<ExamRemoteDataSource>(
+      () => const PendingExamRemoteDataSource(),
     )
     ..registerLazySingleton<PreferencesRemoteDataSource>(
       () => const PendingPreferencesRemoteDataSource(),

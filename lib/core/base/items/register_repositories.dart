@@ -14,6 +14,7 @@ void _registerRepositories() {
     ..registerLazySingleton<ClassroomRepository>(
       () => ClassroomRepositoryImpl(sl()),
     )
+    ..registerLazySingleton<ExamRepository>(() => ExamRepositoryImpl(sl()))
     ..registerLazySingleton<PreferencesRepository>(
       () => PreferencesRepositoryImpl(sl()),
     );

@@ -2,6 +2,8 @@ import '../../core/contracts/api_contract.dart';
 import '../../core/contracts/session_models.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/classroom/domain/entities/classroom_entities.dart';
+import '../../features/exam/data/datasources/exam_remote_data_source.dart';
+import '../../features/exam/domain/entities/exam_entities.dart';
 import 'fixture_scenario.dart';
 import 'fixture_time.dart';
 
@@ -31,4 +33,68 @@ class FixtureClassroomDataSource implements ClassroomRemoteDataSource {
     ),
     errorCode: 'PROVIDER_UNAVAILABLE',
   );
+}
+
+/// SAMPLE exam attempt (question copy from the design).
+class FixtureExamDataSource implements ExamRemoteDataSource {
+  FixtureExamDataSource(this.scenario, this.time);
+
+  final FixtureScenario scenario;
+  final FixtureTime time;
+  int _version = 4;
+
+  ExamAttempt _attempt() => ExamAttempt(
+    id: 'attempt-sample',
+    examId: 'exam-sample',
+    learnerId: 'learner-sample',
+    state: ExamAttemptState.active,
+    deadlineAt: time.clock.nowUtc().add(
+      const Duration(minutes: 11, seconds: 2),
+    ),
+    version: _version,
+  );
+
+  @override
+  Future<ExamView> loadAttempt(String attemptId) => scenario.run(
+    () => ExamView(
+      attempt: _attempt(),
+      questionId: 'q-5',
+      questionNumber: 5,
+      prompt: const LocalizedText(
+        ar: 'ما حكم الميم الساكنة هنا؟',
+        en: 'What rule applies to this sakin meem?',
+      ),
+      surah: _baqarah,
+      ayahs: const [1],
+      options: const [
+        ExamOption(
+          id: 'o1',
+          label: LocalizedText(ar: 'إخفاء شفوي', en: 'Labial ikhfa'),
+        ),
+        ExamOption(
+          id: 'o2',
+          label: LocalizedText(ar: 'إظهار شفوي', en: 'Labial izhar'),
+        ),
+      ],
+    ),
+    errorCode: 'ATTEMPT_VERSION_CONFLICT',
+  );
+
+  @override
+  Future<ExamAttempt> postExamCheckpoint(
+    String attemptId, {
+    required int attemptVersion,
+    required List<ExamAnswer> answers,
+    required String idempotencyKey,
+  }) async {
+    _version = attemptVersion + 1;
+    return _attempt();
+  }
+
+  @override
+  Future<ExamAttempt> submit(
+    String attemptId, {
+    required List<ExamAnswer> answers,
+    required String idempotencyKey,
+  }) async => _attempt();
 }

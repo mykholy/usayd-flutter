@@ -19,7 +19,7 @@ List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
   _screen(
     '/exam/:attemptId',
     'UX-MOBILE-007',
-    (_) => const _PendingScreen('UX-MOBILE-007'),
+    (s) => ExamScreen(attemptId: s.pathParameters['attemptId']!),
     parent: root,
   ),
   _screen(
