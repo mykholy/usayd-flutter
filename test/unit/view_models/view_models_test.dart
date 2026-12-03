@@ -11,6 +11,8 @@ import 'package:usayd_flutter/core/contracts/shared_views.dart';
 import 'package:usayd_flutter/core/contracts/user_profile.dart';
 import 'package:usayd_flutter/features/auth/domain/usecases/sign_in_usecase.dart';
 import 'package:usayd_flutter/features/auth/presentation/view_models/login_view_model.dart';
+import 'package:usayd_flutter/features/competition/domain/usecases/get_competitions_usecase.dart';
+import 'package:usayd_flutter/features/competition/presentation/view_models/competition_view_model.dart';
 import 'package:usayd_flutter/features/exam/domain/entities/exam_entities.dart';
 import 'package:usayd_flutter/features/exam/domain/usecases/load_exam_usecase.dart';
 import 'package:usayd_flutter/features/exam/domain/usecases/save_exam_checkpoint_usecase.dart';
@@ -22,6 +24,8 @@ import 'package:usayd_flutter/features/today/presentation/view_models/today_view
 class MockSignIn extends Mock implements SignInUseCase {}
 
 class MockGetToday extends Mock implements GetTodayUseCase {}
+
+class MockGetCompetitions extends Mock implements GetCompetitionsUseCase {}
 
 class MockLoadExam extends Mock implements LoadExamUseCase {}
 
@@ -139,6 +143,17 @@ void main() {
       expect(vm.canJoin(at(_now.add(const Duration(minutes: 5)))), isTrue);
       expect(vm.canJoin(at(_now.add(const Duration(minutes: 11)))), isFalse);
       expect(vm.canJoin(at(_now.subtract(const Duration(hours: 2)))), isFalse);
+      vm.dispose();
+    });
+  });
+
+  group('CompetitionViewModel', () {
+    test('minors in limited mode get the denied state; no request', () async {
+      final get = MockGetCompetitions();
+      final vm = CompetitionViewModel(getCompetitions: get);
+      await vm.load(limited: true);
+      expect(vm.competitions.state.responseError?.kind, FailureKind.forbidden);
+      verifyNever(() => get(any()));
       vm.dispose();
     });
   });

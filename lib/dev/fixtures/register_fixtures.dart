@@ -5,6 +5,7 @@ import '../../core/config/feature_flags.dart';
 import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
+import '../../features/competition/data/datasources/competition_remote_data_source.dart';
 import '../../features/exam/data/datasources/exam_remote_data_source.dart';
 import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
@@ -42,6 +43,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
         FixtureMemoryMapDataSource(s),
       )
       ..registerSingleton<CoachRemoteDataSource>(FixtureCoachDataSource(s))
+      ..registerSingleton<CompetitionRemoteDataSource>(
+        FixtureCompetitionDataSource(s),
+      )
       ..registerSingleton<ClassroomRemoteDataSource>(
         FixtureClassroomDataSource(s, time),
       )

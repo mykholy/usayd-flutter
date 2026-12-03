@@ -19,6 +19,10 @@ import '../../features/classroom/data/repositories/classroom_repository_impl.dar
 import '../../features/classroom/domain/repositories/classroom_repository.dart';
 import '../../features/classroom/domain/usecases/join_lesson_usecase.dart';
 import '../../features/classroom/presentation/view_models/classroom_view_model.dart';
+import '../../features/competition/data/repositories/competition_repository_impl.dart';
+import '../../features/competition/domain/repositories/competition_repository.dart';
+import '../../features/competition/domain/usecases/get_competitions_usecase.dart';
+import '../../features/competition/presentation/view_models/competition_view_model.dart';
 import '../../features/exam/data/repositories/exam_repository_impl.dart';
 import '../../features/exam/domain/repositories/exam_repository.dart';
 import '../../features/exam/domain/usecases/load_exam_usecase.dart';

@@ -34,7 +34,7 @@ StatefulShellRoute _learnerShell() => StatefulShellRoute.indexedStack(
         _screen(
           AppRoute.competition,
           'UX-MOBILE-008',
-          (_) => const _PendingScreen('UX-MOBILE-008'),
+          (_) => const CompetitionScreen(),
         ),
       ],
     ),

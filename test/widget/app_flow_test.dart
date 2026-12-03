@@ -182,6 +182,7 @@ void main() {
     AppRoute.home: 'UX-MOBILE-002',
     AppRoute.memory: 'UX-MOBILE-005',
     AppRoute.schedule: 'UX-MOBILE-004',
+    AppRoute.competition: 'UX-MOBILE-008',
     AppRoute.coach: 'UX-MOBILE-006',
     '/lesson/lesson-b1/classroom': 'UX-MOBILE-003',
     '/exam/attempt-sample': 'UX-MOBILE-007',
