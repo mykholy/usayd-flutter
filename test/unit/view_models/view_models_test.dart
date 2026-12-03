@@ -4,6 +4,8 @@ import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit.dart';
 import 'package:usayd_flutter/core/common/clock.dart';
 import 'package:usayd_flutter/core/common/models/failure.dart';
 import 'package:usayd_flutter/core/common/usecase/usecase.dart';
+import 'package:usayd_flutter/core/config/feature_flags.dart';
+import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/contracts/api_contract.dart';
 import 'package:usayd_flutter/core/contracts/learning_models.dart';
 import 'package:usayd_flutter/core/contracts/session_models.dart';
@@ -18,6 +20,10 @@ import 'package:usayd_flutter/features/exam/domain/usecases/load_exam_usecase.da
 import 'package:usayd_flutter/features/exam/domain/usecases/save_exam_checkpoint_usecase.dart';
 import 'package:usayd_flutter/features/exam/domain/usecases/submit_exam_usecase.dart';
 import 'package:usayd_flutter/features/exam/presentation/view_models/exam_view_model.dart';
+import 'package:usayd_flutter/features/preferences/domain/entities/preferences_entities.dart';
+import 'package:usayd_flutter/features/preferences/domain/usecases/get_age_band_usecase.dart';
+import 'package:usayd_flutter/features/preferences/domain/usecases/update_preferences_usecase.dart';
+import 'package:usayd_flutter/features/preferences/presentation/view_models/app_style_view_model.dart';
 import 'package:usayd_flutter/features/today/domain/usecases/get_today_usecase.dart';
 import 'package:usayd_flutter/features/today/presentation/view_models/today_view_model.dart';
 
@@ -32,6 +38,10 @@ class MockLoadExam extends Mock implements LoadExamUseCase {}
 class MockCheckpoint extends Mock implements SaveExamCheckpointUseCase {}
 
 class MockSubmit extends Mock implements SubmitExamUseCase {}
+
+class MockAgeBand extends Mock implements GetAgeBandUseCase {}
+
+class MockUpdatePrefs extends Mock implements UpdatePreferencesUseCase {}
 
 const _user = UserProfile(
   id: 1,
@@ -80,6 +90,12 @@ void main() {
     );
     registerFallbackValue(
       const SubmitExamParams(attemptId: '', answers: [], idempotencyKey: ''),
+    );
+    registerFallbackValue(
+      const UpdatePreferencesParams(
+        preference: Preference(),
+        idempotencyKey: '',
+      ),
     );
   });
 
@@ -214,6 +230,41 @@ void main() {
             .map((p) => p.idempotencyKey)
             .toSet();
         expect(keys, hasLength(1));
+        vm.dispose();
+      },
+    );
+  });
+
+  group('AppStyleViewModel', () {
+    test('suggestion follows the age band; everything else → Professional', () {
+      expect(AppStyleViewModel.suggestedFor(AgeBand.kids), InterfaceMode.kids);
+      expect(
+        AppStyleViewModel.suggestedFor(AgeBand.simple),
+        InterfaceMode.pro,
+        reason: 'legacy server band; the app has no Simple style',
+      );
+      expect(
+        AppStyleViewModel.suggestedFor(AgeBand.unknown),
+        InterfaceMode.pro,
+      );
+    });
+
+    test(
+      'ui_mode (C-04, PROPOSED) is not sent while proposed_api_v1 is off',
+      () async {
+        final update = MockUpdatePrefs();
+        final age = MockAgeBand();
+        when(() => age(any())).thenAnswer((_) async => AgeBand.pro);
+        final vm = AppStyleViewModel(
+          getAgeBand: age,
+          updatePreferences: update,
+          flags: const FeatureFlags(),
+        );
+        await vm.load(InterfaceMode.pro);
+        vm.select(InterfaceMode.kids);
+        await vm.save();
+        expect(vm.saved.state.data, isTrue);
+        verifyNever(() => update(any()));
         vm.dispose();
       },
     );

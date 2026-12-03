@@ -29,6 +29,13 @@ void _registerViewModels() {
     )
     ..registerFactory(() => AccountViewModel(getPreferences: sl()))
     ..registerFactory(
+      () => AppStyleViewModel(
+        getAgeBand: sl(),
+        updatePreferences: sl(),
+        flags: sl(),
+      ),
+    )
+    ..registerFactory(
       () => RegionViewModel(getOptions: sl(), updatePreferences: sl()),
     )
     ..registerFactory(() => KidsMissionViewModel(getMission: sl()))

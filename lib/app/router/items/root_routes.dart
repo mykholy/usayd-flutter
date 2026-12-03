@@ -36,7 +36,7 @@ List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
   _screen(
     AppRoute.appStyle,
     'UX-MOBILE-012',
-    (_) => const _PendingScreen('UX-MOBILE-012'),
+    (_) => const AppStyleScreen(),
     parent: root,
   ),
   _screen(
