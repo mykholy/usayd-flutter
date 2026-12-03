@@ -25,7 +25,12 @@ List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
   _screen(
     '/profiles/teacher/:id',
     'UX-MOBILE-017',
-    (_) => const _PendingScreen('UX-MOBILE-017'),
+    (s) => TeacherProfileScreen(
+      teacher: switch (s.extra) {
+        final FeaturedTeacher t => t,
+        _ => null,
+      },
+    ),
     parent: root,
   ),
   _screen(
