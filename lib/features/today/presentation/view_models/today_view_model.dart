@@ -1,6 +1,7 @@
 import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit.dart';
 import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit_load.dart';
 import 'package:usayd_flutter/core/common/clock.dart';
+import 'package:usayd_flutter/core/common/join_window.dart';
 import 'package:usayd_flutter/core/common/usecase/usecase.dart';
 import 'package:usayd_flutter/core/contracts/shared_views.dart';
 import 'package:usayd_flutter/features/today/domain/entities/today_entities.dart';
@@ -17,7 +18,7 @@ class TodayViewModel {
   bool _isDisposed = false;
 
   /// Joining opens this long before the start (S02 copy: ten minutes).
-  static const joinWindow = Duration(minutes: 10);
+  static const joinWindow = JoinWindow.lead;
 
   final GenericCubit<TodayView?> today = GenericCubit(null);
 
@@ -29,12 +30,8 @@ class TodayViewModel {
   DateTime now() => _clock.nowUtc();
 
   /// Join is enabled only inside the window (10 min before → end).
-  bool canJoin(LessonEntry lesson) {
-    final now = _clock.nowUtc();
-    final start = lesson.booking.startAt;
-    final end = lesson.booking.endAt ?? start.add(const Duration(hours: 1));
-    return !now.isBefore(start.subtract(joinWindow)) && now.isBefore(end);
-  }
+  bool canJoin(LessonEntry lesson) =>
+      JoinWindow.isOpen(lesson.booking, _clock.nowUtc());
 
   void dismissSuggestion() => suggestionDismissed.onUpdateData(true);
 

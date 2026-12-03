@@ -6,7 +6,7 @@ void _registerViewModels() {
     ..registerFactory(() => RegisterViewModel(register: sl()))
     ..registerFactory(() => OtpViewModel(verify: sl(), resend: sl()))
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
-    ..registerFactory(() => ScheduleViewModel(getSchedule: sl()))
+    ..registerFactory(() => ScheduleViewModel(getSchedule: sl(), clock: sl()))
     ..registerFactory(() => MemoryMapViewModel(getMemoryMap: sl()))
     ..registerFactory(() => CoachViewModel(getSuggestions: sl()))
     ..registerFactory(() => CompetitionViewModel(getCompetitions: sl()))

@@ -418,6 +418,64 @@
   },
   "scheduleBook": "Book a lesson",
   "scheduleEmpty": "No upcoming lessons",
+  "scheduleJoin": "Join lesson",
+  "@scheduleJoin": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "scheduleJoinOpensAt": "Opens at {time}",
+  "@scheduleJoinOpensAt": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleJoinOpen": "Open now",
+  "@scheduleJoinOpen": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "scheduleEnded": "Lesson time is over",
+  "@scheduleEnded": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "scheduleDuration": "{minutes} min",
+  "@scheduleDuration": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulePastEmpty": "No past lessons yet",
+  "@schedulePastEmpty": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "scheduleStatusReserved": "Reserved",
+  "@scheduleStatusReserved": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "scheduleStatusConfirmed": "Confirmed",
+  "@scheduleStatusConfirmed": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "scheduleStatusReschedule": "Reschedule pending",
+  "@scheduleStatusReschedule": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "scheduleStatusCancelled": "Cancelled",
+  "@scheduleStatusCancelled": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "scheduleStatusCompleted": "Completed",
+  "@scheduleStatusCompleted": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
+  "scheduleStatusDisputed": "Under review",
+  "@scheduleStatusDisputed": {
+    "description": "COPY-PENDING: not present in the design exports; needs copy review."
+  },
   "memoryTitle": "Memory map",
   "memoryVerified": "Verified",
   "memoryReviewDue": "Review due",

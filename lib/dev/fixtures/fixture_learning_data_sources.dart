@@ -18,7 +18,11 @@ const _mulk = LocalizedText(ar: 'الملك', en: 'Al-Mulk');
 const _tajweed = LocalizedText(ar: 'تجويد', en: 'Tajweed');
 const _memorization = LocalizedText(ar: 'حفظ', en: 'Memorization');
 
-Booking _booking(String id, DateTime start) => Booking(
+Booking _booking(
+  String id,
+  DateTime start, {
+  BookingStatus status = BookingStatus.confirmed,
+}) => Booking(
   id: id,
   learnerId: 'learner-sample',
   teacherId: 'teacher-sample',
@@ -26,7 +30,7 @@ Booking _booking(String id, DateTime start) => Booking(
   startAt: start,
   endAt: start.add(const Duration(minutes: 45)),
   timezone: 'Asia/Riyadh',
-  status: BookingStatus.confirmed,
+  status: status,
 );
 
 /// Sample recommendation (UX-MOBILE-002/006 copy).
@@ -122,8 +126,13 @@ class FixtureScheduleDataSource implements ScheduleRemoteDataSource {
       zoneId: 'Asia/Riyadh',
       upcoming: [
         LessonEntry(
-          booking: _booking('b1', time.dayUtc(0, 16)),
+          // Dev “lesson starting now” opens this lesson's join window.
+          booking: _booking(
+            'b1',
+            scenario.lessonNow ? time.startingSoon() : time.dayUtc(0, 16),
+          ),
           program: _tajweed,
+          teacherName: sampleTeacherName,
           joinMode: JoinMode.embedded,
         ),
         LessonEntry(
@@ -133,16 +142,36 @@ class FixtureScheduleDataSource implements ScheduleRemoteDataSource {
           providerName: 'Google Meet',
         ),
         LessonEntry(
-          booking: _booking('b3', time.dayUtc(7, 16)),
+          booking: _booking(
+            'b3',
+            time.dayUtc(7, 16),
+            status: BookingStatus.reserved,
+          ),
           program: _tajweed,
+          teacherName: sampleTeacherName,
           joinMode: JoinMode.embedded,
         ),
       ],
       past: [
         LessonEntry(
-          booking: _booking('b0', time.dayUtc(-5, 16)),
+          booking: _booking(
+            'b0',
+            time.dayUtc(-5, 16),
+            status: BookingStatus.completed,
+          ),
           program: _tajweed,
+          teacherName: sampleTeacherName,
           joinMode: JoinMode.embedded,
+        ),
+        LessonEntry(
+          booking: _booking(
+            'b-1',
+            time.dayUtc(-8, 16),
+            status: BookingStatus.cancelled,
+          ),
+          program: _memorization,
+          joinMode: JoinMode.external,
+          providerName: 'Google Meet',
         ),
       ],
     ),

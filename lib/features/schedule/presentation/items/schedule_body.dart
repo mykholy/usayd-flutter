@@ -21,6 +21,7 @@ class _ScheduleBody extends StatelessWidget {
       builder: (context, state) {
         final upcoming = state.data;
         final items = upcoming ? view.upcoming : view.past;
+        final fmt = context.fmt;
         _LeafTone toneAt(int i) => !upcoming
             ? _LeafTone.past
             : i == 0
@@ -32,35 +33,58 @@ class _ScheduleBody extends StatelessWidget {
           children: [
             const SampleDataTag(),
             SegmentedControl<bool>(
+              expand: true,
               options: [
-                SegmentOption(value: true, label: l10n.scheduleUpcoming),
-                SegmentOption(value: false, label: l10n.schedulePast),
+                SegmentOption(
+                  value: true,
+                  label: l10n.scheduleUpcoming,
+                  icon: UsaydIcons.calendarClock,
+                  badge: fmt.count(view.upcoming.length),
+                ),
+                SegmentOption(
+                  value: false,
+                  label: l10n.schedulePast,
+                  icon: UsaydIcons.history,
+                  badge: fmt.count(view.past.length),
+                ),
               ],
               selected: upcoming,
               onChanged: viewModel.selectUpcoming,
             ),
             if (items.isEmpty)
-              StatePanel(kind: StatePanelKind.empty, title: l10n.scheduleEmpty)
+              StatePanel(
+                kind: StatePanelKind.empty,
+                title: upcoming ? l10n.scheduleEmpty : l10n.schedulePastEmpty,
+              )
             else
               Semantics(
                 container: true,
                 label: upcoming ? l10n.scheduleUpcoming : l10n.schedulePast,
                 explicitChildNodes: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: UsaydSpace.s10,
-                  children: [
-                    for (var i = 0; i < items.length; i++)
-                      RiseIn(
-                        index: i,
-                        child: _LessonCard(
-                          entry: items[i],
-                          zoneId: view.zoneId,
-                          tone: toneAt(i),
-                        ),
+                // Rebuilds when a join window opens or closes.
+                child:
+                    BlocBuilder<
+                      GenericCubit<DateTime>,
+                      GenericCubitState<DateTime>
+                    >(
+                      bloc: viewModel.now,
+                      builder: (context, _) => Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: UsaydSpace.s12,
+                        children: [
+                          for (var i = 0; i < items.length; i++)
+                            RiseIn(
+                              index: i,
+                              child: _LessonCard(
+                                entry: items[i],
+                                zoneId: view.zoneId,
+                                tone: toneAt(i),
+                                viewModel: viewModel,
+                              ),
+                            ),
+                        ],
                       ),
-                  ],
-                ),
+                    ),
               ),
             UsaydButton(
               label: l10n.scheduleBook,
