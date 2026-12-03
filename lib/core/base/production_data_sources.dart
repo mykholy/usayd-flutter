@@ -2,6 +2,7 @@ import 'package:get_it/get_it.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
+import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import '../common/clock.dart';
 import '../config/feature_flags.dart';
@@ -29,6 +30,9 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<TodayRemoteDataSource>(
       () => const PendingTodayRemoteDataSource(),
+    )
+    ..registerLazySingleton<ScheduleRemoteDataSource>(
+      () => const PendingScheduleRemoteDataSource(),
     )
     ..registerLazySingleton<ClassroomRemoteDataSource>(
       () => const PendingClassroomRemoteDataSource(),

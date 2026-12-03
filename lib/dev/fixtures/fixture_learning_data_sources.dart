@@ -1,6 +1,9 @@
 import '../../core/contracts/api_contract.dart';
 import '../../core/contracts/learning_models.dart';
+import '../../core/contracts/session_models.dart';
 import '../../core/contracts/shared_views.dart';
+import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
+import '../../features/schedule/domain/entities/schedule_entities.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import '../../features/today/domain/entities/today_entities.dart';
 import 'fixture_home_catalog.dart';
@@ -9,6 +12,7 @@ import 'fixture_time.dart';
 
 const _mulk = LocalizedText(ar: 'الملك', en: 'Al-Mulk');
 const _tajweed = LocalizedText(ar: 'تجويد', en: 'Tajweed');
+const _memorization = LocalizedText(ar: 'حفظ', en: 'Memorization');
 
 Booking _booking(String id, DateTime start) => Booking(
   id: id,
@@ -99,4 +103,45 @@ class FixtureTodayDataSource implements TodayRemoteDataSource {
       empty: () => TodayView(learnerName: sampleLearnerName, summary: summary),
     );
   }
+}
+
+/// SAMPLE schedule.
+class FixtureScheduleDataSource implements ScheduleRemoteDataSource {
+  const FixtureScheduleDataSource(this.scenario, this.time);
+
+  final FixtureScenario scenario;
+  final FixtureTime time;
+
+  @override
+  Future<ScheduleView> getBookings() => scenario.run(
+    () => ScheduleView(
+      zoneId: 'Asia/Riyadh',
+      upcoming: [
+        LessonEntry(
+          booking: _booking('b1', time.dayUtc(0, 16)),
+          program: _tajweed,
+          joinMode: JoinMode.embedded,
+        ),
+        LessonEntry(
+          booking: _booking('b2', time.dayUtc(2, 16)),
+          program: _memorization,
+          joinMode: JoinMode.external,
+          providerName: 'Google Meet',
+        ),
+        LessonEntry(
+          booking: _booking('b3', time.dayUtc(7, 16)),
+          program: _tajweed,
+          joinMode: JoinMode.embedded,
+        ),
+      ],
+      past: [
+        LessonEntry(
+          booking: _booking('b0', time.dayUtc(-5, 16)),
+          program: _tajweed,
+          joinMode: JoinMode.embedded,
+        ),
+      ],
+    ),
+    empty: () => const ScheduleView(zoneId: 'Asia/Riyadh'),
+  );
 }
