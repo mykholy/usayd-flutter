@@ -51,7 +51,7 @@ As mandated by Usayd Academy governance:
 - Dynamic theme mode switching (`ThemeMode.light` $\leftrightarrow$ `ThemeMode.dark`).
 - Parchment light palette: `bgPage = #FBF7EE`, `bgBrand = #0F2529`, `act = #0F2529`.
 - Night dark palette: `bgPage = #0A1B1E`, `bgBrand = #06141A`, `act = #E8B04B`.
-- Integrated seamlessly with `UsaydModeTheme` across all three adaptive modes (Kids, Pro, Simple).
+- Integrated seamlessly with `UsaydModeTheme` across both adaptive modes (Kids, Pro).
 
 ---
 

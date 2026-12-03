@@ -11,10 +11,9 @@
 
 The mobile application for Usayd Academy requires declarative navigation with robust route protection across multiple user dimensions:
 1. **Authentication Boundary:** Unauthenticated requests redirect to `/login`; authenticated users on auth screens redirect to home.
-2. **Age-Adaptive Shell Navigation:** Deeply integrated with `AdaptiveShell` supporting three distinct navigation models:
+2. **Age-Adaptive Shell Navigation:** Deeply integrated with `AdaptiveShell` supporting two navigation models:
    - **Kids Mode (4 tabs):** `/app/mission`, `/app/path`, `/app/stars`, `/app/me`.
    - **Professional Mode (5 tabs):** `/app/home`, `/app/lessons`, `/app/recite`, `/app/progress`, `/app/profile`.
-   - **Simple Mode (3 tabs):** `/app/today`, `/app/simple-lessons`, `/app/help`.
 3. **Minor Protection Guards (O-04):** Users flagged as minors (`isMinor == true`) are restricted from financial and adult routes (`/app/billing`), redirecting safely to their home tab.
 4. **Role-Based Access Control (RBAC):** Restricts teacher endpoints (`/teacher/*`) and admin endpoints (`/admin/*`) from unauthorized learner accounts, redirecting to `/unauthorized`.
 
@@ -45,10 +44,6 @@ RootNavigator
          │     ├── /app/path
          │     ├── /app/stars
          │     └── /app/me
-         ├── Simple Tabs:
-         │     ├── /app/today
-         │     ├── /app/simple-lessons
-         │     └── /app/help
          └── Child-Restricted:
                └── /app/billing [Protected: isMinor == false]
 ```

@@ -1,0 +1,7 @@
+tags:
+  golden:
+    description: >-
+      Real-font goldens of the main screens (test/golden). Baselines live per
+      OS in test/golden/goldens/<os>/; on an OS without a baseline the screens
+      are still rendered with real fonts and must not overflow, but the pixel
+      comparison is skipped. Record with: flutter test --tags golden --update-goldens

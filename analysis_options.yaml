@@ -12,3 +12,13 @@ analyzer:
 
 linter:
   rules:
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_final_locals
+    - avoid_print
+    - use_key_in_widget_constructors
+    - unawaited_futures
+    - directives_ordering
+# Project UI conventions (no hex colours in features, no `Widget _build…`
+# helpers, part files without imports, file length caps, no lib/dev imports
+# from production code) are enforced by test/architecture/ui_conventions_test.dart.
