@@ -1,58 +1,77 @@
-/// Canonical route path constants for Usayd Academy mobile application
-/// Source: `02_design_system/AGE_ADAPTIVE_UI.md`, `03_screens/SCREEN_INVENTORY.csv`
-class AppRoute {
-  AppRoute._();
+/// Route paths (§7.1). Screen IDs live in route metadata for analytics.
+abstract final class AppRoute {
+  static const splash = '/splash';
+  static const auth = '/auth';
+  static const register = '/auth/register';
+  static const verify = '/auth/verify';
+  static String verifyContact(String contact) =>
+      Uri(path: verify, queryParameters: {'contact': contact}).toString();
 
-  // Public / Authentication routes
-  static const String splash = '/splash';
-  static const String login = '/login';
-  static const String register = '/register';
-  static const String unauthorized = '/unauthorized';
+  // Learner — Professional shell.
+  static const home = '/home';
+  static const coach = '/coach';
+  static const memory = '/memory';
+  static const schedule = '/schedule';
+  static const competition = '/competition';
+  static const settings = '/settings';
 
-  // Shell base & common tabs (Pro mode)
-  static const String proHome = '/app/home';
-  static const String proLessons = '/app/lessons';
-  static const String proRecite = '/app/recite';
-  static const String proProgress = '/app/progress';
-  static const String proProfile = '/app/profile';
+  // Shared pushed / full-screen.
+  static const appStyle = '/settings/app-style';
+  static const region = '/settings/region';
+  static String classroom(String lessonId) => '/lesson/$lessonId/classroom';
+  static String exam(String attemptId) => '/exam/$attemptId';
 
-  // Kids Mode tabs
-  static const String kidsMission = '/app/mission';
-  static const String kidsPath = '/app/path';
-  static const String kidsStars = '/app/stars';
-  static const String kidsMe = '/app/me';
+  /// Teacher profile (UX-MOBILE-017). Not under `/teacher`, which is the
+  /// teacher-role shell.
+  static String teacherProfile(String teacherId) =>
+      '/profiles/teacher/$teacherId';
+  static String web(WebDestination d) => '/web/${d.name}';
 
-  // Simple Mode tabs
-  static const String simpleToday = '/app/today';
-  static const String simpleLessons = '/app/simple-lessons';
-  static const String simpleHelp = '/app/help';
+  // Teacher shell.
+  static const teacher = '/teacher';
+  static String teacherReport(String lessonId) => '/teacher/report/$lessonId';
+  static const teacherReportDue = '/teacher/report/due';
+  static const teacherSettings = '/teacher/settings';
 
-  // Role & Permission Restricted Routes
-  static const String teacherRoom = '/teacher/room';
-  static const String adminSettings = '/admin/settings';
-  static const String billing = '/app/billing'; // Restricted for minors (O-04)
+  // Kids shell.
+  static const kidsToday = '/kids/today';
+  static const kidsPath = '/kids/path';
+  static const kidsStars = '/kids/stars';
+  static const kidsMe = '/kids/me';
 
-  /// Public routes that do not require authentication
-  static const Set<String> publicRoutes = {
-    splash,
-    login,
-    register,
-    unauthorized,
+  static const proShell = {
+    home,
+    coach,
+    memory,
+    schedule,
+    competition,
+    settings,
   };
+}
 
-  /// Routes strictly forbidden for minors (requiring adult/guardian authentication)
-  static const Set<String> adultOnlyRoutes = {billing};
+/// Web-only destinations linked from the mobile design. Opened as an
+/// in-app placeholder (no WebView to unknown URLs).
+enum WebDestination {
+  signup('UX-AUTH-001'),
+  passwordRecovery('UX-AUTH-004'),
+  booking('UX-LEARNER-008'),
+  revision('UX-LEARNER-014'),
+  competitionDetail('UX-LEARNER-021'),
+  competitionAppeal('UX-LEARNER-025'),
+  teacherClassroom('UX-TEACHER-006'),
+  teacherSignIn('UX-TEACHER-001'),
+  support('UX-PUBLIC-011'),
+  plans('UX-MOBILE-018'),
+  teachers('UX-MOBILE-016');
 
-  /// Resolves the default home route for a given interface mode
-  static String defaultRouteForMode(String mode) {
-    switch (mode.toLowerCase()) {
-      case 'kids':
-        return kidsMission;
-      case 'simple':
-        return simpleToday;
-      case 'pro':
-      default:
-        return proHome;
+  const WebDestination(this.screenId);
+
+  final String screenId;
+
+  static WebDestination? parse(String? name) {
+    for (final d in values) {
+      if (d.name == name) return d;
     }
+    return null;
   }
 }

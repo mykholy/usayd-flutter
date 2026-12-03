@@ -1,0 +1,27 @@
+import 'package:get_it/get_it.dart';
+import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../common/clock.dart';
+import '../config/feature_flags.dart';
+import '../config/flavor_config.dart';
+import '../network/api_client.dart';
+import '../network/token_storage.dart';
+
+/// Staging/prod bindings. Auth uses the real ApiClient; feature data
+/// sources fail with NOT_INTEGRATED until their endpoints and DTO mapping
+/// are integrated and verified — no fabricated data reaches production.
+void registerProductionDataSources(GetIt sl) {
+  const storage = SecureAuthTokenStorage();
+  sl
+    ..registerLazySingleton<Clock>(() => const SystemClock())
+    ..registerLazySingleton(() => const FeatureFlags())
+    ..registerLazySingleton<AuthTokenStorage>(() => storage)
+    ..registerLazySingleton(
+      () => ApiClient(
+        baseUrl: FlavorConfig.instance.apiBaseUrl,
+        tokenStorage: sl(),
+      ),
+    )
+    ..registerLazySingleton<AuthRemoteDataSource>(
+      () => AuthApiDataSource(client: sl(), storage: sl()),
+    );
+}

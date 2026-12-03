@@ -1,0 +1,37 @@
+part of '../app_router.dart';
+
+/// Teacher tabs: Today · Reports · Account.
+StatefulShellRoute _teacherShell() => StatefulShellRoute.indexedStack(
+  builder: (context, state, shell) =>
+      TabShell(shell: shell, kind: ShellKind.teacher),
+  branches: [
+    StatefulShellBranch(
+      routes: [
+        _screen(
+          AppRoute.teacher,
+          'UX-MOBILE-009',
+          (_) => const _PendingScreen('UX-MOBILE-009'),
+        ),
+      ],
+    ),
+    StatefulShellBranch(
+      initialLocation: AppRoute.teacherReportDue,
+      routes: [
+        _screen(
+          '/teacher/report/:lessonId',
+          'UX-MOBILE-010',
+          (_) => const _PendingScreen('UX-MOBILE-010'),
+        ),
+      ],
+    ),
+    StatefulShellBranch(
+      routes: [
+        _screen(
+          AppRoute.teacherSettings,
+          'UX-MOBILE-011-teacher',
+          (_) => const _PendingScreen('UX-MOBILE-011-teacher'),
+        ),
+      ],
+    ),
+  ],
+);

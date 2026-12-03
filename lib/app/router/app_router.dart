@@ -1,0 +1,82 @@
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
+import '../../core/config/feature_flags.dart';
+import '../../core/design_system/design_system.dart';
+import '../../core/routing/app_route.dart';
+import '../../features/auth/presentation/cubits/session_cubit.dart';
+import '../../shared/widgets/web_fallback_screen.dart';
+import 'cubit_listenable.dart';
+import 'route_guard.dart';
+import 'tab_shell.dart';
+
+part 'items/root_routes.dart';
+part 'items/learner_shell.dart';
+part 'items/teacher_shell.dart';
+part 'items/kids_shell.dart';
+
+/// Builds the app router. Redirects re-run whenever the session or the
+/// preferences cubit emits.
+GoRouter buildAppRouter({
+  required SessionCubit session,
+  required AppPreferencesCubit preferences,
+  required FeatureFlags flags,
+  String initialLocation = AppRoute.splash,
+}) {
+  final rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+  return GoRouter(
+    navigatorKey: rootKey,
+    initialLocation: initialLocation,
+    refreshListenable: CubitListenable([session, preferences]),
+    redirect: (context, state) => RouteGuard.evaluate(
+      state.matchedLocation,
+      session.state.data,
+      mode: RouteGuard.effectiveMode(
+        preferences.state.data.interfaceMode,
+        flags.kidsMode,
+      ),
+    ),
+    routes: [
+      ..._rootRoutes(rootKey),
+      _learnerShell(),
+      _teacherShell(),
+      _kidsShell(),
+    ],
+  );
+}
+
+/// Screen id carried in route metadata for analytics (`screen_viewed`).
+GoRoute _screen(
+  String path,
+  String screenId,
+  Widget Function(GoRouterState s) build, {
+  GlobalKey<NavigatorState>? parent,
+}) => GoRoute(
+  path: path,
+  name: screenId,
+  parentNavigatorKey: parent,
+  builder: (context, state) => build(state),
+);
+
+/// Route whose screen ships in a later ticket of this PR stack: an honest
+/// empty state, never sample data. Removed once every route has its screen.
+class _PendingScreen extends StatelessWidget {
+  const _PendingScreen(this.screenId);
+
+  final String screenId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return UsaydMobileScaffold(
+      screenId: 'PENDING-$screenId',
+      header: NightHeader(title: l10n.stateEmptyTitle),
+      body: StatePanel(
+        kind: StatePanelKind.empty,
+        title: l10n.stateEmptyTitle,
+        body: l10n.stateEmptyBody,
+      ),
+    );
+  }
+}
