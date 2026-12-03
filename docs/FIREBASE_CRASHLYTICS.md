@@ -79,5 +79,9 @@ passes `userConsented: false` and stays off.
 3. Firebase console → Crashlytics → *Usayd Dev* app. The first report can
    take a few minutes to appear.
 
+On the iOS Simulator use `flutter run` (or a build without `--no-codesign`):
+unsigned builds have no keychain access, so Firebase Installations fails with
+`SecItemCopyMatching (-34018)` and nothing is uploaded.
+
 Unit tests use a fake reporter (`test/unit/telemetry/`); they prove the
 policy and sanitizing, not delivery to Firebase.
