@@ -26,14 +26,84 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_native_splash: ^2.4.8
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
-
-
+  # `flutter run` without --flavor builds the dev flavor (Android productFlavors
+  # and iOS schemes are dev/staging/prod; there is no flavorless APK).
+  default-flavor: dev
   uses-material-design: true
 
   assets:
     - assets/icons/
     - assets/illustrations/
+    - assets/images/
+    - assets/fonts/FONT_LICENSES.md
 
-  
+  # OFL fonts converted from 01_design/assets/fonts (woff2 subsets -> ttf).
+  # Each Unicode subset is its own family; TextStyles chain them via fontFamilyFallback.
+  fonts:
+    # Display / headings: Amiri (classical Naskh, Bulaq-press revival — the
+    # Mushaf typographic tradition). Full TTFs from google/fonts (Arabic +
+    # Latin in one file). Not to be confused with AmiriQuran below, which is
+    # reserved for Quran text.
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/amiri-400.ttf
+          weight: 400
+        - asset: assets/fonts/amiri-700.ttf
+          weight: 700
+    # UI / body: Readex Pro (Arabic + Latin in one family), static instances
+    # from github.com/ThomasJockin/readexpro @ 563dfbb. IBM Plex below is
+    # kept as the glyph fallback.
+    - family: ReadexPro
+      fonts:
+        - asset: assets/fonts/readex-pro-400.ttf
+          weight: 400
+        - asset: assets/fonts/readex-pro-500.ttf
+          weight: 500
+        - asset: assets/fonts/readex-pro-600.ttf
+          weight: 600
+        - asset: assets/fonts/readex-pro-700.ttf
+          weight: 700
+    - family: IBMPlexSansArabic
+      fonts:
+        - asset: assets/fonts/ibm-plex-sans-arabic-arabic-400.ttf
+          weight: 400
+        - asset: assets/fonts/ibm-plex-sans-arabic-arabic-500.ttf
+          weight: 500
+        - asset: assets/fonts/ibm-plex-sans-arabic-arabic-600.ttf
+          weight: 600
+    - family: IBMPlexSansArabicLatin
+      fonts:
+        - asset: assets/fonts/ibm-plex-sans-arabic-latin-400.ttf
+          weight: 400
+        - asset: assets/fonts/ibm-plex-sans-arabic-latin-500.ttf
+          weight: 500
+        - asset: assets/fonts/ibm-plex-sans-arabic-latin-600.ttf
+          weight: 600
+    - family: IBMPlexSans
+      fonts:
+        - asset: assets/fonts/ibm-plex-sans-latin-400.ttf
+          weight: 400
+        - asset: assets/fonts/ibm-plex-sans-latin-500.ttf
+          weight: 500
+        - asset: assets/fonts/ibm-plex-sans-latin-600.ttf
+          weight: 600
+    - family: IBMPlexSansLatinExt
+      fonts:
+        - asset: assets/fonts/ibm-plex-sans-latin-ext-400.ttf
+          weight: 400
+        - asset: assets/fonts/ibm-plex-sans-latin-ext-500.ttf
+          weight: 500
+        - asset: assets/fonts/ibm-plex-sans-latin-ext-600.ttf
+          weight: 600
+    - family: AmiriQuran
+      fonts:
+        - asset: assets/fonts/amiri-quran-arabic-400.ttf
+          weight: 400
+    - family: AmiriQuranLatin
+      fonts:
+        - asset: assets/fonts/amiri-quran-latin-400.ttf
+          weight: 400

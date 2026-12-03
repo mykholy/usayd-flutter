@@ -7,6 +7,11 @@ abstract final class UsaydAssets {
   static const String markColor = 'assets/icons/usayd-mark-color.svg';
   static const String markReverse = 'assets/icons/usayd-mark-reverse.svg';
 
+  // Photography (Wikimedia Commons; credits in assets/images/IMAGE_CREDITS.md)
+  static const String photoAzharCourtyard = 'assets/images/azhar-courtyard.jpg';
+  static const String photoAzharMinaret = 'assets/images/azhar-minaret.jpg';
+  static const String photoAzharMihrab = 'assets/images/azhar-mihrab.jpg';
+
   // Hero & Background Patterns
   static const String heroNightScene =
       'assets/illustrations/hero-night-scene.svg';
