@@ -3,7 +3,9 @@ import 'package:get_it/get_it.dart';
 import '../../core/common/clock.dart';
 import '../../core/config/feature_flags.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import 'fixture_auth_data_source.dart';
+import 'fixture_profile_data_sources.dart';
 import 'fixture_scenario.dart';
 
 /// Binds SAMPLE data sources (dev flavor, tests, goldens).
@@ -19,8 +21,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<FixtureScenario>(s)
       ..registerSingleton<Clock>(clock)
       ..registerSingleton<FeatureFlags>(flags)
-      ..registerSingleton<AuthRemoteDataSource>(
-        auth ?? FixtureAuthDataSource(),
+      ..registerSingleton<AuthRemoteDataSource>(auth ?? FixtureAuthDataSource())
+      ..registerSingleton<PreferencesRemoteDataSource>(
+        FixturePreferencesDataSource(s),
       );
   };
 }

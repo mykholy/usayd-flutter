@@ -4,6 +4,13 @@ import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/bootstrap_session_usecase.dart';
 import '../../features/auth/domain/usecases/sign_out_usecase.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
+import '../../features/preferences/data/repositories/preferences_repository_impl.dart';
+import '../../features/preferences/domain/repositories/preferences_repository.dart';
+import '../../features/preferences/domain/usecases/get_age_band_usecase.dart';
+import '../../features/preferences/domain/usecases/get_preferences_usecase.dart';
+import '../../features/preferences/domain/usecases/get_region_options_usecase.dart';
+import '../../features/preferences/domain/usecases/update_preferences_usecase.dart';
+import '../../features/preferences/presentation/view_models/region_view_model.dart';
 import '../blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../blocs/status_banner_cubit/status_banner_cubit.dart';
 
