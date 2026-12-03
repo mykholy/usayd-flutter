@@ -1,13 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:usayd_flutter/core/network/api_client.dart';
 import 'package:usayd_flutter/core/network/models/auth_tokens.dart';
 import 'package:usayd_flutter/core/network/problem_details_exception.dart';
-import 'package:usayd_flutter/core/network/token_storage.dart';
 import 'package:usayd_flutter/core/network/session_coordinator.dart';
+import 'package:usayd_flutter/core/network/token_storage.dart';
 
 void main() {
   group('ApiClient', () {

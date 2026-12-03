@@ -1,12 +1,12 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:usayd_flutter/core/design_system/theme/usayd_theme.dart';
 import 'package:usayd_flutter/core/network/api_client.dart';
 import 'package:usayd_flutter/core/network/token_storage.dart';
 import 'package:usayd_flutter/core/offline/encryption/encryption_service.dart';
 import 'package:usayd_flutter/core/offline/offline_queue.dart';
 import 'package:usayd_flutter/core/offline/storage/offline_storage.dart';
 import 'package:usayd_flutter/core/offline/sync_engine.dart';
-import 'package:usayd_flutter/core/theme/usayd_theme.dart';
 import 'package:usayd_flutter/features/offline/presentation/offline_sync_indicator.dart';
 
 void main() {
@@ -36,9 +36,7 @@ void main() {
       return MaterialApp(
         theme: UsaydTheme.light(),
         locale: locale,
-        localizationsDelegates: const [
-          ...GlobalMaterialLocalizations.delegates,
-        ],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         supportedLocales: const [Locale('ar'), Locale('en')],
         home: Scaffold(
           body: OfflineSyncIndicator(
