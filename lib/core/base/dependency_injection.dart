@@ -17,6 +17,10 @@ import '../../features/preferences/domain/usecases/get_preferences_usecase.dart'
 import '../../features/preferences/domain/usecases/get_region_options_usecase.dart';
 import '../../features/preferences/domain/usecases/update_preferences_usecase.dart';
 import '../../features/preferences/presentation/view_models/region_view_model.dart';
+import '../../features/today/data/repositories/today_repository_impl.dart';
+import '../../features/today/domain/repositories/today_repository.dart';
+import '../../features/today/domain/usecases/get_today_usecase.dart';
+import '../../features/today/presentation/view_models/today_view_model.dart';
 import '../blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../blocs/status_banner_cubit/status_banner_cubit.dart';
 
