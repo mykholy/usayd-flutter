@@ -595,6 +595,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduleEmpty => 'No upcoming lessons';
 
   @override
+  String get scheduleJoin => 'Join lesson';
+
+  @override
+  String scheduleJoinOpensAt(String time) {
+    return 'Opens at $time';
+  }
+
+  @override
+  String get scheduleJoinOpen => 'Open now';
+
+  @override
+  String get scheduleEnded => 'Lesson time is over';
+
+  @override
+  String scheduleDuration(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get schedulePastEmpty => 'No past lessons yet';
+
+  @override
+  String get scheduleStatusReserved => 'Reserved';
+
+  @override
+  String get scheduleStatusConfirmed => 'Confirmed';
+
+  @override
+  String get scheduleStatusReschedule => 'Reschedule pending';
+
+  @override
+  String get scheduleStatusCancelled => 'Cancelled';
+
+  @override
+  String get scheduleStatusCompleted => 'Completed';
+
+  @override
+  String get scheduleStatusDisputed => 'Under review';
+
+  @override
   String get memoryTitle => 'Memory map';
 
   @override

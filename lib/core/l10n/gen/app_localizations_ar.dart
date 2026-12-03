@@ -588,6 +588,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scheduleEmpty => 'لا حصص قادمة';
 
   @override
+  String get scheduleJoin => 'ادخل الحصة';
+
+  @override
+  String scheduleJoinOpensAt(String time) {
+    return 'يُفتح الدخول $time';
+  }
+
+  @override
+  String get scheduleJoinOpen => 'متاحة الآن';
+
+  @override
+  String get scheduleEnded => 'انتهى وقت الحصة';
+
+  @override
+  String scheduleDuration(String minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String get schedulePastEmpty => 'لا حصص سابقة بعد';
+
+  @override
+  String get scheduleStatusReserved => 'محجوزة';
+
+  @override
+  String get scheduleStatusConfirmed => 'مؤكدة';
+
+  @override
+  String get scheduleStatusReschedule => 'بانتظار إعادة الجدولة';
+
+  @override
+  String get scheduleStatusCancelled => 'ملغاة';
+
+  @override
+  String get scheduleStatusCompleted => 'مكتملة';
+
+  @override
+  String get scheduleStatusDisputed => 'قيد المراجعة';
+
+  @override
   String get memoryTitle => 'خريطة الحفظ';
 
   @override

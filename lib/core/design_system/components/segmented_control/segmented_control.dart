@@ -7,10 +7,21 @@ part 'items/segment.dart';
 
 /// One option of a [SegmentedControl].
 class SegmentOption<T> {
-  const SegmentOption({required this.value, required this.label});
+  const SegmentOption({
+    required this.value,
+    required this.label,
+    this.icon,
+    this.badge,
+  });
 
   final T value;
   final String label;
+
+  /// Optional leading glyph (decorative; the label carries the meaning).
+  final IconData? icon;
+
+  /// Optional count pill after the label (e.g. “3”); also spoken.
+  final String? badge;
 }
 
 /// 2–3 option segmented control (`.u-seg`) with radio semantics.
@@ -35,6 +46,8 @@ class SegmentedControl<T> extends StatelessWidget {
       for (final o in options)
         _Segment(
           label: o.label,
+          icon: o.icon,
+          badge: o.badge,
           selected: o.value == selected,
           onTap: () => onChanged(o.value),
           expand: expand,

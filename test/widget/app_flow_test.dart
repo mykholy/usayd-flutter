@@ -117,6 +117,52 @@ void main() {
     expect(find.text(joinNote), findsNothing);
   });
 
+  testWidgets('lessons: Join is locked until the window and says when', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(tester, locale: AppLocale.en, clock: morning);
+    await _go(tester, AppRoute.schedule);
+    final joins = tester.widgetList<UsaydButton>(
+      find.widgetWithText(UsaydButton, 'Join lesson'),
+    );
+    expect(joins, hasLength(3));
+    expect(joins.every((b) => b.disabledReason != null), isTrue);
+    expect(find.textContaining('Opens at 6:50'), findsNWidgets(3));
+    expect(find.text('Open now'), findsNothing);
+  });
+
+  testWidgets('lessons: inside the window Join lesson opens the classroom', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(
+      tester,
+      locale: AppLocale.en,
+      clock: morning,
+      lessonNow: true,
+    );
+    await _go(tester, AppRoute.schedule);
+    expect(find.text('Open now'), findsOneWidget);
+    final join = find.widgetWithText(UsaydButton, 'Join lesson').first;
+    expect(tester.widget<UsaydButton>(join).disabledReason, isNull);
+    await tester.ensureVisible(join);
+    await tester.pumpAndSettle();
+    await tester.tap(join);
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-003'), findsOneWidget);
+  });
+
+  testWidgets('lessons: past tab shows completed and cancelled, no Join', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(tester, locale: AppLocale.en, clock: morning);
+    await _go(tester, AppRoute.schedule);
+    await tester.tap(find.text('Past'));
+    await tester.pumpAndSettle();
+    expect(find.text('Completed'), findsOneWidget);
+    expect(find.text('Cancelled'), findsOneWidget);
+    expect(find.text('Join lesson'), findsNothing);
+  });
+
   testWidgets('featured teacher → profile (UX-MOBILE-017), a11y', (
     tester,
   ) async {

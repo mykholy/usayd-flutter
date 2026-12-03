@@ -1172,6 +1172,78 @@ abstract class AppLocalizations {
   /// **'No upcoming lessons'**
   String get scheduleEmpty;
 
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Join lesson'**
+  String get scheduleJoin;
+
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens at {time}'**
+  String scheduleJoinOpensAt(String time);
+
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get scheduleJoinOpen;
+
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson time is over'**
+  String get scheduleEnded;
+
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String scheduleDuration(String minutes);
+
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No past lessons yet'**
+  String get schedulePastEmpty;
+
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved'**
+  String get scheduleStatusReserved;
+
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get scheduleStatusConfirmed;
+
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Reschedule pending'**
+  String get scheduleStatusReschedule;
+
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get scheduleStatusCancelled;
+
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get scheduleStatusCompleted;
+
+  /// COPY-PENDING: not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get scheduleStatusDisputed;
+
   /// No description provided for @memoryTitle.
   ///
   /// In en, this message translates to:
