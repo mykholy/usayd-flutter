@@ -7,6 +7,9 @@ void _registerRepositories() {
     ..registerLazySingleton<ScheduleRepository>(
       () => ScheduleRepositoryImpl(sl()),
     )
+    ..registerLazySingleton<MemoryMapRepository>(
+      () => MemoryMapRepositoryImpl(sl()),
+    )
     ..registerLazySingleton<ClassroomRepository>(
       () => ClassroomRepositoryImpl(sl()),
     )

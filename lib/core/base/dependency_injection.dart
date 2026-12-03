@@ -14,6 +14,10 @@ import '../../features/classroom/data/repositories/classroom_repository_impl.dar
 import '../../features/classroom/domain/repositories/classroom_repository.dart';
 import '../../features/classroom/domain/usecases/join_lesson_usecase.dart';
 import '../../features/classroom/presentation/view_models/classroom_view_model.dart';
+import '../../features/memory_map/data/repositories/memory_map_repository_impl.dart';
+import '../../features/memory_map/domain/repositories/memory_map_repository.dart';
+import '../../features/memory_map/domain/usecases/get_memory_map_usecase.dart';
+import '../../features/memory_map/presentation/view_models/memory_map_view_model.dart';
 import '../../features/preferences/data/repositories/preferences_repository_impl.dart';
 import '../../features/preferences/domain/repositories/preferences_repository.dart';
 import '../../features/preferences/domain/usecases/get_age_band_usecase.dart';

@@ -4,6 +4,7 @@ import '../../core/common/clock.dart';
 import '../../core/config/feature_flags.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
+import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
@@ -34,6 +35,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       )
       ..registerSingleton<ScheduleRemoteDataSource>(
         FixtureScheduleDataSource(s, time),
+      )
+      ..registerSingleton<MemoryMapRemoteDataSource>(
+        FixtureMemoryMapDataSource(s),
       )
       ..registerSingleton<ClassroomRemoteDataSource>(
         FixtureClassroomDataSource(s, time),

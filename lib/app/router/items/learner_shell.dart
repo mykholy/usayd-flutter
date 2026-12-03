@@ -20,7 +20,7 @@ StatefulShellRoute _learnerShell() => StatefulShellRoute.indexedStack(
         _screen(
           AppRoute.memory,
           'UX-MOBILE-005',
-          (_) => const _PendingScreen('UX-MOBILE-005'),
+          (_) => const MemoryMapScreen(),
         ),
       ],
     ),

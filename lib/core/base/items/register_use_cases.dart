@@ -10,6 +10,7 @@ void _registerUseCases() {
     ..registerLazySingleton(() => ResendOtpUseCase(sl()))
     ..registerLazySingleton(() => GetTodayUseCase(sl()))
     ..registerLazySingleton(() => GetScheduleUseCase(sl()))
+    ..registerLazySingleton(() => GetMemoryMapUseCase(sl()))
     ..registerLazySingleton(() => JoinLessonUseCase(sl()))
     ..registerLazySingleton(() => GetPreferencesUseCase(sl()))
     ..registerLazySingleton(() => UpdatePreferencesUseCase(sl()))
