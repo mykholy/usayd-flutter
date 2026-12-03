@@ -1,4 +1,9 @@
 import 'package:get_it/get_it.dart';
+
+import '../../features/ai_coach/data/repositories/coach_repository_impl.dart';
+import '../../features/ai_coach/domain/repositories/coach_repository.dart';
+import '../../features/ai_coach/domain/usecases/get_coach_suggestions_usecase.dart';
+import '../../features/ai_coach/presentation/view_models/coach_view_model.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/bootstrap_session_usecase.dart';

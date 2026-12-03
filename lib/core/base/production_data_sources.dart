@@ -1,4 +1,6 @@
 import 'package:get_it/get_it.dart';
+
+import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
@@ -37,6 +39,9 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<MemoryMapRemoteDataSource>(
       () => const PendingMemoryMapRemoteDataSource(),
+    )
+    ..registerLazySingleton<CoachRemoteDataSource>(
+      () => const PendingCoachRemoteDataSource(),
     )
     ..registerLazySingleton<ClassroomRemoteDataSource>(
       () => const PendingClassroomRemoteDataSource(),
