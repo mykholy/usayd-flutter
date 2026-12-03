@@ -6,6 +6,7 @@ import '../../core/config/feature_flags.dart';
 import '../../core/design_system/design_system.dart';
 import '../../core/routing/app_route.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
+import '../../features/splash/presentation/splash_screen.dart';
 import '../../shared/widgets/web_fallback_screen.dart';
 import 'cubit_listenable.dart';
 import 'route_guard.dart';

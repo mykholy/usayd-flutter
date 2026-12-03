@@ -2,11 +2,7 @@ part of '../app_router.dart';
 
 /// Full-screen and pushed routes outside the tab shells.
 List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
-  _screen(
-    AppRoute.splash,
-    'UX-MOBILE-000',
-    (_) => const _PendingScreen('UX-MOBILE-000'),
-  ),
+  _screen(AppRoute.splash, 'UX-MOBILE-000', (_) => const SplashScreen()),
   _screen(
     AppRoute.auth,
     'UX-MOBILE-001',
