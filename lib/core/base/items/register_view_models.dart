@@ -21,6 +21,13 @@ void _registerViewModels() {
     )
     ..registerFactory(() => TeacherTodayViewModel(getDay: sl(), clock: sl()))
     ..registerFactory(
+      () => TeacherReportViewModel(
+        loadReport: sl(),
+        saveLocalDraft: sl(),
+        publishReport: sl(),
+      ),
+    )
+    ..registerFactory(
       () => RegionViewModel(getOptions: sl(), updatePreferences: sl()),
     );
 }
