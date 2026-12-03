@@ -13,6 +13,7 @@ import '../../features/auth/presentation/register_screen.dart';
 import '../../features/classroom/presentation/classroom_screen.dart';
 import '../../features/competition/presentation/competition_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
+import '../../features/kids/presentation/kids_mission_screen.dart';
 import '../../features/memory_map/presentation/memory_map_screen.dart';
 import '../../features/preferences/presentation/account_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';

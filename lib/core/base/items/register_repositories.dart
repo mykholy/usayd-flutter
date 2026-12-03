@@ -23,5 +23,6 @@ void _registerRepositories() {
     )
     ..registerLazySingleton<PreferencesRepository>(
       () => PreferencesRepositoryImpl(sl()),
-    );
+    )
+    ..registerLazySingleton<KidsRepository>(() => KidsRepositoryImpl(sl()));
 }

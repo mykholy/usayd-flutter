@@ -7,6 +7,8 @@ import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
 import '../../features/exam/data/datasources/exam_remote_data_source.dart';
+import '../../features/kids/data/datasources/kids_remote_data_source.dart';
+import '../../features/kids/domain/repositories/kids_repository.dart';
 import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
@@ -56,6 +58,10 @@ DataSourceRegistrarFn registerFixtureDataSources({
       )
       ..registerSingleton<PreferencesRemoteDataSource>(
         FixturePreferencesDataSource(s),
+      )
+      ..registerSingleton<KidsRemoteDataSource>(FixtureKidsDataSource(s, time))
+      ..registerSingleton<GuardianPinVerifier>(
+        const FixtureGuardianPinVerifier(),
       );
   };
 }
