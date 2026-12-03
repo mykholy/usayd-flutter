@@ -19,6 +19,7 @@ void _registerViewModels() {
         clock: sl(),
       ),
     )
+    ..registerFactory(() => TeacherTodayViewModel(getDay: sl(), clock: sl()))
     ..registerFactory(
       () => RegionViewModel(getOptions: sl(), updatePreferences: sl()),
     );

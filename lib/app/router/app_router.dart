@@ -17,6 +17,7 @@ import '../../features/memory_map/presentation/memory_map_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
+import '../../features/teacher/presentation/teacher_today_screen.dart';
 import '../../features/today/domain/entities/today_entities.dart';
 import '../../features/today/presentation/teacher_profile_screen.dart';
 import '../../features/today/presentation/today_screen.dart';

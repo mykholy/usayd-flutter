@@ -17,6 +17,7 @@ void _registerUseCases() {
     ..registerLazySingleton(() => LoadExamUseCase(sl()))
     ..registerLazySingleton(() => SaveExamCheckpointUseCase(sl()))
     ..registerLazySingleton(() => SubmitExamUseCase(sl()))
+    ..registerLazySingleton(() => GetTeacherDayUseCase(sl()))
     ..registerLazySingleton(() => GetPreferencesUseCase(sl()))
     ..registerLazySingleton(() => UpdatePreferencesUseCase(sl()))
     ..registerLazySingleton(() => GetAgeBandUseCase(sl()))

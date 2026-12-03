@@ -10,6 +10,7 @@ import '../../features/exam/data/datasources/exam_remote_data_source.dart';
 import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
+import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import 'fixture_auth_data_source.dart';
 import 'fixture_learning_data_sources.dart';
@@ -50,6 +51,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
         FixtureClassroomDataSource(s, time),
       )
       ..registerSingleton<ExamRemoteDataSource>(FixtureExamDataSource(s, time))
+      ..registerSingleton<TeacherRemoteDataSource>(
+        FixtureTeacherDataSource(s, time),
+      )
       ..registerSingleton<PreferencesRemoteDataSource>(
         FixturePreferencesDataSource(s),
       );
