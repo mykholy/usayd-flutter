@@ -183,6 +183,7 @@ void main() {
     AppRoute.memory: 'UX-MOBILE-005',
     AppRoute.schedule: 'UX-MOBILE-004',
     AppRoute.competition: 'UX-MOBILE-008',
+    AppRoute.settings: 'UX-MOBILE-011',
     AppRoute.coach: 'UX-MOBILE-006',
     '/lesson/lesson-b1/classroom': 'UX-MOBILE-003',
     '/exam/attempt-sample': 'UX-MOBILE-007',
@@ -205,6 +206,19 @@ void main() {
       );
     }
   }
+
+  testWidgets('teacher routes and tabs', (tester) async {
+    await TestHarness.pumpApp(tester, role: 'teacher', locale: AppLocale.en);
+    expect(_screen('UX-MOBILE-009'), findsOneWidget);
+    expect(find.text('Report: Learner A'), findsOneWidget);
+    await tester.ensureVisible(find.text('Write'));
+    await tester.tap(find.text('Write'));
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-010'), findsOneWidget);
+    await _go(tester, AppRoute.teacherSettings);
+    expect(_screen('UX-MOBILE-011'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   const stateTitles = {
     FixtureState.empty: 'Nothing here yet',

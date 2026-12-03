@@ -27,6 +27,7 @@ void _registerViewModels() {
         publishReport: sl(),
       ),
     )
+    ..registerFactory(() => AccountViewModel(getPreferences: sl()))
     ..registerFactory(
       () => RegionViewModel(getOptions: sl(), updatePreferences: sl()),
     );
