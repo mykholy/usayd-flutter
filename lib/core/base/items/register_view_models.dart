@@ -1,7 +1,11 @@
 part of '../dependency_injection.dart';
 
 void _registerViewModels() {
-  sl.registerFactory(
-    () => RegionViewModel(getOptions: sl(), updatePreferences: sl()),
-  );
+  sl
+    ..registerFactory(() => LoginViewModel(signIn: sl()))
+    ..registerFactory(() => RegisterViewModel(register: sl()))
+    ..registerFactory(() => OtpViewModel(verify: sl(), resend: sl()))
+    ..registerFactory(
+      () => RegionViewModel(getOptions: sl(), updatePreferences: sl()),
+    );
 }
