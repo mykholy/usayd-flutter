@@ -21,6 +21,7 @@ dependencies:
   go_router: ^17.5.0
   crypto: ^3.0.8
   encrypt: ^5.0.3
+  timezone: ^0.11.2
   intl_phone_number_input:
     path: intl_phone_number_input
 
@@ -36,6 +37,7 @@ flutter:
   # and iOS schemes are dev/staging/prod; there is no flavorless APK).
   default-flavor: dev
   uses-material-design: true
+  generate: true
 
   assets:
     - assets/icons/
