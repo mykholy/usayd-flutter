@@ -44,7 +44,10 @@ class UsaydTextField extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final int maxLines;
 
-  /// Force LTR input (email, phone, codes).
+  /// Latin content (email, phone, codes). The typed text keeps
+  /// left-to-right order in both languages, so `name@mail.com` never shows
+  /// as `@name` while typing, but the field still starts at the app's start
+  /// edge: the right in Arabic, the left in English (USYD-751).
   final bool ltr;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
@@ -122,6 +125,7 @@ class _UsaydTextFieldState extends State<UsaydTextField> {
                     onChanged: w.onChanged,
                     onSubmitted: w.onSubmitted,
                     textDirection: w.ltr ? TextDirection.ltr : null,
+                    textAlign: w.ltr ? context.startAlign : TextAlign.start,
                     cursorColor: c.focus,
                     style: t.body.copyWith(color: c.tx),
                     decoration: InputDecoration(

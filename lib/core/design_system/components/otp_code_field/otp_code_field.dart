@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
+import 'package:intl_phone_number_input/intl_phone_number_input.dart'
+    show LatinDigitsFormatter;
 import 'package:material_ui/material_ui.dart';
 
 import '../../tokens/token_context.dart';
@@ -11,7 +13,9 @@ part 'items/otp_caret.dart';
 part 'items/otp_cell.dart';
 
 /// One-time-code input: [length] boxed cells over a single hidden field
-/// (paste + SMS autofill work). Always LTR with Western digits.
+/// (paste + SMS autofill work). The boxes follow the app direction: the
+/// first digit fills the rightmost box in Arabic, the leftmost in English.
+/// Digits typed on an Arabic keyboard (٠–٩) are stored as 0–9.
 ///
 /// Motion (off with reduced motion): cells rise in with a stagger, the
 /// active cell glows with a blinking caret, digits pop in, a wrong code
@@ -125,6 +129,8 @@ class _OtpCodeFieldState extends State<OtpCodeField>
         keyboardType: TextInputType.number,
         autofillHints: const [AutofillHints.oneTimeCode],
         inputFormatters: [
+          // Arabic keyboards type ٠–٩; map them to 0–9 before filtering.
+          const LatinDigitsFormatter(),
           FilteringTextInputFormatter.digitsOnly,
           LengthLimitingTextInputFormatter(widget.length),
         ],
@@ -168,14 +174,13 @@ class _OtpCodeFieldState extends State<OtpCodeField>
       label: widget.semanticLabel,
       value: widget.value,
       textField: true,
-      child: Directionality(
-        textDirection: TextDirection.ltr,
-        child: Stack(
-          children: [
-            ExcludeSemantics(child: IgnorePointer(child: cells)),
-            Positioned.fill(child: input),
-          ],
-        ),
+      // The boxes follow the app direction (USYD-751): in Arabic the first
+      // digit fills the rightmost box.
+      child: Stack(
+        children: [
+          ExcludeSemantics(child: IgnorePointer(child: cells)),
+          Positioned.fill(child: input),
+        ],
       ),
     );
   }

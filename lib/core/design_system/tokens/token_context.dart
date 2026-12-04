@@ -30,5 +30,10 @@ extension UsaydTokenContext on BuildContext {
 
   bool get isRtl => Directionality.of(this) == TextDirection.rtl;
 
+  /// The app's start edge as an absolute alignment: right in Arabic, left in
+  /// English. For left-to-right content (emails, numbers, codes) whose own
+  /// [TextAlign.start] would always mean left.
+  TextAlign get startAlign => isRtl ? TextAlign.right : TextAlign.left;
+
   bool get isArabic => Localizations.localeOf(this).languageCode == 'ar';
 }

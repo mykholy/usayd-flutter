@@ -41,9 +41,11 @@ class PhoneEntry {
 /// Phone number with a country / calling-code picker inside the Usayd
 /// [FieldShell] (vendored intl_phone_number_input).
 ///
-/// Direction: the code + number row is always LTR (a number reads
-/// “+966 5…” in every language, as in UX-MOBILE-001), while the label,
-/// helper and the country picker sheet follow the app direction. Arabic-
+/// Direction (USYD-751): the row follows the app direction, so in Arabic the
+/// code chip sits at the right and the number starts next to it. The number
+/// itself, its hint and the code always read left to right, so `+20` and
+/// `100 123 4567` are never reordered. The label, helper and the country
+/// picker sheet follow the app direction too. Arabic-
 /// Indic digits typed on an Arabic keyboard are accepted. The hint is the
 /// selected country's example mobile number.
 class PhoneField extends StatefulWidget {
@@ -131,8 +133,8 @@ class _PhoneFieldState extends State<PhoneField> {
     );
   }
 
-  /// Opens the picker in the app's direction. `this.context` sits above
-  /// the LTR wrapper below, so Arabic gets a right-to-left sheet.
+  /// Opens the picker in the app's direction, so Arabic gets a
+  /// right-to-left sheet.
   Future<Country?> _pick(List<Country> countries, Country? selected) =>
       CountryPickerSheet.show(
         context,
@@ -154,83 +156,81 @@ class _PhoneFieldState extends State<PhoneField> {
       spacing: UsaydSpace.s6,
       children: [
         FieldLabel(text: widget.label, required: widget.required),
-        Directionality(
-          textDirection: TextDirection.ltr,
-          child: FieldShell(
-            focused: _focus.hasFocus,
-            hasError: error != null,
-            child: Semantics(
-              label: widget.label,
-              hint: error ?? widget.helperText,
-              container: true,
-              child: Material(
-                type: MaterialType.transparency,
-                child: InternationalPhoneNumberInput(
-                  initialValue: _initial,
-                  countries: widget.countries,
-                  locale: locale,
-                  textFieldController: widget.controller,
-                  focusNode: _focus,
-                  keyboardAction: widget.textInputAction,
-                  onFieldSubmitted: (_) => widget.onSubmitted?.call(),
-                  autofillHints: const [AutofillHints.telephoneNumberNational],
-                  selectorConfig: SelectorConfig(
-                    selectorType: PhoneInputSelectorType.BOTTOM_SHEET,
-                    useBottomSheetSafeArea: true,
-                    leadingPadding: UsaydSpace.s12,
-                    trailingSpace: false,
-                    pickerBuilder: (_, countries, selected) =>
-                        _pick(countries, selected),
-                    selectorBuilder: (country) => _DialCodeChip(
-                      country: country,
-                      locale: locale,
-                      focused: _focus.hasFocus,
-                    ),
+        FieldShell(
+          focused: _focus.hasFocus,
+          hasError: error != null,
+          child: Semantics(
+            label: widget.label,
+            hint: error ?? widget.helperText,
+            container: true,
+            child: Material(
+              type: MaterialType.transparency,
+              child: InternationalPhoneNumberInput(
+                initialValue: _initial,
+                countries: widget.countries,
+                locale: locale,
+                textFieldController: widget.controller,
+                isRtl: context.isRtl,
+                textAlign: context.startAlign,
+                focusNode: _focus,
+                keyboardAction: widget.textInputAction,
+                onFieldSubmitted: (_) => widget.onSubmitted?.call(),
+                autofillHints: const [AutofillHints.telephoneNumberNational],
+                selectorConfig: SelectorConfig(
+                  selectorType: PhoneInputSelectorType.BOTTOM_SHEET,
+                  useBottomSheetSafeArea: true,
+                  leadingPadding: UsaydSpace.s12,
+                  trailingSpace: false,
+                  pickerBuilder: (_, countries, selected) =>
+                      _pick(countries, selected),
+                  selectorBuilder: (country) => _DialCodeChip(
+                    country: country,
+                    locale: locale,
+                    focused: _focus.hasFocus,
                   ),
-                  spaceBetweenSelectorAndTextField: 0,
-                  selectorTextStyle: text.copyWith(fontWeight: FontWeight.w600),
-                  textStyle: text,
-                  cursorColor: c.focus,
-                  // The package draws its own grey pill + outline around the
-                  // number; clear both so the [FieldShell] fill is the only
-                  // surface (matching the text and password fields).
-                  fillColor: Colors.transparent,
-                  borderColor: Colors.transparent,
-                  errorBorderColor: Colors.transparent,
-                  flagBackgroundColor: _focus.hasFocus
-                      ? c.bgSubtle
-                      : c.bgRaised,
-                  errorMessage: null,
-                  inputDecoration: InputDecoration(
-                    border: InputBorder.none,
-                    filled: false,
-                    fillColor: Colors.transparent,
-                    isDense: true,
-                    hintText: example,
-                    hintStyle: text.copyWith(color: c.tx3),
-                    contentPadding: const EdgeInsets.fromLTRB(
-                      UsaydSpace.s8,
-                      UsaydSpace.s12,
-                      UsaydSpace.s12,
-                      UsaydSpace.s12,
-                    ),
-                  ),
-                  searchBoxDecoration: InputDecoration(
-                    hintText: widget.searchHint,
-                  ),
-                  onInputChanged: (n) {
-                    _number = n;
-                    final iso = n.isoCode;
-                    if (iso != null && iso.isNotEmpty && iso != _iso) {
-                      setState(() => _iso = iso);
-                    }
-                    _emit();
-                  },
-                  onInputValidated: (v) {
-                    _valid = v;
-                    _emit();
-                  },
                 ),
+                spaceBetweenSelectorAndTextField: 0,
+                selectorTextStyle: text.copyWith(fontWeight: FontWeight.w600),
+                textStyle: text,
+                cursorColor: c.focus,
+                // The package draws its own grey pill + outline around the
+                // number; clear both so the [FieldShell] fill is the only
+                // surface (matching the text and password fields).
+                fillColor: Colors.transparent,
+                borderColor: Colors.transparent,
+                errorBorderColor: Colors.transparent,
+                flagBackgroundColor: _focus.hasFocus ? c.bgSubtle : c.bgRaised,
+                errorMessage: null,
+                inputDecoration: InputDecoration(
+                  border: InputBorder.none,
+                  filled: false,
+                  fillColor: Colors.transparent,
+                  isDense: true,
+                  hintText: example,
+                  hintTextDirection: TextDirection.ltr,
+                  hintStyle: text.copyWith(color: c.tx3),
+                  contentPadding: const EdgeInsets.fromLTRB(
+                    UsaydSpace.s8,
+                    UsaydSpace.s12,
+                    UsaydSpace.s12,
+                    UsaydSpace.s12,
+                  ),
+                ),
+                searchBoxDecoration: InputDecoration(
+                  hintText: widget.searchHint,
+                ),
+                onInputChanged: (n) {
+                  _number = n;
+                  final iso = n.isoCode;
+                  if (iso != null && iso.isNotEmpty && iso != _iso) {
+                    setState(() => _iso = iso);
+                  }
+                  _emit();
+                },
+                onInputValidated: (v) {
+                  _valid = v;
+                  _emit();
+                },
               ),
             ),
           ),

@@ -43,6 +43,14 @@ As mandated by Usayd Academy governance:
 - Supported language: **English (`en`)** with Left-to-Right layout (`TextDirection.ltr`).
 - Directionality switches at the root `Directionality` widget.
 - Navigation chevrons and directional arrows mirror according to reading direction; brand marks, mushaf icons, and audio play controls remain canonical and do not mirror.
+- **Email, phone, password and OTP inputs** (USYD-751) follow the app direction: in Arabic they start at the right, in English at the left.
+  - Email and password: the text, hint and caret start at that edge.
+  - Phone: the code chip sits at that edge.
+  - OTP: the first digit fills that box.
+  - The typed content keeps left-to-right order in both languages, so `name@mail.com` never shows as `@name` while typing, and `+20 100 123 4567` keeps its digit groups in order.
+  - Use `UsaydTextField(ltr: true)` for any new field with Latin content. Inside a component, align such content with `context.startAlign`.
+  - OTP and phone inputs accept digits typed on an Arabic keyboard (٠–٩) and store them as 0–9.
+  - Verified by `test/widget/design_system/input_direction_test.dart`.
 
 ---
 
