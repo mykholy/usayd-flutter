@@ -44,10 +44,12 @@ jobs:
       AAB: build/app/outputs/bundle/prodRelease/app-prod-release.aab
     steps:
       - uses: actions/checkout@v4
+      # Release builds run Android lint (lintVital), which needs JDK 21 with
+      # AGP 9; on JDK 17 it crashes (NoSuchMethodError List.removeLast).
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
           cache: gradle
       - uses: subosito/flutter-action@v2
         with:

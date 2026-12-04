@@ -144,6 +144,10 @@ absent.
 
 To check a bundle locally:
 
+Release builds need JDK 21: with AGP 9, Android lint crashes on JDK 17.
+Flutter uses Android Studio's bundled JDK (21) when it finds one; check with
+`flutter doctor -v`.
+
 ```bash
 flutter build appbundle --release --flavor prod -t lib/main_prod.dart   # signs with config/signing/
 tool/verify_release_signing.sh build/app/outputs/bundle/prodRelease/app-prod-release.aab --expect-sha256 '<fingerprint>'

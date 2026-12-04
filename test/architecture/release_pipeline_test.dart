@@ -145,6 +145,18 @@ void main() {
     expect(scripts, contains(r'--expect-sha256 "$THROWAWAY_SHA256"'));
   });
 
+  test('release builds use JDK 21 (Android lint needs it with AGP 9)', () {
+    for (final job in [
+      jobsOf('release.yml')['android']! as Map,
+      jobsOf('flavor-builds.yml')['android-release-signing']! as Map,
+    ]) {
+      final java = _steps(
+        job,
+      ).where((s) => '${s['uses']}'.startsWith('actions/setup-java@')).single;
+      expect((java['with']! as Map)['java-version'], '21');
+    }
+  });
+
   group('Android release signing', () {
     final gradle = File('android/app/build.gradle.kts').readAsStringSync();
 

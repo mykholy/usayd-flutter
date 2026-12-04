@@ -121,10 +121,12 @@ jobs:
           printf '%s' "$USAYD_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
           echo "USAYD_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
 
+      # Release builds run Android lint (lintVital), which needs JDK 21 with
+      # AGP 9; on JDK 17 it crashes (NoSuchMethodError List.removeLast).
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
