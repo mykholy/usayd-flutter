@@ -21,6 +21,7 @@ class _LanternOptionTile extends StatelessWidget {
       checked: selected,
       button: true,
       label: label,
+      onTap: onTap,
       excludeSemantics: true,
       child: InkWell(
         borderRadius: BorderRadius.circular(16),

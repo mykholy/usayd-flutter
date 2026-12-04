@@ -11,21 +11,28 @@ class _LoginOptions extends StatelessWidget {
     final l10n = context.l10n;
     return BlocBuilder<GenericCubit<bool>, GenericCubitState<bool>>(
       bloc: viewModel.rememberMe,
-      builder: (context, remember) => Row(
-        children: [
-          Expanded(
-            child: ConsentCheckbox(
-              label: l10n.loginRememberMe,
-              value: remember.data,
-              onChanged: (_) => viewModel.toggleRememberMe(),
+      // The link may take at most half the row, so at large text sizes it
+      // wraps instead of overflowing.
+      builder: (context, remember) => LayoutBuilder(
+        builder: (context, box) => Row(
+          children: [
+            Expanded(
+              child: ConsentCheckbox(
+                label: l10n.loginRememberMe,
+                value: remember.data,
+                onChanged: (_) => viewModel.toggleRememberMe(),
+              ),
             ),
-          ),
-          UsaydLink(
-            label: l10n.loginForgot,
-            onPressed: () =>
-                context.push(AppRoute.web(WebDestination.passwordRecovery)),
-          ),
-        ],
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: box.maxWidth / 2),
+              child: UsaydLink(
+                label: l10n.loginForgot,
+                onPressed: () =>
+                    context.push(AppRoute.web(WebDestination.passwordRecovery)),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

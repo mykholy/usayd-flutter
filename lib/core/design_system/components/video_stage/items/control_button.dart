@@ -23,6 +23,7 @@ class _ControlButton extends StatelessWidget {
       button: true,
       toggled: toggled,
       label: label,
+      onTap: onPressed,
       excludeSemantics: true,
       child: Tooltip(
         message: label,

@@ -51,6 +51,7 @@ class _JuzCell extends StatelessWidget {
     return Semantics(
       button: tap != null,
       label: '${data.label}, ${data.stateLabel}',
+      onTap: tap,
       excludeSemantics: true,
       child: tap == null
           ? cell

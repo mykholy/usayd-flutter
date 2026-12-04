@@ -17,16 +17,21 @@ class _TabItem extends StatelessWidget {
     const iconSize = UsaydSize.iconL;
     final label = context.type.caption.copyWith(fontSize: 11.5);
     final motion = context.motion;
+    // Kids tabs meet the mode's 56 px target (bar 70 px, AGE_ADAPTIVE_UI).
+    final minHeight = context.mode.minTarget > UsaydSize.tabBarMin
+        ? context.mode.minTarget
+        : UsaydSize.tabBarMin;
     return Semantics(
       button: true,
       selected: selected,
       label: item.label,
+      onTap: onTap,
       excludeSemantics: true,
       child: InkWell(
         borderRadius: BorderRadius.circular(UsaydRadius.md),
         onTap: onTap,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: UsaydSize.tabBarMin),
+          constraints: BoxConstraints(minHeight: minHeight),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,

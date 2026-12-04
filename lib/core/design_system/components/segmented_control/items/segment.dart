@@ -28,6 +28,7 @@ class _Segment extends StatelessWidget {
       checked: selected,
       button: true,
       label: count == null ? label : '$label, $count',
+      onTap: onTap,
       excludeSemantics: true,
       child: Material(
         color: selected ? c.bgRaised : Colors.transparent,

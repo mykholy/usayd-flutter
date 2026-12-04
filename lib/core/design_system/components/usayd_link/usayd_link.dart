@@ -20,19 +20,23 @@ class UsaydLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.tokens;
     final min = context.mode.minTarget;
-    return Semantics(
-      link: true,
-      child: TextButton(
-        onPressed: onPressed,
-        style: TextButton.styleFrom(
-          minimumSize: Size(min, min),
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: UsaydSpace.s8,
+    // One node: link + button + label + tap (a bare Semantics(link:) left
+    // an empty "link" node around the button's own node).
+    return MergeSemantics(
+      child: Semantics(
+        link: true,
+        child: TextButton(
+          onPressed: onPressed,
+          style: TextButton.styleFrom(
+            minimumSize: Size(min, min),
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: UsaydSpace.s8,
+            ),
+            foregroundColor: onNight ? c.lamp : c.txAccent,
+            textStyle: context.type.label,
           ),
-          foregroundColor: onNight ? c.lamp : c.txAccent,
-          textStyle: context.type.label,
+          child: Text(label),
         ),
-        child: Text(label),
       ),
     );
   }

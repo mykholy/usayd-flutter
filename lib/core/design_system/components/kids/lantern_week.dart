@@ -30,7 +30,17 @@ class LanternWeek extends StatelessWidget {
       ExcludeSemantics(
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [for (final d in days) _LanternDayTile(day: d)],
+          children: [
+            // Seven 36 px lanterns need 252 px; narrower rows (320 px
+            // phones) scale them down instead of overflowing.
+            for (final d in days)
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: _LanternDayTile(day: d),
+                ),
+              ),
+          ],
         ),
       ),
       Text(

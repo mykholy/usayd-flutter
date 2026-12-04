@@ -39,7 +39,16 @@ class NightSurface extends StatelessWidget {
     final base = isKids ? tokens.kidsNight : tokens.bgBrand;
     final glow = isKids ? UsaydPalette.kidsHeaderGlow : tokens.lampHalo;
     final glowX = (isKids ? 0.6 : 0.7) * (context.isRtl ? -1 : 1);
-    final image = photo;
+    final photo = this.photo;
+    // The photo sits under an 80 % tint, so decode it at most at screen
+    // width: the full 1280×1707 JPEG would hold ~8.7 MB of memory on every
+    // phone, which low-end devices feel.
+    final decodeWidth =
+        MediaQuery.sizeOf(context).width *
+        MediaQuery.devicePixelRatioOf(context);
+    final image = photo == null
+        ? null
+        : ResizeImage.resizeIfNeeded(decodeWidth.ceil(), null, photo);
     return ClipRRect(
       borderRadius: borderRadius ?? BorderRadius.zero,
       child: DecoratedBox(

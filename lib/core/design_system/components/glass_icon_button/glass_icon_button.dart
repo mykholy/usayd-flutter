@@ -34,35 +34,52 @@ class GlassIconButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final active = toggled ?? false;
+    // The 44 px circle sits in a larger touch target: the Android minimum
+    // (48) or the mode's (Kids 56). A tap around the circle still counts.
+    final modeMin = context.mode.minTarget;
+    final min = modeMin > UsaydSize.platformTouchMin
+        ? modeMin
+        : UsaydSize.platformTouchMin;
+    final target = size < min ? min : size;
+    final control = Tooltip(
+      message: label,
+      child: Material(
+        color: active ? tokens.lamp : UsaydPalette.glassFill,
+        shape: CircleBorder(
+          side: BorderSide(
+            color: active ? tokens.lamp : UsaydPalette.glassBorder,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          child: SizedBox.square(
+            dimension: size,
+            child: Center(
+              child: UsaydIcon(
+                icon,
+                directional: directional,
+                color: active ? tokens.onLamp : tokens.txOnBrand,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
     return Semantics(
       button: true,
       toggled: toggled,
       enabled: onPressed != null,
       label: label,
+      onTap: onPressed,
       excludeSemantics: true,
-      child: Tooltip(
-        message: label,
-        child: Material(
-          color: active ? tokens.lamp : UsaydPalette.glassFill,
-          shape: CircleBorder(
-            side: BorderSide(
-              color: active ? tokens.lamp : UsaydPalette.glassBorder,
-            ),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onPressed,
-            child: SizedBox.square(
-              dimension: size,
-              child: Center(
-                child: UsaydIcon(
-                  icon,
-                  directional: directional,
-                  color: active ? tokens.onLamp : tokens.txOnBrand,
-                ),
-              ),
-            ),
-          ),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: onPressed,
+        child: SizedBox.square(
+          dimension: target,
+          child: Center(child: control),
         ),
       ),
     );

@@ -81,36 +81,45 @@ class _UsaydButtonState extends State<UsaydButton> {
       enabled: _enabled || widget.loading,
     );
     final motion = context.motion;
+    final onTap = _enabled ? widget.onPressed : null;
     final button = AnimatedScale(
       scale: _pressed ? motion.pressScale : 1,
       duration: motion.press,
-      child: Semantics(
-        button: true,
-        enabled: _enabled,
-        liveRegion: widget.loading,
-        label: widget.label,
-        hint: widget.disabledReason,
-        excludeSemantics: true,
-        child: UsaydFocusRing(
-          child: Material(
-            color: style.background,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(UsaydRadius.md),
-              side: style.border,
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              onTap: _enabled ? widget.onPressed : null,
-              onHighlightChanged: _setPressed,
-              child: _ButtonContent(button: widget, style: style),
-            ),
+      child: UsaydFocusRing(
+        child: Material(
+          color: style.background,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(UsaydRadius.md),
+            side: style.border,
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            onHighlightChanged: _setPressed,
+            child: _ButtonContent(button: widget, style: style),
           ),
         ),
       ),
     );
-    final target = ConstrainedBox(
-      constraints: BoxConstraints(minHeight: context.mode.minTarget),
-      child: Center(widthFactor: widget.expand ? null : 1, child: button),
+    // The whole minimum target (Pro 44, Kids 56) is one screen-reader node
+    // and one hit area, so a 36 px `sm` button still meets the target size.
+    final target = Semantics(
+      button: true,
+      enabled: _enabled,
+      liveRegion: widget.loading,
+      label: widget.label,
+      hint: widget.disabledReason,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: context.mode.minTarget),
+          child: Center(widthFactor: widget.expand ? null : 1, child: button),
+        ),
+      ),
     );
     final reason = widget.disabledReason;
     if (reason == null) return target;
