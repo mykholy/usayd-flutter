@@ -427,8 +427,10 @@ class _InputWidgetView
 
     return TextFormField(
       key: widget.fieldKey ?? const Key(TestHelper.TextInputKeyValue),
-      textDirection:
-          widget.isRtl ?? false ? TextDirection.rtl : TextDirection.ltr,
+      // Usayd: the number always reads left to right ("+20 100 123 4567"),
+      // even when [isRtl] mirrors the row around it (USYD-751). An RTL
+      // paragraph would reorder its digit groups.
+      textDirection: TextDirection.ltr,
       controller: state.controller,
       cursorColor: widget.cursorColor,
       focusNode: widget.focusNode,
@@ -494,9 +496,9 @@ class _InputWidgetView
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
-                    // Usayd: code first, then the number — a phone number
-                    // reads “+966 5…” in every language (UX-MOBILE-001
-                    // `.u-telrow dir=ltr`).
+                    // Usayd: the code chip sits at the start edge (the
+                    // right when [isRtl]); the number field itself stays
+                    // left-to-right (USYD-751).
                     children: <Widget>[
                       SelectorButton(
                         flagBackgroundColor: widget.flagBackgroundColor,

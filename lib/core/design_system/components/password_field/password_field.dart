@@ -25,7 +25,8 @@ class PasswordRule {
 /// Password / PIN input on the Usayd [FieldShell]:
 /// * lock tile + full-height reveal segment (animated eye, “Show” / “Hide”
 ///   accessible name, toggled state);
-/// * no autocorrect / suggestions, always LTR;
+/// * no autocorrect / suggestions; left-to-right content that starts at the
+///   app's start edge (the right in Arabic);
 /// * Caps Lock notice while focused on a hardware keyboard;
 /// * optional live [rules] with a strength meter (sign-up).
 class PasswordField extends StatefulWidget {
@@ -159,7 +160,10 @@ class _PasswordFieldState extends State<PasswordField> {
               autofillHints: w.autofillHints,
               onChanged: w.onChanged,
               onSubmitted: w.onSubmitted,
+              // Left-to-right content, aligned to the app's start edge
+              // (the right in Arabic), as in [UsaydTextField.ltr].
               textDirection: TextDirection.ltr,
+              textAlign: context.startAlign,
               cursorColor: c.focus,
               style: t.body.copyWith(
                 color: c.tx,

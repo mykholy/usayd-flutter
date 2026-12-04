@@ -132,9 +132,8 @@ void main() {
   });
 
   for (final locale in AppLocale.values) {
-    testWidgets('code sits left of the number (LTR row) · ${locale.name}', (
-      tester,
-    ) async {
+    // USYD-751: the row follows the app direction (input_direction_test).
+    testWidgets('code sits at the start edge · ${locale.name}', (tester) async {
       await TestHarness.pumpUsaydWidget(
         tester,
         PhoneField(label: 'Phone', searchHint: 'Search', onChanged: (_) {}),
@@ -142,7 +141,7 @@ void main() {
       );
       final code = tester.getCenter(find.text('+966'));
       final number = tester.getCenter(_input);
-      expect(code.dx, lessThan(number.dx));
+      expect(code.dx > number.dx, locale.isRtl);
     });
   }
 
@@ -164,7 +163,7 @@ void main() {
       expect(
         Directionality.of(tester.element(saudi)),
         TextDirection.rtl,
-        reason: 'the sheet must follow the app direction, not the LTR field',
+        reason: 'the sheet must follow the app direction',
       );
       expect(
         find.byKey(const Key('intl_country_EG_suggested')),
