@@ -182,6 +182,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectionRestored => 'Back online';
 
   @override
+  String get gateUpdateTitle => 'Update to continue';
+
+  @override
+  String get gateUpdateBody =>
+      'This version is no longer supported. Update now to keep learning.';
+
+  @override
+  String gateYourVersion(String version) {
+    return 'Your version $version';
+  }
+
+  @override
+  String gateRequiredVersion(String version) {
+    return 'Required $version';
+  }
+
+  @override
+  String get gateWhatsNew => 'What’s new';
+
+  @override
+  String get gateUpdateAction => 'Update now';
+
+  @override
+  String get gateNoStoreLink => 'Open the app store on this device to update.';
+
+  @override
+  String get gateMaintenanceTitle => 'We’ll be back soon';
+
+  @override
+  String get gateMaintenanceBody =>
+      'We’re improving Usayd. Please try again in a little while.';
+
+  @override
+  String gateMaintenanceUntil(String time) {
+    return 'Expected back by $time';
+  }
+
+  @override
+  String get gateMaintenanceAuto => 'The app opens by itself when we’re done.';
+
+  @override
+  String get gateOptionalTitle => 'A new version is available';
+
+  @override
+  String gateOptionalBody(String version) {
+    return 'Update to version $version for the latest improvements.';
+  }
+
+  @override
+  String get gateLater => 'Later';
+
+  @override
   String get stateUpToDate => 'This view is up to date';
 
   @override

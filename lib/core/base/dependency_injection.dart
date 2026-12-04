@@ -4,6 +4,10 @@ import '../../features/ai_coach/data/repositories/coach_repository_impl.dart';
 import '../../features/ai_coach/domain/repositories/coach_repository.dart';
 import '../../features/ai_coach/domain/usecases/get_coach_suggestions_usecase.dart';
 import '../../features/ai_coach/presentation/view_models/coach_view_model.dart';
+import '../../features/app_status/data/repositories/app_status_repository_impl.dart';
+import '../../features/app_status/domain/entities/app_version.dart';
+import '../../features/app_status/domain/repositories/app_status_repository.dart';
+import '../../features/app_status/presentation/cubits/app_gate_cubit.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/bootstrap_session_usecase.dart';
@@ -65,6 +69,8 @@ import '../../features/today/data/repositories/today_repository_impl.dart';
 import '../../features/today/domain/repositories/today_repository.dart';
 import '../../features/today/domain/usecases/get_today_usecase.dart';
 import '../../features/today/presentation/view_models/today_view_model.dart';
+import '../app_info/app_build_info.dart';
+import '../app_info/app_gate_signals.dart';
 import '../blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../blocs/status_banner_cubit/status_banner_cubit.dart';
 import '../connection/connection_cubit.dart';
@@ -76,8 +82,10 @@ part 'items/register_view_models.dart';
 /// Service locator.
 final GetIt sl = GetIt.instance;
 
-/// Binds data sources, `Clock`, `FeatureFlags`, `GuardianPinVerifier` and
-/// the connection signals (`NetworkInterfaces`, `ServerReachability`).
+/// Binds data sources, `Clock`, `FeatureFlags`, `GuardianPinVerifier`, the
+/// connection signals (`NetworkInterfaces`, `ServerReachability`) and the
+/// app status sources (`AppStatusRemoteDataSource`, `AppStatusLocalStore`,
+/// `StoreLauncher`). `AppBuildInfo` and `AppGateSignals` are bound first.
 /// Production: `registerProductionDataSources`; dev: fixtures in lib/dev.
 typedef DataSourceRegistrar = void Function(GetIt sl);
 
@@ -85,9 +93,13 @@ typedef DataSourceRegistrar = void Function(GetIt sl);
 /// ViewModels. Per-screen ViewModels are factories; app-wide cubits are
 /// lazy singletons provided once in main_app.dart.
 Future<void> configureDependencies(
-  DataSourceRegistrar registerDataSources,
-) async {
+  DataSourceRegistrar registerDataSources, {
+  AppBuildInfo build = AppBuildInfo.unknown,
+}) async {
   await sl.reset();
+  sl
+    ..registerSingleton(build)
+    ..registerLazySingleton(AppGateSignals.new, dispose: (s) => s.close());
   registerDataSources(sl);
   _registerRepositories();
   _registerUseCases();
@@ -96,6 +108,15 @@ Future<void> configureDependencies(
     ..registerLazySingleton(() => StatusBannerCubit())
     ..registerLazySingleton(
       () => ConnectionCubit(interfaces: sl(), server: sl()),
+      dispose: (cubit) => cubit.close(),
+    )
+    ..registerLazySingleton(
+      () => AppGateCubit(
+        repository: sl(),
+        current: AppVersion.tryParse(build.version) ?? const AppVersion(0),
+        signals: sl(),
+        clock: sl(),
+      ),
       dispose: (cubit) => cubit.close(),
     )
     ..registerLazySingleton(

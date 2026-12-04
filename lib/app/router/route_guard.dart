@@ -1,5 +1,6 @@
 import '../../core/config/interface_mode.dart';
 import '../../core/routing/app_route.dart';
+import '../../features/app_status/presentation/cubits/app_gate_value.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
 
 /// Redirect logic (§7.3). Client guards are UX only; the server authorizes
@@ -46,6 +47,23 @@ abstract final class RouteGuard {
     if (AppRoute.proShell.contains(location)) return InterfaceMode.pro;
     if (location.startsWith('/kids/')) return InterfaceMode.kids;
     return null;
+  }
+
+  /// The app status gate (USYD-755) comes before the session: while it is
+  /// closed every route leads to the gate; before the start-up check ends
+  /// the splash stays; once it opens the gate route goes back to the splash.
+  /// Otherwise [next] decides.
+  static String? gate(
+    String location,
+    AppGateValue gate, {
+    required String? Function() next,
+  }) {
+    if (gate.blocks) {
+      return location == AppRoute.appGate ? null : AppRoute.appGate;
+    }
+    if (!gate.ready && location == AppRoute.splash) return null;
+    if (location == AppRoute.appGate) return AppRoute.splash;
+    return next();
   }
 
   /// Returns the redirect target, or null to allow [location].

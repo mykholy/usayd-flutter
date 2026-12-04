@@ -7,6 +7,9 @@ import '../../core/common/models/failure.dart';
 /// Which state the fixture data sources simulate (dev menu `?state=`).
 enum FixtureState { data, loading, empty, error, denied, offline, success }
 
+/// What the sample app status says (dev menu, USYD-755).
+enum AppStatusScenario { normal, optionalUpdate, forceUpdate, maintenance }
+
 /// Global scenario for SAMPLE data. Dev builds and tests only.
 class FixtureScenario extends ValueNotifier<FixtureState> {
   FixtureScenario({this.latency = Duration.zero}) : super(FixtureState.data);
@@ -21,6 +24,9 @@ class FixtureScenario extends ValueNotifier<FixtureState> {
   /// Dev menu: the device has a network but the server does not answer, so
   /// the connection strip reads “Can’t connect right now”.
   bool serverDown = false;
+
+  /// Dev menu: the app status gate's sample status.
+  AppStatusScenario appStatus = AppStatusScenario.normal;
 
   /// Resolves [data] according to the current scenario. [empty] is used for
   /// the empty state; [errorCode] is the screen's documented error code.
