@@ -110,9 +110,17 @@ androidComponents {
     onVariants { variant ->
         val flavor = variant.flavorName
         if (!flavor.isNullOrEmpty()) {
-            val task = "process${variant.name.replaceFirstChar(Char::uppercaseChar)}GoogleServices"
-            tasks.named<com.google.gms.googleservices.GoogleServicesTask>(task) {
-                googleServicesJsonFiles.set(listOf(localConfigDir.resolve("$flavor/google-services.json")))
+            val variantName = variant.name.replaceFirstChar(Char::uppercaseChar)
+            val googleServicesJson = localConfigDir.resolve("$flavor/google-services.json")
+            tasks.named<com.google.gms.googleservices.GoogleServicesTask>("process${variantName}GoogleServices") {
+                googleServicesJsonFiles.set(listOf(googleServicesJson))
+            }
+            // Without the Firebase config there is no Firebase app to send the
+            // R8 mapping file to, and its upload task would fail the release
+            // build (as in CI). With the config, release builds upload it.
+            if (!googleServicesJson.isFile) {
+                tasks.matching { it.name == "uploadCrashlyticsMappingFile$variantName" }
+                    .configureEach { enabled = false }
             }
         }
     }

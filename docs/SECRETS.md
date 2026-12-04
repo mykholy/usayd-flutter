@@ -70,19 +70,24 @@ tracked; see [config/README.md](../config/README.md).
 
 ## CI and GitHub Secrets
 
-- **Current CI needs no secrets to build.**
+- **Pull-request CI needs no secrets to build.**
   - `ci.yml` runs format, analyze and tests with fakes.
   - The flavor build workflows build debug apps without `config/`, so Firebase is off.
-  - The only secret any workflow references is `GEMINI_API_KEY` in `ai-review.yml`. It is used only when the repository variable `ALLOW_EXTERNAL_AI_REVIEW` is `yes`, and only for branches of this repository.
+  - The `android-release-signing` job builds a prod release bundle with a throwaway keystore made on the runner. It uploads nothing.
+- **Two workflows read secrets.**
+  - `release.yml` reads the secrets of the `release` environment (below).
+  - `ai-review.yml` reads `GEMINI_API_KEY`. It is used only when the repository variable `ALLOW_EXTERNAL_AI_REVIEW` is `yes`, and only for branches of this repository.
+  - `test/architecture/release_pipeline_test.dart` fails if any other workflow reads a secret.
 - **Do not inject config into pull-request builds.** CI artifacts (the APKs and simulator apps) of a public repository can be downloaded by any GitHub user, so any key inside them becomes public.
 - **Only repository admins can add secrets.** Secrets are not passed to workflows triggered by pull requests from forks. Anyone with write access can still change a workflow on a branch to print one, so review every change under `.github/` carefully.
 - **`pull_request_target` workflows run with this repository's token, even for fork PRs.** Today these are `automated-quality-gate.yml` and `safe-automerge.yml`, and they only call the GitHub API. Keep it that way: never add a checkout of the PR head, or any step that runs PR code, to a `pull_request_target` workflow.
 
-When a release workflow is added (Play Store / TestFlight), follow this pattern:
+The store release workflow (`release.yml`, see [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)) follows this pattern, and any new release workflow must too:
 
-- It runs on `main` or release tags, never on `pull_request`.
-- It uses a GitHub Environment named `release` with required reviewers, so its secrets reach only approved runs.
+- It is started by hand from `main`, never by `pull_request` or a push.
+- It uses the GitHub Environment `release` with required reviewers, so its secrets reach only approved runs.
 - It publishes to the stores, not as public workflow artifacts.
+- Every action it uses is pinned to a commit.
 
 Secret names in the `release` environment (files are stored base64-encoded):
 
@@ -92,29 +97,20 @@ Secret names in the `release` environment (files are stored base64-encoded):
 | `CONFIG_PROD_GOOGLE_SERVICE_INFO_PLIST_B64` | `config/prod/GoogleService-Info.plist` |
 | `USAYD_KEYSTORE_B64` | The upload keystore file |
 | `USAYD_KEYSTORE_PASSWORD`, `USAYD_KEY_ALIAS`, `USAYD_KEY_PASSWORD` | Read directly by `android/app/build.gradle.kts` |
+| `PLAY_SERVICE_ACCOUNT_JSON` | The JSON key of the service account that uploads to Google Play |
+
+`CONFIG_PROD_GOOGLE_SERVICE_INFO_PLIST_B64` is for the future TestFlight job. The environment also holds the variable (not a secret) `USAYD_UPLOAD_CERT_SHA256`: the upload certificate's fingerprint, which the workflow checks before uploading.
 
 Use the same names with `STAGING` for a staging release workflow.
 
-How an admin adds them, without the value ever appearing in shell history:
+How an admin adds them, without the value ever appearing in shell history (the full list is in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md#2-environment-secrets-and-variable)):
 
 ```bash
 base64 -i config/prod/google-services.json | gh secret set CONFIG_PROD_GOOGLE_SERVICES_JSON_B64 --env release -R mykholy/usayd-flutter
 gh secret set USAYD_KEYSTORE_PASSWORD --env release -R mykholy/usayd-flutter   # prompts for the value
 ```
 
-The release job writes the files into `config/` before building:
-
-```yaml
-- name: Local config from secrets
-  env:
-    GOOGLE_SERVICES_B64: ${{ secrets.CONFIG_PROD_GOOGLE_SERVICES_JSON_B64 }}
-    KEYSTORE_B64: ${{ secrets.USAYD_KEYSTORE_B64 }}
-  run: |
-    mkdir -p config/prod
-    printf '%s' "$GOOGLE_SERVICES_B64" | base64 -d > config/prod/google-services.json
-    printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
-    echo "USAYD_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
-```
+The release job writes the files into `config/` and `$RUNNER_TEMP` before building, and deletes them at the end. See the step "Write the Firebase config and the upload keystore" in `release.yml`.
 
 ## Restricting the Firebase API keys (admin, Google Cloud Console)
 
@@ -144,7 +140,11 @@ Because the repository is public, treat the secret as compromised the moment it 
 In place:
 
 - The review gate (`automation/pr_review.py`, also run by `make review`) blocks the patterns listed above.
-- `.gitignore` ignores `config/` (except its README and examples) and the old Firebase file locations.
+- `.gitignore` ignores `config/` (except its README and examples), the old Firebase file locations, and keystores, certificates, App Store Connect keys and provisioning profiles anywhere in the repository.
+- `test/architecture/release_pipeline_test.dart` checks the workflows:
+  - only `release.yml` reads signing secrets, and only behind the `release` environment;
+  - nothing it builds is uploaded as an artifact;
+  - release builds never use a debug key.
 - Branches created before `config/` existed lack those ignore rules. Protect a local clone with the same patterns in `.git/info/exclude`, which is local and applies to every branch:
 
   ```

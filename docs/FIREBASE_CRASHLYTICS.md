@@ -48,9 +48,16 @@ Builds without these files still compile, which is exactly what CI does:
 The old locations (`android/app/src/<flavor>/`, `ios/config/<flavor>/`) are no
 longer read.
 
-Release builds need the files present (CI secrets are an owner decision).
-On iOS the "Upload Crashlytics symbols" phase uploads dSYMs for Profile and
-Release builds that carry a config.
+Store builds need the files present. The store release workflow writes them
+from the `release` environment's secrets (see
+[RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)). With a config:
+
+- Android release builds upload the R8 mapping file to Crashlytics.
+- On iOS, the "Upload Crashlytics symbols" phase uploads dSYMs for Profile and
+  Release builds.
+
+Without one, Gradle skips the mapping upload, so a release build still
+completes (the PR release-signing check depends on this).
 
 ## When data is sent
 

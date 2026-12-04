@@ -1,0 +1,160 @@
+# Store release (USYD-83): builds the prod app from main, signs it with the
+# upload key, checks the signature and uploads it to Google Play.
+#
+# - Started by hand only (Actions → Store release → Run workflow). It never
+#   runs for pull requests or pushes.
+# - Runs from main only, and only once the `release` environment requires a
+#   reviewer. Production builds are uploaded as drafts.
+# - Its secrets live in the `release` environment. A required reviewer must
+#   approve each run before the job starts and any secret is read.
+# - Nothing is uploaded as a workflow artifact: this repository is public.
+# - Every action that sees a secret is pinned to a commit.
+#
+# One-time setup and the per-release checklist: docs/RELEASE_CHECKLIST.md.
+name: Store release
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: Google Play track
+        type: choice
+        options: [internal, alpha, beta, production]
+        default: internal
+      status:
+        description: draft = finish the rollout in Play Console; completed = roll out now
+        type: choice
+        options: [draft, completed]
+        default: draft
+permissions:
+  contents: read
+concurrency:
+  group: store-release
+  cancel-in-progress: false
+jobs:
+  preflight:
+    name: Checks before approval
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read # read the release environment's protection rules
+    steps:
+      - name: Runs from main only
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          if [ "$REF" != refs/heads/main ]; then
+            echo "::error::Store releases run from main only (got $REF). See docs/RELEASE_CHECKLIST.md."
+            exit 1
+          fi
+
+      - name: Production is uploaded as a draft
+        env:
+          TRACK: ${{ inputs.track }}
+          STATUS: ${{ inputs.status }}
+        run: |
+          if [ "$TRACK" = production ] && [ "$STATUS" != draft ]; then
+            echo "::error::Production releases are uploaded as drafts. Roll them out in Play Console."
+            exit 1
+          fi
+
+      # GitHub creates a missing environment on first use, without any
+      # protection. Refuse to run until the owner has set its reviewers.
+      - name: The release environment requires a reviewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          rules=$(gh api "repos/$REPO/environments/release" --jq '[.protection_rules[]?.type] | join(" ")' 2>/dev/null || true)
+          case " $rules " in
+            *" required_reviewers "*) echo "ok: the release environment requires a reviewer" ;;
+            *)
+              echo "::error::The release environment is missing or has no required reviewers. See docs/RELEASE_CHECKLIST.md."
+              exit 1
+              ;;
+          esac
+
+  android:
+    name: Google Play (prod)
+    needs: preflight
+    runs-on: ubuntu-latest
+    environment: release
+    timeout-minutes: 60
+    env:
+      AAB: build/app/outputs/bundle/prodRelease/app-prod-release.aab
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Check the release environment
+        env:
+          CONFIG_PROD_GOOGLE_SERVICES_JSON_B64: ${{ secrets.CONFIG_PROD_GOOGLE_SERVICES_JSON_B64 }}
+          USAYD_KEYSTORE_B64: ${{ secrets.USAYD_KEYSTORE_B64 }}
+          USAYD_KEYSTORE_PASSWORD: ${{ secrets.USAYD_KEYSTORE_PASSWORD }}
+          USAYD_KEY_ALIAS: ${{ secrets.USAYD_KEY_ALIAS }}
+          USAYD_KEY_PASSWORD: ${{ secrets.USAYD_KEY_PASSWORD }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          USAYD_UPLOAD_CERT_SHA256: ${{ vars.USAYD_UPLOAD_CERT_SHA256 }}
+        run: |
+          missing=()
+          for name in CONFIG_PROD_GOOGLE_SERVICES_JSON_B64 USAYD_KEYSTORE_B64 \
+            USAYD_KEYSTORE_PASSWORD USAYD_KEY_ALIAS USAYD_KEY_PASSWORD \
+            PLAY_SERVICE_ACCOUNT_JSON USAYD_UPLOAD_CERT_SHA256; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Missing in the release environment: ${missing[*]}. See docs/RELEASE_CHECKLIST.md."
+            exit 1
+          fi
+
+      - name: Write the Firebase config and the upload keystore
+        env:
+          CONFIG_PROD_GOOGLE_SERVICES_JSON_B64: ${{ secrets.CONFIG_PROD_GOOGLE_SERVICES_JSON_B64 }}
+          USAYD_KEYSTORE_B64: ${{ secrets.USAYD_KEYSTORE_B64 }}
+        run: |
+          umask 077
+          mkdir -p config/prod
+          printf '%s' "$CONFIG_PROD_GOOGLE_SERVICES_JSON_B64" | base64 -d > config/prod/google-services.json
+          if ! grep -Eq '"package_name": *"academy\.usayd\.learner"' config/prod/google-services.json; then
+            echo "::error::CONFIG_PROD_GOOGLE_SERVICES_JSON_B64 is not the prod google-services.json (academy.usayd.learner)."
+            exit 1
+          fi
+          printf '%s' "$USAYD_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          echo "USAYD_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version-file: .fvmrc
+
+      - run: flutter pub get
+
+      - name: Build the signed app bundle
+        env:
+          USAYD_KEYSTORE_PASSWORD: ${{ secrets.USAYD_KEYSTORE_PASSWORD }}
+          USAYD_KEY_ALIAS: ${{ secrets.USAYD_KEY_ALIAS }}
+          USAYD_KEY_PASSWORD: ${{ secrets.USAYD_KEY_PASSWORD }}
+        run: flutter build appbundle --release --flavor prod -t lib/main_prod.dart
+
+      - name: Check it is signed with the upload key
+        env:
+          USAYD_UPLOAD_CERT_SHA256: ${{ vars.USAYD_UPLOAD_CERT_SHA256 }}
+        run: tool/verify_release_signing.sh "$AAB" --expect-sha256 "$USAYD_UPLOAD_CERT_SHA256"
+
+      - name: Upload to Google Play
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: academy.usayd.learner
+          releaseFiles: ${{ env.AAB }}
+          mappingFile: build/app/outputs/mapping/prodRelease/mapping.txt
+          track: ${{ inputs.track }}
+          status: ${{ inputs.status }}
+
+      - name: Remove the keystore and the Firebase config
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks" config/prod/google-services.json

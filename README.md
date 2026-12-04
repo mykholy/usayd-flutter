@@ -70,6 +70,7 @@ Files that must never be committed (Firebase config, dart-defines, release signi
 ## Documentation
 - [Flutter Bootstrap & Flavors Guide](docs/FLUTTER_BOOTSTRAP_AND_FLAVORS.md)
 - [Secrets and keys: what goes where, CI secrets, leak response](docs/SECRETS.md)
+- [Store releases: signing, approvals and the release checklist](docs/RELEASE_CHECKLIST.md)
 - [Design Tokens & Asset Architecture](docs/FLUTTER_DESIGN_TOKENS_AND_ASSETS.md)
 - [RTL/LTR Localization & Theme Architecture](docs/FLUTTER_LOCALIZATION_AND_THEMES.md)
 - [Responsive Mobile Shell & Navigation](docs/FLUTTER_RESPONSIVE_SHELL.md)

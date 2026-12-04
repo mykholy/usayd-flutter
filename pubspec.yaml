@@ -42,6 +42,8 @@ dev_dependencies:
   flutter_native_splash: ^2.4.8
   mocktail: ^1.0.5
   flutter_launcher_icons: ^0.14.4
+  # Reads .github/workflows in test/architecture/release_pipeline_test.dart.
+  yaml: ^3.1.4
 
 flutter:
   # `flutter run` without --flavor builds the dev flavor (Android productFlavors
