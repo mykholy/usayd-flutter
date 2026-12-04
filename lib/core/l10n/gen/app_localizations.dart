@@ -392,6 +392,30 @@ abstract class AppLocalizations {
   /// **'Reconnect'**
   String get stateReconnect;
 
+  /// COPY-PENDING (USYD-754): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get connectionNoNetwork;
+
+  /// COPY-PENDING (USYD-754): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t connect right now'**
+  String get connectionUnreachable;
+
+  /// COPY-PENDING (USYD-754): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get connectionChecking;
+
+  /// COPY-PENDING (USYD-754): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Back online'**
+  String get connectionRestored;
+
   /// No description provided for @stateUpToDate.
   ///
   /// In en, this message translates to:

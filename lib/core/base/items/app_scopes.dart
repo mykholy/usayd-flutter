@@ -1,7 +1,8 @@
 part of '../main_app.dart';
 
 /// Build-time scopes above the navigator: sample markers, role targets for
-/// the denied state, a linear text scaler, and the optional dev overlay.
+/// the denied state, a linear text scaler, the connection strip, and the
+/// optional dev overlay.
 class _AppScopes extends StatelessWidget {
   const _AppScopes({
     required this.preferences,
@@ -44,7 +45,10 @@ class _AppScopes extends StatelessWidget {
       ),
       child: UsaydBuildScope(
         showSampleMarkers: showSampleMarkers,
-        child: content,
+        child: ConnectionFrame(
+          cubit: context.read<ConnectionCubit>(),
+          child: content,
+        ),
       ),
     );
     final overlay = overlayBuilder;

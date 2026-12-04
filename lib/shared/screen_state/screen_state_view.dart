@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/design_system/design_system.dart';
+import '../connection/reconnect_listener.dart';
 import '../role_scope/role_scope.dart';
 import 'screen_state.dart';
 
@@ -12,7 +13,8 @@ part 'items/success_view.dart';
 /// Renders a [ScreenState]: skeleton, state panels or [data].
 ///
 /// Error keeps the user's input (screens own their form state); retry and
-/// reconnect re-run the screen's request via [onRetry].
+/// reconnect re-run the screen's request via [onRetry]. Offline also reloads
+/// by itself when the connection comes back.
 class ScreenStateView<T> extends StatelessWidget {
   const ScreenStateView({
     super.key,
@@ -69,10 +71,13 @@ class ScreenStateView<T> extends StatelessWidget {
         onAction: onRetry,
       ),
       ScreenDenied() => _DeniedPanel(isHome: isHome),
-      ScreenOffline(:final cached) => _OfflineView<T>(
-        cached: cached,
-        data: data,
+      ScreenOffline(:final cached) => ReconnectListener(
         onReconnect: onRetry,
+        child: _OfflineView<T>(
+          cached: cached,
+          data: data,
+          onReconnect: onRetry,
+        ),
       ),
       ScreenSuccess(data: final value) => _SuccessView(
         message:

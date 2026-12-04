@@ -15,6 +15,8 @@ import '../../features/today/data/datasources/today_remote_data_source.dart';
 import '../common/clock.dart';
 import '../config/feature_flags.dart';
 import '../config/flavor_config.dart';
+import '../connection/network_signals.dart';
+import '../connection/platform_network.dart';
 import '../network/api_client.dart';
 import '../network/token_storage.dart';
 import '../telemetry/performance_http_client.dart';
@@ -28,6 +30,10 @@ void registerProductionDataSources(GetIt sl) {
     ..registerLazySingleton<Clock>(() => const SystemClock())
     ..registerLazySingleton(() => const FeatureFlags())
     ..registerLazySingleton<AuthTokenStorage>(() => storage)
+    ..registerLazySingleton<NetworkInterfaces>(PlatformNetworkInterfaces.new)
+    ..registerLazySingleton<ServerReachability>(
+      () => HttpServerReachability(FlavorConfig.instance.apiBaseUrl),
+    )
     ..registerLazySingleton(
       () => ApiClient(
         baseUrl: FlavorConfig.instance.apiBaseUrl,

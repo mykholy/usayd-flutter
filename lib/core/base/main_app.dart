@@ -5,12 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/router/app_router.dart';
 import '../../app/router/route_guard.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
+import '../../shared/connection/connection_frame.dart';
 import '../../shared/role_scope/role_scope.dart';
 import '../blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../blocs/generic_cubit/generic_cubit.dart';
 import '../blocs/status_banner_cubit/status_banner_cubit.dart';
 import '../config/feature_flags.dart';
 import '../config/user_preferences.dart';
+import '../connection/connection_cubit.dart';
 import '../design_system/design_system.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../routing/app_route.dart';
@@ -18,8 +20,8 @@ import 'dependency_injection.dart';
 
 part 'items/app_scopes.dart';
 
-/// Root widget. App-wide cubits (session, preferences, status banner) are
-/// provided once here with `BlocProvider.value`.
+/// Root widget. App-wide cubits (session, preferences, status banner,
+/// connection) are provided once here with `BlocProvider.value`.
 class UsaydApp extends StatefulWidget {
   const UsaydApp({
     super.key,
@@ -48,6 +50,7 @@ class _UsaydAppState extends State<UsaydApp> {
   final session = sl<SessionCubit>();
   final preferences = sl<AppPreferencesCubit>();
   final banner = sl<StatusBannerCubit>();
+  final connection = sl<ConnectionCubit>();
   late GoRouter _router = _buildRouter(widget.initialLocation);
 
   GoRouter _buildRouter(String location) => buildAppRouter(
@@ -82,6 +85,7 @@ class _UsaydAppState extends State<UsaydApp> {
       BlocProvider.value(value: session),
       BlocProvider.value(value: preferences),
       BlocProvider.value(value: banner),
+      BlocProvider.value(value: connection),
     ],
     child:
         BlocBuilder<

@@ -11,6 +11,7 @@ import 'package:usayd_flutter/core/config/feature_flags.dart';
 import 'package:usayd_flutter/core/config/flavor_config.dart';
 import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/config/user_preferences.dart';
+import 'package:usayd_flutter/core/connection/connection_cubit.dart';
 import 'package:usayd_flutter/core/design_system/design_system.dart';
 import 'package:usayd_flutter/core/l10n/gen/app_localizations.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
@@ -178,6 +179,7 @@ class TestHarness {
           BlocProvider.value(value: sl<SessionCubit>()),
           BlocProvider.value(value: sl<AppPreferencesCubit>()),
           BlocProvider.value(value: sl<StatusBannerCubit>()),
+          BlocProvider.value(value: sl<ConnectionCubit>()),
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
