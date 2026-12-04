@@ -22,15 +22,17 @@ class _CountryRow extends StatelessWidget {
     final minHeight = context.mode.minTarget > UsaydSize.listRowMin
         ? context.mode.minTarget
         : UsaydSize.listRowMin;
+    void pick() => Navigator.of(context).pop(country);
     return Semantics(
       button: true,
       selected: selected,
       label: '$name $dial',
+      onTap: pick,
       excludeSemantics: true,
       child: Material(
         color: selected ? c.bgAccentSoft : Colors.transparent,
         child: InkWell(
-          onTap: () => Navigator.of(context).pop(country),
+          onTap: pick,
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: minHeight),
             child: Padding(

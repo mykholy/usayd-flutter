@@ -22,6 +22,7 @@ class _PasswordRevealToggle extends StatelessWidget {
       button: true,
       toggled: revealed,
       label: revealed ? l10n.passwordHide : l10n.loginShowPassword,
+      onTap: enabled ? onPressed : null,
       excludeSemantics: true,
       child: InkWell(
         onTap: enabled ? onPressed : null,

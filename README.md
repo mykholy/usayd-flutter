@@ -73,6 +73,7 @@ Files that must never be committed (Firebase config, dart-defines, release signi
 - [Design Tokens & Asset Architecture](docs/FLUTTER_DESIGN_TOKENS_AND_ASSETS.md)
 - [RTL/LTR Localization & Theme Architecture](docs/FLUTTER_LOCALIZATION_AND_THEMES.md)
 - [Responsive Mobile Shell & Navigation](docs/FLUTTER_RESPONSIVE_SHELL.md)
+- [Mobile layout, screen readers and low-end devices (FR-MOB-005)](docs/MOBILE_LAYOUT_AND_ACCESSIBILITY.md)
 - [Architecture & Governance](AGENTS.md)
 
 ## Developer handoff

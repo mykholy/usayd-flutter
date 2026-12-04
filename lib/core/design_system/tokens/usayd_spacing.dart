@@ -43,6 +43,10 @@ abstract final class UsaydSize {
   static const double slideTrack = 60;
   static const double slideThumb = 52;
   static const double headerControl = 44;
+
+  /// Android / Material minimum touch target. Controls drawn smaller (the
+  /// 44 px header circles) pad their hit area up to it.
+  static const double platformTouchMin = 48;
   static const double iconS = 16;
   static const double iconM = 20;
   static const double iconL = 24;
