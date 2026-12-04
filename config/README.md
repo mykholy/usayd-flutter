@@ -1,5 +1,7 @@
 # Local config (never committed)
 
+Before adding any key or secret, read [docs/SECRETS.md](../docs/SECRETS.md): it explains what may live here and what must stay in the backend.
+
 This folder holds the per-environment files that must not reach git:
 
 - Firebase client config. It contains API keys, and the PR review gate blocks them.

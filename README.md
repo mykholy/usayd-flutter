@@ -62,13 +62,14 @@ make review                                   # PR review gate (size and secret 
 make setup                                    # packages + Firebase config into config/ (needs `firebase login`)
 make config-check                             # which local config files are present per flavor
 ```
-Files that must never be committed (Firebase config, dart-defines, release signing) live in the git-ignored `config/` folder; see [config/README.md](config/README.md).
+Files that must never be committed (Firebase config, dart-defines, release signing) live in the git-ignored `config/` folder; see [config/README.md](config/README.md). Before adding any key or secret, read [docs/SECRETS.md](docs/SECRETS.md).
 `make` uses the Dart bundled with Flutter, not the `dart` on `PATH`, because a different Dart version can format code differently from CI.
 
 ---
 
 ## Documentation
 - [Flutter Bootstrap & Flavors Guide](docs/FLUTTER_BOOTSTRAP_AND_FLAVORS.md)
+- [Secrets and keys: what goes where, CI secrets, leak response](docs/SECRETS.md)
 - [Design Tokens & Asset Architecture](docs/FLUTTER_DESIGN_TOKENS_AND_ASSETS.md)
 - [RTL/LTR Localization & Theme Architecture](docs/FLUTTER_LOCALIZATION_AND_THEMES.md)
 - [Responsive Mobile Shell & Navigation](docs/FLUTTER_RESPONSIVE_SHELL.md)
