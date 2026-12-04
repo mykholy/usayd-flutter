@@ -304,7 +304,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Copies this flavor's Firebase config (git-ignored; scripts/firebase/fetch_config.sh).\n# Builds without it run with Firebase off. See docs/FIREBASE_CRASHLYTICS.md.\nflavor=\"${CONFIGURATION##*-}\"\nsrc=\"${SRCROOT}/config/${flavor}/GoogleService-Info.plist\"\ndst=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\nif [ -f \"$src\" ]; then\n  cp \"$src\" \"$dst\"\nelse\n  rm -f \"$dst\"\n  echo \"warning: no Firebase config for '${flavor}' (scripts/firebase/fetch_config.sh); Firebase stays off\"\nfi\n";
+			shellScript = "# Copies this flavor's Firebase config from config/<flavor>/ at the repo root\n# (git-ignored; make firebase-config).\n# Builds without it run with Firebase off. See docs/FIREBASE_CRASHLYTICS.md.\nflavor=\"${CONFIGURATION##*-}\"\nsrc=\"${SRCROOT}/../config/${flavor}/GoogleService-Info.plist\"\ndst=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\nif [ -f \"$src\" ]; then\n  cp \"$src\" \"$dst\"\nelse\n  rm -f \"$dst\"\n  echo \"warning: no config/${flavor}/GoogleService-Info.plist (make firebase-config); Firebase stays off\"\nfi\n";
 		};
 		F1B000000000000000000002 /* Upload Crashlytics symbols */ = {
 			isa = PBXShellScriptBuildPhase;

@@ -21,22 +21,32 @@ fetch script against that project (`FIREBASE_PROJECT=<id>`); no code change.
 ## Local setup
 
 The client config files contain API keys, so they are **git-ignored** (the
-PR review gate blocks `AIza…` keys). Fetch them once with the Firebase CLI:
+PR review gate blocks `AIza…` keys). They live in the local `config/` folder
+with the other files that are never committed (see
+[config/README.md](../config/README.md)). Fetch them once with the Firebase CLI:
 
 ```bash
-firebase login                      # account with access to usayd-academy
-scripts/firebase/fetch_config.sh    # all flavors, or: ... dev staging
+firebase login           # account with access to usayd-academy
+make firebase-config     # all flavors; or: bash scripts/firebase/fetch_config.sh dev staging
+make config-check        # what is present per flavor
 ```
 
 This writes:
 
-- `android/app/src/<flavor>/google-services.json`
-- `ios/config/<flavor>/GoogleService-Info.plist`
+- `config/<flavor>/google-services.json`: Gradle points the Google Services
+  task at this file (`android/app/build.gradle.kts`).
+- `config/<flavor>/GoogleService-Info.plist`: copied into the app by the iOS
+  "Copy Firebase config" build phase.
 
-Builds without these files still compile (CI does exactly that): Gradle only
-warns (`missingGoogleServicesStrategy = WARN`), the iOS "Copy Firebase config"
-phase prints a warning, and the app starts with Firebase off
-(`connectFirebaseTelemetry` returns null → no-op sinks).
+Builds without these files still compile, which is exactly what CI does:
+
+- Gradle only warns (`missingGoogleServicesStrategy = WARN`).
+- The iOS "Copy Firebase config" phase prints a warning.
+- The app starts with Firebase off (`connectFirebaseTelemetry` returns null, so
+  the sinks are no-ops).
+
+The old locations (`android/app/src/<flavor>/`, `ios/config/<flavor>/`) are no
+longer read.
 
 Release builds need the files present (CI secrets are an owner decision).
 On iOS the "Upload Crashlytics symbols" phase uploads dSYMs for Profile and

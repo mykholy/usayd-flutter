@@ -1,0 +1,4 @@
+{
+  "DEV_API_BASE_URL": "https://your-dev-host/api/v1",
+  "USAYD_TELEMETRY_IN_DEBUG": "false"
+}
