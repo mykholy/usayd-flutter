@@ -8,18 +8,31 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// Release signing: android/key.properties locally (git-ignored), or the
-// USAYD_KEYSTORE_* environment variables in CI. Without either, release
-// builds stay unsigned — debug keys are never used for release.
+// Files that must never be committed live in config/ at the repository root
+// (git-ignored). See config/README.md.
+val localConfigDir: File = rootProject.projectDir.parentFile.resolve("config")
+val signingDir: File = localConfigDir.resolve("signing")
+
+// Release signing, first match wins: config/signing/key.properties, the older
+// android/key.properties, or the USAYD_KEYSTORE_* environment variables in CI.
+// A relative storeFile is resolved against config/signing/ for the first, and
+// against android/app/ (as before) for the others. Without any of them,
+// release builds stay unsigned — debug keys are never used for release.
+val keystorePropertiesFile: File? =
+    listOf(signingDir.resolve("key.properties"), rootProject.file("key.properties"))
+        .firstOrNull { it.isFile }
 val keystoreProperties = Properties().apply {
-    val file = rootProject.file("key.properties")
-    if (file.exists()) file.inputStream().use { load(it) }
+    keystorePropertiesFile?.inputStream()?.use { load(it) }
 }
 
 fun signingValue(key: String, env: String): String? =
     keystoreProperties.getProperty(key) ?: System.getenv(env)
 
-val releaseStoreFile = signingValue("storeFile", "USAYD_KEYSTORE_PATH")
+val releaseStoreFile: File? = signingValue("storeFile", "USAYD_KEYSTORE_PATH")?.let { path ->
+    val fromConfigDir =
+        keystorePropertiesFile?.parentFile == signingDir && keystoreProperties.getProperty("storeFile") != null
+    (if (fromConfigDir) signingDir else projectDir).resolve(path)
+}
 
 android {
     namespace = "academy.usayd.usayd_flutter"
@@ -66,7 +79,7 @@ android {
     signingConfigs {
         if (releaseStoreFile != null) {
             create("release") {
-                storeFile = file(releaseStoreFile)
+                storeFile = releaseStoreFile
                 storePassword = signingValue("storePassword", "USAYD_KEYSTORE_PASSWORD")
                 keyAlias = signingValue("keyAlias", "USAYD_KEY_ALIAS")
                 keyPassword = signingValue("keyPassword", "USAYD_KEY_PASSWORD")
@@ -82,12 +95,27 @@ android {
     }
 }
 
-// Firebase client config is git-ignored: android/app/src/<flavor>/google-services.json
-// from scripts/firebase/fetch_config.sh. Without it (CI) the build still
-// succeeds and the app runs with Firebase off. See docs/FIREBASE_CRASHLYTICS.md.
+// Firebase client config: config/<flavor>/google-services.json (git-ignored;
+// `make firebase-config`). The plugin reads only that file, not
+// android/app/src/<flavor>/. Without it (CI) the build still succeeds and the
+// app runs with Firebase off. See docs/FIREBASE_CRASHLYTICS.md.
 googleServices {
     missingGoogleServicesStrategy =
         com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy.WARN
+}
+
+// Runs after the Google Services plugin has registered its task for the
+// variant, so this list replaces the plugin's default search path.
+androidComponents {
+    onVariants { variant ->
+        val flavor = variant.flavorName
+        if (!flavor.isNullOrEmpty()) {
+            val task = "process${variant.name.replaceFirstChar(Char::uppercaseChar)}GoogleServices"
+            tasks.named<com.google.gms.googleservices.GoogleServicesTask>(task) {
+                googleServicesJsonFiles.set(listOf(localConfigDir.resolve("$flavor/google-services.json")))
+            }
+        }
+    }
 }
 
 kotlin {

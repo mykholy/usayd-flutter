@@ -59,7 +59,10 @@ make run FLAVOR=staging DEVICE=<device-id>    # flutter run for a flavor (defaul
 make apk FLAVOR=prod                          # Android debug APK, as CI builds it
 make ios-sim FLAVOR=dev                       # unsigned iOS simulator app, as CI builds it
 make review                                   # PR review gate (size and secret checks) on your commits
+make setup                                    # packages + Firebase config into config/ (needs `firebase login`)
+make config-check                             # which local config files are present per flavor
 ```
+Files that must never be committed (Firebase config, dart-defines, release signing) live in the git-ignored `config/` folder; see [config/README.md](config/README.md).
 `make` uses the Dart bundled with Flutter, not the `dart` on `PATH`, because a different Dart version can format code differently from CI.
 
 ---

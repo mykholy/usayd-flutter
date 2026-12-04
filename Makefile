@@ -7,6 +7,8 @@
 #   DEVICE   device id for `run`, from `flutter devices` (default: Flutter asks)
 #   ARGS     extra flags for flutter run/build/test, for example
 #            ARGS='--dart-define=DEV_API_BASE_URL=https://host/api/v1'
+#            (or put the defines in config/<flavor>/dart_defines.json, which
+#            run/apk/ios-sim pass automatically; see config/README.md)
 #   FLUTTER  Flutter executable (default: .fvm/flutter_sdk/bin/flutter if
 #            present, otherwise `flutter` on PATH)
 #
@@ -39,9 +41,11 @@ endif
 DART ?= $(shell p="$$(command -v $(FLUTTER))" && echo "$$(dirname "$$(readlink -f "$$p")")/dart" || echo dart)
 
 ENTRY = lib/main_$(FLAVOR).dart
+DEFINES_FILE = config/$(FLAVOR)/dart_defines.json
+DEFINES = $(if $(wildcard $(DEFINES_FILE)),--dart-define-from-file=$(DEFINES_FILE))
 check-flavor = $(if $(filter $(FLAVOR),$(FLAVORS)),,$(error FLAVOR must be one of: $(FLAVORS) (got '$(FLAVOR)')))
 
-.PHONY: help deps firebase-config setup versions \
+.PHONY: help deps firebase-config config-check setup versions \
 	format format-check analyze test test-fast goldens goldens-update ci review l10n \
 	run run-dev run-staging run-prod apk ios-sim builds \
 	icons splash clean reset
@@ -55,10 +59,25 @@ help: ## Show this list
 deps: ## Install packages (flutter pub get)
 	$(FLUTTER) pub get
 
-firebase-config: ## Download the git-ignored Firebase config files for all flavors (needs `firebase login`)
+firebase-config: ## Download the Firebase config files into config/<flavor>/ (needs `firebase login`)
 	bash scripts/firebase/fetch_config.sh
 
-setup: deps firebase-config ## First-time setup: packages, then Firebase config
+config-check: ## Show which local config files (git-ignored, config/) are present for each flavor
+	@for f in $(FLAVORS); do \
+	  echo "$$f:"; \
+	  for file in google-services.json GoogleService-Info.plist dart_defines.json; do \
+	    if [ -f "config/$$f/$$file" ]; then state=ok; \
+	    elif [ "$$file" = dart_defines.json ]; then state="missing (optional)"; \
+	    else state="MISSING (Firebase stays off; make firebase-config)"; fi; \
+	    printf '  %-26s %s\n' "$$file" "$$state"; \
+	  done; \
+	done
+	@if [ -f config/signing/key.properties ]; then s=ok; \
+	elif [ -f android/key.properties ]; then s="ok (old location android/key.properties)"; \
+	else s="missing (release builds stay unsigned)"; fi; \
+	echo "signing:"; printf '  %-26s %s\n' key.properties "$$s"
+
+setup: deps firebase-config ## First-time setup: packages, then Firebase config into config/
 
 versions: ## Show the Flutter and Dart that make uses, and the version pinned in .fvmrc
 	@pinned="$$(sed -n 's/.*"flutter": *"\([^"]*\)".*/\1/p' .fvmrc)"; \
@@ -106,7 +125,7 @@ l10n: ## Regenerate localizations from the ARB files (lib/core/l10n/arb)
 
 run: ## Run the app on a device or simulator
 	$(check-flavor)
-	$(FLUTTER) run --flavor $(FLAVOR) -t $(ENTRY) $(if $(DEVICE),-d $(DEVICE)) $(ARGS)
+	$(FLUTTER) run --flavor $(FLAVOR) -t $(ENTRY) $(if $(DEVICE),-d $(DEVICE)) $(DEFINES) $(ARGS)
 
 run-dev: ## Same as make run FLAVOR=dev
 	@$(MAKE) --no-print-directory run FLAVOR=dev
@@ -119,11 +138,11 @@ run-prod: ## Same as make run FLAVOR=prod
 
 apk: ## Android debug APK, built the way CI builds it
 	$(check-flavor)
-	$(FLUTTER) build apk --debug --flavor $(FLAVOR) -t $(ENTRY) $(ARGS)
+	$(FLUTTER) build apk --debug --flavor $(FLAVOR) -t $(ENTRY) $(DEFINES) $(ARGS)
 
 ios-sim: ## Unsigned iOS simulator app, built the way CI builds it (macOS only)
 	$(check-flavor)
-	$(FLUTTER) build ios --simulator --debug --no-codesign --flavor $(FLAVOR) -t $(ENTRY) $(ARGS)
+	$(FLUTTER) build ios --simulator --debug --no-codesign --flavor $(FLAVOR) -t $(ENTRY) $(DEFINES) $(ARGS)
 
 builds: ## All CI flavor builds: three APKs and three iOS simulator apps (slow)
 	@set -e; for f in $(FLAVORS); do $(MAKE) --no-print-directory apk FLAVOR=$$f; done

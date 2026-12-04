@@ -80,7 +80,14 @@ test_review_out.json
 # Alchemist golden failure diffs
 test/golden/failures/
 
-# Firebase client config per flavor (contains API keys, which the review gate
-# blocks). Fetch locally with scripts/firebase/fetch_config.sh.
+# Local config that must never be committed: Firebase client config (API keys,
+# which the review gate blocks), dart-defines and release signing. Only the
+# README and the examples are tracked. See config/README.md.
+/config/*
+!/config/README.md
+!/config/example/
+
+# Old Firebase config locations (before config/). Builds no longer read them;
+# kept ignored so leftover copies are never committed.
 android/app/src/*/google-services.json
 ios/config/*/GoogleService-Info.plist

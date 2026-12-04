@@ -100,9 +100,9 @@ flutter test
 - Android: three product flavors, unique app IDs and launcher names, INTERNET permission in all builds; HTTP opt-in only for devDebug.
 - iOS: shared dev/staging/prod schemes with Debug/Profile/Release configurations, unique bundle IDs matching Android, and Swift Package Manager plugin integration (no CocoaPods). Local networking exception is limited to Debug-dev.
 - Use Flutter CLI to ensure the native flavor is passed to Dart. The legacy Runner scheme is removed; use the Flutter CLI with explicit flavor for release archives.
-- Physical devices: pass a reachable development URL with `--dart-define=DEV_API_BASE_URL=https://your-dev-host/api/v1`. This option does not change staging or production URLs. Local HTTP is intended for development debug only.
+- Physical devices: pass a reachable development URL with `--dart-define=DEV_API_BASE_URL=https://your-dev-host/api/v1`, or put it in `config/dev/dart_defines.json`, which `make run` passes automatically (see [config/README.md](../config/README.md)). This option does not change staging or production URLs. Local HTTP is intended for development debug only.
 - The staging and production URLs are existing project defaults, not proof of deployed servers. Confirm connectivity separately.
-- Firebase (Crashlytics, Performance Monitoring): each flavor has its own Firebase app in `usayd-academy`. The client config is git-ignored; fetch it with `scripts/firebase/fetch_config.sh`. Builds without it run with Firebase off. See [FIREBASE_CRASHLYTICS.md](FIREBASE_CRASHLYTICS.md). Do not commit private service account keys.
-- Android release signing and Apple provisioning must be configured before distribution; production must never use debug signing.
+- Firebase (Crashlytics, Performance Monitoring): each flavor has its own Firebase app in `usayd-academy`. The client config lives in the git-ignored `config/<flavor>/` folder; fetch it with `make firebase-config`. Builds without it run with Firebase off. See [FIREBASE_CRASHLYTICS.md](FIREBASE_CRASHLYTICS.md). Do not commit private service account keys.
+- Android release signing and Apple provisioning must be configured before distribution; production must never use debug signing. Android signing is read from `config/signing/key.properties`, then the older `android/key.properties`, then the `USAYD_KEYSTORE_*` environment variables.
 
 CI builds all three Android debug APKs and unsigned iOS simulator apps in separate matrix jobs. These are build checks, not a deployment or device-installation test.

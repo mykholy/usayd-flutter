@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Downloads the Firebase client config for every flavor into the git-ignored
-# native locations:
-#   android/app/src/<flavor>/google-services.json
-#   ios/config/<flavor>/GoogleService-Info.plist
+# config folder at the repo root (see config/README.md):
+#   config/<flavor>/google-services.json
+#   config/<flavor>/GoogleService-Info.plist
 #
 # Requires the Firebase CLI, signed in with an account that can read the
 # project (`firebase login`). Builds without these files still compile, but
@@ -54,6 +54,10 @@ for flavor in "${flavors[@]}"; do
     *) echo "error: unknown flavor '$flavor' (dev|staging|prod)" >&2; exit 1 ;;
   esac
   echo "$flavor ($id):"
-  fetch ANDROID "$id" "$ROOT/android/app/src/$flavor/google-services.json"
-  fetch IOS "$id" "$ROOT/ios/config/$flavor/GoogleService-Info.plist"
+  fetch ANDROID "$id" "$ROOT/config/$flavor/google-services.json"
+  fetch IOS "$id" "$ROOT/config/$flavor/GoogleService-Info.plist"
+  # Builds no longer read the old locations (before config/).
+  for old in "android/app/src/$flavor/google-services.json" "ios/config/$flavor/GoogleService-Info.plist"; do
+    if [ -f "$ROOT/$old" ]; then echo "  note: $old is no longer used; you can delete it"; fi
+  done
 done
