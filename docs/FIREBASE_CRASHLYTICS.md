@@ -1,7 +1,8 @@
-# Firebase & Crashlytics (USYD-82 / USYD-T0083)
+# Firebase: Crashlytics & Performance (USYD-82 / USYD-T0083)
 
-Crash reporting for the three flavors, built for privacy: off by default,
-gated per flavor, and sanitized before anything leaves the device.
+Crash reporting and performance monitoring for the three flavors, built for
+privacy: off by default, gated per flavor, and sanitized before anything
+leaves the device.
 
 ## Firebase apps
 
@@ -35,25 +36,30 @@ This writes:
 Builds without these files still compile (CI does exactly that): Gradle only
 warns (`missingGoogleServicesStrategy = WARN`), the iOS "Copy Firebase config"
 phase prints a warning, and the app starts with Firebase off
-(`connectFirebaseCrashlytics` returns null → `NoopCrashReporter`).
+(`connectFirebaseTelemetry` returns null → no-op sinks).
 
 Release builds need the files present (CI secrets are an owner decision).
 On iOS the "Upload Crashlytics symbols" phase uploads dSYMs for Profile and
 Release builds that carry a config.
 
-## When reports are sent
+## When data is sent
 
-`crashCollectionAllowed` in `lib/core/telemetry/telemetry.dart`:
+`telemetryCollectionAllowed` in `lib/core/telemetry/telemetry.dart` decides for
+both Crashlytics and Performance Monitoring:
 
 | Flavor | Debug run (`flutter run`) | Profile / release |
 |---|---|---|
-| dev, staging | off, unless `--dart-define=USAYD_CRASHLYTICS_IN_DEBUG=true` | on (internal builds) |
+| dev, staging | off, unless `--dart-define=USAYD_TELEMETRY_IN_DEBUG=true` | on (internal builds) |
 | prod | off | **off until user consent** |
 
 Native collection starts off on both platforms
-(`firebase_crashlytics_collection_enabled` in AndroidManifest.xml,
-`FirebaseCrashlyticsCollectionEnabled` in Info.plist), so nothing is sent
-before Dart applies this policy on startup.
+(`firebase_crashlytics_collection_enabled` and
+`firebase_performance_collection_enabled` in AndroidManifest.xml;
+`FirebaseCrashlyticsCollectionEnabled` and
+`firebase_performance_collection_enabled` in Info.plist), so nothing is sent
+before Dart applies this policy on startup. The native Performance SDK
+persists the setting and applies it to its automatic traces from the next
+app start; custom traces and request metrics follow it immediately.
 
 **Open owner decision:** prod needs a consent capture (copy, placement, and
 guardian consent for minors under `guardian_consent_v1`). Until then prod
@@ -70,10 +76,32 @@ passes `userConsented: false` and stays off.
   audio file references, e-mails, tokens and long numbers, and truncates to
   1000 characters. Breadcrumbs (`Telemetry.log`) go through the same filter.
 
+## Performance Monitoring
+
+- **Automatic (native SDK):** app start, foreground/background and screen
+  rendering traces.
+- **`flutter_first_frame`** (custom trace, `lib/bootstrap.dart`): from
+  Firebase being ready until the first Flutter frame is on screen.
+- **API requests** (`PerformanceHttpClient`, used by `ApiClient` in staging
+  and prod): one network metric per request, from send until the body is
+  read, with status code, sizes and content type. Requests from Dart are not
+  seen by Firebase's native network monitoring, so the Android Performance
+  Gradle plugin is not used.
+- `sanitizeMetricUrl` sends scheme, host, port and path only (no user info,
+  query or fragment). Path segments that are not plain lowercase words
+  become `{id}`: `/api/v1/students/8812/recordings/f1c2…` →
+  `/api/v1/students/{id}/recordings/{id}`.
+- No custom attributes. Add new traces with `Telemetry.startTrace('<name>')`
+  (constant name, at most 100 characters, no leading underscore) and
+  `stop()` when the work is done. Never put user content in a name.
+
+Console: Firebase → Performance → choose the flavor's app. Data can take
+up to a few hours to appear the first time.
+
 ## Verify on a device
 
 1. Fetch the config, then run the dev flavor in profile mode (or debug with
-   `--dart-define=USAYD_CRASHLYTICS_IN_DEBUG=true`).
+   `--dart-define=USAYD_TELEMETRY_IN_DEBUG=true`).
 2. Dev menu (gear) → **Crash reporting** → *Send test error* (non-fatal) or
    *Force test crash* (fatal; relaunch the app so the report uploads).
 3. Firebase console → Crashlytics → *Usayd Dev* app. The first report can

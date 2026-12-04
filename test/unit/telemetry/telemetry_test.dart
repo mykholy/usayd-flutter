@@ -3,51 +3,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:usayd_flutter/core/common/error_reporter.dart';
 import 'package:usayd_flutter/core/config/environment.dart';
 import 'package:usayd_flutter/core/config/flavor_config.dart';
-import 'package:usayd_flutter/core/telemetry/crash_reporter.dart';
 import 'package:usayd_flutter/core/telemetry/telemetry.dart';
-import 'package:usayd_flutter/core/telemetry/telemetry_sanitizer.dart';
 import 'package:usayd_flutter/core/telemetry/telemetry_setup.dart';
 
-/// Records what would reach Crashlytics. Fixture only: real delivery is
-/// verified on devices (docs/FIREBASE_CRASHLYTICS.md).
-class _FakeReporter implements CrashReporter {
-  _FakeReporter({this.failOnEnable = false});
-
-  final bool failOnEnable;
-  bool? enabled;
-  final errors = <({SanitizedError error, bool fatal, String? reason})>[];
-  final logs = <String>[];
-  var crashes = 0;
-
-  @override
-  Future<void> setCollectionEnabled(bool enabled) async {
-    if (failOnEnable) throw StateError('native channel unavailable');
-    this.enabled = enabled;
-  }
-
-  @override
-  Future<void> recordError(
-    SanitizedError error,
-    StackTrace stack, {
-    required bool fatal,
-    String? reason,
-  }) async => errors.add((error: error, fatal: fatal, reason: reason));
-
-  @override
-  Future<void> log(String message) async => logs.add(message);
-
-  @override
-  void crash() => crashes++;
-}
+import '../../helpers/fake_telemetry.dart';
 
 void main() {
   tearDown(Telemetry.reset);
 
-  group('crashCollectionAllowed', () {
+  group('telemetryCollectionAllowed', () {
     test('dev and staging collect in profile/release builds', () {
       for (final flavor in [AppFlavor.dev, AppFlavor.staging]) {
         expect(
-          crashCollectionAllowed(flavor: flavor, debugBuild: false),
+          telemetryCollectionAllowed(flavor: flavor, debugBuild: false),
           isTrue,
         );
       }
@@ -55,11 +23,11 @@ void main() {
 
     test('debug runs collect only with the explicit opt-in', () {
       expect(
-        crashCollectionAllowed(flavor: AppFlavor.dev, debugBuild: true),
+        telemetryCollectionAllowed(flavor: AppFlavor.dev, debugBuild: true),
         isFalse,
       );
       expect(
-        crashCollectionAllowed(
+        telemetryCollectionAllowed(
           flavor: AppFlavor.dev,
           debugBuild: true,
           debugOptIn: true,
@@ -71,7 +39,7 @@ void main() {
     test('prod never collects without user consent', () {
       for (final debugBuild in [true, false]) {
         expect(
-          crashCollectionAllowed(
+          telemetryCollectionAllowed(
             flavor: AppFlavor.prod,
             debugBuild: debugBuild,
             debugOptIn: true,
@@ -80,7 +48,7 @@ void main() {
         );
       }
       expect(
-        crashCollectionAllowed(
+        telemetryCollectionAllowed(
           flavor: AppFlavor.prod,
           debugBuild: false,
           userConsented: true,
@@ -92,7 +60,7 @@ void main() {
 
   group('Telemetry', () {
     test('sends nothing while collection is off', () async {
-      final reporter = _FakeReporter();
+      final reporter = FakeCrashReporter();
       await Telemetry.install(reporter, collect: false);
 
       Telemetry.recordError(StateError('x'), StackTrace.current);
@@ -108,7 +76,7 @@ void main() {
     });
 
     test('sends sanitized errors and breadcrumbs while collecting', () async {
-      final reporter = _FakeReporter();
+      final reporter = FakeCrashReporter();
       await Telemetry.install(reporter, collect: true);
 
       Telemetry.recordError(
@@ -133,7 +101,7 @@ void main() {
     });
 
     test('framework errors drop the diagnostics tree (widget text)', () async {
-      final reporter = _FakeReporter();
+      final reporter = FakeCrashReporter();
       await Telemetry.install(reporter, collect: true);
 
       Telemetry.recordFlutterError(
@@ -156,7 +124,7 @@ void main() {
     });
 
     test('reportUnexpectedError forwards to Telemetry', () async {
-      final reporter = _FakeReporter();
+      final reporter = FakeCrashReporter();
       await Telemetry.install(reporter, collect: true);
 
       reportUnexpectedError(const FormatException('bad'), StackTrace.current);
@@ -167,39 +135,93 @@ void main() {
     });
   });
 
+  group('Telemetry performance', () {
+    test('no traces or request metrics while collection is off', () async {
+      final performance = FakePerformanceMonitor();
+      await Telemetry.install(
+        FakeCrashReporter(),
+        performance: performance,
+        collect: false,
+      );
+
+      Telemetry.startTrace('flutter_first_frame').stop();
+      Telemetry.startHttpMetric(Uri.parse('https://x.test/a'), 'GET').stop();
+
+      expect(performance.enabled, isFalse);
+      expect(performance.traces, isEmpty);
+      expect(performance.requests, isEmpty);
+    });
+
+    test('traces and sanitized request metrics while collecting', () async {
+      final performance = FakePerformanceMonitor();
+      await Telemetry.install(
+        FakeCrashReporter(),
+        performance: performance,
+        collect: true,
+      );
+
+      Telemetry.startTrace('flutter_first_frame').stop();
+      Telemetry.startHttpMetric(
+        Uri.parse(
+          'https://user:pw@api.usayd.academy/api/v1/students/8812/'
+          'recordings/9f1c2e4a-77aa-4b0e-9a54-1c2d3e4f5a6b?token=abc#x',
+        ),
+        'POST',
+      ).stop(statusCode: 201);
+
+      expect(performance.enabled, isTrue);
+      expect(performance.traces.single.name, 'flutter_first_frame');
+      expect(performance.traces.single.stops, 1);
+      final request = performance.requests.single;
+      expect(
+        request.url,
+        'https://api.usayd.academy/api/v1/students/{id}/recordings/{id}',
+      );
+      expect(request.method, 'POST');
+      expect(request.statusCode, 201);
+    });
+  });
+
   group('initializeTelemetry', () {
     void configure(AppFlavor flavor) =>
         configureEnvironment(flavor, platform: TargetPlatform.android);
 
     test('collects for staging release builds of the matching app', () async {
       configure(AppFlavor.staging);
-      final reporter = _FakeReporter();
+      final reporter = FakeCrashReporter();
+      final performance = FakePerformanceMonitor();
       String? asked;
 
       await initializeTelemetry(
         connect: ({required expectedAppId}) async {
           asked = expectedAppId;
-          return reporter;
+          return (crash: reporter, performance: performance);
         },
         debugBuild: false,
       );
 
       expect(asked, 'academy.usayd.learner.stg');
       expect(reporter.enabled, isTrue);
+      expect(performance.enabled, isTrue);
       expect(Telemetry.isCollecting, isTrue);
     });
 
     test('keeps prod off and tells the native SDK so', () async {
       configure(AppFlavor.prod);
-      final reporter = _FakeReporter();
+      final reporter = FakeCrashReporter();
+      final performance = FakePerformanceMonitor();
 
       await initializeTelemetry(
-        connect: ({required expectedAppId}) async => reporter,
+        connect: ({required expectedAppId}) async =>
+            (crash: reporter, performance: performance),
         debugBuild: false,
       );
 
       expect(reporter.enabled, isFalse);
+      expect(performance.enabled, isFalse);
       expect(Telemetry.isCollecting, isFalse);
+      Telemetry.startTrace('flutter_first_frame').stop();
+      expect(performance.traces, isEmpty);
     });
 
     test('runs without Firebase when the build has no config', () async {
@@ -217,8 +239,10 @@ void main() {
       configure(AppFlavor.dev);
 
       await initializeTelemetry(
-        connect: ({required expectedAppId}) async =>
-            _FakeReporter(failOnEnable: true),
+        connect: ({required expectedAppId}) async => (
+          crash: FakeCrashReporter(failOnEnable: true),
+          performance: FakePerformanceMonitor(),
+        ),
         debugBuild: false,
       );
       expect(Telemetry.isCollecting, isFalse);
@@ -242,7 +266,7 @@ void main() {
       PlatformDispatcher.instance.onError = platformOnError;
     });
     FlutterError.presentError = (_) {};
-    final reporter = _FakeReporter();
+    final reporter = FakeCrashReporter();
     await Telemetry.install(reporter, collect: true);
 
     routeUncaughtErrorsToTelemetry();

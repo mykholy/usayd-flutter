@@ -34,6 +34,25 @@ final _rules = <(RegExp, String)>[
   (RegExp(r'\+?\d[\d\s-]{6,}\d'), '[number]'),
 ];
 
+/// URL for a network metric: scheme, host, port and path only (no user
+/// info, query or fragment). Path segments that are not plain lowercase
+/// words (`api`, `v1`, `bookings`, `refresh-token`) become `{id}`, so IDs,
+/// UUIDs, tokens, e-mails and Arabic slugs never leave the device.
+String sanitizeMetricUrl(Uri url) {
+  final path = url.pathSegments
+      .map((s) => _safeSegment.hasMatch(s) ? s : '{id}')
+      .join('/');
+  return Uri(
+    scheme: url.scheme,
+    host: url.host,
+    port: url.hasPort ? url.port : null,
+    path: path.isEmpty ? '' : '/$path',
+  ).toString().replaceAll('%7B', '{').replaceAll('%7D', '}');
+}
+
+// Lowercase words with at most one trailing digit: api, v1, refresh-token.
+final _safeSegment = RegExp(r'^[a-z][a-z_-]{0,38}[0-9]?$');
+
 /// The only error type that reaches a crash reporter: the original type
 /// name plus a sanitized message.
 final class SanitizedError implements Exception {

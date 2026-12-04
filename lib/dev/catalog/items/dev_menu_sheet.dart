@@ -46,7 +46,7 @@ class _DevMenuSheet extends StatelessWidget {
               Telemetry.isCollecting
                   ? 'Crashlytics is collecting for this build.'
                   : 'Crashlytics is off (no Firebase config, or a debug run '
-                        'without USAYD_CRASHLYTICS_IN_DEBUG).',
+                        'without USAYD_TELEMETRY_IN_DEBUG).',
               style: context.type.bodyS,
             ),
             Wrap(

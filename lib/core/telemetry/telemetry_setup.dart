@@ -3,33 +3,36 @@ import 'package:flutter/foundation.dart';
 import '../common/error_reporter.dart';
 import '../config/flavor_config.dart';
 import 'crash_reporter.dart';
-import 'firebase_crash_reporter.dart';
+import 'firebase_connection.dart';
 import 'telemetry.dart';
 
-/// Connects crash reporting for the configured flavor. Never throws: a
-/// build without Firebase config, or any setup failure, runs with
-/// [NoopCrashReporter] and collection off.
+/// Connects crash reporting and performance monitoring for the configured
+/// flavor. Never throws: a build without Firebase config, or any setup
+/// failure, runs with no-op sinks and collection off.
 Future<void> initializeTelemetry({
-  Future<CrashReporter?> Function({required String expectedAppId}) connect =
-      connectFirebaseCrashlytics,
+  Future<TelemetrySinks?> Function({required String expectedAppId}) connect =
+      connectFirebaseTelemetry,
   bool debugBuild = kDebugMode,
-  bool debugOptIn = const bool.fromEnvironment('USAYD_CRASHLYTICS_IN_DEBUG'),
+  bool debugOptIn = const bool.fromEnvironment('USAYD_TELEMETRY_IN_DEBUG'),
 }) async {
   final config = FlavorConfig.instance;
   try {
-    final reporter = await connect(expectedAppId: config.appIdentifier);
+    final sinks = await connect(expectedAppId: config.appIdentifier);
+    if (sinks == null) {
+      await Telemetry.install(const NoopCrashReporter(), collect: false);
+      return;
+    }
     await Telemetry.install(
-      reporter ?? const NoopCrashReporter(),
-      collect:
-          reporter != null &&
-          crashCollectionAllowed(
-            flavor: config.flavor,
-            debugBuild: debugBuild,
-            debugOptIn: debugOptIn,
-          ),
+      sinks.crash,
+      performance: sinks.performance,
+      collect: telemetryCollectionAllowed(
+        flavor: config.flavor,
+        debugBuild: debugBuild,
+        debugOptIn: debugOptIn,
+      ),
     );
   } on Object catch (error) {
-    if (debugBuild) debugPrint('Crash reporting disabled: $error');
+    if (debugBuild) debugPrint('Telemetry disabled: $error');
     await Telemetry.install(const NoopCrashReporter(), collect: false);
   }
 }
