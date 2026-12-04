@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:timezone/data/latest_10y.dart' as tzdata;
 
+import 'core/app_info/app_build_info.dart';
 import 'core/base/dependency_injection.dart';
 import 'core/base/main_app.dart';
 import 'core/base/production_data_sources.dart';
@@ -38,7 +39,7 @@ Future<void> bootstrap({
   // Startup after Firebase is ready until the first frame is on screen.
   final firstFrame = Telemetry.startTrace('flutter_first_frame');
   tzdata.initializeTimeZones();
-  await configureDependencies(dataSources);
+  await configureDependencies(dataSources, build: await AppBuildInfo.load());
   runApp(
     UsaydApp(
       showSampleMarkers: showSampleMarkers,

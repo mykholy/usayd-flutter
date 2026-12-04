@@ -6,6 +6,7 @@ class _DevMenuSheet extends StatelessWidget {
     required this.onState,
     required this.onLessonNow,
     required this.onServerDown,
+    required this.onAppStatus,
   });
 
   final ValueChanged<FixtureState> onState;
@@ -15,6 +16,9 @@ class _DevMenuSheet extends StatelessWidget {
 
   /// Simulates a network whose server does not answer (connection strip).
   final ValueChanged<bool> onServerDown;
+
+  /// Sample app status: normal, optional/force update, maintenance.
+  final ValueChanged<AppStatusScenario> onAppStatus;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +62,19 @@ class _DevMenuSheet extends StatelessWidget {
               label: const Text('Server unreachable'),
               selected: scenario.serverDown,
               onSelected: onServerDown,
+            ),
+            Text('App status (dashboard)', style: context.type.title),
+            Wrap(
+              spacing: UsaydSpace.s8,
+              runSpacing: UsaydSpace.s8,
+              children: [
+                for (final a in AppStatusScenario.values)
+                  ChoiceChip(
+                    label: Text(a.name),
+                    selected: scenario.appStatus == a,
+                    onSelected: (_) => onAppStatus(a),
+                  ),
+              ],
             ),
             Text('Crash reporting', style: context.type.title),
             Text(

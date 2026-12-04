@@ -76,6 +76,7 @@ Files that must never be committed (Firebase config, dart-defines, release signi
 - [Responsive Mobile Shell & Navigation](docs/FLUTTER_RESPONSIVE_SHELL.md)
 - [Mobile layout, screen readers and low-end devices (FR-MOB-005)](docs/MOBILE_LAYOUT_AND_ACCESSIBILITY.md)
 - [Connection status: the offline strip, checks and automatic reloads](docs/CONNECTION_STATUS.md)
+- [App status gate: maintenance, force update and optional update](docs/APP_STATUS_GATE.md)
 - [Architecture & Governance](AGENTS.md)
 
 ## Developer handoff

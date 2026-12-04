@@ -416,6 +416,90 @@ abstract class AppLocalizations {
   /// **'Back online'**
   String get connectionRestored;
 
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Update to continue'**
+  String get gateUpdateTitle;
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'This version is no longer supported. Update now to keep learning.'**
+  String get gateUpdateBody;
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your version {version}'**
+  String gateYourVersion(String version);
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Required {version}'**
+  String gateRequiredVersion(String version);
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s new'**
+  String get gateWhatsNew;
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get gateUpdateAction;
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app store on this device to update.'**
+  String get gateNoStoreLink;
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'We’ll be back soon'**
+  String get gateMaintenanceTitle;
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'We’re improving Usayd. Please try again in a little while.'**
+  String get gateMaintenanceBody;
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected back by {time}'**
+  String gateMaintenanceUntil(String time);
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'The app opens by itself when we’re done.'**
+  String get gateMaintenanceAuto;
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is available'**
+  String get gateOptionalTitle;
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Update to version {version} for the latest improvements.'**
+  String gateOptionalBody(String version);
+
+  /// COPY-PENDING (USYD-755): not present in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get gateLater;
+
   /// No description provided for @stateUpToDate.
   ///
   /// In en, this message translates to:

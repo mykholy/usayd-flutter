@@ -1,6 +1,9 @@
 import 'package:get_it/get_it.dart';
+import 'package:http/http.dart' as http;
 
 import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
+import '../../features/app_status/data/datasources/app_status_local_store.dart';
+import '../../features/app_status/data/datasources/app_status_remote_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
@@ -12,6 +15,8 @@ import '../../features/preferences/data/datasources/preferences_remote_data_sour
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
+import '../app_info/app_gate_http_client.dart';
+import '../app_info/store_launcher.dart';
 import '../common/clock.dart';
 import '../config/feature_flags.dart';
 import '../config/flavor_config.dart';
@@ -37,10 +42,28 @@ void registerProductionDataSources(GetIt sl) {
     ..registerLazySingleton(
       () => ApiClient(
         baseUrl: FlavorConfig.instance.apiBaseUrl,
-        httpClient: PerformanceHttpClient(),
+        httpClient: AppGateHttpClient(
+          inner: PerformanceHttpClient(),
+          build: sl(),
+          signals: sl(),
+        ),
         tokenStorage: sl(),
       ),
     )
+    ..registerLazySingleton<AppStatusRemoteDataSource>(
+      () => AppStatusApiDataSource(
+        client: AppGateHttpClient(
+          inner: http.Client(),
+          build: sl(),
+          signals: sl(),
+        ),
+        baseUrl: FlavorConfig.instance.apiBaseUrl,
+        build: sl(),
+        flags: sl(),
+      ),
+    )
+    ..registerLazySingleton<AppStatusLocalStore>(SecureAppStatusLocalStore.new)
+    ..registerLazySingleton<StoreLauncher>(UrlStoreLauncher.new)
     ..registerLazySingleton<AuthRemoteDataSource>(
       () => AuthApiDataSource(client: sl(), storage: sl()),
     )

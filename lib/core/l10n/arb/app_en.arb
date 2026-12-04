@@ -92,6 +92,82 @@
   "@connectionRestored": {
     "description": "COPY-PENDING (USYD-754): not present in the design exports; needs copy review."
   },
+  "gateUpdateTitle": "Update to continue",
+  "@gateUpdateTitle": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
+  },
+  "gateUpdateBody": "This version is no longer supported. Update now to keep learning.",
+  "@gateUpdateBody": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
+  },
+  "gateYourVersion": "Your version {version}",
+  "@gateYourVersion": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "gateRequiredVersion": "Required {version}",
+  "@gateRequiredVersion": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "gateWhatsNew": "What’s new",
+  "@gateWhatsNew": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
+  },
+  "gateUpdateAction": "Update now",
+  "@gateUpdateAction": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
+  },
+  "gateNoStoreLink": "Open the app store on this device to update.",
+  "@gateNoStoreLink": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
+  },
+  "gateMaintenanceTitle": "We’ll be back soon",
+  "@gateMaintenanceTitle": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
+  },
+  "gateMaintenanceBody": "We’re improving Usayd. Please try again in a little while.",
+  "@gateMaintenanceBody": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
+  },
+  "gateMaintenanceUntil": "Expected back by {time}",
+  "@gateMaintenanceUntil": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "gateMaintenanceAuto": "The app opens by itself when we’re done.",
+  "@gateMaintenanceAuto": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
+  },
+  "gateOptionalTitle": "A new version is available",
+  "@gateOptionalTitle": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
+  },
+  "gateOptionalBody": "Update to version {version} for the latest improvements.",
+  "@gateOptionalBody": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "gateLater": "Later",
+  "@gateLater": {
+    "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
+  },
   "stateUpToDate": "This view is up to date",
   "stateSaved": "Your changes were saved",
   "stateReady": "Ready",

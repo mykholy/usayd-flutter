@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/router/app_router.dart';
 import '../../app/router/route_guard.dart';
+import '../../features/app_status/presentation/app_gate_host.dart';
+import '../../features/app_status/presentation/cubits/app_gate_cubit.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
 import '../../shared/connection/connection_frame.dart';
 import '../../shared/role_scope/role_scope.dart';
@@ -21,7 +23,8 @@ import 'dependency_injection.dart';
 part 'items/app_scopes.dart';
 
 /// Root widget. App-wide cubits (session, preferences, status banner,
-/// connection) are provided once here with `BlocProvider.value`.
+/// connection) are provided once here with `BlocProvider.value`; the app
+/// status gate (USYD-755) runs in [AppGateHost] and guards the router.
 class UsaydApp extends StatefulWidget {
   const UsaydApp({
     super.key,
@@ -51,11 +54,13 @@ class _UsaydAppState extends State<UsaydApp> {
   final preferences = sl<AppPreferencesCubit>();
   final banner = sl<StatusBannerCubit>();
   final connection = sl<ConnectionCubit>();
+  final gate = sl<AppGateCubit>();
   late GoRouter _router = _buildRouter(widget.initialLocation);
 
   GoRouter _buildRouter(String location) => buildAppRouter(
     session: session,
     preferences: preferences,
+    gate: gate,
     flags: sl<FeatureFlags>(),
     initialLocation: location,
   );
@@ -120,11 +125,15 @@ class _UsaydAppState extends State<UsaydApp> {
                 // go_router and other packages still build legacy
                 // package:flutter/material widgets; the bridge maps our theme
                 // and localizations onto them.
-                child: _AppScopes(
-                  preferences: prefs,
-                  showSampleMarkers: widget.showSampleMarkers,
-                  overlayBuilder: widget.overlayBuilder,
-                  child: child ?? const SizedBox.shrink(),
+                child: AppGateHost(
+                  gate: gate,
+                  router: _router,
+                  child: _AppScopes(
+                    preferences: prefs,
+                    showSampleMarkers: widget.showSampleMarkers,
+                    overlayBuilder: widget.overlayBuilder,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
                 ),
               ),
             );

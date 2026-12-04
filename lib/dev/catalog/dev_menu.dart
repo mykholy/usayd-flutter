@@ -14,6 +14,8 @@ import '../../core/connection/connection_cubit.dart';
 import '../../core/design_system/design_system.dart';
 import '../../core/localization/app_locale.dart';
 import '../../core/telemetry/telemetry.dart';
+import '../../features/app_status/data/datasources/app_status_local_store.dart';
+import '../../features/app_status/presentation/cubits/app_gate_cubit.dart';
 import '../fixtures/fixture_scenario.dart';
 
 part 'items/dev_menu_sheet.dart';
@@ -42,6 +44,15 @@ class _DevMenuState extends State<DevMenu> {
     widget.reload.value++;
     // Offline simulates “no network”; leaving it brings the strip back.
     unawaited(sl<ConnectionCubit>().check(manual: true));
+  }
+
+  void _appStatus(AppStatusScenario value) {
+    sl<FixtureScenario>().appStatus = value;
+    // Forget “Later”, so the optional update shows again.
+    final store = sl<AppStatusLocalStore>();
+    if (store is InMemoryAppStatusLocalStore) store.values.clear();
+    setState(() => _open = false);
+    unawaited(sl<AppGateCubit>().check());
   }
 
   void _serverDown(bool value) {
@@ -90,6 +101,7 @@ class _DevMenuState extends State<DevMenu> {
               onState: _apply,
               onLessonNow: _lessonNow,
               onServerDown: _serverDown,
+              onAppStatus: _appStatus,
             ),
           ),
         ),

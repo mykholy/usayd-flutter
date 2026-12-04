@@ -2,6 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:timezone/data/latest_10y.dart' as tzdata;
+import 'package:usayd_flutter/core/app_info/app_build_info.dart';
+import 'package:usayd_flutter/core/app_info/store_launcher.dart';
 import 'package:usayd_flutter/core/base/dependency_injection.dart';
 import 'package:usayd_flutter/core/base/main_app.dart';
 import 'package:usayd_flutter/core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
@@ -86,22 +88,36 @@ class TestHarness {
     FixtureState state = FixtureState.data,
     Clock? clock,
     bool lessonNow = false,
+    AppStatusScenario appStatus = AppStatusScenario.normal,
+    StoreLauncher? store,
+    AppBuildInfo build = testBuild,
   }) async {
     initFlavor();
     tzdata.initializeTimeZones();
     final scenario = FixtureScenario()
       ..value = state
-      ..lessonNow = lessonNow;
+      ..lessonNow = lessonNow
+      ..appStatus = appStatus;
     await configureDependencies(
       registerFixtureDataSources(
         clock: clock ?? testClock,
         scenario: scenario,
         auth: auth,
         flags: flags,
+        store: store ?? const UrlStoreLauncher(),
       ),
+      build: build,
     );
     return scenario;
   }
+
+  /// The build the tests run as (Android, 1.3.0+7).
+  static const testBuild = AppBuildInfo(
+    version: '1.3.0',
+    buildNumber: '7',
+    platform: 'android',
+    packageName: 'academy.usayd.learner.test',
+  );
 
   /// Turns on reduce-motion so decorative loops (chevrons, shimmer, lamps)
   /// stop and pumpAndSettle can settle. This is also the reduced-motion path.
@@ -134,6 +150,8 @@ class TestHarness {
     bool motion = false,
     Clock? clock,
     bool lessonNow = false,
+    AppStatusScenario appStatus = AppStatusScenario.normal,
+    StoreLauncher? store,
   }) async {
     setBreakpoint(tester, breakpoint);
     if (!motion) reduceMotion(tester);
@@ -145,6 +163,8 @@ class TestHarness {
       state: state,
       clock: clock,
       lessonNow: lessonNow,
+      appStatus: appStatus,
+      store: store,
     );
     sl<AppPreferencesCubit>().replace(
       UserPreferences(

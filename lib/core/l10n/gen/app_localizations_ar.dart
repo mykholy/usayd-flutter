@@ -179,6 +179,59 @@ class AppLocalizationsAr extends AppLocalizations {
   String get connectionRestored => 'عاد الاتصال';
 
   @override
+  String get gateUpdateTitle => 'حدِّث التطبيق للمتابعة';
+
+  @override
+  String get gateUpdateBody =>
+      'هذا الإصدار لم يعد مدعومًا. حدِّث الآن لتواصل التعلّم.';
+
+  @override
+  String gateYourVersion(String version) {
+    return 'إصدارك $version';
+  }
+
+  @override
+  String gateRequiredVersion(String version) {
+    return 'المطلوب $version';
+  }
+
+  @override
+  String get gateWhatsNew => 'الجديد في هذا الإصدار';
+
+  @override
+  String get gateUpdateAction => 'حدِّث الآن';
+
+  @override
+  String get gateNoStoreLink => 'افتح متجر التطبيقات على جهازك للتحديث.';
+
+  @override
+  String get gateMaintenanceTitle => 'سنعود قريبًا';
+
+  @override
+  String get gateMaintenanceBody =>
+      'نعمل على تحسين أُسَيْد. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String gateMaintenanceUntil(String time) {
+    return 'العودة المتوقعة $time';
+  }
+
+  @override
+  String get gateMaintenanceAuto =>
+      'سيُفتح التطبيق تلقائيًا عند انتهاء الصيانة.';
+
+  @override
+  String get gateOptionalTitle => 'يتوفر إصدار جديد';
+
+  @override
+  String gateOptionalBody(String version) {
+    return 'حدِّث إلى الإصدار $version لتحصل على أحدث التحسينات.';
+  }
+
+  @override
+  String get gateLater => 'لاحقًا';
+
+  @override
   String get stateUpToDate => 'البيانات محدَّثة الآن';
 
   @override

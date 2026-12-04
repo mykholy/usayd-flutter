@@ -1,6 +1,10 @@
 /// Route paths (§7.1). Screen IDs live in route metadata for analytics.
 abstract final class AppRoute {
   static const splash = '/splash';
+
+  /// Force update or maintenance (USYD-755); every route leads here while
+  /// the app status gate is closed.
+  static const appGate = '/app-gate';
   static const auth = '/auth';
   static const register = '/auth/register';
   static const verify = '/auth/verify';

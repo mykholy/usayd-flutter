@@ -5,6 +5,8 @@ import '../../core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../../core/config/feature_flags.dart';
 import '../../core/routing/app_route.dart';
 import '../../features/ai_coach/presentation/coach_screen.dart';
+import '../../features/app_status/presentation/app_gate_screen.dart';
+import '../../features/app_status/presentation/cubits/app_gate_cubit.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
@@ -37,11 +39,12 @@ part 'items/learner_shell.dart';
 part 'items/teacher_shell.dart';
 part 'items/kids_shell.dart';
 
-/// Builds the app router. Redirects re-run whenever the session or the
-/// preferences cubit emits.
+/// Builds the app router. Redirects re-run whenever the session, the
+/// preferences or the app status gate emits.
 GoRouter buildAppRouter({
   required SessionCubit session,
   required AppPreferencesCubit preferences,
+  required AppGateCubit gate,
   required FeatureFlags flags,
   String initialLocation = AppRoute.splash,
 }) {
@@ -49,13 +52,17 @@ GoRouter buildAppRouter({
   return GoRouter(
     navigatorKey: rootKey,
     initialLocation: initialLocation,
-    refreshListenable: CubitListenable([session, preferences]),
-    redirect: (context, state) => RouteGuard.evaluate(
+    refreshListenable: CubitListenable([session, preferences, gate]),
+    redirect: (context, state) => RouteGuard.gate(
       state.matchedLocation,
-      session.state.data,
-      mode: RouteGuard.effectiveMode(
-        preferences.state.data.interfaceMode,
-        flags.kidsMode,
+      gate.state.data,
+      next: () => RouteGuard.evaluate(
+        state.matchedLocation,
+        session.state.data,
+        mode: RouteGuard.effectiveMode(
+          preferences.state.data.interfaceMode,
+          flags.kidsMode,
+        ),
       ),
     ),
     routes: [
