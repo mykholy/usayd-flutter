@@ -51,6 +51,17 @@ flutter analyze
 flutter test
 ```
 
+### Make shortcuts
+The `Makefile` wraps the commands above and the CI build steps. Run `make` to list every target.
+```bash
+make ci                                       # pub get, format check, analyze, tests (same order as CI)
+make run FLAVOR=staging DEVICE=<device-id>    # flutter run for a flavor (default FLAVOR=dev)
+make apk FLAVOR=prod                          # Android debug APK, as CI builds it
+make ios-sim FLAVOR=dev                       # unsigned iOS simulator app, as CI builds it
+make review                                   # PR review gate (size and secret checks) on your commits
+```
+`make` uses the Dart bundled with Flutter, not the `dart` on `PATH`, because a different Dart version can format code differently from CI.
+
 ---
 
 ## Documentation
