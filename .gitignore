@@ -91,3 +91,12 @@ test/golden/failures/
 # kept ignored so leftover copies are never committed.
 android/app/src/*/google-services.json
 ios/config/*/GoogleService-Info.plist
+
+# Signing keys and certificates, anywhere in the repository (USYD-83): Android
+# keystores, Apple distribution certificates, App Store Connect API keys and
+# provisioning profiles. Keep them in config/signing/ or the password manager.
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
