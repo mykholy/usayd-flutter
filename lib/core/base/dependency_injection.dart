@@ -67,6 +67,7 @@ import '../../features/today/domain/usecases/get_today_usecase.dart';
 import '../../features/today/presentation/view_models/today_view_model.dart';
 import '../blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../blocs/status_banner_cubit/status_banner_cubit.dart';
+import '../connection/connection_cubit.dart';
 
 part 'items/register_repositories.dart';
 part 'items/register_use_cases.dart';
@@ -75,7 +76,8 @@ part 'items/register_view_models.dart';
 /// Service locator.
 final GetIt sl = GetIt.instance;
 
-/// Binds data sources, `Clock`, `FeatureFlags` and `GuardianPinVerifier`.
+/// Binds data sources, `Clock`, `FeatureFlags`, `GuardianPinVerifier` and
+/// the connection signals (`NetworkInterfaces`, `ServerReachability`).
 /// Production: `registerProductionDataSources`; dev: fixtures in lib/dev.
 typedef DataSourceRegistrar = void Function(GetIt sl);
 
@@ -92,6 +94,10 @@ Future<void> configureDependencies(
   sl
     ..registerLazySingleton(() => AppPreferencesCubit())
     ..registerLazySingleton(() => StatusBannerCubit())
+    ..registerLazySingleton(
+      () => ConnectionCubit(interfaces: sl(), server: sl()),
+      dispose: (cubit) => cubit.close(),
+    )
     ..registerLazySingleton(
       () => SessionCubit(bootstrapSession: sl(), signOutUseCase: sl()),
     );

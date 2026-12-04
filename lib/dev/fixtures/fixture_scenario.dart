@@ -18,6 +18,10 @@ class FixtureScenario extends ValueNotifier<FixtureState> {
   /// window, so slide-to-join is enabled.
   bool lessonNow = false;
 
+  /// Dev menu: the device has a network but the server does not answer, so
+  /// the connection strip reads “Can’t connect right now”.
+  bool serverDown = false;
+
   /// Resolves [data] according to the current scenario. [empty] is used for
   /// the empty state; [errorCode] is the screen's documented error code.
   Future<T> run<T>(

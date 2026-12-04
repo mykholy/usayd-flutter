@@ -5,6 +5,7 @@ export 'components/ai_suggestion_card/ai_suggestion_card.dart';
 export 'components/amount_display/amount_display.dart';
 export 'components/avatar_stack/avatar_stack.dart';
 export 'components/confirm_dialog/confirm_dialog.dart';
+export 'components/connection_strip/connection_strip.dart';
 export 'components/consent_checkbox/consent_checkbox.dart';
 export 'components/content_sheet/content_sheet.dart';
 export 'components/content_slot/content_slot.dart';

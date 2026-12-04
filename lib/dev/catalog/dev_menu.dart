@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +10,7 @@ import '../../core/blocs/status_banner_cubit/status_banner_cubit.dart';
 import '../../core/common/error_reporter.dart';
 import '../../core/config/interface_mode.dart';
 import '../../core/config/user_preferences.dart';
+import '../../core/connection/connection_cubit.dart';
 import '../../core/design_system/design_system.dart';
 import '../../core/localization/app_locale.dart';
 import '../../core/telemetry/telemetry.dart';
@@ -37,6 +40,14 @@ class _DevMenuState extends State<DevMenu> {
     state == FixtureState.success ? banner.show() : banner.hide();
     setState(() => _open = false);
     widget.reload.value++;
+    // Offline simulates “no network”; leaving it brings the strip back.
+    unawaited(sl<ConnectionCubit>().check(manual: true));
+  }
+
+  void _serverDown(bool value) {
+    sl<FixtureScenario>().serverDown = value;
+    setState(() => _open = false);
+    unawaited(sl<ConnectionCubit>().check(manual: true));
   }
 
   void _lessonNow(bool value) {
@@ -75,7 +86,11 @@ class _DevMenuState extends State<DevMenu> {
             elevation: 8,
             color: context.tokens.bgRaised,
             borderRadius: BorderRadius.circular(UsaydRadius.lg),
-            child: _DevMenuSheet(onState: _apply, onLessonNow: _lessonNow),
+            child: _DevMenuSheet(
+              onState: _apply,
+              onLessonNow: _lessonNow,
+              onServerDown: _serverDown,
+            ),
           ),
         ),
     ],

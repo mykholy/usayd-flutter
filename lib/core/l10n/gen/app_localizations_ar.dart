@@ -167,6 +167,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stateReconnect => 'أعد الاتصال';
 
   @override
+  String get connectionNoNetwork => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get connectionUnreachable => 'تعذّر الاتصال الآن';
+
+  @override
+  String get connectionChecking => 'جارٍ الاتصال…';
+
+  @override
+  String get connectionRestored => 'عاد الاتصال';
+
+  @override
   String get stateUpToDate => 'البيانات محدَّثة الآن';
 
   @override

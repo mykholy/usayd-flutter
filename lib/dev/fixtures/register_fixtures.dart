@@ -2,6 +2,7 @@ import 'package:get_it/get_it.dart';
 
 import '../../core/common/clock.dart';
 import '../../core/config/feature_flags.dart';
+import '../../core/connection/network_signals.dart';
 import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
@@ -16,23 +17,29 @@ import '../../features/teacher/data/datasources/teacher_remote_data_source.dart'
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import 'fixture_auth_data_source.dart';
 import 'fixture_learning_data_sources.dart';
+import 'fixture_network.dart';
 import 'fixture_profile_data_sources.dart';
 import 'fixture_scenario.dart';
 import 'fixture_session_data_sources.dart';
 import 'fixture_time.dart';
 
-/// Binds SAMPLE data sources (dev flavor, tests, goldens).
+/// Binds SAMPLE data sources (dev flavor, tests, goldens). [device] is the
+/// real network signal in dev builds; tests stay always connected.
 DataSourceRegistrarFn registerFixtureDataSources({
   Clock clock = const SystemClock(),
   FixtureScenario? scenario,
   FixtureAuthDataSource? auth,
   FeatureFlags flags = const FeatureFlags.designPreview(),
+  NetworkInterfaces device = const AlwaysConnected(),
 }) {
   return (GetIt sl) {
     final s = scenario ?? FixtureScenario();
     final time = FixtureTime(clock);
+    final network = FixtureNetwork(s, device: device);
     sl
       ..registerSingleton<FixtureScenario>(s)
+      ..registerSingleton<NetworkInterfaces>(network)
+      ..registerSingleton<ServerReachability>(network)
       ..registerSingleton<Clock>(clock)
       ..registerSingleton<FeatureFlags>(flags)
       ..registerSingleton<AuthRemoteDataSource>(auth ?? FixtureAuthDataSource())

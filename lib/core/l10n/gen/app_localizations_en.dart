@@ -170,6 +170,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stateReconnect => 'Reconnect';
 
   @override
+  String get connectionNoNetwork => 'No internet connection';
+
+  @override
+  String get connectionUnreachable => 'Can’t connect right now';
+
+  @override
+  String get connectionChecking => 'Connecting…';
+
+  @override
+  String get connectionRestored => 'Back online';
+
+  @override
   String get stateUpToDate => 'This view is up to date';
 
   @override

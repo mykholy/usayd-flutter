@@ -76,6 +76,22 @@
   "stateOfflineBodyLearner": "We show your last saved wird and plan. Recordings and answers stay on your device and are sent when you reconnect. No payments offline.",
   "stateOfflineBodyTeacher": "Report drafts autosave on this device and upload when you reconnect. You can’t start a lesson or approve a plan offline.",
   "stateReconnect": "Reconnect",
+  "connectionNoNetwork": "No internet connection",
+  "@connectionNoNetwork": {
+    "description": "COPY-PENDING (USYD-754): not present in the design exports; needs copy review."
+  },
+  "connectionUnreachable": "Can’t connect right now",
+  "@connectionUnreachable": {
+    "description": "COPY-PENDING (USYD-754): not present in the design exports; needs copy review."
+  },
+  "connectionChecking": "Connecting…",
+  "@connectionChecking": {
+    "description": "COPY-PENDING (USYD-754): not present in the design exports; needs copy review."
+  },
+  "connectionRestored": "Back online",
+  "@connectionRestored": {
+    "description": "COPY-PENDING (USYD-754): not present in the design exports; needs copy review."
+  },
   "stateUpToDate": "This view is up to date",
   "stateSaved": "Your changes were saved",
   "stateReady": "Ready",

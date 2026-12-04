@@ -2,12 +2,19 @@ part of '../dev_menu.dart';
 
 /// Dev sheet (English-only developer tool, not product UI).
 class _DevMenuSheet extends StatelessWidget {
-  const _DevMenuSheet({required this.onState, required this.onLessonNow});
+  const _DevMenuSheet({
+    required this.onState,
+    required this.onLessonNow,
+    required this.onServerDown,
+  });
 
   final ValueChanged<FixtureState> onState;
 
   /// Moves the sample next lesson into the join window (slide-to-join).
   final ValueChanged<bool> onLessonNow;
+
+  /// Simulates a network whose server does not answer (connection strip).
+  final ValueChanged<bool> onServerDown;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +47,17 @@ class _DevMenuSheet extends StatelessWidget {
               label: const Text('Lesson starting now (slide to join)'),
               selected: scenario.lessonNow,
               onSelected: onLessonNow,
+            ),
+            Text('Connection strip', style: context.type.title),
+            Text(
+              'The offline state above simulates “no network”. Airplane '
+              'mode shows the strip for real.',
+              style: context.type.bodyS,
+            ),
+            FilterChip(
+              label: const Text('Server unreachable'),
+              selected: scenario.serverDown,
+              onSelected: onServerDown,
             ),
             Text('Crash reporting', style: context.type.title),
             Text(
