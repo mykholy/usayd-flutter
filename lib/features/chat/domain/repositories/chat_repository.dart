@@ -42,6 +42,38 @@ abstract interface class ChatRepository {
     bool? markedUnread,
   });
 
+  /// Replaces the text of my message (USYD-767): it comes back marked
+  /// edited. Only inside `MessageRules.editWindow`.
+  @ProposedApi('USYD-757', 'patch__api_v1_conversations_id_messages_mid')
+  Future<ChatMessage> editMessage(
+    String conversationId,
+    String messageId,
+    String text,
+  );
+
+  /// Removes a message from my view, or for everyone (mine only, inside
+  /// `MessageRules.deleteWindow`); the other side then gets
+  /// `message:updated` with the deleted message.
+  @ProposedApi('USYD-757', 'delete__api_v1_conversations_id_messages_mid')
+  Future<void> deleteMessage(
+    String conversationId,
+    String messageId, {
+    required bool everyone,
+  });
+
+  /// Sets my reaction (one per person; null removes it) and returns the
+  /// message with the new counts.
+  @ProposedApi('USYD-757', 'put__api_v1_conversations_id_messages_mid_reaction')
+  Future<ChatMessage> react(
+    String conversationId,
+    String messageId,
+    ChatReaction? reaction,
+  );
+
+  /// Reports the other side's message for review.
+  @ProposedApi('USYD-757', 'post__api_v1_conversations_id_messages_mid_report')
+  Future<void> reportMessage(String conversationId, String messageId);
+
   /// Read receipt up to [seq] (`chat:read`).
   void markRead(String conversationId, int seq);
 

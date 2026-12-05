@@ -34,8 +34,13 @@ class ChatOutbox {
       if (m.conversationId == conversationId) m,
   ];
 
-  /// A text message from me, ready for [enqueue].
-  ChatMessage draft(String conversationId, String text, DateTime nowUtc) {
+  /// A text message from me, ready for [enqueue]; [quote] makes it a reply.
+  ChatMessage draft(
+    String conversationId,
+    String text,
+    DateTime nowUtc, {
+    MessageQuote? quote,
+  }) {
     final clientId = 'local-${nowUtc.microsecondsSinceEpoch}-${_drafts++}';
     return ChatMessage(
       id: clientId,
@@ -47,6 +52,7 @@ class ChatOutbox {
       seq: -1,
       text: text,
       status: DeliveryStatus.sending,
+      quote: quote,
     );
   }
 
@@ -64,6 +70,17 @@ class ChatOutbox {
     if (at < 0 || _queue[at].status != DeliveryStatus.failed) return;
     _replace(at, _queue[at].withStatus(DeliveryStatus.sending));
     unawaited(_flush());
+  }
+
+  /// Drops a failed message: deleted before it ever reached the server.
+  /// One still sending may be on the wire already, so it stays.
+  bool discard(String clientId) {
+    final at = _queue.indexWhere(
+      (m) => m.clientId == clientId && m.status == DeliveryStatus.failed,
+    );
+    if (at < 0) return false;
+    _queue.removeAt(at);
+    return true;
   }
 
   void _onLink(bool online) {

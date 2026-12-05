@@ -23,6 +23,34 @@ abstract interface class ChatRemoteDataSource {
     bool? muted,
     bool? markedUnread,
   });
+
+  /// USYD-767: the edited message, marked edited.
+  @ProposedApi('USYD-757', 'patch__api_v1_conversations_id_messages_mid')
+  Future<ChatMessage> editMessage(
+    String conversationId,
+    String messageId,
+    String text,
+  );
+
+  /// USYD-767: for me only, or for everyone (`?scope=me|everyone`).
+  @ProposedApi('USYD-757', 'delete__api_v1_conversations_id_messages_mid')
+  Future<void> deleteMessage(
+    String conversationId,
+    String messageId, {
+    required bool everyone,
+  });
+
+  /// USYD-767: sets my reaction (null removes it); the updated message.
+  @ProposedApi('USYD-757', 'put__api_v1_conversations_id_messages_mid_reaction')
+  Future<ChatMessage> react(
+    String conversationId,
+    String messageId,
+    ChatReaction? reaction,
+  );
+
+  /// USYD-767: reports the other side's message for review.
+  @ProposedApi('USYD-757', 'post__api_v1_conversations_id_messages_mid_report')
+  Future<void> reportMessage(String conversationId, String messageId);
 }
 
 /// Live side of the chat: the PROPOSED Socket.IO namespace `/chat`
@@ -34,7 +62,8 @@ abstract interface class ChatRealtime {
   /// The socket is connected: the current value first, then each change.
   Stream<bool> get connection;
 
-  /// Emits `chat:send` and resolves with the acknowledged message.
+  /// Emits `chat:send` (with `replyToId` for a reply) and resolves with the
+  /// acknowledged message.
   @ProposedApi('USYD-757', 'socket_chat_send')
   Future<ChatMessage> send(ChatMessage draft);
 
@@ -69,6 +98,22 @@ class PendingChatRemoteDataSource implements ChatRemoteDataSource {
     bool? muted,
     bool? markedUnread,
   }) => Future.error(const Failure.notIntegrated());
+
+  @override
+  Future<ChatMessage> editMessage(String c, String m, String text) =>
+      Future.error(const Failure.notIntegrated());
+
+  @override
+  Future<void> deleteMessage(String c, String m, {required bool everyone}) =>
+      Future.error(const Failure.notIntegrated());
+
+  @override
+  Future<ChatMessage> react(String c, String m, ChatReaction? reaction) =>
+      Future.error(const Failure.notIntegrated());
+
+  @override
+  Future<void> reportMessage(String c, String m) =>
+      Future.error(const Failure.notIntegrated());
 }
 
 /// Production binding: no socket yet, so never connected, no events, and
