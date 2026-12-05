@@ -72,6 +72,10 @@ class ChatRepositoryImpl implements ChatRepository {
       guardFailure(() => _remote.markHomework(c, m, done: done));
 
   @override
+  Future<String> upload(String c, MessageKind kind, AttachmentBody file) =>
+      guardFailure(() => _remote.upload(c, kind, file));
+
+  @override
   void markRead(String conversationId, int seq) =>
       _realtime.markRead(conversationId, seq);
 

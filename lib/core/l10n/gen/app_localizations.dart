@@ -2987,6 +2987,18 @@ abstract class AppLocalizations {
   /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:
+  /// **'Attach'**
+  String get chatAttach;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Attaching photos, videos and files arrives with the media integration.'**
+  String get chatAttachSoon;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
   /// **'Photos, videos and files open with the media integration.'**
   String get chatMediaSoon;
 

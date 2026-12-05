@@ -1766,6 +1766,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatDeleteChar => 'حذف';
 
   @override
+  String get chatAttach => 'إرفاق';
+
+  @override
+  String get chatAttachSoon =>
+      'إرفاق الصور والفيديو والملفات يصل مع ربط الوسائط.';
+
+  @override
   String get chatMediaSoon => 'تُفتح الصور والفيديو والملفات مع ربط الوسائط.';
 
   @override
