@@ -1493,10 +1493,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get chatThreadSoon =>
-      'The conversation opens here in the next update.';
-
-  @override
   String get chatSearchHint => 'Search conversations';
 
   @override

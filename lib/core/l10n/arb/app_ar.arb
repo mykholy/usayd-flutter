@@ -423,7 +423,6 @@
   "chatUnread": "{count, plural, =1{رسالة واحدة غير مقروءة} =2{رسالتان غير مقروءتين} few{{n} رسائل غير مقروءة} other{{n} رسالة غير مقروءة}}",
   "chatState": "{state, select, pinned{مثبّتة} muted{مكتومة} other{متصل الآن}}",
   "chatDelivery": "{status, select, sending{جارٍ الإرسال} sent{أُرسلت} delivered{وصلت} failed{لم تُرسل} other{قُرئت}}",
-  "chatThreadSoon": "تُفتح المحادثة هنا في التحديث القادم.",
   "chatSearchHint": "ابحث في المحادثات",
   "chatSearchClear": "مسح البحث",
   "chatAction": "{action, select, pin{تثبيت} unpin{إلغاء التثبيت} mute{كتم} unmute{إلغاء الكتم} read{تعليم كمقروءة} unread{تعليم كغير مقروءة} other{المزيد}}",

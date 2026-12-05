@@ -79,6 +79,40 @@ off, the routes are not registered, and the data sources fail with
 - In dev builds the sample socket goes down with the app connection (dev
   menu “Server down”, or airplane mode), so the outbox can be tried.
 
+## The thread screen (USYD-766)
+
+- **Header.** Night surface with back, the other person's avatar and
+  presence dot, their name, then “typing…” in lamp gold, “Online” with a
+  green dot, or “Last seen …”, followed by their role. The more menu pins,
+  mutes, or opens Help & support. A parchment lip rounds the top of the
+  conversation, so older messages slide under it.
+- **Next lesson.** When the conversation has a booked lesson that has not
+  ended, a chip under the header shows its time and title. Inside the join
+  window it lights up with Join: the learner goes to the classroom; the
+  teacher goes to the teacher classroom on the web. The chip switches by
+  itself when the window opens or closes.
+- **Bubbles.** Mine at the end in the night brand with a soft lamp glow
+  (a lighter teal in dark mode); theirs at the start on the raised surface.
+  Bubbles of one run join with small corners, and the last one has a tail.
+  Time and delivery ticks sit inside the bubble, after the text when it
+  fits. Homework, recitation, voice and lesson summaries carry their kind
+  above the text. A failed message says “Not sent. Tap to try again.”
+- **Markers.** Day pills (“Today”, “Yesterday”, the weekday within a week,
+  else the date); “N new messages” above the first unread message at
+  opening; notices such as “A lesson was booked” as centred pills; the
+  other person's typing as a bubble with three dots.
+- **Scrolling.** Newest at the bottom. Near the top, the older page loads
+  without moving what is on screen. Further than a screen from the bottom, a
+  round button goes back to the latest message and counts what arrived
+  meanwhile; my own message always scrolls to the bottom.
+- **States.** Loading shows bubble-shaped placeholders and a quiet header;
+  an error offers Retry; an empty thread says “No messages yet. Start with
+  a salam.”
+- **Screen readers.** A bubble reads sender, text, time and, for mine,
+  delivery; a failed one adds the retry hint and a tap action. The header
+  reads as one heading; day pills are headings; the latest button is
+  announced only while it shows.
+
 ## Code map
 
 ```
@@ -94,7 +128,8 @@ lib/features/chat/
                                          Pending… / Unavailable… production bindings
   data/repositories/chat_repository_impl.dart
   presentation/inbox_screen.dart         UX-CHAT-001 (+ items/ parts)
-  presentation/chat_thread_screen.dart   UX-CHAT-002 placeholder (USYD-766)
+  presentation/chat_thread_screen.dart   UX-CHAT-002 (+ items/ parts: header, list,
+                                         bubble, markers, menu)
   presentation/view_models/inbox_view_model.dart
                                          InboxViewModel + ChatUnreadBadge
   presentation/view_models/thread_view_model.dart
@@ -115,10 +150,11 @@ it. The Socket.IO client package is added with the adapter, once USYD-757
 is approved. Until then nothing in the app opens a socket.
 
 In dev builds the sample peer follows a short, finite script while the inbox
-is open. It starts typing after 3 s, sends a message, comes online, then
-reads my last message. If the inbox closes, the script stops and continues
-from the same step next time. When I send a message, the peer receives it
-after 1 s, reads it after 2.5 s, starts typing, and answers after 5.5 s.
+or a thread is open. It starts typing after 3 s, sends a message, comes
+online, then reads my last message. If both close, the script stops and
+continues from the same step next time. When I send a message, the peer
+receives it after 1 s, reads it after 2.5 s, starts typing, and answers
+after 5.5 s.
 Every sample thread has older history, so paging can be tried.
 
 ## Proposed contract (USYD-757: not approved)
