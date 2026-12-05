@@ -60,6 +60,7 @@ class _TeacherTodayScreenState extends State<TeacherTodayScreen> {
       ),
       body: CubitStateView<TeacherDayView>(
         cubit: viewModel.day,
+        skeleton: SkeletonLayout.rows,
         onRetry: viewModel.load,
         isHome: true,
         isEmpty: (v) => v.lessons.isEmpty && v.pendingReports.isEmpty,
