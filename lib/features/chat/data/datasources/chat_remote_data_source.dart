@@ -51,6 +51,13 @@ abstract interface class ChatRemoteDataSource {
   /// USYD-767: reports the other side's message for review.
   @ProposedApi('USYD-757', 'post__api_v1_conversations_id_messages_mid_report')
   Future<void> reportMessage(String conversationId, String messageId);
+
+  /// USYD-768: the learner marks homework done or not; the updated message.
+  @ProposedApi(
+    'USYD-757',
+    'patch__api_v1_conversations_id_messages_mid_homework',
+  )
+  Future<ChatMessage> markHomework(String c, String m, {required bool done});
 }
 
 /// Live side of the chat: the PROPOSED Socket.IO namespace `/chat`
@@ -113,6 +120,10 @@ class PendingChatRemoteDataSource implements ChatRemoteDataSource {
 
   @override
   Future<void> reportMessage(String c, String m) =>
+      Future.error(const Failure.notIntegrated());
+
+  @override
+  Future<ChatMessage> markHomework(String c, String m, {required bool done}) =>
       Future.error(const Failure.notIntegrated());
 }
 

@@ -68,6 +68,10 @@ class ChatRepositoryImpl implements ChatRepository {
       guardFailure(() => _remote.reportMessage(c, m));
 
   @override
+  Future<ChatMessage> markHomework(String c, String m, {required bool done}) =>
+      guardFailure(() => _remote.markHomework(c, m, done: done));
+
+  @override
   void markRead(String conversationId, int seq) =>
       _realtime.markRead(conversationId, seq);
 

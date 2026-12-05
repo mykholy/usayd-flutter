@@ -14,15 +14,13 @@ import 'fixture_chat_threads.dart';
 import 'fixture_scenario.dart';
 import 'fixture_time.dart';
 
-/// The simulated socket's link: up or down now, and its changes. Dev
-/// builds follow the app connection; tests stay connected.
+/// The simulated socket's link: dev builds follow the app, tests stay up.
 typedef ChatLink = ({bool Function() online, Stream<bool> Function() changes});
 
-/// SAMPLE chat for dev builds and tests (USYD-765…767): conversations and
-/// threads in memory for the app session, a simulated peer
-/// ([SampleChatPeer]) and the message actions ([SampleChatActions]). The
-/// peer plays only while someone listens to [events]; every timer stops
-/// when the last listener leaves, and the script resumes where it stopped.
+/// SAMPLE chat for dev builds and tests (USYD-765…768): conversations and
+/// threads in memory, a simulated peer ([SampleChatPeer]) and the message
+/// actions ([SampleChatActions]). The peer plays only while [events] has a
+/// listener; the script pauses when the last one leaves.
 class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
   FixtureChatDataSource(
     this._scenario,
@@ -160,6 +158,10 @@ class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
   Future<void> reportMessage(String c, String m) => actions.report(c, m);
 
   @override
+  Future<ChatMessage> markHomework(String c, String m, {required bool done}) =>
+      actions.homework(c, m, done: done);
+
+  @override
   void markRead(String conversationId, int seq) {
     readReceipts.add((conversationId, seq));
     _emit(ConversationRead(conversationId, seq)); // To my other screens.
@@ -197,10 +199,7 @@ class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
     }, errorCode: 'MESSAGE_NOT_SENT');
   }
 
-  int _nextSeq(String conversationId) {
-    final thread = _thread(conversationId);
-    return thread.isEmpty ? 1 : thread.last.seq + 1;
-  }
+  int _nextSeq(String id) => (_thread(id).lastOrNull?.seq ?? 0) + 1;
 
   /// Applies [event] to the stored conversations and threads.
   ChatEvent _record(ChatEvent event) {

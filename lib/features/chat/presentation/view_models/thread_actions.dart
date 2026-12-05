@@ -1,8 +1,9 @@
 part of 'thread_view_model.dart';
 
 /// The actions on one message (USYD-767): reply, edit, react, delete and
-/// report. Each shows at once and is rolled back if the server refuses;
-/// the result says whether it went through, for the toast.
+/// report, and marking homework done (USYD-768). Each shows at once and is
+/// rolled back if the server refuses; the result says whether it went
+/// through, for the toast.
 extension ThreadActions on ThreadViewModel {
   /// How many older pages [reveal] loads at most to find a message.
   static const revealPages = 10;
@@ -48,6 +49,20 @@ extension ThreadActions on ThreadViewModel {
     _put(MessageRules.react(m, mine));
     try {
       _put(await _repository.react(m.conversationId, m.id, mine));
+      return true;
+    } on Failure {
+      _put(m);
+      return false;
+    }
+  }
+
+  /// The learner marks the homework in [m] done, or not done again
+  /// (USYD-768). It shows at once and goes back if the server refuses.
+  Future<bool> markHomework(ChatMessage m, {required bool done}) async {
+    if (!MessageRules.canMarkHomework(m)) return false;
+    _put(MessageRules.markHomework(m, done: done));
+    try {
+      _put(await _repository.markHomework(m.conversationId, m.id, done: done));
       return true;
     } on Failure {
       _put(m);

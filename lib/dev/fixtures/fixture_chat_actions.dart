@@ -4,8 +4,8 @@ import '../../features/chat/domain/message_rules.dart';
 import 'fixture_scenario.dart';
 
 /// SAMPLE message actions for `FixtureChatDataSource` (USYD-767): edit,
-/// delete, react and report, with the rules the server is expected to
-/// enforce. Changes go out as `message:updated`, like the proposed socket.
+/// delete, react and report, and marking homework (USYD-768), with the
+/// rules the server is expected to enforce. Changes go out as `message:updated`, like the proposed socket.
 class SampleChatActions {
   SampleChatActions({
     required FixtureScenario scenario,
@@ -65,6 +65,13 @@ class SampleChatActions {
     if (!MessageRules.canReport(_find(c, id))) throw _closed;
     reports.add((c, id));
   }, errorCode: 'REPORT_NOT_SENT');
+
+  Future<ChatMessage> homework(String c, String id, {required bool done}) =>
+      _scenario.run(() {
+        final m = _find(c, id);
+        if (!MessageRules.canMarkHomework(m)) throw _closed;
+        return _publish(MessageRules.markHomework(m, done: done));
+      }, errorCode: 'HOMEWORK_NOT_SAVED');
 
   static const _closed = Failure('MESSAGE_ACTION_NOT_ALLOWED', code: 409);
 }
