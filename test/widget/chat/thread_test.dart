@@ -25,6 +25,14 @@ Finder _node(String start) => find.byWidgetPredicate(
 String _label(WidgetTester tester, String start) =>
     tester.widget<Semantics>(_node(start).first).properties.label!;
 
+/// The thread list's own scrollable (the composer field has one too).
+Finder get _listScrollable => find
+    .descendant(
+      of: find.byType(ListView).last,
+      matching: find.byType(Scrollable),
+    )
+    .first;
+
 FixtureChatDataSource get _source =>
     sl<ChatRemoteDataSource>() as FixtureChatDataSource;
 
@@ -82,20 +90,20 @@ void main() {
 
   testWidgets('bubbles read sender, text, time and delivery', (tester) async {
     await _open(tester, 'c-abdelrahman');
+    expect(find.text('واجب'), findsWidgets);
+    await tester.scrollUntilVisible(
+      _node('أنت، أستاذ، هل نبدأ غدًا بسورة القلم؟'),
+      120,
+      scrollable: _listScrollable,
+    );
     expect(
       _label(tester, 'أنت، أستاذ، هل نبدأ غدًا بسورة القلم؟'),
       allOf(contains('٤:٥٥ م'), endsWith('قُرئت')),
     );
-    expect(find.text('واجب'), findsWidgets);
     await tester.scrollUntilVisible(
       find.textContaining('تم حجز حصة'),
       120,
-      scrollable: find
-          .descendant(
-            of: find.byType(ListView).last,
-            matching: find.byType(Scrollable),
-          )
-          .first,
+      scrollable: _listScrollable,
     );
     expect(find.textContaining('تم حجز حصة'), findsOneWidget);
   });

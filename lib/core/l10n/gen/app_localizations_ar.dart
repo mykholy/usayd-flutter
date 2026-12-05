@@ -1578,4 +1578,114 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatEarlier => 'جارٍ تحميل الرسائل السابقة';
+
+  @override
+  String chatMessageAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'reply': 'رد',
+      'copy': 'نسخ',
+      'edit': 'تعديل',
+      'deleteMe': 'حذف لديّ',
+      'deleteAll': 'حذف لدى الجميع',
+      'report': 'إبلاغ',
+      'other': 'المزيد',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatReaction(String reaction) {
+    String _temp0 = intl.Intl.selectLogic(reaction, {
+      'thumbsUp': 'إعجاب',
+      'heart': 'محبة',
+      'dua': 'دعاء',
+      'star': 'ممتاز',
+      'check': 'تم',
+      'other': 'تفاعل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatReactions(String list) {
+    return 'التفاعلات: $list';
+  }
+
+  @override
+  String get chatEdited => 'معدّلة';
+
+  @override
+  String get chatDeleted => 'حُذفت هذه الرسالة';
+
+  @override
+  String chatReplyingTo(String mine, String name) {
+    String _temp0 = intl.Intl.selectLogic(mine, {
+      'yes': 'ردًّا على رسالتك',
+      'other': 'ردًّا على $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatEditing => 'تعديل الرسالة';
+
+  @override
+  String get chatSave => 'حفظ';
+
+  @override
+  String get chatCopied => 'نُسخت الرسالة';
+
+  @override
+  String get chatActionFailed => 'تعذّر ذلك. حاول مرة أخرى.';
+
+  @override
+  String get chatReported => 'أُرسلت للمراجعة.';
+
+  @override
+  String get chatReportTitle => 'الإبلاغ عن هذه الرسالة؟';
+
+  @override
+  String get chatReportBody => 'ستُرسل الرسالة للمراجعة.';
+
+  @override
+  String chatDeleteTitle(String scope) {
+    String _temp0 = intl.Intl.selectLogic(scope, {
+      'everyone': 'حذف الرسالة لدى الجميع؟',
+      'other': 'حذف الرسالة لديك؟',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatDeleteBody(String scope) {
+    String _temp0 = intl.Intl.selectLogic(scope, {
+      'everyone': 'ستختفي لديكما معًا، وتبقى مكانها إشارة إلى الحذف.',
+      'other': 'ستختفي من هذه المحادثة لديك فقط.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatDelete => 'حذف';
+
+  @override
+  String get chatQuoteMissing => 'الرسالة الأصلية غير متاحة.';
+
+  @override
+  String get chatMessageOptions => 'خيارات الرسالة';
+
+  @override
+  String get chatQuickReplies => 'ردود سريعة';
+
+  @override
+  String chatQuickReply(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'praise': 'أحسنت، بارك الله فيك.',
+      'revise': 'راجع هذا الجزء قبل الحصة من فضلك.',
+      'homework': 'سأرسل لك الواجب قريبًا.',
+      'lesson': 'نلتقي في الحصة القادمة إن شاء الله.',
+      'other': 'شكرًا.',
+    });
+    return '$_temp0';
+  }
 }
