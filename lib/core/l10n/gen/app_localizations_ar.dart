@@ -1838,4 +1838,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatRecordLocked => 'ثُبّت التسجيل. اضغط إرسال عند الانتهاء.';
+
+  @override
+  String get chatAttachCamera => 'الكاميرا';
 }

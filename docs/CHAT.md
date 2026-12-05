@@ -152,7 +152,8 @@ off, the routes are not registered, and the data sources fail with
   one made of several code points, and points the way the language reads.
   The panel stays open after Send; one to three emoji alone arrive large.
 - **Attaching (USYD-768).** The paperclip at the end of the field (not
-  while editing) opens a sheet: Photo, Video, File. What is picked goes
+  while editing) opens a sheet: Camera (a photo taken now), Photo, Video,
+  File. What is picked goes
   out at once, as a reply while replying: it shows with a clock, uploads
   (`post__api_v1_chat_uploads`), then goes out with `uploadId` like text,
   and waits in the outbox while offline. A failed upload or send turns the
@@ -443,7 +444,8 @@ and the app shows the server's refusal.
   and opening files need the media package and signed URLs; they are
   listed for review with the audio player, not added.
 - **Picking media (USYD-768):** the device picker (photos, videos, files,
-  camera) needs a package and the platform permissions text; a caption
+  and the camera for a photo; a video from the camera can come with it)
+  needs a package and the platform permissions text (camera, photos); a caption
   and a preview before sending can come with it. Size and type limits
   stay the server's (413/415), and media from minors waits for USYD-31
   (403).
