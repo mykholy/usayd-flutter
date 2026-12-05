@@ -18,6 +18,7 @@ import '../../../shared/widgets/context_format.dart';
 import '../../auth/presentation/cubits/session_cubit.dart';
 import '../domain/chat_media_picker.dart';
 import '../domain/chat_playback.dart';
+import '../domain/chat_recorder.dart';
 import '../domain/entities/chat_entities.dart';
 import '../domain/entities/chat_thread.dart';
 import '../domain/message_rules.dart';
@@ -46,6 +47,7 @@ part 'items/thread_composer_attach.dart';
 part 'items/thread_composer_emoji.dart';
 part 'items/thread_composer_field.dart';
 part 'items/thread_composer_parts.dart';
+part 'items/thread_composer_record.dart';
 part 'items/thread_header.dart';
 part 'items/thread_homework_card.dart';
 part 'items/thread_jump.dart';
@@ -56,6 +58,7 @@ part 'items/thread_menu.dart';
 part 'items/thread_message_sheet.dart';
 part 'items/thread_passage_card.dart';
 part 'items/thread_quick_replies.dart';
+part 'items/thread_recorder_bar.dart';
 part 'items/thread_swipe.dart';
 
 /// A short note above the composer: the result of an action, or a hint.

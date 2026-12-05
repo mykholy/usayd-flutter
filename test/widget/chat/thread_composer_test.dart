@@ -7,7 +7,9 @@ import 'package:usayd_flutter/core/base/dependency_injection.dart';
 import 'package:usayd_flutter/core/connection/connection_cubit.dart';
 import 'package:usayd_flutter/core/connection/connection_status.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_chat_data_source.dart';
+import 'package:usayd_flutter/features/chat/data/datasources/chat_recorder_unavailable.dart';
 import 'package:usayd_flutter/features/chat/data/datasources/chat_remote_data_source.dart';
+import 'package:usayd_flutter/features/chat/domain/chat_recorder.dart';
 
 import '../../helpers/test_harness.dart';
 
@@ -23,8 +25,16 @@ Finder _node(String start) => find.byWidgetPredicate(
 String _label(WidgetTester tester, String start) =>
     tester.widget<Semantics>(_node(start).first).properties.label!;
 
-Future<void> _open(WidgetTester tester, String id) async {
+Future<void> _open(
+  WidgetTester tester,
+  String id, {
+  ChatRecorder? recorder,
+}) async {
   await TestHarness.pumpApp(tester);
+  if (recorder != null) {
+    await sl.unregister<ChatRecorder>();
+    sl.registerSingleton<ChatRecorder>(recorder);
+  }
   final context = tester.element(find.byType(Scaffold).first);
   unawaited(GoRouter.of(context).push('/messages/$id'));
   await tester.pumpAndSettle();
@@ -73,10 +83,9 @@ void main() {
     expect(direction(), TextDirection.rtl);
   });
 
-  testWidgets('the mic says voice messages are coming, then the note goes', (
-    tester,
-  ) async {
-    await _open(tester, 'c-maryam');
+  testWidgets('without a recorder the mic says voice messages are coming, '
+      'then the note goes', (tester) async {
+    await _open(tester, 'c-maryam', recorder: const UnavailableChatRecorder());
     await tester.tap(find.bySemanticsLabel('رسالة صوتية'));
     await tester.pump();
     expect(find.text('الرسائل الصوتية قادمة في تحديث قريب.'), findsOneWidget);

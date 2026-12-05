@@ -1798,4 +1798,31 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get chatRecording => 'Recording a voice message';
+
+  @override
+  String get chatRecordStart => 'Starts recording';
+
+  @override
+  String get chatRecordDelete => 'Delete recording';
+
+  @override
+  String get chatRecordSend => 'Send voice message';
+
+  @override
+  String get chatRecordDeleted => 'Recording deleted.';
+
+  @override
+  String get chatRecordShort =>
+      'Too short to send. Tap the mic, speak, then tap Send.';
+
+  @override
+  String chatRecordLimit(String limit) {
+    return 'Voice messages stop at $limit, so this one was sent.';
+  }
+
+  @override
+  String get chatRecordFailed => 'Couldn\'t start recording. Try again.';
 }
