@@ -10,7 +10,7 @@ off, the routes are not registered, and the data sources fail with
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
 | USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · shared chat widgets, strings and paging retry; 4 · thread screen; 5 · composer and motion | in progress |
 | USYD-767 | Interactions, in stacked PRs: 1 · contract and message rules; 2 · view-model actions and sample data; 3 · quotes, reactions, edited and deleted lines in the bubble; 4 · long-press menu, the reply/edit bar, action notes; 5 · swipe to reply, jump to the quoted message, teacher quick replies | in progress |
-| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; 2 · voice notes and recitations play in place (player port, waveform, speed, the teacher's grade); 3 · homework (marked done by the learner), Qur'an passage and lesson summary cards; 4 · photo, video and file cards, and large emoji; 5 · the emoji panel in the composer; 6 · attaching a photo, a video or a file (picker port, proposed upload, outbox); 7 · recording a voice note (recorder port, recording bar) | in progress |
+| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; 2 · voice notes and recitations play in place (player port, waveform, speed, the teacher's grade); 3 · homework (marked done by the learner), Qur'an passage and lesson summary cards; 4 · photo, video and file cards, and large emoji; 5 · the emoji panel in the composer; 6 · attaching a photo, a video or a file (picker port, proposed upload, outbox); 7 · recording a voice note (recorder port, recording bar; hold to record, slide to cancel, lock) | in progress |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
 
 ## What the inbox does
@@ -168,8 +168,13 @@ off, the routes are not registered, and the data sources fail with
   and the emoji panel close. Send puts the voice note in the thread at
   once, with its waveform; it uploads and goes out like a photo, as a
   reply while replying. Delete, Back or leaving the thread throws the
-  recording away (“Recording deleted.”). Under a second is not sent, and
-  a note says so. At 5:00 (provisional) it is sent as it is, and a note
+  recording away (“Recording deleted.”). Holding the mic records too: the
+  held mic grows lamp-gold, “‹ Slide to cancel” stands in for Delete and
+  the levels, and a lock floats above the mic. Sliding toward the start
+  edge (the right in Arabic) throws it away; sliding up locks it, and it
+  then works as after a tap (“Recording locked”); letting go sends it.
+  The hold is hidden from screen readers, which use the tap. Under a
+  second is not sent, and a note says so. At 5:00 (provisional) it is sent as it is, and a note
   says so. Screen readers hear “Recording a voice message” when it starts;
   the bar reads that with the time, and the keys are “Delete recording”
   and “Send voice message”. The recorder is the `ChatRecorder` port: dev

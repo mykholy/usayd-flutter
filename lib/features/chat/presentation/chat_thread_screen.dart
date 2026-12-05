@@ -59,6 +59,7 @@ part 'items/thread_message_sheet.dart';
 part 'items/thread_passage_card.dart';
 part 'items/thread_quick_replies.dart';
 part 'items/thread_recorder_bar.dart';
+part 'items/thread_recorder_hold.dart';
 part 'items/thread_swipe.dart';
 
 /// A short note above the composer: the result of an action, or a hint.
