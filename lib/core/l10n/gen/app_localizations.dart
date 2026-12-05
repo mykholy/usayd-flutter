@@ -2639,12 +2639,6 @@ abstract class AppLocalizations {
   /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:
-  /// **'The conversation opens here in the next update.'**
-  String get chatThreadSoon;
-
-  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
-  ///
-  /// In en, this message translates to:
   /// **'Search conversations'**
   String get chatSearchHint;
 

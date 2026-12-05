@@ -61,6 +61,7 @@ final matrixScreens = [
     AppRoute.teacherProfile('teacher-1'),
     AppRoute.web(WebDestination.booking),
     AppRoute.messages, // UX-CHAT-001 (chatV1, design preview)
+    AppRoute.chatThread('c-abdelrahman'), // UX-CHAT-002
   ]),
   const MatrixScreens('kids', 'learner', InterfaceMode.kids, [
     AppRoute.kidsToday,
@@ -68,11 +69,12 @@ final matrixScreens = [
     AppRoute.kidsStars,
     AppRoute.kidsMe,
   ]),
-  const MatrixScreens('teacher', 'teacher', InterfaceMode.pro, [
+  MatrixScreens('teacher', 'teacher', InterfaceMode.pro, [
     AppRoute.teacher,
     AppRoute.teacherReportDue,
     AppRoute.teacherSettings,
     AppRoute.messages,
+    AppRoute.chatThread('c-yousef'),
   ]),
   MatrixScreens('signed-out', null, InterfaceMode.pro, [
     AppRoute.auth,
@@ -105,9 +107,10 @@ Future<void> pumpMatrixApp(
   await tester.pumpAndSettle();
 }
 
-/// Opens [route] with the app router and lets it settle.
+/// Opens [route] with the app router and lets it settle. Some screens
+/// (the chat thread) have their own scaffold, so any one will do.
 Future<void> goTo(WidgetTester tester, String route) async {
-  final ctx = tester.element(find.byType(UsaydMobileScaffold).first);
+  final ctx = tester.element(find.byType(Scaffold).first);
   GoRouter.of(ctx).go(route);
   await tester.pumpAndSettle();
 }

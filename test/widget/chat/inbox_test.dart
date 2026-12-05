@@ -170,7 +170,7 @@ void main() {
     await _openInbox(tester);
     await tester.tap(_row('عبد الرحمن السيد'));
     await tester.pumpAndSettle();
-    expect(find.text('تُفتح المحادثة هنا في التحديث القادم.'), findsOne);
+    expect(find.byKey(const ValueKey('screen-UX-CHAT-002')), findsOne);
     await tester.tap(find.bySemanticsLabel('رجوع'));
     await tester.pumpAndSettle();
     expect(_label(tester, 'عبد الرحمن السيد'), isNot(contains('غير مقروءة')));
