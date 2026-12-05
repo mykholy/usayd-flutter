@@ -62,6 +62,7 @@ class _KidsStarsScreenState extends State<KidsStarsScreen> {
       ),
       body: CubitStateView<KidsStarsView>(
         cubit: viewModel.stars,
+        skeleton: SkeletonLayout.grid,
         onRetry: viewModel.load,
         isEmpty: (v) => v.badges.isEmpty,
         emptyTitle: l10n.kidsStarsEmpty,

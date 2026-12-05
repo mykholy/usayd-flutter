@@ -15,6 +15,9 @@ class _TodayHero extends StatelessWidget {
       bloc: viewModel.today,
       builder: (context, state) {
         final view = state.data;
+        final loading =
+            state is GenericLoadingState || state is GenericInitialState;
+        if (view == null && loading) return const _TodayHeroSkeleton();
         final lesson = view?.nextLesson;
         final progress = view?.startHere?.progress;
         return Column(
