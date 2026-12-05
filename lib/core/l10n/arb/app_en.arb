@@ -1420,6 +1420,34 @@
   "@chatOpenPassage": {
     "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
   },
+  "chatViewPhoto": "View photo",
+  "@chatViewPhoto": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatPlayVideo": "Play video",
+  "@chatPlayVideo": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatOpenFile": "Open file",
+  "@chatOpenFile": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatMediaSoon": "Photos, videos and files open with the media integration.",
+  "@chatMediaSoon": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatFileSize": "{size} {unit, select, kb{KB} mb{MB} other{bytes}}",
+  "@chatFileSize": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "chatOpenReport": "Open report",
   "@chatOpenReport": {
     "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."

@@ -74,6 +74,7 @@ class _BubbleView extends StatelessWidget {
     void options() => actions.options(m);
     final shown = MessageRules.shown(m);
     final audio = this.audio;
+    final bare = MessageRules.largeEmoji(m);
     return Padding(
       padding: EdgeInsets.only(top: item.first ? UsaydSpace.s8 : UsaydSpace.s2),
       child: Semantics(
@@ -107,7 +108,9 @@ class _BubbleView extends StatelessWidget {
                       minHeight: UsaydSize.touchMin,
                     ),
                     child: DecoratedBox(
-                      decoration: _bubbleShape(c, item),
+                      decoration: bare
+                          ? const BoxDecoration()
+                          : _bubbleShape(c, item),
                       child: Padding(
                         padding: const EdgeInsetsDirectional.fromSTEB(
                           UsaydSpace.s14,
@@ -121,6 +124,7 @@ class _BubbleView extends StatelessWidget {
                           time: time,
                           zone: zone,
                           cards: actions.cards,
+                          bare: bare,
                           onQuote: actions.quote,
                           audio: audio == null
                               ? null

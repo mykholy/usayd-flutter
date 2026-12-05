@@ -1727,6 +1727,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatOpenPassage => 'Open passage';
 
   @override
+  String get chatViewPhoto => 'View photo';
+
+  @override
+  String get chatPlayVideo => 'Play video';
+
+  @override
+  String get chatOpenFile => 'Open file';
+
+  @override
+  String get chatMediaSoon =>
+      'Photos, videos and files open with the media integration.';
+
+  @override
+  String chatFileSize(String size, String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'kb': 'KB',
+      'mb': 'MB',
+      'other': 'bytes',
+    });
+    return '$size $_temp0';
+  }
+
+  @override
   String get chatOpenReport => 'Open report';
 
   @override

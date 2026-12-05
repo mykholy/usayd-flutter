@@ -2,7 +2,8 @@ part of '../chat_thread_screen.dart';
 
 /// What a screen reader hears for one bubble: who, what, the player's
 /// progress, a recitation's grade, homework's status or a passage's ayat,
-/// the quote, edited, the time, my delivery and the reactions.
+/// a file's name and size, the quote, edited, the time, my delivery and the
+/// reactions.
 String _bubbleLabel(BuildContext context, _Bubble of, PlaybackState? audio) {
   final _Bubble(:item, :peer, :zone, :actions) = of;
   final l10n = context.l10n;
@@ -31,6 +32,10 @@ String _bubbleLabel(BuildContext context, _Bubble of, PlaybackState? audio) {
         ?_homeworkStatusLabel(context, m, h, actions.cards.now(), zone),
       ],
       QuranBody q => [_ayahRange(context, q)],
+      AttachmentBody a when m.kind == MessageKind.file => [
+        a.name,
+        chatFileSize(context, a.bytes),
+      ],
       _ => const <String>[],
     },
     if (quote != null) l10n.chatReplyingTo(quote.mine ? 'yes' : 'no', peer),
@@ -49,7 +54,8 @@ String _bubbleLabel(BuildContext context, _Bubble of, PlaybackState? audio) {
 
 /// The screen reader's actions on one bubble, besides options (long-press)
 /// and Retry (tap): Reply, “Show the original message”, Play or Pause and
-/// Speed, mark homework done or not, and Open passage.
+/// Speed, mark homework done or not, Open passage, and open a photo, a
+/// video or a file.
 Map<CustomSemanticsAction, VoidCallback> _bubbleSemanticActions(
   BuildContext context,
   _Bubble of,
@@ -62,6 +68,14 @@ Map<CustomSemanticsAction, VoidCallback> _bubbleSemanticActions(
   final jump = actions.quote;
   final playing = audio != null && audio.messageId == m.id && audio.playing;
   final homework = m.body;
+  final open = m.deleted || m.body is! AttachmentBody
+      ? null
+      : switch (m.kind) {
+          MessageKind.image => l10n.chatViewPhoto,
+          MessageKind.video => l10n.chatPlayVideo,
+          MessageKind.file => l10n.chatOpenFile,
+          _ => null,
+        };
   return {
     if (MessageRules.canReply(m))
       CustomSemanticsAction(label: l10n.chatMessageAction('reply')): () =>
@@ -85,5 +99,7 @@ Map<CustomSemanticsAction, VoidCallback> _bubbleSemanticActions(
     if (!m.deleted && m.body is QuranBody)
       CustomSemanticsAction(label: l10n.chatOpenPassage): () =>
           actions.cards.passage(m),
+    if (open != null)
+      CustomSemanticsAction(label: open): () => actions.cards.media(m),
   };
 }

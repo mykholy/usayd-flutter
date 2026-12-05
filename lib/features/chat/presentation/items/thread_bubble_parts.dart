@@ -13,6 +13,7 @@ class _BubbleBody extends StatelessWidget {
     required this.cards,
     this.onQuote,
     this.audio,
+    this.bare = false,
   });
 
   final ChatMessage message;
@@ -24,6 +25,11 @@ class _BubbleBody extends StatelessWidget {
 
   /// The player, for a message that plays.
   final ({PlaybackState state, _AudioControls controls})? audio;
+
+  /// One to three emoji, shown large without a bubble (USYD-768).
+  final bool bare;
+
+  static const _largeEmoji = 44.0;
 
   @override
   Widget build(BuildContext context) {
@@ -49,16 +55,34 @@ class _BubbleBody extends StatelessWidget {
               onOpen: () => cards.passage(m),
             ),
             LessonBody() => _LessonCard(message: m),
+            AttachmentBody a when m.kind == MessageKind.image => _PhotoCard(
+              media: a,
+              mine: mine,
+              onOpen: () => cards.media(m),
+            ),
+            AttachmentBody a when m.kind == MessageKind.video => _VideoCard(
+              media: a,
+              length: m.duration,
+              mine: mine,
+              onPlay: () => cards.media(m),
+            ),
+            AttachmentBody a when m.kind == MessageKind.file => _FileCard(
+              media: a,
+              mine: mine,
+              onOpen: () => cards.media(m),
+            ),
             _ => null,
           };
     final kind = m.deleted || audio != null || card != null
         ? null
         : chatKindIcon(m.kind);
-    // A card shows the text itself; a recitation's card names its passage.
-    final text =
-        card != null || (audio != null && m.kind == MessageKind.recitation)
-        ? ''
-        : m.text;
+    // These cards show the text themselves (a photo's or a video's caption
+    // stays under it); a recitation's card names its passage.
+    final ownText = switch (card) {
+      _HomeworkCard() || _QuranCard() || _LessonCard() => true,
+      _ => audio != null && m.kind == MessageKind.recitation,
+    };
+    final text = ownText ? '' : m.text;
     final quote = m.deleted ? null : m.quote;
     final rtl = ThreadRules.isRtl(m.text) ?? context.isRtl;
     return Column(
@@ -129,9 +153,11 @@ class _BubbleBody extends StatelessWidget {
               Text(
                 text,
                 textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-                style: t.body.copyWith(color: fg),
+                style: bare
+                    ? t.body.copyWith(fontSize: _largeEmoji, height: 1.15)
+                    : t.body.copyWith(color: fg),
               ),
-            _BubbleMeta(time: time, message: m),
+            _BubbleMeta(time: time, message: m, bare: bare),
           ],
         ),
       ],
@@ -142,17 +168,24 @@ class _BubbleBody extends StatelessWidget {
 /// “Edited · 7:40 PM ✓✓” inside the bubble; the tick changes with a quick
 /// scale.
 class _BubbleMeta extends StatelessWidget {
-  const _BubbleMeta({required this.time, required this.message});
+  const _BubbleMeta({
+    required this.time,
+    required this.message,
+    this.bare = false,
+  });
 
   final String time;
   final ChatMessage message;
+
+  /// On the page, not in my bubble: the page's colours.
+  final bool bare;
 
   @override
   Widget build(BuildContext context) {
     final c = context.tokens;
     final mine = message.mine;
     final style = context.type.caption.copyWith(
-      color: mine ? c.txOnBrand2 : c.tx3,
+      color: mine && !bare ? c.txOnBrand2 : c.tx3,
       height: 1.2,
     );
     return Row(
@@ -175,7 +208,7 @@ class _BubbleMeta extends StatelessWidget {
             child: DeliveryTick(
               key: ValueKey(message.status),
               status: message.status,
-              onBrand: true,
+              onBrand: !bare,
             ),
           ),
       ],
