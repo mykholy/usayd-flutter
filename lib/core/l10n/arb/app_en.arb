@@ -1535,5 +1535,13 @@
   "chatRecordFailed": "Couldn't start recording. Try again.",
   "@chatRecordFailed": {
     "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordSlide": "Slide to cancel",
+  "@chatRecordSlide": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordLocked": "Recording locked. Tap Send when you're done.",
+  "@chatRecordLocked": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
   }
 }

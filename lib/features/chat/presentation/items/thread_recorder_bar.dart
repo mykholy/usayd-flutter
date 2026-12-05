@@ -6,13 +6,21 @@ typedef _Take = ({Duration elapsed, List<double> levels});
 
 /// In place of the field while recording (USYD-768): Delete, a red dot
 /// that breathes (still with reduced motion), the time, and the live
-/// levels, the newest at the end edge. Screen readers hear “Recording a
-/// voice message” with the time.
+/// levels, the newest at the end edge. While the mic is [held], “Slide to
+/// cancel” stands in for Delete and the levels. Screen readers hear
+/// “Recording a voice message” with the time.
 class _RecorderBar extends StatelessWidget {
-  const _RecorderBar({required this.take, required this.onDelete});
+  const _RecorderBar({
+    required this.take,
+    required this.onDelete,
+    required this.held,
+    required this.slide,
+  });
 
   final ValueListenable<_Take> take;
   final VoidCallback onDelete;
+  final bool held;
+  final ValueListenable<Offset> slide;
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +37,14 @@ class _RecorderBar extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 46),
         child: Row(
           children: [
-            _FieldKey(
-              icon: UsaydIcons.trash2,
-              label: l10n.chatRecordDelete,
-              onTap: onDelete,
-            ),
+            if (held)
+              const SizedBox(width: UsaydSpace.s16)
+            else
+              _FieldKey(
+                icon: UsaydIcons.trash2,
+                label: l10n.chatRecordDelete,
+                onTap: onDelete,
+              ),
             const _RecordDot(),
             const SizedBox(width: UsaydSpace.s8),
             ValueListenableBuilder<_Take>(
@@ -56,16 +67,18 @@ class _RecorderBar extends StatelessWidget {
             ),
             const SizedBox(width: UsaydSpace.s12),
             Expanded(
-              child: ExcludeSemantics(
-                child: CustomPaint(
-                  size: const Size.fromHeight(28),
-                  painter: _LevelsPainter(
-                    take: take,
-                    color: c.txBrand,
-                    rtl: context.isRtl,
-                  ),
-                ),
-              ),
+              child: held
+                  ? _SlideHint(slide: slide)
+                  : ExcludeSemantics(
+                      child: CustomPaint(
+                        size: const Size.fromHeight(28),
+                        painter: _LevelsPainter(
+                          take: take,
+                          color: c.txBrand,
+                          rtl: context.isRtl,
+                        ),
+                      ),
+                    ),
             ),
             const SizedBox(width: UsaydSpace.s16),
           ],

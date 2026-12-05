@@ -496,5 +496,7 @@
   "chatRecordDeleted": "حُذف التسجيل.",
   "chatRecordShort": "التسجيل قصير جدًا فلم يُرسل. اضغط الميكروفون وتكلّم ثم اضغط إرسال.",
   "chatRecordLimit": "تتوقف الرسالة الصوتية عند {limit}، فأُرسلت هذه.",
-  "chatRecordFailed": "تعذّر بدء التسجيل. حاول مرة أخرى."
+  "chatRecordFailed": "تعذّر بدء التسجيل. حاول مرة أخرى.",
+  "chatRecordSlide": "اسحب للإلغاء",
+  "chatRecordLocked": "ثُبّت التسجيل. اضغط إرسال عند الانتهاء."
 }
