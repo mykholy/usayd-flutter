@@ -329,12 +329,12 @@ void main() {
       expect(_ids(vm.visible(vm.conversations.state.data!)), ['c-fatima']);
     });
 
-    test('opening reads up to the last message and clears the badge', () async {
+    test('opening clears the badge; the thread sends the receipt', () async {
       await vm.load();
       vm.open(byId('c-abdelrahman'));
       await Future<void>.delayed(Duration.zero);
       expect(byId('c-abdelrahman').unread, 0);
-      expect(source.readReceipts.single, ('c-abdelrahman', 42));
+      expect(source.readReceipts, isEmpty);
       expect(badge.state.data, 0);
     });
 

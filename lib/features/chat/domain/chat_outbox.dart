@@ -1,0 +1,111 @@
+import 'dart:async';
+
+import 'package:usayd_flutter/core/common/models/failure.dart';
+
+import 'entities/chat_entities.dart';
+import 'repositories/chat_repository.dart';
+
+/// My messages on their way out (USYD-766).
+///
+/// A message written offline waits here, shown with a clock, and goes out
+/// in order as soon as the live connection is back. The outbox lives for
+/// the app session, so leaving the thread does not drop what is queued. A
+/// message the server refuses turns failed and waits for Retry.
+class ChatOutbox {
+  ChatOutbox(this._repository);
+
+  final ChatRepository _repository;
+
+  /// Sending or failed, oldest first.
+  final _queue = <ChatMessage>[];
+  final _updates = StreamController<ChatMessage>.broadcast();
+  StreamSubscription<bool>? _link;
+  bool _online = false;
+  bool _flushing = false;
+  int _drafts = 0;
+
+  /// Each change to a queued message: queued, confirmed (with its server id
+  /// and seq), failed, or sending again.
+  Stream<ChatMessage> get updates => _updates.stream;
+
+  /// What waits for [conversationId], oldest first.
+  List<ChatMessage> pending(String conversationId) => [
+    for (final m in _queue)
+      if (m.conversationId == conversationId) m,
+  ];
+
+  /// A text message from me, ready for [enqueue].
+  ChatMessage draft(String conversationId, String text, DateTime nowUtc) {
+    final clientId = 'local-${nowUtc.microsecondsSinceEpoch}-${_drafts++}';
+    return ChatMessage(
+      id: clientId,
+      clientId: clientId,
+      conversationId: conversationId,
+      mine: true,
+      kind: MessageKind.text,
+      sentAt: nowUtc,
+      seq: -1,
+      text: text,
+      status: DeliveryStatus.sending,
+    );
+  }
+
+  void enqueue(ChatMessage draft) {
+    if (_updates.isClosed) return;
+    _queue.add(draft);
+    _updates.add(draft);
+    _link ??= _repository.connection.listen(_onLink);
+    unawaited(_flush());
+  }
+
+  /// Sends a failed message again.
+  void retry(String clientId) {
+    final at = _queue.indexWhere((m) => m.clientId == clientId);
+    if (at < 0 || _queue[at].status != DeliveryStatus.failed) return;
+    _replace(at, _queue[at].withStatus(DeliveryStatus.sending));
+    unawaited(_flush());
+  }
+
+  void _onLink(bool online) {
+    _online = online;
+    if (online) unawaited(_flush());
+  }
+
+  Future<void> _flush() async {
+    if (_flushing || !_online) return;
+    _flushing = true;
+    try {
+      while (_online && !_updates.isClosed) {
+        final draft = _queue
+            .where((m) => m.status == DeliveryStatus.sending)
+            .firstOrNull;
+        if (draft == null) break;
+        try {
+          final sent = await _repository.send(draft);
+          _queue.removeWhere((m) => m.clientId == draft.clientId);
+          if (!_updates.isClosed) _updates.add(sent);
+        } on Failure catch (f) {
+          // No connection: it stays queued for the next connection.
+          if (f.kind == FailureKind.offline) break;
+          final at = _queue.indexWhere((m) => m.clientId == draft.clientId);
+          if (at >= 0) _replace(at, draft.withStatus(DeliveryStatus.failed));
+        }
+      }
+    } finally {
+      _flushing = false;
+    }
+  }
+
+  void _replace(int at, ChatMessage next) {
+    _queue[at] = next;
+    if (!_updates.isClosed) _updates.add(next);
+  }
+
+  Future<void> close() async {
+    if (_updates.isClosed) return;
+    final link = _link;
+    _link = null;
+    unawaited(_updates.close());
+    await link?.cancel();
+  }
+}

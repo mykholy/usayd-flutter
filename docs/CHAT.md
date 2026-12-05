@@ -61,6 +61,21 @@ off, the routes are not registered, and the data sources fail with
   Arabic right to left, Latin left to right. A message without letters
   follows the app.
 
+## Sending and reading (USYD-766)
+
+- My message shows at once, with a clock. The outbox sends it over the live
+  connection. While the connection is down the message waits, and messages
+  go out in order as soon as it is back, even if I have left the thread. A
+  message the server refuses shows “Not sent” with Retry.
+- The thread sends the read receipt when it opens with unread messages, and
+  for each message that arrives while it is open. Opening a conversation
+  clears its badge in the inbox at once; `conversation:read` keeps my other
+  screens in step.
+- “Typing” goes out with the first letter. It stops after 4 s without a
+  change, when the text is cleared, or when I send.
+- In dev builds the sample socket goes down with the app connection (dev
+  menu “Server down”, or airplane mode), so the outbox can be tried.
+
 ## Code map
 
 ```
@@ -69,6 +84,7 @@ lib/features/chat/
   domain/inbox_rules.dart                order, filters, search, events, badge
   domain/thread_rules.dart               merge, receipts, runs, separators, direction
   domain/entities/chat_thread.dart       ThreadPage, ChatThread
+  domain/chat_outbox.dart                my messages on their way out
   domain/repositories/chat_repository.dart
   data/datasources/chat_remote_data_source.dart
                                          REST port + ChatRealtime (socket) port,
@@ -78,6 +94,7 @@ lib/features/chat/
   presentation/chat_thread_screen.dart   UX-CHAT-002 placeholder (USYD-766)
   presentation/view_models/inbox_view_model.dart
                                          InboxViewModel + ChatUnreadBadge
+  presentation/view_models/thread_view_model.dart
   presentation/widgets/messages_button.dart
 lib/dev/fixtures/fixture_chat_*.dart     sample conversations and threads + simulated peer
 ```
