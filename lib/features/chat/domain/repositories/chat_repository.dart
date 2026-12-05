@@ -74,6 +74,18 @@ abstract interface class ChatRepository {
   @ProposedApi('USYD-757', 'post__api_v1_conversations_id_messages_mid_report')
   Future<void> reportMessage(String conversationId, String messageId);
 
+  /// The learner marks homework from the chat done, or not done again
+  /// (USYD-768), and gets the message back with the new state.
+  @ProposedApi(
+    'USYD-757',
+    'patch__api_v1_conversations_id_messages_mid_homework',
+  )
+  Future<ChatMessage> markHomework(
+    String conversationId,
+    String messageId, {
+    required bool done,
+  });
+
   /// Read receipt up to [seq] (`chat:read`).
   void markRead(String conversationId, int seq);
 

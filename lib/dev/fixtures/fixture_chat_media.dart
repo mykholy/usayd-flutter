@@ -91,7 +91,7 @@ final List<SampleLine> sampleFatimaLines = [
 ];
 
 /// [given] completed for a sample: audio gets a waveform, homework its due
-/// date [dueAfter] the message.
+/// date [dueAfter] the message (or a body without one).
 MessageBody? sampleBody(
   MessageKind kind,
   int seed, {
@@ -109,6 +109,7 @@ MessageBody? sampleBody(
   ),
   null when kind == MessageKind.voice || kind == MessageKind.recitation =>
     AudioBody(waveform: sampleWaveform(seed)),
+  null when kind == MessageKind.homework => const HomeworkBody(),
   _ => given,
 };
 
