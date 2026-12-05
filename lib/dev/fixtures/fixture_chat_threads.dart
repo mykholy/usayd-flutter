@@ -39,9 +39,11 @@ List<ChatMessage> sampleThread(
     DateTime at,
     bool mine,
     MessageKind kind,
-    String text, [
+    String text, {
     Duration? duration,
-  ]) => ChatMessage(
+    SampleLine? line,
+    MessageQuote? quote,
+  }) => ChatMessage(
     id: '${c.id}-m$seq',
     conversationId: c.id,
     mine: mine,
@@ -51,6 +53,10 @@ List<ChatMessage> sampleThread(
     text: text,
     duration: duration,
     status: DeliveryStatus.read,
+    quote: quote,
+    reactions: line?.reactions ?? const {},
+    myReaction: line?.myReaction,
+    editedAt: line?.edited ?? false ? at.add(const Duration(minutes: 2)) : null,
   );
   // Three messages a day, 22 hours apart, going back from the recent part.
   ChatMessage filler(int seq) {
@@ -69,19 +75,23 @@ List<ChatMessage> sampleThread(
     );
   }
 
-  return [
-    for (var seq = 1; seq <= older; seq++) filler(seq),
-    for (final (i, line) in recent.indexed)
+  final lines = <ChatMessage>[];
+  for (final (i, line) in recent.indexed) {
+    final quoted = line.quoteOf;
+    lines.add(
       make(
         older + 1 + i,
         now.subtract(line.ago),
         line.mine,
         line.kind,
         line.text,
-        line.duration,
+        duration: line.duration,
+        line: line,
+        quote: quoted == null ? null : MessageQuote.of(lines[quoted]),
       ),
-    last,
-  ];
+    );
+  }
+  return [for (var seq = 1; seq <= older; seq++) filler(seq), ...lines, last];
 }
 
 /// What the simulated peer answers to my [n]th message in [conversationId].

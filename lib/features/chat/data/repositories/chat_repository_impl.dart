@@ -52,6 +52,22 @@ class ChatRepositoryImpl implements ChatRepository {
   );
 
   @override
+  Future<ChatMessage> editMessage(String c, String m, String text) =>
+      guardFailure(() => _remote.editMessage(c, m, text));
+
+  @override
+  Future<void> deleteMessage(String c, String m, {required bool everyone}) =>
+      guardFailure(() => _remote.deleteMessage(c, m, everyone: everyone));
+
+  @override
+  Future<ChatMessage> react(String c, String m, ChatReaction? reaction) =>
+      guardFailure(() => _remote.react(c, m, reaction));
+
+  @override
+  Future<void> reportMessage(String c, String m) =>
+      guardFailure(() => _remote.reportMessage(c, m));
+
+  @override
   void markRead(String conversationId, int seq) =>
       _realtime.markRead(conversationId, seq);
 

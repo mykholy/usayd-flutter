@@ -7,6 +7,7 @@ import '../../features/chat/domain/entities/chat_entities.dart';
 import '../../features/chat/domain/entities/chat_thread.dart';
 import '../../features/chat/domain/inbox_rules.dart';
 import '../../features/chat/domain/thread_rules.dart';
+import 'fixture_chat_actions.dart';
 import 'fixture_chat_peer.dart';
 import 'fixture_chat_samples.dart';
 import 'fixture_chat_threads.dart';
@@ -17,12 +18,11 @@ import 'fixture_time.dart';
 /// builds follow the app connection; tests stay connected.
 typedef ChatLink = ({bool Function() online, Stream<bool> Function() changes});
 
-/// SAMPLE chat for dev builds and tests (USYD-765, USYD-766): conversations
-/// and threads kept in memory plus a simulated peer ([SampleChatPeer]).
-///
-/// The peer plays only while someone listens to [events], and every timer
-/// stops when the last listener leaves; the inbox script resumes where it
-/// stopped. Everything stays for the app session.
+/// SAMPLE chat for dev builds and tests (USYD-765…767): conversations and
+/// threads in memory for the app session, a simulated peer
+/// ([SampleChatPeer]) and the message actions ([SampleChatActions]). The
+/// peer plays only while someone listens to [events]; every timer stops
+/// when the last listener leaves, and the script resumes where it stopped.
 class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
   FixtureChatDataSource(
     this._scenario,
@@ -49,6 +49,14 @@ class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
     emit: _emit,
     now: _clock.nowUtc,
     teacher: () => _teacher,
+  );
+
+  late final actions = SampleChatActions(
+    scenario: _scenario,
+    now: _clock.nowUtc,
+    thread: _thread,
+    hide: (c, id) => _threads[c] = [..._thread(c).where((m) => m.id != id)],
+    emit: _emit,
   );
 
   /// Sent read receipts and typing signals, newest last (tests).
@@ -135,6 +143,21 @@ class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
             : c,
     ];
   }, errorCode: 'CONVERSATION_UPDATE_FAILED');
+
+  @override
+  Future<ChatMessage> editMessage(String c, String m, String text) =>
+      actions.edit(c, m, text);
+
+  @override
+  Future<void> deleteMessage(String c, String m, {required bool everyone}) =>
+      actions.delete(c, m, everyone: everyone);
+
+  @override
+  Future<ChatMessage> react(String c, String m, ChatReaction? reaction) =>
+      actions.react(c, m, reaction);
+
+  @override
+  Future<void> reportMessage(String c, String m) => actions.report(c, m);
 
   @override
   void markRead(String conversationId, int seq) {

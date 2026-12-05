@@ -9,7 +9,7 @@ off, the routes are not registered, and the data sources fail with
 |---|---|---|
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
 | USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · shared chat widgets, strings and paging retry; 4 · thread screen; 5 · composer and motion | in progress |
-| USYD-767 | Interactions (reply, react, copy, delete, retry) | planned |
+| USYD-767 | Interactions, in stacked PRs: 1 · contract, message rules, view-model actions and sample data; 2 · long-press menu, swipe to reply, quotes, reactions and quick replies | in progress |
 | USYD-768 | Rich messages + voice recorder | planned |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
 
@@ -125,11 +125,36 @@ off, the routes are not registered, and the data sources fail with
   reads as one heading; day pills are headings; the latest button is
   announced only while it shows.
 
+## Message actions (USYD-767)
+
+`MessageRules` decides what each message allows; the view model's
+`ThreadActions` carry them out.
+
+| Action | Allowed on | Notes |
+|---|---|---|
+| Reply | Confirmed messages, not deleted, not a system notice | The quote shows above the composer and travels with my message. Tapping a quote loads older pages (up to 10) until the original shows. |
+| React | The same | One reaction per person, from 👍 ❤️ 🤲 🌟 ✅. The same one again takes it back; another replaces it. |
+| Copy | Anything with text | Even before the server confirms it. |
+| Edit | My text messages, within 15 minutes | Send saves it; the bubble is marked edited. |
+| Delete for everyone | My messages, within 15 minutes | Leaves a “This message was deleted” line, without text or reactions. |
+| Delete for me | Anything but a system notice | Of my unconfirmed messages, only a failed one: it just leaves the outbox. One still sending may be on the wire already. |
+| Report | The other side's messages | Recorded for review. |
+
+- Every action shows at once and is rolled back if the server refuses. The
+  result tells the screen whether to show the toast.
+- A change made elsewhere (my other device, or the other side) arrives as
+  `message:updated` and replaces the message by id. A reply to, or an edit
+  of, a message that gets deleted ends.
+- The 15-minute windows come from the USYD-767 scope, and the server
+  enforces them too. Both wait for the owner's confirmation (see below).
+
 ## Code map
 
 ```
 lib/features/chat/
-  domain/entities/chat_entities.dart     Conversation, ChatMessage, ChatEvent…
+  domain/entities/chat_entities.dart     ChatMessage, ChatEvent… (+ conversation.dart,
+                                         message_extras.dart: reactions, quotes)
+  domain/message_rules.dart              what each message allows (USYD-767)
   domain/inbox_rules.dart                order, filters, search, events, badge
   domain/thread_rules.dart               merge, receipts, runs, separators, direction
   domain/entities/chat_thread.dart       ThreadPage, ChatThread
@@ -145,6 +170,8 @@ lib/features/chat/
   presentation/view_models/inbox_view_model.dart
                                          InboxViewModel + ChatUnreadBadge
   presentation/view_models/thread_view_model.dart
+                                         + thread_actions.dart: reply, edit, react,
+                                         delete, report, reveal
   presentation/widgets/messages_button.dart
   presentation/widgets/chat_avatar.dart, typing_dots.dart, message_summary.dart
                                          shared by the inbox and the thread
@@ -152,7 +179,8 @@ lib/features/chat/
                                          bubble shape: joined runs, tail on the last
   presentation/widgets/next_lesson_chip.dart
                                          next lesson together, Join inside the window
-lib/dev/fixtures/fixture_chat_*.dart     sample conversations and threads + simulated peer
+lib/dev/fixtures/fixture_chat_*.dart     sample conversations and threads, simulated
+                                         peer, sample message actions
 ```
 
 `ChatRealtime` is the seam for Socket.IO. The inbox listens to
@@ -183,6 +211,10 @@ it before any of it is integrated. Every call stays behind
 | `get__api_v1_conversations_id` | `GET /api/v1/conversations/{id}` | `{ "data": Conversation }` |
 | `get__api_v1_conversations_id_messages` | `GET /api/v1/conversations/{id}/messages?before={seq}&limit=30` | `{ "data": [Message], "hasMore": bool }`, oldest first |
 | `patch__api_v1_conversations_id` | `PATCH /api/v1/conversations/{id}` with `{ "pinned"?, "muted"?, "markedUnread"? }` | `204` |
+| `patch__api_v1_conversations_id_messages_mid` | `PATCH /api/v1/conversations/{id}/messages/{messageId}` with `{ "text" }` | `{ "data": Message }` with `editedAt`; `409` after the edit window |
+| `delete__api_v1_conversations_id_messages_mid` | `DELETE /api/v1/conversations/{id}/messages/{messageId}?scope=me\|everyone` | `204`; `409` for everyone after the window or on someone else's message |
+| `put__api_v1_conversations_id_messages_mid_reaction` | `PUT /api/v1/conversations/{id}/messages/{messageId}/reaction` with `{ "reaction": "thumbsUp \| heart \| dua \| star \| check" \| null }` | `{ "data": Message }` |
+| `post__api_v1_conversations_id_messages_mid_report` | `POST /api/v1/conversations/{id}/messages/{messageId}/report` | `202`; `409` on my own message |
 
 Pinned, muted and marked-unread apply to the calling user only.
 `clientId` is set on my own messages: the server keeps it and drops a second
@@ -197,7 +229,10 @@ between the two people, or `null`.
     "id": "m-77", "seq": 42, "senderId": "u-9", "clientId": null,
     "kind": "text | voice | image | file | recitation | homework | quran | lesson | system",
     "text": "…", "durationMs": 84000, "sentAt": "2026-12-05T09:40:00Z",
-    "status": "sending | sent | delivered | read | failed"
+    "status": "sending | sent | delivered | read | failed",
+    "replyTo": { "messageId": "m-70", "senderId": "u-1", "kind": "text", "text": "…", "durationMs": null },
+    "reactions": { "heart": 2, "dua": 1 }, "myReaction": "heart",
+    "editedAt": null, "deleted": false
   },
   "unread": 2, "markedUnread": false, "pinned": true, "muted": false,
   "presence": { "online": true, "lastSeenAt": null },
@@ -225,7 +260,8 @@ between the two people, or `null`.
 | server → client | `chat:typing` | `{ conversationId, typing }` |
 | server → client | `presence:update` | `{ conversationId, online, lastSeenAt }` |
 | server → client | `conversation:read` | `{ conversationId, seq }`: I read up to `seq`, on this device or another |
-| client → server | `chat:send` | `{ conversationId, clientId, kind, text }`, acknowledged with `{ ok: true, message }` or `{ ok: false, error }` |
+| server → client | `message:updated` | `Message`, after an edit, a delete for everyone or a reaction; `myReaction` is the receiver's own |
+| client → server | `chat:send` | `{ conversationId, clientId, kind, text, replyToId? }`, acknowledged with `{ ok: true, message }` or `{ ok: false, error }` |
 | client → server | `chat:read` | `{ conversationId, seq }` |
 | client → server | `chat:typing` | `{ conversationId, typing }` (thread only) |
 
@@ -239,5 +275,10 @@ between the two people, or `null`.
   owner adds it along with the safeguarding policy.
 - **Copy:** every chat string is marked `COPY-PENDING (USYD-765)` in the ARB
   files.
+- **Edit and delete windows (USYD-767):** 15 minutes each, from the
+  ticket's scope. The owner confirms them with the backend contract.
+- **Reports (USYD-767):** who reviews a reported message, what the reporter
+  is told, and whether reports from minors' conversations go to a guardian.
+  The owner decides, together with USYD-31.
 - **Voice and recitation (O-05, `recording_v1`):** the samples only show
   them. Recording arrives with USYD-768, behind the existing gate.
