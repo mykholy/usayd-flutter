@@ -101,11 +101,14 @@ class ChatOutbox {
     if (!_updates.isClosed) _updates.add(next);
   }
 
+  /// Stops listening to the connection. It does not wait for the socket
+  /// stream to wind down, which may never happen once its zone is gone
+  /// (an app reset between tests, for one).
   Future<void> close() async {
     if (_updates.isClosed) return;
     final link = _link;
     _link = null;
     unawaited(_updates.close());
-    await link?.cancel();
+    unawaited(link?.cancel());
   }
 }

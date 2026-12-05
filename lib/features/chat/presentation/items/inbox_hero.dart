@@ -149,7 +149,7 @@ class _FilterChip extends StatelessWidget {
       button: true,
       selected: selected,
       label: count > 0
-          ? _spoken(context, [label, context.fmt.count(count)])
+          ? chatSpoken(context, [label, context.fmt.count(count)])
           : label,
       excludeSemantics: true,
       onTap: onTap,

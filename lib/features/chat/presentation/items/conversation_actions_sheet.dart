@@ -61,7 +61,7 @@ class _ConversationActionsSheet extends StatelessWidget {
             Row(
               spacing: UsaydSpace.s12,
               children: [
-                _ConversationAvatar(person: item.peer, presence: item.presence),
+                ChatAvatar(person: item.peer, presence: item.presence),
                 Expanded(
                   child: Semantics(
                     header: true,

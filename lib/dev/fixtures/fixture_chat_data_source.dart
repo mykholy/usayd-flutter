@@ -102,15 +102,19 @@ class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
 
   @override
   Future<ThreadPage> messages(String conversationId, {int? beforeSeq}) =>
-      _scenario.run(() {
-        final older = [
-          for (final m in _thread(conversationId))
-            if (beforeSeq == null || m.seq < beforeSeq) m,
-        ];
-        final extra = older.length - ThreadRules.pageSize;
-        final from = extra > 0 ? extra : 0;
-        return ThreadPage(messages: older.sublist(from), hasMore: from > 0);
-      }, errorCode: 'MESSAGES_UNAVAILABLE');
+      _scenario.run(
+        () {
+          final older = [
+            for (final m in _thread(conversationId))
+              if (beforeSeq == null || m.seq < beforeSeq) m,
+          ];
+          final extra = older.length - ThreadRules.pageSize;
+          final from = extra > 0 ? extra : 0;
+          return ThreadPage(messages: older.sublist(from), hasMore: from > 0);
+        },
+        empty: () => const ThreadPage(messages: [], hasMore: false),
+        errorCode: 'MESSAGES_UNAVAILABLE',
+      );
 
   @override
   Future<void> updateConversation(

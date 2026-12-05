@@ -13,7 +13,7 @@ class _ConversationText extends StatelessWidget {
     final m = item.lastMessage;
     final role = item.peer.role;
     final bold = item.hasUnread && !item.muted;
-    final kind = m == null ? null : _kindIcon(m.kind);
+    final kind = m == null ? null : chatKindIcon(m.kind);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: UsaydSpace.s2,
@@ -63,7 +63,7 @@ class _ConversationText extends StatelessWidget {
           Row(
             spacing: UsaydSpace.s6,
             children: [
-              _TypingDots(color: c.txBrand),
+              TypingDots(color: c.txBrand),
               Flexible(
                 child: Text(
                   context.l10n.chatTyping,
@@ -81,7 +81,7 @@ class _ConversationText extends StatelessWidget {
           Row(
             spacing: UsaydSpace.s4,
             children: [
-              if (m.mine) _DeliveryTick(status: m.status),
+              if (m.mine) DeliveryTick(status: m.status),
               if (kind != null)
                 UsaydIcon(
                   kind,
@@ -90,7 +90,7 @@ class _ConversationText extends StatelessWidget {
                 ),
               Expanded(
                 child: Text(
-                  _previewText(context, m),
+                  chatMessageSummary(context, m),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: t.bodyS.copyWith(
@@ -130,7 +130,7 @@ class _ConversationMeta extends StatelessWidget {
       children: [
         if (m != null)
           Text(
-            _when(context, m.sentAt, now, zone),
+            chatWhen(context, m.sentAt, now, zone),
             style: t.labelS.copyWith(
               color: lit ? c.txBrand : c.tx3,
               fontWeight: lit ? FontWeight.w700 : null,
@@ -157,52 +157,4 @@ class _ConversationMeta extends StatelessWidget {
       ],
     );
   }
-}
-
-/// Clock, ✓, ✓✓ grey, ✓✓ brand (read) or an alert when sending failed.
-class _DeliveryTick extends StatelessWidget {
-  const _DeliveryTick({required this.status});
-
-  final DeliveryStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.tokens;
-    final (icon, color) = switch (status) {
-      DeliveryStatus.sending => (UsaydIcons.clock, c.tx3),
-      DeliveryStatus.sent => (UsaydIcons.check, c.tx3),
-      DeliveryStatus.delivered => (UsaydIcons.checkCheck, c.tx3),
-      DeliveryStatus.read => (UsaydIcons.checkCheck, c.txBrand),
-      DeliveryStatus.failed => (UsaydIcons.circleAlert, c.err),
-    };
-    return UsaydIcon(icon, size: UsaydSize.iconS, color: color);
-  }
-}
-
-IconData? _kindIcon(MessageKind kind) => switch (kind) {
-  MessageKind.text => null,
-  MessageKind.voice => UsaydIcons.mic,
-  MessageKind.image => UsaydIcons.image,
-  MessageKind.file => UsaydIcons.paperclip,
-  MessageKind.recitation => UsaydIcons.audioLines,
-  MessageKind.homework => UsaydIcons.clipboardCheck,
-  MessageKind.quran => UsaydIcons.bookOpenText,
-  MessageKind.lesson => UsaydIcons.notebookPen,
-  MessageKind.system => UsaydIcons.sparkles,
-};
-
-/// “Recitation · Al-Mulk 1–10 · 1:24”; plain text for text messages.
-String _previewText(BuildContext context, ChatMessage m) {
-  final l10n = context.l10n;
-  final d = m.duration;
-  final clock = d == null
-      ? null
-      : context.fmt.digits(
-          '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}',
-        );
-  return [
-    if (m.kind != MessageKind.text) l10n.chatKind(m.kind.name),
-    if (m.text.isNotEmpty) m.text,
-    ?clock,
-  ].join(l10n.commonSeparator);
 }
