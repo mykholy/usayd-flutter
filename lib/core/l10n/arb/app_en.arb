@@ -1319,6 +1319,10 @@
   "@chatQuoteMissing": {
     "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
   },
+  "chatShowQuoted": "Show the original message",
+  "@chatShowQuoted": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
   "chatMessageOptions": "Message options",
   "@chatMessageOptions": {
     "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."

@@ -15,9 +15,10 @@ typedef _BubbleActions = ({
 /// (voice, recitation, homework…) above the text until their cards land
 /// (USYD-768). A message that failed offers Retry.
 ///
-/// USYD-767: a reply carries its quote on top, reactions sit under the
-/// bubble, and a long-press (or the screen reader's) opens the message
-/// options; screen readers also get Reply as an action.
+/// USYD-767: a reply carries its quote on top (a tap goes to the original),
+/// reactions sit under the bubble, a long-press (or the screen reader's)
+/// opens the message options, and a swipe toward the reading end replies.
+/// Screen readers also get Reply and “Show the original message”.
 class _Bubble extends StatelessWidget {
   const _Bubble({
     required this.item,
@@ -46,6 +47,7 @@ class _Bubble extends StatelessWidget {
     void options() => actions.options(m);
     final shown = MessageRules.shown(m);
     final quote = m.deleted ? null : m.quote;
+    final jump = actions.quote;
     final label = chatSpoken(context, [
       if (mine) l10n.chatYou else peer,
       chatMessageSummary(context, m),
@@ -73,68 +75,80 @@ class _Bubble extends StatelessWidget {
           if (MessageRules.canReply(m))
             CustomSemanticsAction(label: l10n.chatMessageAction('reply')): () =>
                 actions.reply(m),
+          if (quote != null && jump != null)
+            CustomSemanticsAction(label: l10n.chatShowQuoted): () =>
+                jump(quote),
         },
         excludeSemantics: true,
         child: GestureDetector(
           onTap: retry,
           onLongPress: options,
-          child: Column(
-            crossAxisAlignment: mine
-                ? CrossAxisAlignment.end
-                : CrossAxisAlignment.start,
-            spacing: UsaydSpace.s4,
-            children: [
-              // A long-press target, so never under the touch minimum.
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: maxWidth,
-                  minHeight: UsaydSize.touchMin,
-                ),
-                child: DecoratedBox(
-                  decoration: _bubbleShape(c, item),
-                  child: Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(
-                      UsaydSpace.s14,
-                      UsaydSpace.s8,
-                      UsaydSpace.s12,
-                      UsaydSpace.s6,
+          // Only the bubble itself answers touches, not the row beside it.
+          child: Align(
+            alignment: mine
+                ? AlignmentDirectional.centerEnd
+                : AlignmentDirectional.centerStart,
+            child: _SwipeToReply(
+              onReply: MessageRules.canReply(m) ? () => actions.reply(m) : null,
+              child: Column(
+                crossAxisAlignment: mine
+                    ? CrossAxisAlignment.end
+                    : CrossAxisAlignment.start,
+                spacing: UsaydSpace.s4,
+                children: [
+                  // A long-press target, so never under the touch minimum.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: maxWidth,
+                      minHeight: UsaydSize.touchMin,
                     ),
-                    child: _BubbleBody(
-                      message: m,
-                      peer: peer,
-                      time: time,
-                      onQuote: actions.quote,
-                    ),
-                  ),
-                ),
-              ),
-              if (shown.isNotEmpty)
-                _BubbleReactions(
-                  message: m,
-                  onReact: (r) => actions.react(m, r),
-                ),
-              if (failed)
-                ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: maxWidth),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: UsaydSpace.s4,
-                    children: [
-                      UsaydIcon(
-                        UsaydIcons.rotateCw,
-                        size: UsaydSize.iconS,
-                        color: c.err,
-                      ),
-                      Flexible(
-                        child: Text(
-                          l10n.chatNotSent,
-                          style: t.caption.copyWith(color: c.err),
+                    child: DecoratedBox(
+                      decoration: _bubbleShape(c, item),
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(
+                          UsaydSpace.s14,
+                          UsaydSpace.s8,
+                          UsaydSpace.s12,
+                          UsaydSpace.s6,
+                        ),
+                        child: _BubbleBody(
+                          message: m,
+                          peer: peer,
+                          time: time,
+                          onQuote: actions.quote,
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                ),
-            ],
+                  if (shown.isNotEmpty)
+                    _BubbleReactions(
+                      message: m,
+                      onReact: (r) => actions.react(m, r),
+                    ),
+                  if (failed)
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: maxWidth),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: UsaydSpace.s4,
+                        children: [
+                          UsaydIcon(
+                            UsaydIcons.rotateCw,
+                            size: UsaydSize.iconS,
+                            color: c.err,
+                          ),
+                          Flexible(
+                            child: Text(
+                              l10n.chatNotSent,
+                              style: t.caption.copyWith(color: c.err),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

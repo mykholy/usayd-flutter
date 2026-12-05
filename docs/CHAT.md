@@ -9,7 +9,7 @@ off, the routes are not registered, and the data sources fail with
 |---|---|---|
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
 | USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · shared chat widgets, strings and paging retry; 4 · thread screen; 5 · composer and motion | in progress |
-| USYD-767 | Interactions, in stacked PRs: 1 · contract and message rules; 2 · view-model actions and sample data; 3 · long-press menu, reactions, quotes, edited and deleted lines, the reply/edit bar; 4 · swipe to reply, jump to the quoted message, teacher quick replies | in progress |
+| USYD-767 | Interactions, in stacked PRs: 1 · contract and message rules; 2 · view-model actions and sample data; 3 · quotes, reactions, edited and deleted lines in the bubble; 4 · long-press menu, the reply/edit bar, action notes; 5 · swipe to reply, jump to the quoted message, teacher quick replies | in progress |
 | USYD-768 | Rich messages + voice recorder | planned |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
 
@@ -161,6 +161,14 @@ off, the routes are not registered, and the data sources fail with
 - **A reply** carries a quote on top of the bubble: an accent bar, the
   sender and two lines of the original, as the server's `replyTo` gives
   it.
+- **Swipe to reply.** Dragging a bubble toward the reading end (right in
+  English, left in Arabic) uncovers a reply mark behind it. Past 64 px the
+  mark lights up with a haptic tick, and letting go starts the reply. The
+  bubble springs back either way, at once under reduced motion.
+- **A tap on a quote** goes to the original. Older pages load (up to 10),
+  the list climbs to it and centres it, and it glows in lamp gold for a
+  moment. If it is not there (deleted for me, or further back), a note
+  says the original isn't available.
 - **Edited and deleted.** “Edited” sits in italics before the time. A
   deleted message keeps one italic line with a ban icon, and no quote,
   kind or reactions.
@@ -168,12 +176,18 @@ off, the routes are not registered, and the data sources fail with
   am editing, with the message's summary and a cross that drops it.
   Editing fills the field with the text and turns Send into a lamp-gold
   check; Save marks the message edited and clears the field.
+- **Quick replies (teacher).** While the field is empty, the teacher sees
+  four short phrases above it (praise, revise, homework, next lesson). A
+  tap puts one in the field, to send as it is or finish first. The copy is
+  pending.
 - **Results** (copied, reported, failed) show for three seconds as a quiet
   note above the field, announced to screen readers. They move to the app
   toast once USYD-758 is in.
 - **Screen readers.** A bubble also reads who it replies to, “Edited” and
-  its reactions. Long-press is its action, and Reply is a custom action.
-  Because a bubble takes a long-press, it is never under 44 px tall.
+  its reactions. Long-press is its action. Reply is a custom action, and
+  on a reply so is “Show the original message”, which announces the
+  original once it is on screen. Because a bubble takes a long-press, it
+  is never under 44 px tall.
 
 ## Code map
 
@@ -193,7 +207,8 @@ lib/features/chat/
   data/repositories/chat_repository_impl.dart
   presentation/inbox_screen.dart         UX-CHAT-001 (+ items/ parts)
   presentation/chat_thread_screen.dart   UX-CHAT-002 (+ items/ parts: header, list,
-                                         bubble, markers, menu)
+                                         bubble, markers, menu, message sheet,
+                                         swipe, jump, quick replies)
   presentation/view_models/inbox_view_model.dart
                                          InboxViewModel + ChatUnreadBadge
   presentation/view_models/thread_view_model.dart
