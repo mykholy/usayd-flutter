@@ -8,12 +8,20 @@ sealed class MessageBody {
 /// A voice note or a recitation. [waveform] is the loudness over time, one
 /// value from 0 to 1 per bar; the length is the message's `duration`.
 final class AudioBody extends MessageBody {
-  const AudioBody({this.waveform = const [], this.grade});
+  const AudioBody({this.waveform = const [], this.grade, this.file});
 
   final List<double> waveform;
 
   /// A recitation the teacher has graded.
   final RecitationGrade? grade;
+
+  /// My own recording (USYD-768): on this device until it is uploaded,
+  /// then with its `uploadId`.
+  final AttachmentBody? file;
+
+  /// This recording, with [next] as its file.
+  AudioBody withFile(AttachmentBody next) =>
+      AudioBody(waveform: waveform, grade: grade, file: next);
 }
 
 /// The teacher's grade on a recitation, as the server words it (the scale
