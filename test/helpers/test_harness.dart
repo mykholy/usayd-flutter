@@ -214,6 +214,10 @@ class TestHarness {
             AppLocalizations.delegate,
             ...GlobalMaterialLocalizations.delegates,
           ],
+          builder: (context, app) => ToastHost(
+            controller: sl<ToastController>(),
+            child: app ?? const SizedBox.shrink(),
+          ),
           home: Scaffold(body: SingleChildScrollView(child: child)),
         ),
       ),

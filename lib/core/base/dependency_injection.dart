@@ -74,6 +74,7 @@ import '../app_info/app_gate_signals.dart';
 import '../blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../blocs/status_banner_cubit/status_banner_cubit.dart';
 import '../connection/connection_cubit.dart';
+import '../design_system/components/toast/toast_controller.dart';
 
 part 'items/register_repositories.dart';
 part 'items/register_use_cases.dart';
@@ -106,6 +107,7 @@ Future<void> configureDependencies(
   sl
     ..registerLazySingleton(() => AppPreferencesCubit())
     ..registerLazySingleton(() => StatusBannerCubit())
+    ..registerLazySingleton(ToastController.new, dispose: (t) => t.dispose())
     ..registerLazySingleton(
       () => ConnectionCubit(interfaces: sl(), server: sl()),
       dispose: (cubit) => cubit.close(),
