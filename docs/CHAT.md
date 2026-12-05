@@ -1,0 +1,133 @@
+# Learner–teacher chat (USYD-756)
+
+Status: **design preview only**. The inbox runs on sample data in dev builds
+and tests, behind the `chatV1` flag. Production has no chat: the flag is
+off, the routes are not registered, and the data sources fail with
+`NOT_INTEGRATED`.
+
+| Sub-task | Scope | State |
+|---|---|---|
+| USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
+| USYD-766 | Conversation thread | next |
+| USYD-767 | Interactions (reply, react, copy, delete, retry) | planned |
+| USYD-768 | Rich messages + voice recorder | planned |
+| USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
+
+## What the inbox does
+
+- Opens from the messages button in the learner Today header and the
+  teacher Today header. The button shows the unread count, without muted
+  conversations.
+- Pinned conversations come first, in their own card. The rest are ordered
+  by last activity.
+- Each row shows:
+  - initials on a tone that stays the same for each person, and a dot when
+    they are online;
+  - the name and role;
+  - the last message, with an icon for its kind (voice, recitation,
+    homework…), or the words “typing…” with animated dots;
+  - for my own messages, delivery ticks: sending, sent, delivered, read,
+    failed;
+  - the time: the hour today, “Yesterday”, the weekday within a week,
+    otherwise the date;
+  - an unread badge, which is grey when the conversation is muted.
+- Swipe in the reading direction to mark a conversation read or unread.
+  Swipe the other way to pin or unpin it. A long press opens a sheet with
+  pin, mute and read.
+- Screen readers hear one label per row and get the same three actions as
+  custom actions.
+- Search ignores case, Arabic diacritics and letter variants (أ إ آ → ا,
+  ة → ه, ى → ي). Filters: All · Unread · Pinned.
+- Pin, mute and read show at once. If the server refuses, the change is
+  rolled back.
+
+## Code map
+
+```
+lib/features/chat/
+  domain/entities/chat_entities.dart     Conversation, ChatMessage, ChatEvent…
+  domain/inbox_rules.dart                order, filters, search, events, badge
+  domain/repositories/chat_repository.dart
+  data/datasources/chat_remote_data_source.dart
+                                         REST port + ChatRealtime (socket) port,
+                                         Pending… / Unavailable… production bindings
+  data/repositories/chat_repository_impl.dart
+  presentation/inbox_screen.dart         UX-CHAT-001 (+ items/ parts)
+  presentation/chat_thread_screen.dart   UX-CHAT-002 placeholder (USYD-766)
+  presentation/view_models/inbox_view_model.dart
+                                         InboxViewModel + ChatUnreadBadge
+  presentation/widgets/messages_button.dart
+lib/dev/fixtures/fixture_chat_*.dart     sample conversations + simulated peer
+```
+
+`ChatRealtime` is the seam for Socket.IO. The inbox listens to
+`ChatRepository.events` while it is open and cancels when it closes.
+Listening connects the socket and cancelling the last listener disconnects
+it. The Socket.IO client package is added with the adapter, once USYD-757
+is approved. Until then nothing in the app opens a socket.
+
+In dev builds the sample peer follows a short, finite script while the inbox
+is open. It starts typing after 3 s, sends a message, comes online, then
+reads my last message. If the inbox closes, the script stops and continues
+from the same step next time.
+
+## Proposed contract (USYD-757: not approved)
+
+This is the shape the app is built against. The backend owner must approve
+it before any of it is integrated. Every call stays behind
+`proposed_api_v1`.
+
+### REST
+
+| Operation | Request | Response |
+|---|---|---|
+| `get__api_v1_conversations` | `GET /api/v1/conversations` | `{ "data": [Conversation] }` |
+| `patch__api_v1_conversations_id` | `PATCH /api/v1/conversations/{id}` with `{ "pinned"?, "muted"?, "markedUnread"? }` | `204` |
+
+Pinned, muted and marked-unread apply to the calling user only.
+
+```json
+{
+  "id": "c-123",
+  "peer": { "id": "u-9", "name": "…", "role": { "ar": "…", "en": "…" } },
+  "lastMessage": {
+    "id": "m-77", "seq": 42, "senderId": "u-9",
+    "kind": "text | voice | image | file | recitation | homework | quran | lesson | system",
+    "text": "…", "durationMs": 84000, "sentAt": "2026-12-05T09:40:00Z",
+    "status": "sending | sent | delivered | read | failed"
+  },
+  "unread": 2, "markedUnread": false, "pinned": true, "muted": false,
+  "presence": { "online": true, "lastSeenAt": null }
+}
+```
+
+### Socket.IO namespace `/chat`
+
+- **Connecting:** the client connects with
+  `auth: { token: <access token> }`, and the server rejects expired tokens.
+  The client reconnects with backoff.
+- **Missed messages:** after a reconnect, the thread (USYD-766) reloads what
+  it missed over REST, using the last `seq` it knows.
+
+| Direction | Event | Payload |
+|---|---|---|
+| server → client | `chat:message` | `Message` |
+| server → client | `chat:delivered` | `{ conversationId, messageId }` |
+| server → client | `chat:read` | `{ conversationId, messageId }` |
+| server → client | `chat:typing` | `{ conversationId, typing }` |
+| server → client | `presence:update` | `{ conversationId, online, lastSeenAt }` |
+| client → server | `chat:read` | `{ conversationId, seq }` |
+| client → server | `chat:typing` | `{ conversationId, typing }` (thread only) |
+
+## Decisions still open
+
+- **Safeguarding for minors (USYD-31).** Kids mode has no messages button,
+  and the route guard sends Kids mode away from `/messages`. Whether minors
+  may chat, and with what oversight, is the owner's decision. The owner also
+  decides whether a guardian can see the messages.
+- **The `chatV1` flag** is not in `10_roadmap/FEATURE_FLAGS.csv` yet. The
+  owner adds it along with the safeguarding policy.
+- **Copy:** every chat string is marked `COPY-PENDING (USYD-765)` in the ARB
+  files.
+- **Voice and recitation (O-05, `recording_v1`):** the samples only show
+  them. Recording arrives with USYD-768, behind the existing gate.
