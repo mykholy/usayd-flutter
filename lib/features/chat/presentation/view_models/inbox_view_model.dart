@@ -68,9 +68,19 @@ class InboxViewModel {
 
   void search(String value) => query.onUpdateData(value);
 
-  /// Opening a conversation reads it.
+  /// Opening a conversation clears its badge here at once; the thread
+  /// sends the read receipt, so it can still show where the new messages
+  /// start.
   void open(Conversation c) {
-    if (c.hasUnread) unawaited(toggleRead(c));
+    if (!c.hasUnread) return;
+    unawaited(
+      _change(
+        c.copyWith(unread: 0, markedUnread: false),
+        c.markedUnread
+            ? () => _repository.updateConversation(c.id, markedUnread: false)
+            : null,
+      ),
+    );
   }
 
   Future<void> togglePin(Conversation c) => _change(
