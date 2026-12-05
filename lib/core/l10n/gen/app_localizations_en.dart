@@ -234,6 +234,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gateLater => 'Later';
 
   @override
+  String get toastSuccess => 'Success';
+
+  @override
+  String get toastInfo => 'Info';
+
+  @override
+  String get toastWarning => 'Warning';
+
+  @override
+  String get toastError => 'Error';
+
+  @override
   String get stateUpToDate => 'This view is up to date';
 
   @override

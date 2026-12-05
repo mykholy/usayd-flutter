@@ -168,6 +168,22 @@
   "@gateLater": {
     "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
   },
+  "toastSuccess": "Success",
+  "@toastSuccess": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
+  },
+  "toastInfo": "Info",
+  "@toastInfo": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
+  },
+  "toastWarning": "Warning",
+  "@toastWarning": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
+  },
+  "toastError": "Error",
+  "@toastError": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
+  },
   "stateUpToDate": "This view is up to date",
   "stateSaved": "Your changes were saved",
   "stateReady": "Ready",

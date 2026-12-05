@@ -500,6 +500,30 @@ abstract class AppLocalizations {
   /// **'Later'**
   String get gateLater;
 
+  /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get toastSuccess;
+
+  /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get toastInfo;
+
+  /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get toastWarning;
+
+  /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get toastError;
+
   /// No description provided for @stateUpToDate.
   ///
   /// In en, this message translates to:
