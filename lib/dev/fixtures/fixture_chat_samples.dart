@@ -1,10 +1,33 @@
 import '../../core/contracts/api_contract.dart';
+import '../../core/contracts/learning_models.dart';
 import '../../features/chat/domain/entities/chat_entities.dart';
 import 'fixture_home_catalog.dart';
 
 /// SAMPLE chat (USYD-765). Fictional people and messages; times are
 /// relative to [now] so the inbox always reads “just now … last week”.
-List<Conversation> sampleConversations(DateTime now, {required bool teacher}) {
+/// [lessonAt] is the next lesson with the first teacher (or learner), the
+/// same lesson as on Today.
+List<Conversation> sampleConversations(
+  DateTime now, {
+  required bool teacher,
+  required DateTime lessonAt,
+}) {
+  final lesson = ChatLesson(
+    booking: Booking(
+      id: 'b1',
+      learnerId: 'learner-sample',
+      teacherId: 'teacher-sample',
+      lessonId: 'lesson-b1',
+      startAt: lessonAt,
+      endAt: lessonAt.add(const Duration(minutes: 45)),
+      timezone: 'Asia/Riyadh',
+      status: BookingStatus.confirmed,
+    ),
+    title: const LocalizedText(
+      ar: 'تجويد · النون الساكنة والتنوين',
+      en: 'Tajweed · Nun sakinah and tanween',
+    ),
+  );
   ChatMessage msg(
     String conversation,
     int seq,
@@ -31,6 +54,7 @@ List<Conversation> sampleConversations(DateTime now, {required bool teacher}) {
       Conversation(
         id: 'c-yousef',
         peer: const ChatPerson(id: 'learner-sample', name: sampleLearnerName),
+        nextLesson: lesson,
         pinned: true,
         unread: 1,
         presence: const Presence(online: true),
@@ -78,6 +102,7 @@ List<Conversation> sampleConversations(DateTime now, {required bool teacher}) {
         name: sampleTeacherName,
         role: LocalizedText(ar: 'معلّم التجويد', en: 'Tajweed teacher'),
       ),
+      nextLesson: lesson,
       pinned: true,
       unread: 2,
       presence: const Presence(online: true),
@@ -148,8 +173,9 @@ List<Conversation> sampleConversations(DateTime now, {required bool teacher}) {
 /// previous step).
 typedef ChatScriptStep = ({Duration after, ChatEvent Function() event});
 
-/// What the simulated teacher (or learner) does while the inbox is open:
-/// starts typing, sends a message, comes online, reads my message.
+/// What the simulated teacher (or learner) does while the chat is open:
+/// starts typing, sends a message, comes online, reads my message. The
+/// data source gives the live message its seq.
 List<ChatScriptStep> sampleChatScript(
   DateTime Function() now, {
   required bool teacher,
@@ -171,7 +197,7 @@ List<ChatScriptStep> sampleChatScript(
           mine: false,
           kind: teacher ? MessageKind.text : MessageKind.lesson,
           sentAt: now(),
-          seq: 99,
+          seq: 0,
           text: teacher
               ? 'أستاذ، هل يمكن تأجيل حصة الغد ساعة؟'
               : 'ملخص حصة اليوم: أحكام النون الساكنة والتنوين',
