@@ -2,11 +2,16 @@ import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:usayd_flutter/app/router/route_guard.dart';
 import 'package:usayd_flutter/core/common/clock.dart';
 import 'package:usayd_flutter/core/common/models/failure.dart';
 import 'package:usayd_flutter/core/config/feature_flags.dart';
+import 'package:usayd_flutter/core/config/interface_mode.dart';
+import 'package:usayd_flutter/core/contracts/user_profile.dart';
+import 'package:usayd_flutter/core/routing/app_route.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_chat_data_source.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_scenario.dart';
+import 'package:usayd_flutter/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:usayd_flutter/features/chat/data/datasources/chat_remote_data_source.dart';
 import 'package:usayd_flutter/features/chat/data/repositories/chat_repository_impl.dart';
 import 'package:usayd_flutter/features/chat/domain/entities/chat_entities.dart';
@@ -53,6 +58,20 @@ Conversation _conv(
 );
 
 List<String> _ids(List<Conversation> all) => [for (final c in all) c.id];
+
+SessionValue _signedIn(String role) => SessionValue(
+  status: SessionStatus.signedIn,
+  user: UserProfile(
+    id: 1,
+    name: 'n',
+    email: 'e',
+    locale: 'ar',
+    country: 'SA',
+    timezone: 'Asia/Riyadh',
+    status: 'active',
+    role: role,
+  ),
+);
 
 FixtureChatDataSource _source({
   FixtureScenario? scenario,
@@ -248,6 +267,28 @@ void main() {
     test('chatV1 is off by default and on in design preview', () {
       expect(const FeatureFlags().chatV1, isFalse);
       expect(const FeatureFlags.designPreview().chatV1, isTrue);
+    });
+
+    test('Kids mode never reaches the chat (USYD-31)', () {
+      final learner = _signedIn('learner');
+      for (final path in [AppRoute.messages, AppRoute.chatThread('c-1')]) {
+        expect(
+          RouteGuard.evaluate(path, learner, mode: InterfaceMode.pro),
+          isNull,
+        );
+        expect(
+          RouteGuard.evaluate(path, learner, mode: InterfaceMode.kids),
+          AppRoute.kidsToday,
+        );
+        expect(
+          RouteGuard.evaluate(
+            path,
+            _signedIn('teacher'),
+            mode: InterfaceMode.pro,
+          ),
+          isNull,
+        );
+      }
     });
   });
 

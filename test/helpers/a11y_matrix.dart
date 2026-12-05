@@ -60,6 +60,7 @@ final matrixScreens = [
     AppRoute.region,
     AppRoute.teacherProfile('teacher-1'),
     AppRoute.web(WebDestination.booking),
+    AppRoute.messages, // UX-CHAT-001 (chatV1, design preview)
   ]),
   const MatrixScreens('kids', 'learner', InterfaceMode.kids, [
     AppRoute.kidsToday,
@@ -71,6 +72,7 @@ final matrixScreens = [
     AppRoute.teacher,
     AppRoute.teacherReportDue,
     AppRoute.teacherSettings,
+    AppRoute.messages,
   ]),
   MatrixScreens('signed-out', null, InterfaceMode.pro, [
     AppRoute.auth,

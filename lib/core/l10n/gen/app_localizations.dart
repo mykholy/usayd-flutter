@@ -2569,6 +2569,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Renews on {date}.'**
   String homePlanRenews(String date);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get chatTitle;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{filter, select, unread{Unread} pinned{Pinned} other{All}}'**
+  String chatFilter(String filter);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'typing…'**
+  String get chatTyping;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get chatYou;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, voice{Voice note} image{Photo} file{File} recitation{Recitation} homework{Homework} quran{Qur’an passage} lesson{Lesson summary} system{Update} other{Message}}'**
+  String chatKind(String kind);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get chatYesterday;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations yet'**
+  String get chatEmpty;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations match “{query}”'**
+  String chatNoResults(String query);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread message} other{{n} unread messages}}'**
+  String chatUnread(int count, String n);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, pinned{Pinned} muted{Muted} other{Online}}'**
+  String chatState(String state);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, sending{Sending} sent{Sent} delivered{Delivered} failed{Not sent} other{Read}}'**
+  String chatDelivery(String status);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'The conversation opens here in the next update.'**
+  String get chatThreadSoon;
 }
 
 class _AppLocalizationsDelegate

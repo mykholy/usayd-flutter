@@ -1417,4 +1417,88 @@ class AppLocalizationsAr extends AppLocalizations {
   String homePlanRenews(String date) {
     return 'يتجدد يوم $date.';
   }
+
+  @override
+  String get chatTitle => 'الرسائل';
+
+  @override
+  String chatFilter(String filter) {
+    String _temp0 = intl.Intl.selectLogic(filter, {
+      'unread': 'غير المقروءة',
+      'pinned': 'المثبّتة',
+      'other': 'الكل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatTyping => 'يكتب الآن…';
+
+  @override
+  String get chatYou => 'أنت';
+
+  @override
+  String chatKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'voice': 'رسالة صوتية',
+      'image': 'صورة',
+      'file': 'ملف',
+      'recitation': 'تلاوة',
+      'homework': 'واجب',
+      'quran': 'مقطع قرآني',
+      'lesson': 'ملخص الحصة',
+      'system': 'تحديث',
+      'other': 'رسالة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatYesterday => 'أمس';
+
+  @override
+  String get chatEmpty => 'لا توجد محادثات بعد';
+
+  @override
+  String chatNoResults(String query) {
+    return 'لا توجد محادثات تطابق «$query»';
+  }
+
+  @override
+  String chatUnread(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n رسالة غير مقروءة',
+      few: '$n رسائل غير مقروءة',
+      two: 'رسالتان غير مقروءتين',
+      one: 'رسالة واحدة غير مقروءة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'pinned': 'مثبّتة',
+      'muted': 'مكتومة',
+      'other': 'متصل الآن',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatDelivery(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'sending': 'جارٍ الإرسال',
+      'sent': 'أُرسلت',
+      'delivered': 'وصلت',
+      'failed': 'لم تُرسل',
+      'other': 'قُرئت',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatThreadSoon => 'تُفتح المحادثة هنا في التحديث القادم.';
 }
