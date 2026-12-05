@@ -80,6 +80,22 @@ String? chatClock(BuildContext context, Duration? d) => d == null
         '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}',
       );
 
+/// “240 KB”, “1.8 MB” (Arabic: «١٫٨ م.ب»), for a file's size.
+String chatFileSize(BuildContext context, int bytes) {
+  const kb = 1024;
+  final (value, unit) = bytes >= kb * kb
+      ? (bytes / (kb * kb), 'mb')
+      : bytes >= kb
+      ? (bytes / kb, 'kb')
+      : (bytes.toDouble(), 'b');
+  var number = unit == 'b' || value >= 10
+      ? '${value.round()}'
+      : value.toStringAsFixed(1);
+  if (number.endsWith('.0')) number = number.substring(0, number.length - 2);
+  final local = number.replaceAll('.', context.isRtl ? '٫' : '.');
+  return context.l10n.chatFileSize(context.fmt.digits(local), unit);
+}
+
 /// “1.5×” (Arabic: «١٫٥×»), for the playback speed.
 String chatSpeedLabel(BuildContext context, double speed) {
   final number = speed == speed.roundToDouble()

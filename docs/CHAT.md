@@ -10,7 +10,7 @@ off, the routes are not registered, and the data sources fail with
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
 | USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · shared chat widgets, strings and paging retry; 4 · thread screen; 5 · composer and motion | in progress |
 | USYD-767 | Interactions, in stacked PRs: 1 · contract and message rules; 2 · view-model actions and sample data; 3 · quotes, reactions, edited and deleted lines in the bubble; 4 · long-press menu, the reply/edit bar, action notes; 5 · swipe to reply, jump to the quoted message, teacher quick replies | in progress |
-| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; 2 · voice notes and recitations play in place (player port, waveform, speed, the teacher's grade); 3 · homework (marked done by the learner), Qur'an passage and lesson summary cards; then the photo, video and file cards, the attach sheet and emoji picker, and the recorder | in progress |
+| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; 2 · voice notes and recitations play in place (player port, waveform, speed, the teacher's grade); 3 · homework (marked done by the learner), Qur'an passage and lesson summary cards; 4 · photo, video and file cards, and large emoji; then the attach sheet and emoji picker, and the recorder | in progress |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
 
 ## What the inbox does
@@ -106,6 +106,18 @@ off, the routes are not registered, and the data sources fail with
   slots, never the text (O-06, `quran_source_v1`). A lesson summary sits
   under its kind with a side rule. Screen readers hear the status or the
   ayat, and get Mark as done (or not done) and Open passage as actions.
+- **Photos, videos and files (USYD-768).** A photo shows in its own shape
+  (between portrait 3:4 and wide 19:10, at most 300 pt tall) with its
+  caption under it; until the picture arrives, a soft tile with the photo
+  icon keeps its place. A video shows its first frame, a round play button
+  and its length. A file shows a badge with its type, its name and its
+  size (“240 KB · PDF”, Arabic «٢٤٠ ك.ب»). Opening any of them waits for
+  the media integration (signed URLs, USYD-757), so a tap says so. Screen
+  readers hear a file's name and size and get View photo, Play video or
+  Open file.
+- **Large emoji (USYD-768).** A text of one to three emoji and nothing
+  else shows large, without a bubble, with the time and tick in the
+  page's colours.
 - **Voice notes and recitations (USYD-768).** They play in place: a round
   play button (lamp gold on mine, the brand on theirs), the waveform that
   fills as it plays (a tap jumps there, from the reading start), the time,
@@ -385,4 +397,7 @@ and the app shows the server's refusal.
   for a lesson's report, so the card does not open anything yet. The
   owner decides where it leads (a report screen, or the lesson in the
   schedule).
+- **Opening media (USYD-768):** the in-app photo viewer, the video player
+  and opening files need the media package and signed URLs; they are
+  listed for review with the audio player, not added.
 - **Copy (USYD-768):** the new strings are `COPY-PENDING (USYD-768)`.
