@@ -29,6 +29,7 @@ class _BubbleBody extends StatelessWidget {
     final rtl = ThreadRules.isRtl(m.text) ?? context.isRtl;
     return Column(
       mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: UsaydSpace.s4,
       children: [

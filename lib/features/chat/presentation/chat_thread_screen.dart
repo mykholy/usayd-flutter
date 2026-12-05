@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -28,10 +30,18 @@ part 'items/thread_bubble.dart';
 part 'items/thread_bubble_extras.dart';
 part 'items/thread_bubble_parts.dart';
 part 'items/thread_composer.dart';
+part 'items/thread_composer_parts.dart';
 part 'items/thread_header.dart';
 part 'items/thread_list.dart';
 part 'items/thread_markers.dart';
 part 'items/thread_menu.dart';
+part 'items/thread_message_sheet.dart';
+
+/// A short note above the composer: the result of an action, or a hint.
+typedef _Note = ({IconData icon, String text});
+
+/// Shows a [_Note] for a few seconds.
+typedef _Say = void Function(IconData icon, String text);
 
 /// UX-CHAT-002 · /messages/:id · one conversation (USYD-766), behind the
 /// `chatV1` flag: header, messages and the composer. Live events, read
@@ -46,7 +56,12 @@ class ChatThreadScreen extends StatefulWidget {
 }
 
 class _ChatThreadScreenState extends State<ChatThreadScreen> {
+  /// How long a note stays above the composer.
+  static const _noteFor = Duration(seconds: 3);
+
   final viewModel = sl<ThreadViewModel>();
+  final _note = ValueNotifier<_Note?>(null);
+  Timer? _noteTimer;
 
   @override
   void initState() {
@@ -56,8 +71,17 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
 
   @override
   void dispose() {
+    _noteTimer?.cancel();
+    _note.dispose();
     viewModel.dispose();
     super.dispose();
+  }
+
+  void _say(IconData icon, String text) {
+    if (!mounted) return; // An action may finish after the thread closed.
+    _noteTimer?.cancel();
+    _note.value = (icon: icon, text: text);
+    _noteTimer = Timer(_noteFor, () => _note.value = null);
   }
 
   void _back() =>
@@ -92,7 +116,11 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                     ),
                     Expanded(
                       child: thread != null && thread.messages.isNotEmpty
-                          ? _ThreadList(thread: thread, viewModel: viewModel)
+                          ? _ThreadList(
+                              thread: thread,
+                              viewModel: viewModel,
+                              say: _say,
+                            )
                           : loading
                           ? const _ThreadSkeleton()
                           : SingleChildScrollView(
@@ -107,7 +135,12 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                             ),
                     ),
                     if (thread != null)
-                      _Composer(viewModel: viewModel, online: thread.online),
+                      _Composer(
+                        viewModel: viewModel,
+                        thread: thread,
+                        note: _note,
+                        say: _say,
+                      ),
                   ],
                 );
               },
