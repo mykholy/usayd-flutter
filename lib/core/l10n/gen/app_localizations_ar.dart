@@ -1559,6 +1559,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatNotSent => 'لم تُرسل. اضغط لإعادة المحاولة.';
 
   @override
+  String get chatComposerHint => 'اكتب رسالة…';
+
+  @override
+  String get chatSend => 'إرسال';
+
+  @override
+  String get chatVoiceSoon => 'الرسائل الصوتية قادمة في تحديث قريب.';
+
+  @override
+  String get chatOfflineHint => 'أنت غير متصل. ستُرسل رسائلك عند عودة الاتصال.';
+
+  @override
   String get chatLatest => 'الانتقال إلى أحدث الرسائل';
 
   @override

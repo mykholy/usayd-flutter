@@ -1190,6 +1190,22 @@
   "@chatNotSent": {
     "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
   },
+  "chatComposerHint": "Write a message…",
+  "@chatComposerHint": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatVoiceSoon": "Voice messages are coming in an update soon.",
+  "@chatVoiceSoon": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatOfflineHint": "You're offline. Your messages will go out when you're back.",
+  "@chatOfflineHint": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
   "chatLatest": "Go to the latest messages",
   "@chatLatest": {
     "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."

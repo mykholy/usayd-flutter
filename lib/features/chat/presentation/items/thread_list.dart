@@ -25,6 +25,10 @@ class _ThreadListState extends State<_ThreadList> {
   bool _away = false;
   int _unseen = 0;
 
+  /// Messages that arrived since the thread opened and have not risen in
+  /// yet (by `clientId ?? id`).
+  final _fresh = <String>{};
+
   @override
   void initState() {
     super.initState();
@@ -35,6 +39,7 @@ class _ThreadListState extends State<_ThreadList> {
   @override
   void didUpdateWidget(_ThreadList oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _markArrivals(oldWidget.thread.messages);
     final before = oldWidget.thread.messages.lastOrNull;
     final last = widget.thread.messages.lastOrNull;
     // A new last message (not mine turning from pending to confirmed).
@@ -52,6 +57,18 @@ class _ThreadListState extends State<_ThreadList> {
       _loadOlderIfShort();
     }
   }
+
+  /// New messages after the previous last one (not an older page).
+  void _markArrivals(List<ChatMessage> before) {
+    final known = {for (final m in before) _keyOf(m)};
+    for (final m in widget.thread.messages.reversed) {
+      final key = _keyOf(m);
+      if (known.contains(key)) break;
+      _fresh.add(key);
+    }
+  }
+
+  static String _keyOf(ChatMessage m) => m.clientId ?? m.id;
 
   @override
   void dispose() {
@@ -123,6 +140,7 @@ class _ThreadListState extends State<_ThreadList> {
           ListView.builder(
             controller: _scroll,
             reverse: true,
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: const EdgeInsets.fromLTRB(
               UsaydSpace.gutter,
               UsaydSpace.s4,
@@ -133,13 +151,18 @@ class _ThreadListState extends State<_ThreadList> {
             itemBuilder: (context, i) => i == items.length
                 ? const _OlderSpinner()
                 : switch (items[i]) {
-                    ThreadBubble b => _Bubble(
-                      key: ValueKey(b.message.clientId ?? b.message.id),
-                      item: b,
-                      peer: peer,
-                      zone: zone,
-                      maxWidth: box.maxWidth * 0.78,
-                      onRetry: widget.viewModel.retry,
+                    ThreadBubble b => _Arrival(
+                      key: ValueKey(_keyOf(b.message)),
+                      animate: _fresh.contains(_keyOf(b.message)),
+                      mine: b.message.mine,
+                      onEnd: () => _fresh.remove(_keyOf(b.message)),
+                      child: _Bubble(
+                        item: b,
+                        peer: peer,
+                        zone: zone,
+                        maxWidth: box.maxWidth * 0.78,
+                        onRetry: widget.viewModel.retry,
+                      ),
                     ),
                     ThreadDay(:final at) => _DayLine(
                       at: at,
@@ -151,7 +174,12 @@ class _ThreadListState extends State<_ThreadList> {
                       message: message,
                       zone: zone,
                     ),
-                    ThreadTyping() => _TypingBubble(name: peer),
+                    ThreadTyping() => _Arrival(
+                      key: const ValueKey('typing'),
+                      animate: true,
+                      mine: false,
+                      child: _TypingBubble(name: peer),
+                    ),
                   },
           ),
           PositionedDirectional(

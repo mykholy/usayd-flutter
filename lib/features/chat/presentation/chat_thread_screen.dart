@@ -22,15 +22,17 @@ import 'widgets/message_summary.dart';
 import 'widgets/next_lesson_chip.dart';
 import 'widgets/typing_dots.dart';
 
+part 'items/thread_arrival.dart';
 part 'items/thread_bubble.dart';
+part 'items/thread_composer.dart';
 part 'items/thread_header.dart';
 part 'items/thread_list.dart';
 part 'items/thread_markers.dart';
 part 'items/thread_menu.dart';
 
 /// UX-CHAT-002 · /messages/:id · one conversation (USYD-766), behind the
-/// `chatV1` flag. Live events, read receipts and my outbox run while it is
-/// open.
+/// `chatV1` flag: header, messages and the composer. Live events, read
+/// receipts and my outbox run while it is open.
 class ChatThreadScreen extends StatefulWidget {
   const ChatThreadScreen({super.key, required this.conversationId});
 
@@ -101,6 +103,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                               ),
                             ),
                     ),
+                    if (thread != null)
+                      _Composer(viewModel: viewModel, online: thread.online),
                   ],
                 );
               },
