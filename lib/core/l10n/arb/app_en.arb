@@ -1129,5 +1129,22 @@
   "chatThreadSoon": "The conversation opens here in the next update.",
   "@chatThreadSoon": {
     "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatSearchHint": "Search conversations",
+  "@chatSearchHint": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatSearchClear": "Clear search",
+  "@chatSearchClear": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatAction": "{action, select, pin{Pin} unpin{Unpin} mute{Mute} unmute{Unmute} read{Mark as read} unread{Mark as unread} other{More}}",
+  "@chatAction": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
   }
 }

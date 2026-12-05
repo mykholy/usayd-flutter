@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/base/dependency_injection.dart';
 import '../../../core/blocs/generic_cubit/generic_cubit.dart';
+import '../../../core/config/feature_flags.dart';
 import '../../../core/constants/asset_paths.dart';
 import '../../../core/contracts/shared_views.dart';
 import '../../../core/design_system/design_system.dart';
@@ -15,6 +16,7 @@ import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/display_name.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../../../shared/widgets/next_lesson_summary.dart';
+import '../../chat/presentation/widgets/messages_button.dart';
 import '../domain/entities/today_entities.dart';
 import 'view_models/today_view_model.dart';
 import 'widgets/home_showcase.dart';
@@ -63,6 +65,7 @@ class _TodayScreenState extends State<TodayScreen> {
         title: l10n.appName,
         titleIsScreenHeading: false,
         actions: [
+          if (sl<FeatureFlags>().chatV1) const MessagesButton(),
           HeaderActions(
             icon: UsaydIcons.bell,
             label: l10n.commonNotificationsSettings,
