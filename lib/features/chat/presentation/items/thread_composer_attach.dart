@@ -1,19 +1,23 @@
 part of '../chat_thread_screen.dart';
 
 /// Attaching from the composer (USYD-768): the paperclip opens a sheet with
-/// Photo, Video and File; what is picked goes out at once, as a reply while
-/// replying. Production has no picker yet, so it says attaching is coming.
+/// Camera, Photo, Video and File; what is picked or taken goes out at once,
+/// as a reply while replying. Production has no picker yet, so it says
+/// attaching is coming.
 mixin _ComposerAttach on State<_Composer> {
   Future<void> _attach() async {
     unawaited(HapticFeedback.selectionClick());
-    final kind = await showModalBottomSheet<MessageKind>(
+    final choice = await showModalBottomSheet<_AttachChoice>(
       context: context,
       showDragHandle: true,
       builder: (sheet) => const _AttachSheet(),
     );
-    if (kind == null || !mounted) return;
+    if (choice == null || !mounted) return;
     try {
-      final picked = await sl<ChatMediaPicker>().pick(kind);
+      final picked = await sl<ChatMediaPicker>().pick(
+        choice.kind,
+        camera: choice == _AttachChoice.camera,
+      );
       if (picked != null && mounted) widget.viewModel.sendMedia(picked);
     } on Failure {
       if (mounted) {
@@ -23,15 +27,22 @@ mixin _ComposerAttach on State<_Composer> {
   }
 }
 
-/// Photo, Video or File; the sheet closes with the choice.
+/// The attach sheet's rows: a photo taken with the camera, or a photo, a
+/// video or a file from the device.
+enum _AttachChoice {
+  camera(MessageKind.image),
+  image(MessageKind.image),
+  video(MessageKind.video),
+  file(MessageKind.file);
+
+  const _AttachChoice(this.kind);
+
+  final MessageKind kind;
+}
+
+/// Camera, Photo, Video or File; the sheet closes with the choice.
 class _AttachSheet extends StatelessWidget {
   const _AttachSheet();
-
-  static const _kinds = [
-    MessageKind.image,
-    MessageKind.video,
-    MessageKind.file,
-  ];
 
   @override
   Widget build(BuildContext context) => SafeArea(
@@ -50,12 +61,16 @@ class _AttachSheet extends StatelessWidget {
             header: true,
             child: Text(context.l10n.chatAttach, style: context.type.h3),
           ),
-          for (final (i, kind) in _kinds.indexed)
+          for (final choice in _AttachChoice.values)
             ListRow(
-              title: context.l10n.chatKind(kind.name),
-              leadingIcon: chatKindIcon(kind),
-              showDivider: i < _kinds.length - 1,
-              onTap: () => Navigator.of(context).pop(kind),
+              title: choice == _AttachChoice.camera
+                  ? context.l10n.chatAttachCamera
+                  : context.l10n.chatKind(choice.kind.name),
+              leadingIcon: choice == _AttachChoice.camera
+                  ? UsaydIcons.camera
+                  : chatKindIcon(choice.kind),
+              showDivider: choice != _AttachChoice.values.last,
+              onTap: () => Navigator.of(context).pop(choice),
             ),
         ],
       ),

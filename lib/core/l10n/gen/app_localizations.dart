@@ -3091,6 +3091,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recording locked. Tap Send when you\'re done.'**
   String get chatRecordLocked;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get chatAttachCamera;
 }
 
 class _AppLocalizationsDelegate

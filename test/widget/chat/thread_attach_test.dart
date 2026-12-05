@@ -6,8 +6,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:usayd_flutter/core/base/dependency_injection.dart';
 import 'package:usayd_flutter/core/design_system/design_system.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
+import 'package:usayd_flutter/dev/fixtures/fixture_chat_data_source.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_chat_media_picker.dart';
 import 'package:usayd_flutter/features/chat/data/datasources/chat_media_picker_unavailable.dart';
+import 'package:usayd_flutter/features/chat/data/datasources/chat_remote_data_source.dart';
 import 'package:usayd_flutter/features/chat/domain/chat_media_picker.dart';
 import 'package:usayd_flutter/features/chat/domain/entities/chat_entities.dart';
 
@@ -46,6 +48,7 @@ void main() {
     await tester.tap(_icon(UsaydIcons.paperclip));
     await tester.pumpAndSettle();
     expect(find.text('Attach'), findsOneWidget);
+    expect(find.text('Camera'), findsOneWidget);
     expect(find.text('Photo'), findsOneWidget);
     expect(find.text('Video'), findsOneWidget);
     await tester.tap(find.text('File'));
@@ -56,6 +59,15 @@ void main() {
     expect(find.text('180 KB · PDF'), findsOneWidget);
     final picker = sl<ChatMediaPicker>() as FixtureChatMediaPicker;
     expect(picker.asked, [MessageKind.file]);
+  });
+
+  testWidgets('Camera takes a photo and sends it', (tester) async {
+    await _open(tester);
+    await _attach(tester, 'Camera');
+    final picker = sl<ChatMediaPicker>() as FixtureChatMediaPicker;
+    expect(picker.shots, 1);
+    final source = sl<ChatRemoteDataSource>() as FixtureChatDataSource;
+    expect(source.actions.uploads.single.name, 'camera-1.jpg');
   });
 
   testWidgets('a picked video shows its length in the thread', (tester) async {
@@ -82,6 +94,7 @@ void main() {
     await tester.tap(_icon(UsaydIcons.paperclip));
     await tester.pumpAndSettle();
     expect(find.text('إرفاق'), findsOneWidget);
+    expect(find.text('الكاميرا'), findsOneWidget);
     expect(find.text('صورة'), findsOneWidget);
     expect(find.text('ملف'), findsOneWidget);
   });

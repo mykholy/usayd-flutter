@@ -1543,5 +1543,9 @@
   "chatRecordLocked": "Recording locked. Tap Send when you're done.",
   "@chatRecordLocked": {
     "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatAttachCamera": "Camera",
+  "@chatAttachCamera": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
   }
 }

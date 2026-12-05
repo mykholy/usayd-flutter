@@ -4,12 +4,27 @@ import '../../features/chat/domain/entities/chat_entities.dart';
 /// SAMPLE picker for dev builds and tests (USYD-768): each kind gives the
 /// same sample file, with no real bytes behind it.
 class FixtureChatMediaPicker implements ChatMediaPicker {
-  /// What was asked for, newest last (tests).
+  /// What was asked for, newest last, and the photos taken (tests).
   final asked = <MessageKind>[];
+  int shots = 0;
 
   @override
-  Future<PickedMedia?> pick(MessageKind kind) async {
+  Future<PickedMedia?> pick(MessageKind kind, {bool camera = false}) async {
     asked.add(kind);
+    if (camera) {
+      shots++;
+      return (
+        kind: MessageKind.image,
+        file: AttachmentBody(
+          name: 'camera-$shots.jpg',
+          bytes: 980000,
+          mime: 'image/jpeg',
+          aspect: 3 / 4,
+          localPath: 'sample://camera-$shots.jpg',
+        ),
+        length: null,
+      );
+    }
     return switch (kind) {
       MessageKind.image => (
         kind: kind,

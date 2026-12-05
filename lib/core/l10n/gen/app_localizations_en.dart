@@ -1832,4 +1832,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chatRecordLocked =>
       'Recording locked. Tap Send when you\'re done.';
+
+  @override
+  String get chatAttachCamera => 'Camera';
 }
