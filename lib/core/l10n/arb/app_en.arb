@@ -1048,5 +1048,86 @@
         "type": "String"
       }
     }
+  },
+  "chatTitle": "Messages",
+  "@chatTitle": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatFilter": "{filter, select, unread{Unread} pinned{Pinned} other{All}}",
+  "@chatFilter": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTyping": "typing…",
+  "@chatTyping": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatYou": "You",
+  "@chatYou": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatKind": "{kind, select, voice{Voice note} image{Photo} file{File} recitation{Recitation} homework{Homework} quran{Qur’an passage} lesson{Lesson summary} system{Update} other{Message}}",
+  "@chatKind": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "chatYesterday": "Yesterday",
+  "@chatYesterday": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatEmpty": "No conversations yet",
+  "@chatEmpty": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatNoResults": "No conversations match “{query}”",
+  "@chatNoResults": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "chatUnread": "{count, plural, =1{1 unread message} other{{n} unread messages}}",
+  "@chatUnread": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "chatState": "{state, select, pinned{Pinned} muted{Muted} other{Online}}",
+  "@chatState": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDelivery": "{status, select, sending{Sending} sent{Sent} delivered{Delivered} failed{Not sent} other{Read}}",
+  "@chatDelivery": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "chatThreadSoon": "The conversation opens here in the next update.",
+  "@chatThreadSoon": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
   }
 }
