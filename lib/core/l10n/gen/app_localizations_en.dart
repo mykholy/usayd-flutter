@@ -1550,6 +1550,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatNotSent => 'Not sent. Tap to try again.';
 
   @override
+  String get chatComposerHint => 'Write a message…';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatVoiceSoon => 'Voice messages are coming in an update soon.';
+
+  @override
+  String get chatOfflineHint =>
+      'You\'re offline. Your messages will go out when you\'re back.';
+
+  @override
   String get chatLatest => 'Go to the latest messages';
 
   @override

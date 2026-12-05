@@ -86,8 +86,18 @@ void main() {
       _label(tester, 'أنت، أستاذ، هل نبدأ غدًا بسورة القلم؟'),
       allOf(contains('٤:٥٥ م'), endsWith('قُرئت')),
     );
-    expect(find.textContaining('تم حجز حصة'), findsOneWidget);
     expect(find.text('واجب'), findsWidgets);
+    await tester.scrollUntilVisible(
+      find.textContaining('تم حجز حصة'),
+      120,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).last,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    expect(find.textContaining('تم حجز حصة'), findsOneWidget);
   });
 
   testWidgets('the lesson chip joins the classroom in the window', (

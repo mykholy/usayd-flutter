@@ -7,7 +7,6 @@ part of '../chat_thread_screen.dart';
 /// (USYD-768). A message that failed offers Retry.
 class _Bubble extends StatelessWidget {
   const _Bubble({
-    super.key,
     required this.item,
     required this.peer,
     required this.zone,
