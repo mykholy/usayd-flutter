@@ -14,6 +14,7 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/context_format.dart';
+import '../../auth/presentation/cubits/session_cubit.dart';
 import '../domain/entities/chat_entities.dart';
 import '../domain/entities/chat_thread.dart';
 import '../domain/message_rules.dart';
@@ -32,10 +33,13 @@ part 'items/thread_bubble_parts.dart';
 part 'items/thread_composer.dart';
 part 'items/thread_composer_parts.dart';
 part 'items/thread_header.dart';
+part 'items/thread_jump.dart';
 part 'items/thread_list.dart';
 part 'items/thread_markers.dart';
 part 'items/thread_menu.dart';
 part 'items/thread_message_sheet.dart';
+part 'items/thread_quick_replies.dart';
+part 'items/thread_swipe.dart';
 
 /// A short note above the composer: the result of an action, or a hint.
 typedef _Note = ({IconData icon, String text});
