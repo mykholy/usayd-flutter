@@ -488,5 +488,13 @@
   "chatOpenReport": "افتح التقرير",
   "chatMessageOptions": "خيارات الرسالة",
   "chatQuickReplies": "ردود سريعة",
-  "chatQuickReply": "{key, select, praise{أحسنت، بارك الله فيك.} revise{راجع هذا الجزء قبل الحصة من فضلك.} homework{سأرسل لك الواجب قريبًا.} lesson{نلتقي في الحصة القادمة إن شاء الله.} other{شكرًا.}}"
+  "chatQuickReply": "{key, select, praise{أحسنت، بارك الله فيك.} revise{راجع هذا الجزء قبل الحصة من فضلك.} homework{سأرسل لك الواجب قريبًا.} lesson{نلتقي في الحصة القادمة إن شاء الله.} other{شكرًا.}}",
+  "chatRecording": "جارٍ تسجيل رسالة صوتية",
+  "chatRecordStart": "يبدأ التسجيل",
+  "chatRecordDelete": "حذف التسجيل",
+  "chatRecordSend": "إرسال الرسالة الصوتية",
+  "chatRecordDeleted": "حُذف التسجيل.",
+  "chatRecordShort": "التسجيل قصير جدًا فلم يُرسل. اضغط الميكروفون وتكلّم ثم اضغط إرسال.",
+  "chatRecordLimit": "تتوقف الرسالة الصوتية عند {limit}، فأُرسلت هذه.",
+  "chatRecordFailed": "تعذّر بدء التسجيل. حاول مرة أخرى."
 }

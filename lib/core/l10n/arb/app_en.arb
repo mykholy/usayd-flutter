@@ -1497,5 +1497,43 @@
         "type": "String"
       }
     }
+  },
+  "chatRecording": "Recording a voice message",
+  "@chatRecording": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordStart": "Starts recording",
+  "@chatRecordStart": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordDelete": "Delete recording",
+  "@chatRecordDelete": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordSend": "Send voice message",
+  "@chatRecordSend": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordDeleted": "Recording deleted.",
+  "@chatRecordDeleted": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordShort": "Too short to send. Tap the mic, speak, then tap Send.",
+  "@chatRecordShort": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordLimit": "Voice messages stop at {limit}, so this one was sent.",
+  "@chatRecordLimit": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "limit": {
+        "type": "String",
+        "example": "5:00"
+      }
+    }
+  },
+  "chatRecordFailed": "Couldn't start recording. Try again.",
+  "@chatRecordFailed": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
   }
 }
