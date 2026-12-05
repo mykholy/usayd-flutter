@@ -1323,6 +1323,47 @@
   "@chatShowQuoted": {
     "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
   },
+  "chatPlay": "Play",
+  "@chatPlay": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatPause": "Pause",
+  "@chatPause": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatSpeed": "Speed {speed}",
+  "@chatSpeed": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "chatProgress": "{position} of {length}",
+  "@chatProgress": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPlaybackSoon": "Playback arrives with the audio integration.",
+  "@chatPlaybackSoon": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatGrade": "Teacher's grade",
+  "@chatGrade": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatAwaitingGrade": "Waiting for the teacher's grade",
+  "@chatAwaitingGrade": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
   "chatMessageOptions": "Message options",
   "@chatMessageOptions": {
     "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."

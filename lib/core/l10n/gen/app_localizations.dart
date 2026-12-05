@@ -2840,6 +2840,48 @@ abstract class AppLocalizations {
   /// **'Show the original message'**
   String get chatShowQuoted;
 
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get chatPlay;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get chatPause;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed {speed}'**
+  String chatSpeed(String speed);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} of {length}'**
+  String chatProgress(String position, String length);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback arrives with the audio integration.'**
+  String get chatPlaybackSoon;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher\'s grade'**
+  String get chatGrade;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the teacher\'s grade'**
+  String get chatAwaitingGrade;
+
   /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:

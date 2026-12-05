@@ -4,7 +4,8 @@ part of '../chat_thread_screen.dart';
 /// “New messages”, notices and the typing dots. Scrolling up loads older
 /// pages without moving what is on screen. Away from the bottom, a button
 /// goes back to the latest message and counts what arrived meanwhile. A
-/// tap on a quote goes up to the message it quotes.
+/// tap on a quote goes up to the message it quotes. Voice notes and
+/// recitations play in place, one at a time.
 class _ThreadList extends StatefulWidget {
   const _ThreadList({
     required this.thread,
@@ -20,7 +21,8 @@ class _ThreadList extends StatefulWidget {
   State<_ThreadList> createState() => _ThreadListState();
 }
 
-class _ThreadListState extends State<_ThreadList> with _ThreadJump {
+class _ThreadListState extends State<_ThreadList>
+    with _ThreadJump, _ThreadAudio {
   /// Further than this from the bottom, the latest button shows.
   static const _awayAfter = 320.0;
 
@@ -40,6 +42,7 @@ class _ThreadListState extends State<_ThreadList> with _ThreadJump {
     reply: widget.viewModel.startReply,
     react: _react,
     quote: (q) => unawaited(_jumpTo(q)),
+    audio: _audio,
   );
 
   void _options(ChatMessage m) => unawaited(
