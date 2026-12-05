@@ -1,5 +1,6 @@
 import '../../features/chat/domain/entities/chat_entities.dart';
 import 'fixture_chat_lines.dart';
+import 'fixture_chat_media.dart';
 
 const _english = {'c-khaled', 'c-layla'};
 
@@ -57,6 +58,13 @@ List<ChatMessage> sampleThread(
     reactions: line?.reactions ?? const {},
     myReaction: line?.myReaction,
     editedAt: line?.edited ?? false ? at.add(const Duration(minutes: 2)) : null,
+    body: sampleBody(
+      kind,
+      seq,
+      given: line?.body,
+      at: at,
+      dueAfter: line?.dueAfter,
+    ),
   );
   // Three messages a day, 22 hours apart, going back from the recent part.
   ChatMessage filler(int seq) {

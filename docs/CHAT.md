@@ -10,7 +10,7 @@ off, the routes are not registered, and the data sources fail with
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
 | USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · shared chat widgets, strings and paging retry; 4 · thread screen; 5 · composer and motion | in progress |
 | USYD-767 | Interactions, in stacked PRs: 1 · contract and message rules; 2 · view-model actions and sample data; 3 · quotes, reactions, edited and deleted lines in the bubble; 4 · long-press menu, the reply/edit bar, action notes; 5 · swipe to reply, jump to the quoted message, teacher quick replies | in progress |
-| USYD-768 | Rich messages + voice recorder | planned |
+| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; then the cards, the attach sheet and emoji picker, and the recorder | in progress |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
 
 ## What the inbox does
@@ -257,6 +257,8 @@ it before any of it is integrated. Every call stays behind
 | `delete__api_v1_conversations_id_messages_mid` | `DELETE /api/v1/conversations/{id}/messages/{messageId}?scope=me\|everyone` | `204`; `409` for everyone after the window or on someone else's message |
 | `put__api_v1_conversations_id_messages_mid_reaction` | `PUT /api/v1/conversations/{id}/messages/{messageId}/reaction` with `{ "reaction": "thumbsUp \| heart \| dua \| star \| check" \| null }` | `{ "data": Message }` |
 | `post__api_v1_conversations_id_messages_mid_report` | `POST /api/v1/conversations/{id}/messages/{messageId}/report` | `202`; `409` on my own message |
+| `post__api_v1_chat_uploads` | `POST /api/v1/chat/uploads` with `{ conversationId, kind: "image \| video \| file \| voice \| recitation", name, bytes, mime }` (USYD-768) | `{ "data": { "uploadId", "uploadUrl", "expiresAt" } }`: a presigned `PUT`. `413` over the size limit, `415` for a type that is not allowed, `403` when the conversation may not receive media |
+| `patch__api_v1_conversations_id_messages_mid_homework` | `PATCH /api/v1/conversations/{id}/messages/{messageId}/homework` with `{ "done": bool }` (USYD-768) | `{ "data": Message }`; learners only |
 
 Pinned, muted and marked-unread apply to the calling user only.
 `clientId` is set on my own messages: the server keeps it and drops a second
@@ -269,8 +271,9 @@ between the two people, or `null`.
   "peer": { "id": "u-9", "name": "…", "role": { "ar": "…", "en": "…" } },
   "lastMessage": {
     "id": "m-77", "seq": 42, "senderId": "u-9", "clientId": null,
-    "kind": "text | voice | image | file | recitation | homework | quran | lesson | system",
+    "kind": "text | voice | image | video | file | recitation | homework | quran | lesson | system",
     "text": "…", "durationMs": 84000, "sentAt": "2026-12-05T09:40:00Z",
+    "body": { "waveform": [0.2, 0.7], "grade": { "label": "…", "notes": ["…"] } },
     "status": "sending | sent | delivered | read | failed",
     "replyTo": { "messageId": "m-70", "senderId": "u-1", "kind": "text", "text": "…", "durationMs": null },
     "reactions": { "heart": 2, "dua": 1 }, "myReaction": "heart",
@@ -285,6 +288,26 @@ between the two people, or `null`.
   }
 }
 ```
+
+`body` depends on `kind` (USYD-768), and the app ignores one that does not
+match:
+
+| Kind | `body` |
+|---|---|
+| `voice`, `recitation` | `{ "waveform": [0–1, …], "grade"?: { "label", "notes": [] } }`; the grade is the teacher's, in the curriculum's words |
+| `image`, `video`, `file` | `{ "name", "bytes", "mime", "aspect"?, "url", "thumbnailUrl"? }`; `url` is short-lived and signed; a video's length is `durationMs` |
+| `homework` | `{ "due"?: ISO time, "done": bool }` |
+| `quran` | `{ "surah", "fromAyah", "toAyah" }`; `text` is the label. No ayah text: it comes from the approved source (O-06) |
+| `lesson` | `{ "lessonId" }` |
+
+Homework is also set in lesson reports (`homeworkTasks` in
+`post__lessons__lessonId__report`). If those tasks get their own done
+state, the chat card should point at the task (`taskId`) instead of
+`patch__…_homework`. The owner chooses one source of truth.
+
+Sending media: upload to the presigned URL first, then `chat:send` with
+`uploadId`. Size and type limits, and the longest video, are the server's,
+and the app shows the server's refusal.
 
 ### Socket.IO namespace `/chat`
 
@@ -303,7 +326,7 @@ between the two people, or `null`.
 | server → client | `presence:update` | `{ conversationId, online, lastSeenAt }` |
 | server → client | `conversation:read` | `{ conversationId, seq }`: I read up to `seq`, on this device or another |
 | server → client | `message:updated` | `Message`, after an edit, a delete for everyone or a reaction; `myReaction` is the receiver's own |
-| client → server | `chat:send` | `{ conversationId, clientId, kind, text, replyToId? }`, acknowledged with `{ ok: true, message }` or `{ ok: false, error }` |
+| client → server | `chat:send` | `{ conversationId, clientId, kind, text, replyToId?, uploadId?, durationMs? }`, acknowledged with `{ ok: true, message }` or `{ ok: false, error }` |
 | client → server | `chat:read` | `{ conversationId, seq }` |
 | client → server | `chat:typing` | `{ conversationId, typing }` (thread only) |
 
@@ -326,5 +349,11 @@ between the two people, or `null`.
   the server sends. Whether a reply keeps the quoted text after the
   original is deleted for everyone is a privacy decision for the owner,
   enforced by the server.
+- **Media from minors (USYD-768 against USYD-31):** the request is that a
+  learner can send photos, files, voice notes and short videos. The
+  proposed safeguarding policy says no media from minors. The owner
+  decides before production. The server enforces it with `403` on upload.
+- **Upload limits (USYD-768):** sizes, types and the longest video belong
+  to the upload contract (USYD-757), not the app.
 - **Voice and recitation (O-05, `recording_v1`):** the samples only show
   them. Recording arrives with USYD-768, behind the existing gate.

@@ -416,7 +416,7 @@
   "chatFilter": "{filter, select, unread{غير المقروءة} pinned{المثبّتة} other{الكل}}",
   "chatTyping": "يكتب الآن…",
   "chatYou": "أنت",
-  "chatKind": "{kind, select, voice{رسالة صوتية} image{صورة} file{ملف} recitation{تلاوة} homework{واجب} quran{مقطع قرآني} lesson{ملخص الحصة} system{تحديث} other{رسالة}}",
+  "chatKind": "{kind, select, voice{رسالة صوتية} image{صورة} video{فيديو} file{ملف} recitation{تلاوة} homework{واجب} quran{مقطع قرآني} lesson{ملخص الحصة} system{تحديث} other{رسالة}}",
   "chatYesterday": "أمس",
   "chatEmpty": "لا توجد محادثات بعد",
   "chatNoResults": "لا توجد محادثات تطابق «{query}»",

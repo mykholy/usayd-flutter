@@ -78,11 +78,36 @@ abstract final class MessageRules {
   static ChatMessage edit(ChatMessage m, String text, DateTime now) =>
       m.copyWith(text: text.trim(), editedAt: now);
 
-  /// What is left after a delete for everyone: no text, no reactions.
+  /// What is left after a delete for everyone: no text, no attachment, no
+  /// reactions.
   static ChatMessage tombstone(ChatMessage m) => m.copyWith(
     text: '',
     deleted: true,
     reactions: const {},
     noReaction: true,
+    noBody: true,
   );
+
+  /// At most this many emoji show large (USYD-768).
+  static const largeEmojiMax = 3;
+
+  /// One emoji: a flag (two regional indicators), or a pictograph with its
+  /// variation selector or skin tone, joined by ZWJ into a family or a job.
+  static const _emoji =
+      r'(?:\p{Regional_Indicator}{2}|\p{Extended_Pictographic}'
+      r'[\u{FE0F}\p{Emoji_Modifier}]?'
+      r'(?:\u{200D}\p{Extended_Pictographic}[\u{FE0F}\p{Emoji_Modifier}]?)*)';
+
+  static final _largeEmoji = RegExp(
+    '^(?:$_emoji\\s*){1,$largeEmojiMax}\$',
+    unicode: true,
+  );
+
+  /// A text message of one to [largeEmojiMax] emoji and nothing else: it
+  /// shows large, without a bubble.
+  static bool largeEmoji(ChatMessage m) =>
+      m.kind == MessageKind.text &&
+      !m.deleted &&
+      m.quote == null &&
+      _largeEmoji.hasMatch(m.text.trim());
 }

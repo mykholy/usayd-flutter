@@ -1070,7 +1070,7 @@
   "@chatYou": {
     "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
   },
-  "chatKind": "{kind, select, voice{Voice note} image{Photo} file{File} recitation{Recitation} homework{Homework} quran{Qur’an passage} lesson{Lesson summary} system{Update} other{Message}}",
+  "chatKind": "{kind, select, voice{Voice note} image{Photo} video{Video} file{File} recitation{Recitation} homework{Homework} quran{Qur’an passage} lesson{Lesson summary} system{Update} other{Message}}",
   "@chatKind": {
     "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
     "placeholders": {

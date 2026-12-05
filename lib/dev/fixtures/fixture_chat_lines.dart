@@ -1,4 +1,5 @@
 import '../../features/chat/domain/entities/chat_entities.dart';
+import 'fixture_chat_media.dart';
 
 /// One scripted message: how long before now, who sent it, and what.
 class SampleLine {
@@ -12,6 +13,8 @@ class SampleLine {
     this.reactions = const {},
     this.myReaction,
     this.edited = false,
+    this.body,
+    this.dueAfter,
   });
 
   final Duration ago;
@@ -27,6 +30,12 @@ class SampleLine {
 
   /// Edited two minutes after it was sent.
   final bool edited;
+
+  /// The rich message's details (USYD-768); audio gets a waveform anyway.
+  final MessageBody? body;
+
+  /// Homework: due this long after it was set.
+  final Duration? dueAfter;
 }
 
 const _min = Duration(minutes: 1);
@@ -134,16 +143,7 @@ final Map<String, List<SampleLine>> sampleRecentLines = {
       'No problem. Let’s catch up this week.',
     ),
   ],
-  'c-fatima': [
-    SampleLine(_day * 4, false, MessageKind.text, 'مرحبًا بك في مسار الإجازة'),
-    SampleLine(_day * 3 + _hour, false, MessageKind.system, 'booked'),
-    SampleLine(
-      _day * 3 + _min * 30,
-      true,
-      MessageKind.text,
-      'جزاكِ الله خيرًا، متى نبدأ؟',
-    ),
-  ],
+  'c-fatima': sampleFatimaLines,
   'c-yousef': [
     SampleLine(
       _day + _hour * 2,
