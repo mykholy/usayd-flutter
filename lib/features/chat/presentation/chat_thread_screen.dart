@@ -14,6 +14,7 @@ import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/context_format.dart';
 import '../domain/entities/chat_entities.dart';
 import '../domain/entities/chat_thread.dart';
+import '../domain/message_rules.dart';
 import '../domain/thread_rules.dart';
 import 'view_models/thread_view_model.dart';
 import 'widgets/chat_avatar.dart';
@@ -24,6 +25,8 @@ import 'widgets/typing_dots.dart';
 
 part 'items/thread_arrival.dart';
 part 'items/thread_bubble.dart';
+part 'items/thread_bubble_extras.dart';
+part 'items/thread_bubble_parts.dart';
 part 'items/thread_composer.dart';
 part 'items/thread_header.dart';
 part 'items/thread_list.dart';

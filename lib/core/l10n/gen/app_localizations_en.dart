@@ -1570,4 +1570,114 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatEarlier => 'Loading earlier messages';
+
+  @override
+  String chatMessageAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'reply': 'Reply',
+      'copy': 'Copy',
+      'edit': 'Edit',
+      'deleteMe': 'Delete for me',
+      'deleteAll': 'Delete for everyone',
+      'report': 'Report',
+      'other': 'More',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatReaction(String reaction) {
+    String _temp0 = intl.Intl.selectLogic(reaction, {
+      'thumbsUp': 'Like',
+      'heart': 'Love',
+      'dua': 'Dua',
+      'star': 'Excellent',
+      'check': 'Done',
+      'other': 'Reaction',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatReactions(String list) {
+    return 'Reactions: $list';
+  }
+
+  @override
+  String get chatEdited => 'Edited';
+
+  @override
+  String get chatDeleted => 'This message was deleted';
+
+  @override
+  String chatReplyingTo(String mine, String name) {
+    String _temp0 = intl.Intl.selectLogic(mine, {
+      'yes': 'Replying to your message',
+      'other': 'Replying to $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatEditing => 'Editing message';
+
+  @override
+  String get chatSave => 'Save';
+
+  @override
+  String get chatCopied => 'Message copied';
+
+  @override
+  String get chatActionFailed => 'Couldn\'t do that. Try again.';
+
+  @override
+  String get chatReported => 'Sent for review.';
+
+  @override
+  String get chatReportTitle => 'Report this message?';
+
+  @override
+  String get chatReportBody => 'It will be sent for review.';
+
+  @override
+  String chatDeleteTitle(String scope) {
+    String _temp0 = intl.Intl.selectLogic(scope, {
+      'everyone': 'Delete for everyone?',
+      'other': 'Delete for you?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatDeleteBody(String scope) {
+    String _temp0 = intl.Intl.selectLogic(scope, {
+      'everyone': 'It disappears for both of you; a note stays in its place.',
+      'other': 'It disappears from this conversation for you only.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatDelete => 'Delete';
+
+  @override
+  String get chatQuoteMissing => 'The original message isn\'t available.';
+
+  @override
+  String get chatMessageOptions => 'Message options';
+
+  @override
+  String get chatQuickReplies => 'Quick replies';
+
+  @override
+  String chatQuickReply(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'praise': 'Well done, may Allah bless you.',
+      'revise': 'Please revise this part before the lesson.',
+      'homework': 'I\'ll send your homework soon.',
+      'lesson': 'See you in our next lesson, in sha\' Allah.',
+      'other': 'Thank you.',
+    });
+    return '$_temp0';
+  }
 }

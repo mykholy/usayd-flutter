@@ -47,14 +47,24 @@ IconData? chatKindIcon(MessageKind kind) => switch (kind) {
 };
 
 /// “Recitation · Al-Mulk 1–10 · 1:24”; plain text for text messages.
-String chatMessageSummary(BuildContext context, ChatMessage m) {
-  final clock = _clock(context, m.duration);
-  return [
-    if (m.kind != MessageKind.text) context.l10n.chatKind(m.kind.name),
-    if (m.text.isNotEmpty) m.text,
-    ?clock,
-  ].join(context.l10n.commonSeparator);
-}
+String chatMessageSummary(BuildContext context, ChatMessage m) => m.deleted
+    ? context.l10n.chatDeleted
+    : _summary(context, m.kind, m.text, m.duration);
+
+/// The same for the message a reply quotes.
+String chatQuoteSummary(BuildContext context, MessageQuote q) =>
+    _summary(context, q.kind, q.text, q.duration);
+
+String _summary(
+  BuildContext context,
+  MessageKind kind,
+  String text,
+  Duration? duration,
+) => [
+  if (kind != MessageKind.text) context.l10n.chatKind(kind.name),
+  if (text.isNotEmpty) text,
+  ?_clock(context, duration),
+].join(context.l10n.commonSeparator);
 
 /// “Recitation · 1:24”: the kind and the length, without the text.
 String chatKindLabel(BuildContext context, ChatMessage m) => [
