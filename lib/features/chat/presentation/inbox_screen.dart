@@ -16,6 +16,9 @@ import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../domain/entities/chat_entities.dart';
 import 'view_models/inbox_view_model.dart';
+import 'widgets/chat_avatar.dart';
+import 'widgets/message_summary.dart';
+import 'widgets/typing_dots.dart';
 
 part 'items/conversation_actions_sheet.dart';
 part 'items/conversation_avatar.dart';
@@ -77,7 +80,3 @@ class _InboxScreenState extends State<InboxScreen> {
     );
   }
 }
-
-/// Joins label parts with the language's comma (screen readers pause).
-String _spoken(BuildContext context, List<String> parts) =>
-    parts.join(context.isArabic ? '، ' : ', ');

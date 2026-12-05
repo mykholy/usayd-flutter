@@ -1,0 +1,86 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/design_system/design_system.dart';
+import '../../../../shared/widgets/context_format.dart';
+import '../../domain/entities/chat_entities.dart';
+
+/// Clock, ✓, ✓✓ grey, ✓✓ brand (read) or an alert when sending failed.
+class DeliveryTick extends StatelessWidget {
+  const DeliveryTick({super.key, required this.status, this.onBrand = false});
+
+  final DeliveryStatus status;
+
+  /// On my own (brand-coloured) bubble: light ticks, read in lamp gold.
+  final bool onBrand;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.tokens;
+    final quiet = onBrand ? c.txOnBrand2 : c.tx3;
+    final (icon, color) = switch (status) {
+      DeliveryStatus.sending => (UsaydIcons.clock, quiet),
+      DeliveryStatus.sent => (UsaydIcons.check, quiet),
+      DeliveryStatus.delivered => (UsaydIcons.checkCheck, quiet),
+      DeliveryStatus.read => (
+        UsaydIcons.checkCheck,
+        onBrand ? c.lamp : c.txBrand,
+      ),
+      DeliveryStatus.failed => (
+        UsaydIcons.circleAlert,
+        onBrand ? c.onErr : c.err,
+      ),
+    };
+    return UsaydIcon(icon, size: UsaydSize.iconS, color: color);
+  }
+}
+
+IconData? chatKindIcon(MessageKind kind) => switch (kind) {
+  MessageKind.text => null,
+  MessageKind.voice => UsaydIcons.mic,
+  MessageKind.image => UsaydIcons.image,
+  MessageKind.file => UsaydIcons.paperclip,
+  MessageKind.recitation => UsaydIcons.audioLines,
+  MessageKind.homework => UsaydIcons.clipboardCheck,
+  MessageKind.quran => UsaydIcons.bookOpenText,
+  MessageKind.lesson => UsaydIcons.notebookPen,
+  MessageKind.system => UsaydIcons.sparkles,
+};
+
+/// “Recitation · Al-Mulk 1–10 · 1:24”; plain text for text messages.
+String chatMessageSummary(BuildContext context, ChatMessage m) {
+  final clock = _clock(context, m.duration);
+  return [
+    if (m.kind != MessageKind.text) context.l10n.chatKind(m.kind.name),
+    if (m.text.isNotEmpty) m.text,
+    ?clock,
+  ].join(context.l10n.commonSeparator);
+}
+
+/// “Recitation · 1:24”: the kind and the length, without the text.
+String chatKindLabel(BuildContext context, ChatMessage m) => [
+  context.l10n.chatKind(m.kind.name),
+  ?_clock(context, m.duration),
+].join(context.l10n.commonSeparator);
+
+String? _clock(BuildContext context, Duration? d) => d == null
+    ? null
+    : context.fmt.digits(
+        '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}',
+      );
+
+/// “7:40 PM” today, “Yesterday”, the weekday within a week, else “2 Dec”.
+String chatWhen(BuildContext context, DateTime at, DateTime now, String zone) {
+  final fmt = context.fmt;
+  if (fmt.isSameLocalDay(at, now, zone)) return fmt.time(at, zone);
+  final yesterday = now.subtract(const Duration(days: 1));
+  if (fmt.isSameLocalDay(at, yesterday, zone)) {
+    return context.l10n.chatYesterday;
+  }
+  final parts = fmt.dateParts(at, zone);
+  if (now.difference(at) < const Duration(days: 6)) return parts.weekday;
+  return '${parts.day} ${parts.month}';
+}
+
+/// Joins label parts with the language's comma (screen readers pause).
+String chatSpoken(BuildContext context, List<String> parts) =>
+    parts.join(context.isArabic ? '، ' : ', ');

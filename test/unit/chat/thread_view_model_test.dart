@@ -248,10 +248,43 @@ void main() {
       });
     });
 
+    test('a failed older page waits before asking again', () async {
+      final clock = _StepClock(_now);
+      final paged = ThreadViewModel(
+        repository: ChatRepositoryImpl(source, source),
+        outbox: outbox,
+        clock: clock,
+      );
+      addTearDown(paged.dispose);
+      await paged.load('c-abdelrahman');
+      List<ChatMessage> messages() => paged.thread.state.data!.messages;
+
+      scenario.value = FixtureState.error;
+      await paged.loadOlder();
+      expect(paged.thread.state.data!.loadingOlder, isFalse);
+      scenario.value = FixtureState.data;
+      await paged.loadOlder();
+      expect(messages(), hasLength(30), reason: 'too soon after the failure');
+
+      clock.at = _now.add(ThreadViewModel.olderRetryAfter);
+      await paged.loadOlder();
+      expect(messages(), hasLength(42));
+    });
+
     test('errors show the error state', () async {
       scenario.value = FixtureState.error;
       await vm.load('c-maryam');
       expect(vm.thread.state.responseError, isNotNull);
     });
   });
+}
+
+/// A clock the test moves by hand.
+class _StepClock implements Clock {
+  _StepClock(this.at);
+
+  DateTime at;
+
+  @override
+  DateTime nowUtc() => at;
 }

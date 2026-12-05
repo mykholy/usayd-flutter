@@ -26,6 +26,9 @@ class ThreadViewModel {
   /// Typing stops after this long without a change in the composer.
   static const typingIdle = Duration(seconds: 4);
 
+  /// After an older page fails, it is not asked for again before this.
+  static const olderRetryAfter = Duration(seconds: 3);
+
   final ChatRepository _repository;
   final ChatOutbox _outbox;
   final Clock _clock;
@@ -37,6 +40,7 @@ class ThreadViewModel {
   bool _typing = false;
   bool _isDisposed = false;
   Timer? _typingIdle;
+  DateTime? _olderFailedAt;
   StreamSubscription<ChatEvent>? _live;
   StreamSubscription<ChatMessage>? _out;
   StreamSubscription<bool>? _link;
@@ -75,6 +79,8 @@ class ThreadViewModel {
     final t = thread.state.data;
     final oldest = t?.messages.where((m) => !m.pending).firstOrNull;
     if (t == null || oldest == null || !t.hasMore || t.loadingOlder) return;
+    final failed = _olderFailedAt;
+    if (failed != null && now().difference(failed) < olderRetryAfter) return;
     _update((t) => t.copyWith(loadingOlder: true));
     try {
       final page = await _repository.messages(
@@ -88,8 +94,10 @@ class ThreadViewModel {
           loadingOlder: false,
         ),
       );
+      _olderFailedAt = null;
     } on Failure {
-      // Scrolling to the top again retries.
+      // Scrolling to the top again retries, after a pause.
+      _olderFailedAt = now();
       _update((t) => t.copyWith(loadingOlder: false));
     }
   }
@@ -125,6 +133,33 @@ class ThreadViewModel {
     final clientId = message.clientId;
     if (clientId != null) _outbox.retry(clientId);
   }
+
+  /// Pin from the thread menu; rolled back if the server refuses.
+  Future<void> togglePin() async {
+    final c = thread.state.data?.conversation;
+    if (c == null) return;
+    _setConversation((x) => x.copyWith(pinned: !c.pinned));
+    try {
+      await _repository.updateConversation(c.id, pinned: !c.pinned);
+    } on Failure {
+      _setConversation((x) => x.copyWith(pinned: c.pinned));
+    }
+  }
+
+  /// Mute from the thread menu; rolled back if the server refuses.
+  Future<void> toggleMute() async {
+    final c = thread.state.data?.conversation;
+    if (c == null) return;
+    _setConversation((x) => x.copyWith(muted: !c.muted));
+    try {
+      await _repository.updateConversation(c.id, muted: !c.muted);
+    } on Failure {
+      _setConversation((x) => x.copyWith(muted: c.muted));
+    }
+  }
+
+  void _setConversation(Conversation Function(Conversation c) change) =>
+      _update((t) => t.copyWith(conversation: change(t.conversation)));
 
   List<ChatMessage> _merge(ChatThread t, ChatMessage m) =>
       ThreadRules.merge(t.messages, [m]);
