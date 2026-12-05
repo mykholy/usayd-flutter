@@ -1693,6 +1693,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatAwaitingGrade => 'Waiting for the teacher\'s grade';
 
   @override
+  String get chatDueToday => 'Due today';
+
+  @override
+  String get chatDueTomorrow => 'Due tomorrow';
+
+  @override
+  String chatDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get chatOverdue => 'Overdue';
+
+  @override
+  String get chatHomeworkOpen => 'Not done yet';
+
+  @override
+  String get chatHomeworkDone => 'Done';
+
+  @override
+  String get chatMarkDone => 'Mark as done';
+
+  @override
+  String get chatMarkNotDone => 'Mark as not done';
+
+  @override
+  String chatAyahRange(String surah, String from, String to) {
+    return 'Surah $surah · ayat $from–$to';
+  }
+
+  @override
+  String get chatOpenPassage => 'Open passage';
+
+  @override
+  String get chatOpenReport => 'Open report';
+
+  @override
   String get chatMessageOptions => 'Message options';
 
   @override

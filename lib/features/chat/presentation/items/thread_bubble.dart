@@ -8,13 +8,14 @@ typedef _BubbleActions = ({
   void Function(ChatMessage message, ChatReaction reaction) react,
   ValueChanged<MessageQuote>? quote,
   _AudioControls audio,
+  _CardActions cards,
 });
 
 /// One message. Mine sit at the end on the brand night, theirs at the start
 /// on a raised card. The time and my tick sit inside, after the text; each
-/// message keeps its own reading direction. Rich kinds show their kind
-/// (voice, recitation, homework…) above the text until their cards land
-/// (USYD-768). A message that failed offers Retry.
+/// message keeps its own reading direction. Rich kinds show their card, or
+/// their kind above the text until their card lands (USYD-768). A message
+/// that failed offers Retry.
 ///
 /// USYD-767: a reply carries its quote on top (a tap goes to the original),
 /// reactions sit under the bubble, a long-press (or the screen reader's)
@@ -22,7 +23,8 @@ typedef _BubbleActions = ({
 /// Screen readers also get Reply and “Show the original message”.
 ///
 /// USYD-768: a voice note or a recitation plays in place; it follows the
-/// player, and screen readers get Play or Pause and Speed.
+/// player, and screen readers get Play or Pause and Speed. Homework and a
+/// Qur'an passage get their card's action too (see `_bubbleLabel`).
 class _Bubble extends StatelessWidget {
   const _Bubble({
     required this.item,
@@ -71,63 +73,16 @@ class _BubbleView extends StatelessWidget {
     final retry = failed ? () => actions.retry(m) : null;
     void options() => actions.options(m);
     final shown = MessageRules.shown(m);
-    final quote = m.deleted ? null : m.quote;
-    final jump = actions.quote;
     final audio = this.audio;
-    final playing = audio != null && audio.messageId == m.id;
-    final grade = switch (m.body) {
-      AudioBody(:final grade?) => grade,
-      _ => null,
-    };
-    final label = chatSpoken(context, [
-      if (mine) l10n.chatYou else peer,
-      chatMessageSummary(context, m),
-      if (playing)
-        l10n.chatProgress(
-          chatClock(context, audio.position)!,
-          chatClock(context, m.duration)!,
-        ),
-      if (grade != null)
-        chatSpoken(context, [l10n.chatGrade, grade.label, ...grade.notes])
-      else if (mine && m.kind == MessageKind.recitation)
-        l10n.chatAwaitingGrade,
-      if (quote != null) l10n.chatReplyingTo(quote.mine ? 'yes' : 'no', peer),
-      if (m.edited && !m.deleted) l10n.chatEdited,
-      time,
-      if (mine) l10n.chatDelivery(m.status.name),
-      if (shown.isNotEmpty)
-        l10n.chatReactions(
-          chatSpoken(context, [
-            for (final (r, n) in shown)
-              '${l10n.chatReaction(r.name)} ${context.fmt.digits('$n')}',
-          ]),
-        ),
-    ]);
     return Padding(
       padding: EdgeInsets.only(top: item.first ? UsaydSpace.s8 : UsaydSpace.s2),
       child: Semantics(
         container: true,
-        label: label,
+        label: _bubbleLabel(context, of, audio),
         hint: failed ? l10n.chatNotSent : null,
         onTap: retry,
         onLongPress: options,
-        customSemanticsActions: {
-          if (MessageRules.canReply(m))
-            CustomSemanticsAction(label: l10n.chatMessageAction('reply')): () =>
-                actions.reply(m),
-          if (quote != null && jump != null)
-            CustomSemanticsAction(label: l10n.chatShowQuoted): () =>
-                jump(quote),
-          if (audio != null) ...{
-            CustomSemanticsAction(
-              label: playing && audio.playing ? l10n.chatPause : l10n.chatPlay,
-            ): () =>
-                actions.audio.toggle(m),
-            CustomSemanticsAction(
-              label: l10n.chatSpeed(chatSpeedLabel(context, audio.speed)),
-            ): actions.audio.speed,
-          },
-        },
+        customSemanticsActions: _bubbleSemanticActions(context, of, audio),
         excludeSemantics: true,
         child: GestureDetector(
           onTap: retry,
@@ -164,6 +119,8 @@ class _BubbleView extends StatelessWidget {
                           message: m,
                           peer: peer,
                           time: time,
+                          zone: zone,
+                          cards: actions.cards,
                           onQuote: actions.quote,
                           audio: audio == null
                               ? null

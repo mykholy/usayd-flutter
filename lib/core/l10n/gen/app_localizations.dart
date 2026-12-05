@@ -2882,6 +2882,72 @@ abstract class AppLocalizations {
   /// **'Waiting for the teacher\'s grade'**
   String get chatAwaitingGrade;
 
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get chatDueToday;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Due tomorrow'**
+  String get chatDueTomorrow;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String chatDueOn(String date);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get chatOverdue;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet'**
+  String get chatHomeworkOpen;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get chatHomeworkDone;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get chatMarkDone;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not done'**
+  String get chatMarkNotDone;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah {surah} · ayat {from}–{to}'**
+  String chatAyahRange(String surah, String from, String to);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Open passage'**
+  String get chatOpenPassage;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Open report'**
+  String get chatOpenReport;
+
   /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:

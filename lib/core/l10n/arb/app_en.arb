@@ -1364,6 +1364,66 @@
   "@chatAwaitingGrade": {
     "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
   },
+  "chatDueToday": "Due today",
+  "@chatDueToday": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatDueTomorrow": "Due tomorrow",
+  "@chatDueTomorrow": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatDueOn": "Due {date}",
+  "@chatDueOn": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOverdue": "Overdue",
+  "@chatOverdue": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatHomeworkOpen": "Not done yet",
+  "@chatHomeworkOpen": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatHomeworkDone": "Done",
+  "@chatHomeworkDone": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatMarkDone": "Mark as done",
+  "@chatMarkDone": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatMarkNotDone": "Mark as not done",
+  "@chatMarkNotDone": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatAyahRange": "Surah {surah} · ayat {from}–{to}",
+  "@chatAyahRange": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenPassage": "Open passage",
+  "@chatOpenPassage": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatOpenReport": "Open report",
+  "@chatOpenReport": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
   "chatMessageOptions": "Message options",
   "@chatMessageOptions": {
     "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
