@@ -184,6 +184,9 @@ class ThreadViewModel {
           conversation: t.conversation.copyWith(presence: presence),
         ),
         ConversationRead() => t,
+        MessageUpdated(:final message) => t.copyWith(
+          messages: _merge(t, message),
+        ),
       },
     );
     // The thread is open: what arrives is read.
