@@ -7,6 +7,7 @@ import 'package:usayd_flutter/core/common/models/failure.dart';
 
 import '../../domain/chat_media_picker.dart';
 import '../../domain/chat_outbox.dart';
+import '../../domain/chat_recorder.dart';
 import '../../domain/entities/chat_entities.dart';
 import '../../domain/entities/chat_thread.dart';
 import '../../domain/message_rules.dart';

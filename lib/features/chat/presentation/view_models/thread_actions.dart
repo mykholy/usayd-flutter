@@ -73,7 +73,17 @@ extension ThreadActions on ThreadViewModel {
   /// Sends the photo, video or file I [picked] (USYD-768), as a reply while
   /// replying. It shows at once with a clock, uploads, then goes out like
   /// text; offline it waits in the outbox.
-  void sendMedia(PickedMedia picked) {
+  void sendMedia(PickedMedia picked) =>
+      _sendFile(picked.kind, picked.file, picked.length);
+
+  /// Sends the voice note I [recorded] (USYD-768), like [sendMedia].
+  void sendVoice(RecordedVoice recorded) => _sendFile(
+    MessageKind.voice,
+    AudioBody(waveform: recorded.waveform, file: recorded.file),
+    recorded.length,
+  );
+
+  void _sendFile(MessageKind kind, MessageBody body, Duration? length) {
     final t = thread.state.data;
     if (t == null || t.editing != null) return;
     final reply = t.replyTo;
@@ -82,9 +92,9 @@ extension ThreadActions on ThreadViewModel {
       '',
       now(),
       quote: reply == null ? null : MessageQuote.of(reply),
-      kind: picked.kind,
-      body: picked.file,
-      duration: picked.length,
+      kind: kind,
+      body: body,
+      duration: length,
     );
     _update((t) => t.withTarget().copyWith(messages: _merge(t, draft)));
     _outbox.enqueue(draft);
