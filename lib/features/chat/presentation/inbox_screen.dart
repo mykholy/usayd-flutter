@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,9 +17,11 @@ import '../../../shared/widgets/header_actions.dart';
 import '../domain/entities/chat_entities.dart';
 import 'view_models/inbox_view_model.dart';
 
+part 'items/conversation_actions_sheet.dart';
 part 'items/conversation_avatar.dart';
 part 'items/conversation_preview.dart';
 part 'items/conversation_row.dart';
+part 'items/inbox_hero.dart';
 part 'items/inbox_list.dart';
 
 /// UX-CHAT-001 · /messages · learner–teacher inbox (USYD-765), behind the
@@ -62,6 +65,7 @@ class _InboxScreenState extends State<InboxScreen> {
             route: AppRoute.web(WebDestination.support),
           ),
         ],
+        hero: _InboxHero(viewModel: viewModel),
       ),
       body: CubitStateView<List<Conversation>>(
         cubit: viewModel.conversations,
