@@ -68,5 +68,6 @@ abstract final class InboxRules {
               : c,
         TypingChanged(:final typing) => c.copyWith(typing: typing),
         PresenceChanged(:final presence) => c.copyWith(presence: presence),
+        ConversationRead() => c.copyWith(unread: 0, markedUnread: false),
       };
 }

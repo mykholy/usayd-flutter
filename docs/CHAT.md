@@ -8,7 +8,7 @@ off, the routes are not registered, and the data sources fail with
 | Sub-task | Scope | State |
 |---|---|---|
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
-| USYD-766 | Conversation thread | next |
+| USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · thread screen; 4 · composer and motion | in progress |
 | USYD-767 | Interactions (reply, react, copy, delete, retry) | planned |
 | USYD-768 | Rich messages + voice recorder | planned |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
@@ -41,12 +41,34 @@ off, the routes are not registered, and the data sources fail with
 - Pin, mute and read show at once. If the server refuses, the change is
   rolled back.
 
+## Thread rules (USYD-766)
+
+- History comes in pages of 30, oldest first. Scrolling up loads the page
+  before the oldest message loaded.
+- Messages are ordered by `seq`. My messages that the server has not
+  confirmed yet come last, in the order I sent them. A message is matched
+  by its id, or by its client id once confirmed, so the echo of my own
+  message never shows twice.
+- Delivery ticks only move forward: sent, then delivered, then read. A late
+  “delivered” never undoes “read”, and a receipt covers my earlier messages
+  too. Only a message that is still sending can fail; Retry sends it again.
+- A run is consecutive messages from the same sender, on the same day, less
+  than 5 minutes apart. The last message of a run carries the tail.
+- A day line sits above the first message of each day, and “New messages”
+  above the first message that was unread when the thread opened. System
+  events (a lesson booked or moved) show as centred pills.
+- Each message reads in its own direction, from its first strong letter:
+  Arabic right to left, Latin left to right. A message without letters
+  follows the app.
+
 ## Code map
 
 ```
 lib/features/chat/
   domain/entities/chat_entities.dart     Conversation, ChatMessage, ChatEvent…
   domain/inbox_rules.dart                order, filters, search, events, badge
+  domain/thread_rules.dart               merge, receipts, runs, separators, direction
+  domain/entities/chat_thread.dart       ThreadPage, ChatThread
   domain/repositories/chat_repository.dart
   data/datasources/chat_remote_data_source.dart
                                          REST port + ChatRealtime (socket) port,
@@ -57,7 +79,7 @@ lib/features/chat/
   presentation/view_models/inbox_view_model.dart
                                          InboxViewModel + ChatUnreadBadge
   presentation/widgets/messages_button.dart
-lib/dev/fixtures/fixture_chat_*.dart     sample conversations + simulated peer
+lib/dev/fixtures/fixture_chat_*.dart     sample conversations and threads + simulated peer
 ```
 
 `ChatRealtime` is the seam for Socket.IO. The inbox listens to
@@ -69,7 +91,9 @@ is approved. Until then nothing in the app opens a socket.
 In dev builds the sample peer follows a short, finite script while the inbox
 is open. It starts typing after 3 s, sends a message, comes online, then
 reads my last message. If the inbox closes, the script stops and continues
-from the same step next time.
+from the same step next time. When I send a message, the peer receives it
+after 1 s, reads it after 2.5 s, starts typing, and answers after 5.5 s.
+Every sample thread has older history, so paging can be tried.
 
 ## Proposed contract (USYD-757: not approved)
 
@@ -82,22 +106,32 @@ it before any of it is integrated. Every call stays behind
 | Operation | Request | Response |
 |---|---|---|
 | `get__api_v1_conversations` | `GET /api/v1/conversations` | `{ "data": [Conversation] }` |
+| `get__api_v1_conversations_id` | `GET /api/v1/conversations/{id}` | `{ "data": Conversation }` |
+| `get__api_v1_conversations_id_messages` | `GET /api/v1/conversations/{id}/messages?before={seq}&limit=30` | `{ "data": [Message], "hasMore": bool }`, oldest first |
 | `patch__api_v1_conversations_id` | `PATCH /api/v1/conversations/{id}` with `{ "pinned"?, "muted"?, "markedUnread"? }` | `204` |
 
 Pinned, muted and marked-unread apply to the calling user only.
+`clientId` is set on my own messages: the server keeps it and drops a second
+send with the same `clientId`. `nextLesson` is the next booked lesson
+between the two people, or `null`.
 
 ```json
 {
   "id": "c-123",
   "peer": { "id": "u-9", "name": "…", "role": { "ar": "…", "en": "…" } },
   "lastMessage": {
-    "id": "m-77", "seq": 42, "senderId": "u-9",
+    "id": "m-77", "seq": 42, "senderId": "u-9", "clientId": null,
     "kind": "text | voice | image | file | recitation | homework | quran | lesson | system",
     "text": "…", "durationMs": 84000, "sentAt": "2026-12-05T09:40:00Z",
     "status": "sending | sent | delivered | read | failed"
   },
   "unread": 2, "markedUnread": false, "pinned": true, "muted": false,
-  "presence": { "online": true, "lastSeenAt": null }
+  "presence": { "online": true, "lastSeenAt": null },
+  "nextLesson": {
+    "bookingId": "b1", "lessonId": "lesson-b1",
+    "startAt": "2026-12-05T16:00:00Z", "endAt": "2026-12-05T16:45:00Z",
+    "title": { "ar": "…", "en": "…" }
+  }
 }
 ```
 
@@ -106,8 +140,8 @@ Pinned, muted and marked-unread apply to the calling user only.
 - **Connecting:** the client connects with
   `auth: { token: <access token> }`, and the server rejects expired tokens.
   The client reconnects with backoff.
-- **Missed messages:** after a reconnect, the thread (USYD-766) reloads what
-  it missed over REST, using the last `seq` it knows.
+- **Missed messages:** after a reconnect, the thread reloads its latest page
+  over REST and merges it by id.
 
 | Direction | Event | Payload |
 |---|---|---|
@@ -116,6 +150,8 @@ Pinned, muted and marked-unread apply to the calling user only.
 | server → client | `chat:read` | `{ conversationId, messageId }` |
 | server → client | `chat:typing` | `{ conversationId, typing }` |
 | server → client | `presence:update` | `{ conversationId, online, lastSeenAt }` |
+| server → client | `conversation:read` | `{ conversationId, seq }`: I read up to `seq`, on this device or another |
+| client → server | `chat:send` | `{ conversationId, clientId, kind, text }`, acknowledged with `{ ok: true, message }` or `{ ok: false, error }` |
 | client → server | `chat:read` | `{ conversationId, seq }` |
 | client → server | `chat:typing` | `{ conversationId, typing }` (thread only) |
 
