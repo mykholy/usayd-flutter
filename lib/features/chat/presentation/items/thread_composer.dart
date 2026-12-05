@@ -3,23 +3,30 @@ part of '../chat_thread_screen.dart';
 /// The composer: a rounded field that grows to five lines and follows the
 /// direction of what is typed, beside one round button. While the field is
 /// empty the button is the mic; with the first letter it turns into Send.
-/// Offline, a note says the messages wait for the connection.
+/// Offline, a note says the messages wait for the connection; otherwise the
+/// screen's notes (an action's result) show there. While replying, the
+/// quote sits above the field; while editing, the field holds the message
+/// and the button saves it (USYD-767).
 class _Composer extends StatefulWidget {
-  const _Composer({required this.viewModel, required this.online});
+  const _Composer({
+    required this.viewModel,
+    required this.thread,
+    required this.note,
+    required this.say,
+  });
 
   final ThreadViewModel viewModel;
-  final bool online;
+  final ChatThread thread;
+  final ValueListenable<_Note?> note;
+  final _Say say;
 
   @override
   State<_Composer> createState() => _ComposerState();
 }
 
 class _ComposerState extends State<_Composer> {
-  /// How long the “voice messages are coming” note stays.
-  static const _noteFor = Duration(seconds: 3);
-
   final _text = TextEditingController();
-  Timer? _voiceNote;
+  final _focus = FocusNode();
 
   bool get _hasText => _text.text.trim().isNotEmpty;
 
@@ -30,28 +37,53 @@ class _ComposerState extends State<_Composer> {
   }
 
   @override
+  void didUpdateWidget(_Composer old) {
+    super.didUpdateWidget(old);
+    final editing = widget.thread.editing;
+    final before = old.thread.editing;
+    if (editing != null && editing.id != before?.id) {
+      _text.value = TextEditingValue(
+        text: editing.text,
+        selection: TextSelection.collapsed(offset: editing.text.length),
+      );
+      _focus.requestFocus();
+    } else if (editing == null && before != null) {
+      _text.clear(); // Saved or dropped: the field is free again.
+    }
+    final reply = widget.thread.replyTo;
+    if (reply != null && reply.id != old.thread.replyTo?.id) {
+      _focus.requestFocus();
+    }
+  }
+
+  @override
   void dispose() {
-    _voiceNote?.cancel();
+    _focus.dispose();
     _text.dispose();
     super.dispose();
   }
 
   void _send() {
-    if (!_hasText) return;
+    final text = _text.text;
+    if (text.trim().isEmpty) return;
     unawaited(HapticFeedback.lightImpact());
-    widget.viewModel.send(_text.text);
+    if (widget.thread.editing != null) return unawaited(_save(text));
+    widget.viewModel.send(text);
     _text.clear();
+  }
+
+  /// Saving ends the edit, which clears the field.
+  Future<void> _save(String text) async {
+    final saved = await widget.viewModel.saveEdit(text);
+    if (!saved && mounted) {
+      widget.say(UsaydIcons.circleAlert, context.l10n.chatActionFailed);
+    }
   }
 
   /// Recording comes with USYD-768 (and `recording_v1`): a note for now.
   void _voice() {
     unawaited(HapticFeedback.selectionClick());
-    _voiceNote?.cancel();
-    setState(() {
-      _voiceNote = Timer(_noteFor, () {
-        if (mounted) setState(() => _voiceNote = null);
-      });
-    });
+    widget.say(UsaydIcons.mic, context.l10n.chatVoiceSoon);
   }
 
   @override
@@ -60,14 +92,36 @@ class _ComposerState extends State<_Composer> {
     final l10n = context.l10n;
     final motion = context.motion;
     final rtl = ThreadRules.isRtl(_text.text) ?? context.isRtl;
-    final note = !widget.online
-        ? (UsaydIcons.wifiOff, l10n.chatOfflineHint)
-        : _voiceNote != null
-        ? (UsaydIcons.mic, l10n.chatVoiceSoon)
-        : null;
-    final noteView = note == null
-        ? const SizedBox(width: double.infinity)
-        : _ComposerNote(icon: note.$1, text: note.$2);
+    final thread = widget.thread;
+    final editing = thread.editing;
+    final target = editing ?? thread.replyTo;
+    final action = editing != null
+        ? _ComposerAction.save
+        : _hasText
+        ? _ComposerAction.send
+        : _ComposerAction.mic;
+    final top = ValueListenableBuilder<_Note?>(
+      valueListenable: widget.note,
+      builder: (context, said, _) {
+        final note = thread.online
+            ? said
+            : (icon: UsaydIcons.wifiOff, text: l10n.chatOfflineHint);
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (note != null) _ComposerNote(icon: note.icon, text: note.text),
+            if (target != null)
+              _ComposerTarget(
+                message: target,
+                editing: editing != null,
+                peer: thread.conversation.peer.name,
+                onClose: widget.viewModel.cancelTarget,
+              ),
+          ],
+        );
+      },
+    );
     return DecoratedBox(
       decoration: BoxDecoration(
         color: c.bgPage,
@@ -87,16 +141,16 @@ class _ComposerState extends State<_Composer> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // AnimatedSize cannot run with a zero duration (reduced
-              // motion): the note then just appears.
+              // motion): the note and the quote then just appear.
               if (motion.enabled)
                 AnimatedSize(
                   duration: motion.base,
                   curve: UsaydMotion.standardCurve,
                   alignment: Alignment.bottomCenter,
-                  child: noteView,
+                  child: top,
                 )
               else
-                noteView,
+                top,
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 spacing: UsaydSpace.s8,
@@ -110,6 +164,7 @@ class _ComposerState extends State<_Composer> {
                       ),
                       child: TextField(
                         controller: _text,
+                        focusNode: _focus,
                         minLines: 1,
                         maxLines: 5,
                         keyboardType: TextInputType.multiline,
@@ -137,109 +192,13 @@ class _ComposerState extends State<_Composer> {
                     ),
                   ),
                   _ComposerButton(
-                    send: _hasText,
-                    onTap: _hasText ? _send : _voice,
+                    action: action,
+                    onTap: action == _ComposerAction.mic ? _voice : _send,
                   ),
                 ],
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Mic while the field is empty, Send once there is text: the two swap
-/// with a quick turn and scale.
-class _ComposerButton extends StatelessWidget {
-  const _ComposerButton({required this.send, required this.onTap});
-
-  final bool send;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.tokens;
-    final l10n = context.l10n;
-    const size = 48.0;
-    return Semantics(
-      button: true,
-      label: send ? l10n.chatSend : l10n.chatKind('voice'),
-      hint: send ? null : l10n.chatVoiceSoon,
-      onTap: onTap,
-      excludeSemantics: true,
-      child: AnimatedContainer(
-        duration: context.motion.base,
-        curve: UsaydMotion.standardCurve,
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: send ? c.lamp : c.bgRaised,
-          border: Border.all(color: send ? c.lamp : c.line),
-          boxShadow: [
-            if (send)
-              BoxShadow(
-                color: c.lamp.withValues(alpha: 0.35),
-                blurRadius: 14,
-                offset: const Offset(0, 4),
-              ),
-          ],
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: onTap,
-            child: AnimatedSwitcher(
-              duration: context.motion.base,
-              transitionBuilder: (child, animation) => RotationTransition(
-                turns: Tween(begin: 0.85, end: 1.0).animate(animation),
-                child: ScaleTransition(scale: animation, child: child),
-              ),
-              child: UsaydIcon(
-                send ? UsaydIcons.sendHorizontal : UsaydIcons.mic,
-                key: ValueKey(send),
-                directional: send,
-                color: send ? c.onLamp : c.tx2,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A quiet line above the field, announced when it appears.
-class _ComposerNote extends StatelessWidget {
-  const _ComposerNote({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.tokens;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(
-        start: UsaydSpace.s4,
-        bottom: UsaydSpace.s8,
-      ),
-      child: Semantics(
-        liveRegion: true,
-        child: Row(
-          spacing: UsaydSpace.s6,
-          children: [
-            UsaydIcon(icon, size: UsaydSize.iconS, color: c.tx2),
-            Expanded(
-              child: Text(
-                text,
-                style: context.type.caption.copyWith(color: c.tx2),
-              ),
-            ),
-          ],
         ),
       ),
     );

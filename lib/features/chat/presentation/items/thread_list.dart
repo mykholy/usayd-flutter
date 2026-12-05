@@ -5,10 +5,15 @@ part of '../chat_thread_screen.dart';
 /// pages without moving what is on screen. Away from the bottom, a button
 /// goes back to the latest message and counts what arrived meanwhile.
 class _ThreadList extends StatefulWidget {
-  const _ThreadList({required this.thread, required this.viewModel});
+  const _ThreadList({
+    required this.thread,
+    required this.viewModel,
+    required this.say,
+  });
 
   final ChatThread thread;
   final ThreadViewModel viewModel;
+  final _Say say;
 
   @override
   State<_ThreadList> createState() => _ThreadListState();
@@ -31,15 +36,29 @@ class _ThreadListState extends State<_ThreadList> {
 
   late final _BubbleActions _actions = (
     retry: widget.viewModel.retry,
+    options: _options,
+    reply: widget.viewModel.startReply,
     react: _react,
     quote: null,
   );
 
-  /// A tap on a reaction under a bubble toggles mine. If the server refuses,
-  /// the view model puts the reactions back.
-  void _react(ChatMessage m, ChatReaction reaction) {
+  void _options(ChatMessage m) => unawaited(
+    _showMessageOptions(
+      context,
+      viewModel: widget.viewModel,
+      message: m,
+      peer: widget.thread.conversation.peer.name,
+      say: widget.say,
+    ),
+  );
+
+  /// A tap on a reaction under a bubble toggles mine.
+  Future<void> _react(ChatMessage m, ChatReaction reaction) async {
     unawaited(HapticFeedback.selectionClick());
-    unawaited(widget.viewModel.react(m, reaction));
+    final done = await widget.viewModel.react(m, reaction);
+    if (!done && mounted) {
+      widget.say(UsaydIcons.circleAlert, context.l10n.chatActionFailed);
+    }
   }
 
   @override
