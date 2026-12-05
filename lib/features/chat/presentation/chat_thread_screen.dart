@@ -36,14 +36,18 @@ part 'items/thread_audio_grade.dart';
 part 'items/thread_bubble.dart';
 part 'items/thread_bubble_extras.dart';
 part 'items/thread_bubble_parts.dart';
+part 'items/thread_bubble_semantics.dart';
+part 'items/thread_cards.dart';
 part 'items/thread_composer.dart';
 part 'items/thread_composer_parts.dart';
 part 'items/thread_header.dart';
+part 'items/thread_homework_card.dart';
 part 'items/thread_jump.dart';
 part 'items/thread_list.dart';
 part 'items/thread_markers.dart';
 part 'items/thread_menu.dart';
 part 'items/thread_message_sheet.dart';
+part 'items/thread_passage_card.dart';
 part 'items/thread_quick_replies.dart';
 part 'items/thread_swipe.dart';
 

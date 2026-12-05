@@ -10,7 +10,7 @@ off, the routes are not registered, and the data sources fail with
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
 | USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · shared chat widgets, strings and paging retry; 4 · thread screen; 5 · composer and motion | in progress |
 | USYD-767 | Interactions, in stacked PRs: 1 · contract and message rules; 2 · view-model actions and sample data; 3 · quotes, reactions, edited and deleted lines in the bubble; 4 · long-press menu, the reply/edit bar, action notes; 5 · swipe to reply, jump to the quoted message, teacher quick replies | in progress |
-| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; 2 · voice notes and recitations play in place (player port, waveform, speed, the teacher's grade); then the other cards, the attach sheet and emoji picker, and the recorder | in progress |
+| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; 2 · voice notes and recitations play in place (player port, waveform, speed, the teacher's grade); 3 · homework (marked done by the learner), Qur'an passage and lesson summary cards; then the photo, video and file cards, the attach sheet and emoji picker, and the recorder | in progress |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
 
 ## What the inbox does
@@ -95,8 +95,17 @@ off, the routes are not registered, and the data sources fail with
   (a lighter teal in dark mode); theirs at the start on the raised surface.
   Bubbles of one run join with small corners, and the last one has a tail.
   Time and delivery ticks sit inside the bubble, after the text when it
-  fits. Homework and lesson summaries carry their kind above the text. A
-  failed message says “Not sent. Tap to try again.”
+  fits. A failed message says “Not sent. Tap to try again.”
+- **Homework, passages and lesson summaries (USYD-768).** Homework shows
+  the task and when it is due (“Due today”, “Due tomorrow”, the weekday,
+  else the date; “Overdue” in the error tone; “Done” in the success
+  tone). The learner taps Mark as done; tapped again, it takes it back. It
+  shows at once and goes back if the server refuses. The teacher sees the
+  learner's progress, without the button. A Qur'an passage shows the
+  server's label, the surah and ayat, and Open passage: a sheet of ayah
+  slots, never the text (O-06, `quran_source_v1`). A lesson summary sits
+  under its kind with a side rule. Screen readers hear the status or the
+  ayat, and get Mark as done (or not done) and Open passage as actions.
 - **Voice notes and recitations (USYD-768).** They play in place: a round
   play button (lamp gold on mine, the brand on theirs), the waveform that
   fills as it plays (a tap jumps there, from the reading start), the time,
@@ -368,4 +377,12 @@ and the app shows the server's refusal.
 - **Voice and recitation (O-05, `recording_v1`):** they play on sample
   data. Real playback needs an audio package and signed media URLs
   (USYD-757); recording arrives with USYD-768, behind the existing gate.
+- **Homework done (USYD-768):** marking from the chat uses the proposed
+  `patch__…_homework`. If lesson reports' `homeworkTasks` get their own
+  done state, the owner picks one source of truth and the card follows it.
+  The teacher seeing the learner's tick is part of the same decision.
+- **Lesson summary destination (USYD-768):** there is no learner screen
+  for a lesson's report, so the card does not open anything yet. The
+  owner decides where it leads (a report screen, or the lesson in the
+  schedule).
 - **Copy (USYD-768):** the new strings are `COPY-PENDING (USYD-768)`.
