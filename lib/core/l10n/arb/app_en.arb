@@ -1432,6 +1432,27 @@
   "@chatOpenFile": {
     "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
   },
+  "chatEmoji": "Emoji",
+  "@chatEmoji": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatKeyboard": "Keyboard",
+  "@chatKeyboard": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatEmojiGroup": "{group, select, smileys{Smileys} hands{Hands} hearts{Hearts} nature{Nature} study{Study} other{Emoji}}",
+  "@chatEmojiGroup": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDeleteChar": "Delete",
+  "@chatDeleteChar": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
   "chatMediaSoon": "Photos, videos and files open with the media integration.",
   "@chatMediaSoon": {
     "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
