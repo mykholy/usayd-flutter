@@ -1,20 +1,24 @@
 part of '../chat_thread_screen.dart';
 
-/// Inside the bubble: the quote of a reply, the kind of a rich message,
-/// then the text with the time and tick after it. A deleted message keeps
-/// only a quiet line.
+/// Inside the bubble: the quote of a reply, the kind of a rich message (or
+/// the player of a voice note or recitation, USYD-768), then the text with
+/// the time and tick after it. A deleted message keeps only a quiet line.
 class _BubbleBody extends StatelessWidget {
   const _BubbleBody({
     required this.message,
     required this.peer,
     required this.time,
     this.onQuote,
+    this.audio,
   });
 
   final ChatMessage message;
   final String peer;
   final String time;
   final ValueChanged<MessageQuote>? onQuote;
+
+  /// The player, for a message that plays.
+  final ({PlaybackState state, _AudioControls controls})? audio;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +28,12 @@ class _BubbleBody extends StatelessWidget {
     final mine = m.mine;
     final fg = mine ? c.txOnBrand : c.tx;
     final quiet = mine ? c.txOnBrand2 : c.tx3;
-    final kind = m.deleted ? null : chatKindIcon(m.kind);
+    final audio = m.deleted ? null : this.audio;
+    final kind = m.deleted || audio != null ? null : chatKindIcon(m.kind);
+    // A recitation's passage is in its card.
+    final text = audio != null && m.kind == MessageKind.recitation
+        ? ''
+        : m.text;
     final quote = m.deleted ? null : m.quote;
     final rtl = ThreadRules.isRtl(m.text) ?? context.isRtl;
     return Column(
@@ -40,6 +49,8 @@ class _BubbleBody extends StatelessWidget {
             peer: peer,
             onTap: onQuote == null ? null : () => onQuote!(quote),
           ),
+        if (audio != null)
+          _AudioCard(message: m, state: audio.state, controls: audio.controls),
         if (kind != null)
           Row(
             mainAxisSize: MainAxisSize.min,
@@ -88,9 +99,9 @@ class _BubbleBody extends StatelessWidget {
                   ),
                 ],
               )
-            else if (m.text.isNotEmpty)
+            else if (text.isNotEmpty)
               Text(
-                m.text,
+                text,
                 textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
                 style: t.body.copyWith(color: fg),
               ),

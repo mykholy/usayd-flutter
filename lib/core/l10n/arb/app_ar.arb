@@ -457,6 +457,13 @@
   "chatDelete": "حذف",
   "chatQuoteMissing": "الرسالة الأصلية غير متاحة.",
   "chatShowQuoted": "عرض الرسالة الأصلية",
+  "chatPlay": "تشغيل",
+  "chatPause": "إيقاف مؤقت",
+  "chatSpeed": "السرعة {speed}",
+  "chatProgress": "{position} من {length}",
+  "chatPlaybackSoon": "التشغيل يصل مع ربط الصوت.",
+  "chatGrade": "تقييم المعلم",
+  "chatAwaitingGrade": "بانتظار تقييم المعلم",
   "chatMessageOptions": "خيارات الرسالة",
   "chatQuickReplies": "ردود سريعة",
   "chatQuickReply": "{key, select, praise{أحسنت، بارك الله فيك.} revise{راجع هذا الجزء قبل الحصة من فضلك.} homework{سأرسل لك الواجب قريبًا.} lesson{نلتقي في الحصة القادمة إن شاء الله.} other{شكرًا.}}"

@@ -1668,6 +1668,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatShowQuoted => 'Show the original message';
 
   @override
+  String get chatPlay => 'Play';
+
+  @override
+  String get chatPause => 'Pause';
+
+  @override
+  String chatSpeed(String speed) {
+    return 'Speed $speed';
+  }
+
+  @override
+  String chatProgress(String position, String length) {
+    return '$position of $length';
+  }
+
+  @override
+  String get chatPlaybackSoon => 'Playback arrives with the audio integration.';
+
+  @override
+  String get chatGrade => 'Teacher\'s grade';
+
+  @override
+  String get chatAwaitingGrade => 'Waiting for the teacher\'s grade';
+
+  @override
   String get chatMessageOptions => 'Message options';
 
   @override

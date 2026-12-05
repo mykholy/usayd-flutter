@@ -7,6 +7,7 @@ typedef _BubbleActions = ({
   ValueChanged<ChatMessage> reply,
   void Function(ChatMessage message, ChatReaction reaction) react,
   ValueChanged<MessageQuote>? quote,
+  _AudioControls audio,
 });
 
 /// One message. Mine sit at the end on the brand night, theirs at the start
@@ -19,6 +20,9 @@ typedef _BubbleActions = ({
 /// reactions sit under the bubble, a long-press (or the screen reader's)
 /// opens the message options, and a swipe toward the reading end replies.
 /// Screen readers also get Reply and “Show the original message”.
+///
+/// USYD-768: a voice note or a recitation plays in place; it follows the
+/// player, and screen readers get Play or Pause and Speed.
 class _Bubble extends StatelessWidget {
   const _Bubble({
     required this.item,
@@ -36,6 +40,27 @@ class _Bubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final m = item.message;
+    if (!MessageRules.playable(m)) return _BubbleView(of: this);
+    return _PlaybackOf(
+      message: m,
+      state: actions.audio.state,
+      builder: (context, audio) => _BubbleView(of: this, audio: audio),
+    );
+  }
+}
+
+class _BubbleView extends StatelessWidget {
+  const _BubbleView({required this.of, this.audio});
+
+  final _Bubble of;
+
+  /// The player as this message sees it; null when it does not play.
+  final PlaybackState? audio;
+
+  @override
+  Widget build(BuildContext context) {
+    final _Bubble(:item, :peer, :zone, :maxWidth, :actions) = of;
     final c = context.tokens;
     final t = context.type;
     final l10n = context.l10n;
@@ -48,9 +73,24 @@ class _Bubble extends StatelessWidget {
     final shown = MessageRules.shown(m);
     final quote = m.deleted ? null : m.quote;
     final jump = actions.quote;
+    final audio = this.audio;
+    final playing = audio != null && audio.messageId == m.id;
+    final grade = switch (m.body) {
+      AudioBody(:final grade?) => grade,
+      _ => null,
+    };
     final label = chatSpoken(context, [
       if (mine) l10n.chatYou else peer,
       chatMessageSummary(context, m),
+      if (playing)
+        l10n.chatProgress(
+          chatClock(context, audio.position)!,
+          chatClock(context, m.duration)!,
+        ),
+      if (grade != null)
+        chatSpoken(context, [l10n.chatGrade, grade.label, ...grade.notes])
+      else if (mine && m.kind == MessageKind.recitation)
+        l10n.chatAwaitingGrade,
       if (quote != null) l10n.chatReplyingTo(quote.mine ? 'yes' : 'no', peer),
       if (m.edited && !m.deleted) l10n.chatEdited,
       time,
@@ -78,6 +118,15 @@ class _Bubble extends StatelessWidget {
           if (quote != null && jump != null)
             CustomSemanticsAction(label: l10n.chatShowQuoted): () =>
                 jump(quote),
+          if (audio != null) ...{
+            CustomSemanticsAction(
+              label: playing && audio.playing ? l10n.chatPause : l10n.chatPlay,
+            ): () =>
+                actions.audio.toggle(m),
+            CustomSemanticsAction(
+              label: l10n.chatSpeed(chatSpeedLabel(context, audio.speed)),
+            ): actions.audio.speed,
+          },
         },
         excludeSemantics: true,
         child: GestureDetector(
@@ -116,6 +165,9 @@ class _Bubble extends StatelessWidget {
                           peer: peer,
                           time: time,
                           onQuote: actions.quote,
+                          audio: audio == null
+                              ? null
+                              : (state: audio, controls: actions.audio),
                         ),
                       ),
                     ),
