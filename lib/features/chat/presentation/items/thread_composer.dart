@@ -8,7 +8,8 @@ part of '../chat_thread_screen.dart';
 /// quote sits above the field; while editing, the field holds the message
 /// and the button saves it. A teacher gets quick replies while the field is
 /// empty (USYD-767). The emoji key opens the emoji panel in place of the
-/// keyboard (USYD-768).
+/// keyboard, and the paperclip attaches a photo, a video or a file
+/// (USYD-768).
 class _Composer extends StatefulWidget {
   const _Composer({
     required this.viewModel,
@@ -26,7 +27,8 @@ class _Composer extends StatefulWidget {
   State<_Composer> createState() => _ComposerState();
 }
 
-class _ComposerState extends State<_Composer> with _ComposerEmoji {
+class _ComposerState extends State<_Composer>
+    with _ComposerEmoji, _ComposerAttach {
   @override
   final _text = TextEditingController();
   @override
@@ -186,6 +188,7 @@ class _ComposerState extends State<_Composer> with _ComposerEmoji {
                         onEmoji: _toggleEmoji,
                         onChanged: widget.viewModel.composing,
                         onTap: _closeEmoji,
+                        onAttach: editing == null ? _attach : null,
                       ),
                     ),
                     _ComposerButton(

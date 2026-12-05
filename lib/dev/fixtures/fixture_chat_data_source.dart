@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import '../../core/common/clock.dart';
 import '../../core/common/models/failure.dart';
@@ -17,10 +18,9 @@ import 'fixture_time.dart';
 /// The simulated socket's link: dev builds follow the app, tests stay up.
 typedef ChatLink = ({bool Function() online, Stream<bool> Function() changes});
 
-/// SAMPLE chat for dev builds and tests (USYD-765…768): conversations and
-/// threads in memory, a simulated peer ([SampleChatPeer]) and the message
-/// actions ([SampleChatActions]). The peer plays only while [events] has a
-/// listener; the script pauses when the last one leaves.
+/// SAMPLE chat for dev builds and tests (USYD-765…768), in memory: a
+/// simulated peer ([SampleChatPeer]) that plays only while [events] has a
+/// listener, and the message actions ([SampleChatActions]).
 class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
   FixtureChatDataSource(
     this._scenario,
@@ -35,7 +35,6 @@ class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
 
   /// The signed-in role (`teacher` or `learner`).
   final String Function() role;
-
   bool get _teacher => role() == 'teacher';
 
   List<Conversation>? _all;
@@ -71,10 +70,9 @@ class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
       _forTeacher = _teacher;
       _played = 0;
       _threads.clear();
-      final now = _clock.nowUtc();
       final time = FixtureTime(_clock);
       _all = sampleConversations(
-        now,
+        _clock.nowUtc(),
         teacher: _teacher,
         lessonAt: _scenario.lessonNow ? time.startingSoon() : time.todayUtc(16),
       );
@@ -114,8 +112,7 @@ class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
             for (final m in _thread(conversationId))
               if (beforeSeq == null || m.seq < beforeSeq) m,
           ];
-          final extra = older.length - ThreadRules.pageSize;
-          final from = extra > 0 ? extra : 0;
+          final from = math.max(0, older.length - ThreadRules.pageSize);
           return ThreadPage(messages: older.sublist(from), hasMore: from > 0);
         },
         empty: () => const ThreadPage(messages: [], hasMore: false),
@@ -160,6 +157,10 @@ class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
   @override
   Future<ChatMessage> markHomework(String c, String m, {required bool done}) =>
       actions.homework(c, m, done: done);
+
+  @override
+  Future<String> upload(String c, MessageKind kind, AttachmentBody file) =>
+      actions.upload(c, kind, file);
 
   @override
   void markRead(String conversationId, int seq) {

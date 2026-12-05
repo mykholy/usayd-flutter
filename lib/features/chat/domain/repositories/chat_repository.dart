@@ -86,6 +86,17 @@ abstract interface class ChatRepository {
     required bool done,
   });
 
+  /// Uploads my [file] for a message of [kind] (USYD-768): asks for a
+  /// presigned URL, puts the bytes there, and returns the upload's id for
+  /// `chat:send`. The server refuses with 413 (too large), 415 (type not
+  /// allowed) or 403 (this conversation may not receive media).
+  @ProposedApi('USYD-757', 'post__api_v1_chat_uploads')
+  Future<String> upload(
+    String conversationId,
+    MessageKind kind,
+    AttachmentBody file,
+  );
+
   /// Read receipt up to [seq] (`chat:read`).
   void markRead(String conversationId, int seq);
 

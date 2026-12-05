@@ -58,6 +58,10 @@ abstract interface class ChatRemoteDataSource {
     'patch__api_v1_conversations_id_messages_mid_homework',
   )
   Future<ChatMessage> markHomework(String c, String m, {required bool done});
+
+  /// USYD-768: uploads my file through a presigned URL; the upload's id.
+  @ProposedApi('USYD-757', 'post__api_v1_chat_uploads')
+  Future<String> upload(String c, MessageKind kind, AttachmentBody file);
 }
 
 /// Live side of the chat: the PROPOSED Socket.IO namespace `/chat`
@@ -124,6 +128,10 @@ class PendingChatRemoteDataSource implements ChatRemoteDataSource {
 
   @override
   Future<ChatMessage> markHomework(String c, String m, {required bool done}) =>
+      Future.error(const Failure.notIntegrated());
+
+  @override
+  Future<String> upload(String c, MessageKind kind, AttachmentBody file) =>
       Future.error(const Failure.notIntegrated());
 }
 

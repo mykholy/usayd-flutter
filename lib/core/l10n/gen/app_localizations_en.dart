@@ -1758,6 +1758,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatDeleteChar => 'Delete';
 
   @override
+  String get chatAttach => 'Attach';
+
+  @override
+  String get chatAttachSoon =>
+      'Attaching photos, videos and files arrives with the media integration.';
+
+  @override
   String get chatMediaSoon =>
       'Photos, videos and files open with the media integration.';
 

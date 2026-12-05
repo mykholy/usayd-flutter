@@ -2,7 +2,8 @@ part of '../chat_thread_screen.dart';
 
 /// The rounded field: the emoji key at its start (the keyboard key while
 /// the emoji panel is open, USYD-768), then the text, which grows to five
-/// lines and follows the direction of what is typed.
+/// lines and follows the direction of what is typed, then the paperclip
+/// (not while editing).
 class _ComposerField extends StatelessWidget {
   const _ComposerField({
     required this.text,
@@ -11,6 +12,7 @@ class _ComposerField extends StatelessWidget {
     required this.onEmoji,
     required this.onChanged,
     required this.onTap,
+    this.onAttach,
   });
 
   final TextEditingController text;
@@ -23,6 +25,9 @@ class _ComposerField extends StatelessWidget {
 
   /// A tap in the field brings the keyboard back.
   final VoidCallback onTap;
+
+  /// Opens the attach sheet; null hides the paperclip.
+  final VoidCallback? onAttach;
 
   @override
   Widget build(BuildContext context) {
@@ -38,25 +43,11 @@ class _ComposerField extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          Semantics(
-            button: true,
+          _FieldKey(
+            icon: emoji ? UsaydIcons.keyboard : UsaydIcons.smile,
             label: emoji ? l10n.chatKeyboard : l10n.chatEmoji,
-            excludeSemantics: true,
+            on: emoji,
             onTap: onEmoji,
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: onEmoji,
-              child: SizedBox.square(
-                dimension: UsaydSize.touchMin,
-                child: Center(
-                  child: UsaydIcon(
-                    emoji ? UsaydIcons.keyboard : UsaydIcons.smile,
-                    size: UsaydSize.iconL,
-                    color: emoji ? c.txBrand : c.tx3,
-                  ),
-                ),
-              ),
-            ),
           ),
           Expanded(
             child: TextField(
@@ -81,16 +72,62 @@ class _ComposerField extends StatelessWidget {
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
-                contentPadding: const EdgeInsetsDirectional.fromSTEB(
+                contentPadding: EdgeInsetsDirectional.fromSTEB(
                   0,
                   UsaydSpace.s12,
-                  UsaydSpace.s16,
+                  onAttach == null ? UsaydSpace.s16 : 0,
                   UsaydSpace.s12,
                 ),
               ),
             ),
           ),
+          if (onAttach case final attach?)
+            _FieldKey(
+              icon: UsaydIcons.paperclip,
+              label: l10n.chatAttach,
+              onTap: attach,
+            ),
         ],
+      ),
+    );
+  }
+}
+
+/// A round key inside the field, never under the touch minimum.
+class _FieldKey extends StatelessWidget {
+  const _FieldKey({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.on = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool on;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.tokens;
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox.square(
+          dimension: UsaydSize.touchMin,
+          child: Center(
+            child: UsaydIcon(
+              icon,
+              size: UsaydSize.iconL,
+              color: on ? c.txBrand : c.tx3,
+            ),
+          ),
+        ),
       ),
     );
   }
