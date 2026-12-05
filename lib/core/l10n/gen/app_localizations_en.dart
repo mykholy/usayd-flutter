@@ -1736,6 +1736,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatOpenFile => 'Open file';
 
   @override
+  String get chatEmoji => 'Emoji';
+
+  @override
+  String get chatKeyboard => 'Keyboard';
+
+  @override
+  String chatEmojiGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'smileys': 'Smileys',
+      'hands': 'Hands',
+      'hearts': 'Hearts',
+      'nature': 'Nature',
+      'study': 'Study',
+      'other': 'Emoji',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatDeleteChar => 'Delete';
+
+  @override
   String get chatMediaSoon =>
       'Photos, videos and files open with the media integration.';
 

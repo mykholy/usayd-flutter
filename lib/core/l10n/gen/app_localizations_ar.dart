@@ -1744,6 +1744,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatOpenFile => 'افتح الملف';
 
   @override
+  String get chatEmoji => 'الرموز التعبيرية';
+
+  @override
+  String get chatKeyboard => 'لوحة المفاتيح';
+
+  @override
+  String chatEmojiGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'smileys': 'وجوه',
+      'hands': 'أيدٍ',
+      'hearts': 'قلوب',
+      'nature': 'طبيعة',
+      'study': 'دراسة',
+      'other': 'رموز',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatDeleteChar => 'حذف';
+
+  @override
   String get chatMediaSoon => 'تُفتح الصور والفيديو والملفات مع ربط الوسائط.';
 
   @override
