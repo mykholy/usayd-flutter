@@ -411,5 +411,10 @@
   "teacherSpecialties": "التخصصات",
   "teacherApproach": "أسلوب التدريس",
   "teacherBook": "احجز تقييم مستوى مع هذا المعلم",
-  "homePlanRenews": "يتجدد يوم {date}."
+  "homePlanRenews": "يتجدد يوم {date}.",
+  "homeHeadlineLead": "وِردك اليوم جاهز،",
+  "homeHeadlineTail": "وخطوة ثابتة كل يوم.",
+  "homeDueRevisions": "{count, plural, =1{مراجعة واحدة مستحقة} =2{مراجعتان مستحقتان} few{{n} مراجعات مستحقة} other{{n} مراجعة مستحقة}}",
+  "homePlansChartCaption": "الحصص في الشهر وسعر كل باقة شهريًا",
+  "homePlanLessonsUnit": "{count, plural, =1{حصة في الشهر} =2{حصتان في الشهر} few{حصص في الشهر} other{حصة في الشهر}}"
 }

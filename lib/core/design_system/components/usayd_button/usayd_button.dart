@@ -88,10 +88,8 @@ class _UsaydButtonState extends State<UsaydButton> {
       child: UsaydFocusRing(
         child: Material(
           color: style.background,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(UsaydRadius.md),
-            side: style.border,
-          ),
+          // Paper buttons are pills.
+          shape: StadiumBorder(side: style.border),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onTap,

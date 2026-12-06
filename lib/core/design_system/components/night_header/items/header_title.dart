@@ -8,14 +8,13 @@ class _HeaderTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = context.tokens;
     final style = context.type.title;
     return Semantics(
       header: heading,
       child: Text(
         title,
         textAlign: TextAlign.center,
-        style: style.copyWith(color: tokens.txOnBrand),
+        style: style.copyWith(color: context.surfaceTx),
       ),
     );
   }

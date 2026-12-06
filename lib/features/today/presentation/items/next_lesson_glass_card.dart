@@ -33,11 +33,17 @@ class _NextLessonGlassCard extends StatelessWidget {
             child: Row(
               spacing: UsaydSpace.s6,
               children: [
-                Icon(UsaydIcons.info, size: UsaydSize.iconS, color: c.lamp),
+                Icon(
+                  UsaydIcons.info,
+                  size: UsaydSize.iconS,
+                  color: context.onNight ? c.lamp : c.txAccent,
+                ),
                 Expanded(
                   child: Text(
                     l10n.lessonJoinWindowNote,
-                    style: context.type.caption.copyWith(color: c.txOnBrand2),
+                    style: context.type.caption.copyWith(
+                      color: context.surfaceTx2,
+                    ),
                   ),
                 ),
               ],

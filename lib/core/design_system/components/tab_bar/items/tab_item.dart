@@ -44,20 +44,23 @@ class _TabItem extends StatelessWidget {
                   vertical: 3,
                 ),
                 decoration: BoxDecoration(
-                  color: selected ? c.bgAccentSoft : Colors.transparent,
+                  color: selected ? c.act : Colors.transparent,
                   borderRadius: BorderRadius.circular(UsaydRadius.full),
                 ),
                 child: Icon(
                   item.icon,
                   size: iconSize,
-                  color: selected ? c.txAccent : c.tx2,
+                  color: selected ? c.onAct : c.tx2,
                 ),
               ),
               Text(
                 item.label,
                 textAlign: TextAlign.center,
                 maxLines: 2,
-                style: label.copyWith(color: selected ? c.tx : c.tx2),
+                style: label.copyWith(
+                  color: selected ? c.tx : c.tx2,
+                  fontWeight: selected ? FontWeight.w600 : null,
+                ),
               ),
             ],
           ),

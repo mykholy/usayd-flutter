@@ -30,7 +30,7 @@ class _ScheduleHero extends StatelessWidget {
                 child: TimezoneChip(
                   city: context.cityFor(view.zoneId),
                   offset: context.fmt.offsetLabel(now, view.zoneId),
-                  onNight: true,
+                  onNight: context.onNight,
                 ),
               ),
             ],

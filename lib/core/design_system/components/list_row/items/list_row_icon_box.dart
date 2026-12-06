@@ -1,6 +1,6 @@
 part of '../list_row.dart';
 
-/// 40 px rounded icon box (`.u-ico`).
+/// 40 px round icon disc (`.u-ico`): ink glyph on a sand disc.
 class _ListRowIconBox extends StatelessWidget {
   const _ListRowIconBox({required this.icon});
 
@@ -15,9 +15,10 @@ class _ListRowIconBox extends StatelessWidget {
         height: UsaydSize.iconBox,
         decoration: BoxDecoration(
           color: c.bgSubtle,
-          borderRadius: BorderRadius.circular(UsaydRadius.ico),
+          shape: BoxShape.circle,
+          border: Border.all(color: c.line),
         ),
-        child: Icon(icon, size: UsaydSize.iconM, color: c.tx2),
+        child: Icon(icon, size: UsaydSize.iconM, color: c.tx),
       ),
     );
   }

@@ -4,11 +4,14 @@ import '../tokens/token_context.dart';
 import '../tokens/usayd_colors.dart';
 import '../tokens/usayd_mode_tokens.dart';
 import '../tokens/usayd_spacing.dart';
+import 'paper_surface.dart';
+import 'surface_tone.dart';
 
 part 'items/star_pattern_painter.dart';
 
 /// Night surface: brand night (or kids green night), lamp radial glow at the
-/// top-end corner and the 8-point star lattice.
+/// top-end corner and a pattern: the 8-point star lattice for Kids, the
+/// learning doodles for Pro (as on [PaperSurface]).
 /// Used by the mobile header, night banners and night cards.
 class NightSurface extends StatelessWidget {
   const NightSurface({
@@ -76,11 +79,16 @@ class NightSurface extends StatelessWidget {
             ),
           ),
           child: CustomPaint(
-            painter: const _StarPatternPainter(
-              color: UsaydPalette.starStroke,
-              tile: UsaydSize.patternTile,
-            ),
-            child: child,
+            painter: isKids
+                ? const _StarPatternPainter(
+                    color: UsaydPalette.starStroke,
+                    tile: UsaydSize.patternTile,
+                  )
+                : DoodlePatternPainter(
+                    color: tokens.txOnBrand.withValues(alpha: 0.05),
+                    textDirection: Directionality.of(context),
+                  ),
+            child: SurfaceTone(night: true, child: child),
           ),
         ),
       ),

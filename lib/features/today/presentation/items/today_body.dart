@@ -1,6 +1,6 @@
 part of '../today_screen.dart';
 
-/// Professional home: shortcuts → start here → wird → suggestion → plans →
+/// Professional home: start here → shortcuts → wird → suggestion → plans →
 /// featured teachers. Learning first; catalogue sections follow.
 class _TodayBody extends StatelessWidget {
   const _TodayBody({required this.view, required this.viewModel});
@@ -15,15 +15,18 @@ class _TodayBody extends StatelessWidget {
     var i = 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: UsaydSpace.s24,
+      spacing: UsaydSpace.s32,
       children: [
         const SampleDataTag(),
-        RiseIn(index: i++, child: const _ShortcutsGrid()),
         if (start != null)
           RiseIn(
             index: i++,
             child: _StartHereCard(task: start),
           ),
+        RiseIn(
+          index: i++,
+          child: _ShortcutsGrid(dueRevisions: view.summary.dueRevisions),
+        ),
         if (view.wird.isNotEmpty)
           RiseIn(
             index: i++,

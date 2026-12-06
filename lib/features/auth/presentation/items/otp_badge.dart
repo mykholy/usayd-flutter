@@ -37,6 +37,7 @@ class _OtpBadgeState extends State<_OtpBadge>
   @override
   Widget build(BuildContext context) {
     final c = context.tokens;
+    final night = context.onNight;
     return Column(
       spacing: UsaydSpace.s12,
       children: [
@@ -50,9 +51,9 @@ class _OtpBadgeState extends State<_OtpBadge>
                 height: 96,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: UsaydPalette.glassFill,
+                  color: night ? UsaydPalette.glassFill : c.bgRaised,
                   border: Border.all(
-                    color: UsaydPalette.glassBorder,
+                    color: night ? UsaydPalette.glassBorder : c.line,
                     width: 1.5,
                   ),
                   boxShadow: [
@@ -66,14 +67,18 @@ class _OtpBadgeState extends State<_OtpBadge>
                 child: Transform.scale(scale: 0.94 + 0.08 * v, child: child),
               );
             },
-            child: Icon(UsaydIcons.mailCheck, size: 40, color: c.lamp),
+            child: Icon(
+              UsaydIcons.mailCheck,
+              size: 40,
+              color: night ? c.lamp : c.txAccent,
+            ),
           ),
         ),
         const AuthOrnament(),
         Text(
           context.l10n.otpSubtitle,
           textAlign: TextAlign.center,
-          style: context.type.bodyS.copyWith(color: c.txOnBrand2),
+          style: context.type.bodyS.copyWith(color: context.surfaceTx2),
         ),
       ],
     );

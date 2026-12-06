@@ -45,12 +45,12 @@ class _ButtonStyleResolver {
       );
     }
     final (bg, fg, side, glossy) = switch (variant) {
-      UsaydButtonVariant.primary => (c.act, c.onAct, BorderSide.none, true),
-      UsaydButtonVariant.accent => (c.lamp, c.onLamp, BorderSide.none, true),
+      UsaydButtonVariant.primary => (c.act, c.onAct, BorderSide.none, false),
+      UsaydButtonVariant.accent => (c.lamp, c.onLamp, BorderSide.none, false),
       UsaydButtonVariant.secondary => (
         c.bgRaised,
         c.tx,
-        BorderSide(color: c.lineStrong),
+        BorderSide(color: c.isDark ? c.lineStrong : c.bgSunken, width: 1.5),
         false,
       ),
       UsaydButtonVariant.secondaryOnNight => (
@@ -65,7 +65,7 @@ class _ButtonStyleResolver {
         BorderSide.none,
         false,
       ),
-      UsaydButtonVariant.danger => (c.err, c.onErr, BorderSide.none, true),
+      UsaydButtonVariant.danger => (c.err, c.onErr, BorderSide.none, false),
     };
     return _ButtonStyleResolver(
       background: bg,

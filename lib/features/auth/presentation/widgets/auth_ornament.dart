@@ -17,7 +17,9 @@ class AuthOrnament extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tint = color ?? context.tokens.lamp;
+    final tint =
+        color ??
+        (context.onNight ? context.tokens.lamp : context.tokens.txAccent);
     return ExcludeSemantics(
       child: SizedBox(
         width: width,

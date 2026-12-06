@@ -2569,6 +2569,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Renews on {date}.'**
   String homePlanRenews(String date);
+
+  /// COPY-PENDING (paper redesign): new home copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s wird is ready,'**
+  String get homeHeadlineLead;
+
+  /// COPY-PENDING (paper redesign): new home copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'one steady step a day.'**
+  String get homeHeadlineTail;
+
+  /// COPY-PENDING (paper redesign): new home copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 review due} other{{n} reviews due}}'**
+  String homeDueRevisions(int count, String n);
+
+  /// COPY-PENDING (paper redesign): new home copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons a month and monthly price per plan'**
+  String get homePlansChartCaption;
+
+  /// COPY-PENDING (paper redesign): new home copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{lesson a month} other{lessons a month}}'**
+  String homePlanLessonsUnit(int count);
 }
 
 class _AppLocalizationsDelegate

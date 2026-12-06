@@ -7,7 +7,6 @@ class _RegisterHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.tokens;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       spacing: UsaydSpace.s8,
@@ -21,13 +20,13 @@ class _RegisterHero extends StatelessWidget {
                 header: true,
                 child: Text(
                   context.l10n.registerTitle,
-                  style: context.type.h2.copyWith(color: c.txOnBrand),
+                  style: context.type.h2.copyWith(color: context.surfaceTx),
                 ),
               ),
               const AuthOrnament(width: 112),
               Text(
                 context.l10n.registerSubtitle,
-                style: context.type.bodyS.copyWith(color: c.txOnBrand2),
+                style: context.type.bodyS.copyWith(color: context.surfaceTx2),
               ),
             ],
           ),

@@ -1412,4 +1412,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String homePlanRenews(String date) {
     return 'Renews on $date.';
   }
+
+  @override
+  String get homeHeadlineLead => 'Today\'s wird is ready,';
+
+  @override
+  String get homeHeadlineTail => 'one steady step a day.';
+
+  @override
+  String homeDueRevisions(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n reviews due',
+      one: '1 review due',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePlansChartCaption =>
+      'Lessons a month and monthly price per plan';
+
+  @override
+  String homePlanLessonsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'lessons a month',
+      one: 'lesson a month',
+    );
+    return '$_temp0';
+  }
 }

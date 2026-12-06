@@ -26,7 +26,7 @@ class _SlideColors {
       // The lamp tone lives on night heroes: a parchment “sunken” pill there
       // glares brighter than the enabled state. Fall back to night glass so
       // the control recedes instead.
-      if (tone == SlideToConfirmTone.lamp) {
+      if (tone == SlideToConfirmTone.lamp && context.onNight) {
         return _SlideColors(
           track: UsaydPalette.glassFill,
           fill: Colors.transparent,

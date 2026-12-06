@@ -30,7 +30,7 @@ class _TeacherProfileHero extends StatelessWidget {
             child: Text(
               teacher.name,
               textAlign: TextAlign.center,
-              style: context.type.h1.copyWith(color: c.txOnBrand),
+              style: context.type.h1.copyWith(color: context.surfaceTx),
             ),
           ),
         ),
@@ -38,7 +38,7 @@ class _TeacherProfileHero extends StatelessWidget {
           Text(
             context.loc(headline),
             textAlign: TextAlign.center,
-            style: context.type.bodyS.copyWith(color: c.txOnBrand2),
+            style: context.type.bodyS.copyWith(color: context.surfaceTx2),
           ),
         const _OrnamentRule(),
         Wrap(
@@ -50,19 +50,19 @@ class _TeacherProfileHero extends StatelessWidget {
               StatusChip(
                 label: l10n.homeTeacherVerified,
                 icon: UsaydIcons.badgeCheck,
-                onNight: true,
+                onNight: context.onNight,
               ),
             if (teacher.safeguardingDone)
               StatusChip(
                 label: l10n.teacherSafeguardingBadge,
                 icon: UsaydIcons.shieldCheck,
-                onNight: true,
+                onNight: context.onNight,
               ),
             if (teacher.ijazahTrack)
               StatusChip(
                 label: l10n.homeTeacherIjazah,
                 icon: UsaydIcons.graduationCap,
-                onNight: true,
+                onNight: context.onNight,
               ),
           ],
         ),

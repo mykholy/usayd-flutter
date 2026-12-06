@@ -2,13 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../tokens/token_context.dart';
 import '../../tokens/usayd_spacing.dart';
+import '../doodle_badge/doodle_badge.dart';
 
 part 'items/card_title_row.dart';
 
 /// Surface variants (`.u-card`, `.u-card.feat`, `.u-card.night`).
 enum UsaydCardVariant { raised, featured, night }
 
-/// Raised card. Radius follows the mode (Kids 24, else 20). Optional [title] row with [icon] (heading semantics).
+/// Raised card. Radius follows the mode (Kids 28, else 24). Optional [title] row with [icon] (heading semantics).
 class UsaydCard extends StatelessWidget {
   const UsaydCard({
     super.key,

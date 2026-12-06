@@ -62,40 +62,40 @@ flutter:
     - assets/images/
     - assets/fonts/FONT_LICENSES.md
 
-  # OFL fonts converted from 01_design/assets/fonts (woff2 subsets -> ttf).
+  # OFL fonts (see assets/fonts/FONT_LICENSES.md).
   # Each Unicode subset is its own family; TextStyles chain them via fontFamilyFallback.
   fonts:
-    # Display / headings: Amiri (classical Naskh, Bulaq-press revival — the
-    # Mushaf typographic tradition). Full TTFs from google/fonts (Arabic +
-    # Latin in one file). Not to be confused with AmiriQuran below, which is
-    # reserved for Quran text.
-    - family: Amiri
+    # Display / headings, titles and button labels: Alexandria (500–800),
+    # static instances served by Google Fonts (github.com/Gue3bara/Alexandria).
+    - family: Alexandria
       fonts:
-        - asset: assets/fonts/amiri-400.ttf
-          weight: 400
-        - asset: assets/fonts/amiri-700.ttf
-          weight: 700
-    # UI / body: Readex Pro (Arabic + Latin in one family), static instances
-    # from github.com/ThomasJockin/readexpro @ 563dfbb. IBM Plex below is
-    # kept as the glyph fallback.
-    - family: ReadexPro
-      fonts:
-        - asset: assets/fonts/readex-pro-400.ttf
-          weight: 400
-        - asset: assets/fonts/readex-pro-500.ttf
+        - asset: assets/fonts/alexandria-500.ttf
           weight: 500
-        - asset: assets/fonts/readex-pro-600.ttf
+        - asset: assets/fonts/alexandria-600.ttf
           weight: 600
-        - asset: assets/fonts/readex-pro-700.ttf
+        - asset: assets/fonts/alexandria-700.ttf
           weight: 700
+        - asset: assets/fonts/alexandria-800.ttf
+          weight: 800
+    # Handwritten kicker above headings: Aref Ruqaa (github.com/alif-type).
+    - family: ArefRuqaa
+      fonts:
+        - asset: assets/fonts/aref-ruqaa-400.ttf
+          weight: 400
+        - asset: assets/fonts/aref-ruqaa-700.ttf
+          weight: 700
+    # UI / body: IBM Plex Sans Arabic, full files (Arabic + Latin, 400–700)
+    # from Google Fonts. The subset families below stay as glyph fallbacks.
     - family: IBMPlexSansArabic
       fonts:
-        - asset: assets/fonts/ibm-plex-sans-arabic-arabic-400.ttf
+        - asset: assets/fonts/ibm-plex-sans-arabic-400.ttf
           weight: 400
-        - asset: assets/fonts/ibm-plex-sans-arabic-arabic-500.ttf
+        - asset: assets/fonts/ibm-plex-sans-arabic-500.ttf
           weight: 500
-        - asset: assets/fonts/ibm-plex-sans-arabic-arabic-600.ttf
+        - asset: assets/fonts/ibm-plex-sans-arabic-600.ttf
           weight: 600
+        - asset: assets/fonts/ibm-plex-sans-arabic-700.ttf
+          weight: 700
     - family: IBMPlexSansArabicLatin
       fonts:
         - asset: assets/fonts/ibm-plex-sans-arabic-latin-400.ttf
