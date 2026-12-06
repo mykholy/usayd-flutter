@@ -55,8 +55,8 @@ class UsaydMobileScaffold extends StatelessWidget {
         child: scroll,
       );
     }
-    // The light Pro header is paper: dark status-bar icons over it.
-    final paperHeader = !tokens.isDark && !context.mode.isKids;
+    // The light header is paper: dark status-bar icons over it.
+    final paperHeader = !tokens.isDark;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: paperHeader
           ? SystemUiOverlayStyle.dark

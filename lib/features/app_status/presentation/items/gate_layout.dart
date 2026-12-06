@@ -1,8 +1,8 @@
 part of '../app_gate_screen.dart';
 
 /// The page both gates share: the mark, a badge with the gate's icon, a
-/// heading, the details and one action at the bottom. Paper in light Pro,
-/// the Night surface in dark and in Kids. Scrolls when text is large.
+/// heading, the details and one action at the bottom. Paper in light mode,
+/// the Night surface in dark mode. Scrolls when text is large.
 class _GateLayout extends StatelessWidget {
   const _GateLayout({
     required this.icon,
@@ -30,8 +30,7 @@ class _GateLayout extends StatelessWidget {
       details: details,
       footnote: footnote,
     );
-    final paper =
-        !context.tokens.isDark && context.mode.header == HeaderVariant.pro;
+    final paper = !context.tokens.isDark;
     return paper ? PaperSurface(child: content) : NightSurface(child: content);
   }
 }

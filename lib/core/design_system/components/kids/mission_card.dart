@@ -6,6 +6,7 @@ import '../../tokens/token_context.dart';
 import '../../tokens/usayd_colors.dart';
 import '../../tokens/usayd_spacing.dart';
 import '../usayd_button/usayd_button.dart';
+import 'sticker_decoration.dart';
 
 part 'items/mission_steps.dart';
 
@@ -37,15 +38,7 @@ class MissionCard extends StatelessWidget {
     final t = context.type;
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: [c.okBg, Color.lerp(c.okBg, c.bgRaised, 0.4)!],
-        ),
-        border: Border.all(color: c.ok.withValues(alpha: 0.3)),
-      ),
+      decoration: stickerDecoration(context, color: c.okBg, radius: 28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: UsaydSpace.s12,
