@@ -469,5 +469,10 @@
   "consultationDoneTitle": "تم الحجز",
   "consultationDoneBody": "تم إبلاغ المعلم بحجزك.",
   "consultationDoneHome": "العودة للرئيسية",
-  "consultationStartsIn": "يمكنك الدخول قبل الموعد بعشر دقائق."
+  "consultationStartsIn": "يمكنك الدخول قبل الموعد بعشر دقائق.",
+  "consultationMineTitle": "استشاراتي",
+  "consultationStatusAwaiting": "بانتظار المعلم",
+  "consultationStatusConfirmed": "مؤكدة",
+  "consultationStatusCompleted": "منتهية",
+  "consultationStatusCancelled": "ملغاة"
 }

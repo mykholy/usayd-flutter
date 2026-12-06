@@ -1626,4 +1626,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get consultationStartsIn =>
       'You can join 10 minutes before the start.';
+
+  @override
+  String get consultationMineTitle => 'My consultations';
+
+  @override
+  String get consultationStatusAwaiting => 'Waiting for the teacher';
+
+  @override
+  String get consultationStatusConfirmed => 'Confirmed';
+
+  @override
+  String get consultationStatusCompleted => 'Completed';
+
+  @override
+  String get consultationStatusCancelled => 'Cancelled';
 }

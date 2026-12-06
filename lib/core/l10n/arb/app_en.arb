@@ -1339,5 +1339,25 @@
   "consultationStartsIn": "You can join 10 minutes before the start.",
   "@consultationStartsIn": {
     "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationMineTitle": "My consultations",
+  "@consultationMineTitle": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStatusAwaiting": "Waiting for the teacher",
+  "@consultationStatusAwaiting": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStatusConfirmed": "Confirmed",
+  "@consultationStatusConfirmed": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStatusCompleted": "Completed",
+  "@consultationStatusCompleted": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStatusCancelled": "Cancelled",
+  "@consultationStatusCancelled": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
   }
 }

@@ -38,6 +38,7 @@ abstract final class AppRoute {
   static const consultation = '/consultation';
   static String consultationBook(String teacherId) =>
       '/consultation/$teacherId';
+  static const consultationMine = '/consultation/mine';
   static const consultationPay = '/consultation/pay';
   static const consultationDone = '/consultation/done';
   static const teachers = '/teachers';

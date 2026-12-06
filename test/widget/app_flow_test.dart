@@ -242,6 +242,8 @@ void main() {
       AppRoute.plans,
       AppRoute.teachers,
       AppRoute.consultation,
+      AppRoute.consultationBook('teacher-1'),
+      AppRoute.consultationMine,
     ]) {
       await _go(tester, route);
       expect(tester.takeException(), isNull, reason: route);
@@ -288,6 +290,7 @@ void main() {
     AppRoute.plans: 'UX-MOBILE-018',
     AppRoute.teachers: 'UX-MOBILE-016',
     AppRoute.consultation: 'UX-MOBILE-019',
+    AppRoute.consultationMine: 'UX-MOBILE-019-MINE',
     '/web/booking': 'UX-LEARNER-008',
   };
 

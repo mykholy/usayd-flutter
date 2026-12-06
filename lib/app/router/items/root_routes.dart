@@ -46,6 +46,12 @@ List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
     parent: root,
   ),
   _screen(
+    AppRoute.consultationMine,
+    'UX-MOBILE-019-MINE',
+    (_) => const ConsultationMineScreen(),
+    parent: root,
+  ),
+  _screen(
     AppRoute.consultationPay,
     'UX-MOBILE-019-PAY',
     (s) => ConsultationPayScreen(

@@ -72,11 +72,24 @@ class ConsultationDoneScreen extends StatelessWidget {
                 ),
               ],
             ),
-      stickyCta: UsaydButton(
-        label: l10n.consultationDoneHome,
-        size: UsaydButtonSize.lg,
-        expand: true,
-        onPressed: () => context.go(AppRoute.home),
+      stickyCta: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: UsaydSpace.s8,
+        children: [
+          UsaydButton(
+            label: l10n.consultationMineTitle,
+            size: UsaydButtonSize.lg,
+            expand: true,
+            onPressed: () => context.go(AppRoute.consultationMine),
+          ),
+          UsaydButton(
+            label: l10n.consultationDoneHome,
+            variant: UsaydButtonVariant.secondary,
+            expand: true,
+            onPressed: () => context.go(AppRoute.home),
+          ),
+        ],
       ),
     );
   }
