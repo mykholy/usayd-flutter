@@ -63,6 +63,7 @@ export 'foundation/brand_mark.dart';
 export 'foundation/night_surface.dart';
 export 'foundation/paper_surface.dart';
 export 'foundation/rise_in.dart';
+export 'foundation/scroll_reveal.dart';
 export 'foundation/surface_tone.dart';
 export 'foundation/usayd_build_scope.dart';
 export 'foundation/usayd_focus_ring.dart';

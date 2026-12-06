@@ -17,7 +17,13 @@ class _AccountBody extends StatelessWidget {
           UsaydCard(
             variant: UsaydCardVariant.featured,
             child: Row(
+              spacing: UsaydSpace.s12,
               children: [
+                DoodleBadge(
+                  icon: UsaydIcons.sparkles,
+                  blob: context.tokens.lamp.withValues(alpha: 0.5),
+                  size: 48,
+                ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

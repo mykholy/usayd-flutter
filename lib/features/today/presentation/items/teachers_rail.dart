@@ -17,20 +17,19 @@ class _TeachersSection extends StatelessWidget {
       onAction: () => context.push(AppRoute.web(WebDestination.teachers)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: UsaydSpace.s10,
+        spacing: UsaydSpace.s12,
         children: [
-          _HomeRail(
-            label: l10n.homeTeachersTitle,
-            itemWidth: 196,
-            children: [
-              for (final t in teachers)
-                FeaturedTeacherCard(
-                  teacher: t,
-                  onViewProfile: () =>
-                      context.push(AppRoute.teacherProfile(t.id), extra: t),
+          for (var i = 0; i < teachers.length; i++)
+            ScrollReveal(
+              index: i,
+              builder: (context, _) => FeaturedTeacherCard(
+                teacher: teachers[i],
+                onViewProfile: () => context.push(
+                  AppRoute.teacherProfile(teachers[i].id),
+                  extra: teachers[i],
                 ),
-            ],
-          ),
+              ),
+            ),
           Text(
             l10n.homeTeachersNoRatings,
             style: context.type.caption.copyWith(color: context.tokens.tx2),
