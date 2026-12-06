@@ -30,6 +30,10 @@ abstract final class AppRoute {
   /// teacher-role shell.
   static String teacherProfile(String teacherId) =>
       '/profiles/teacher/$teacherId';
+
+  /// All plans (UX-MOBILE-018) and all featured teachers (UX-MOBILE-016).
+  static const plans = '/plans';
+  static const teachers = '/teachers';
   static String web(WebDestination d) => '/web/${d.name}';
 
   // Teacher shell.
