@@ -11,7 +11,9 @@ import '../../../core/routing/app_route.dart';
 import '../../../shared/widgets/context_format.dart';
 import 'cubits/onboarding_cubit.dart';
 
+part 'items/onboarding_float.dart';
 part 'items/onboarding_footer.dart';
+part 'items/onboarding_page.dart';
 part 'items/onboarding_slide.dart';
 part 'items/onboarding_top_bar.dart';
 
@@ -73,9 +75,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               Expanded(
                 child: PageView(
                   controller: _pages,
-                  onPageChanged: (i) => setState(() => _index = i),
+                  onPageChanged: (i) {
+                    unawaited(HapticFeedback.selectionClick());
+                    setState(() => _index = i);
+                  },
                   children: [
-                    for (final slide in slides) _OnboardingPage(slide: slide),
+                    for (var i = 0; i < slides.length; i++)
+                      _OnboardingPage(
+                        slide: slides[i],
+                        index: i,
+                        pager: _pages,
+                      ),
                   ],
                 ),
               ),
