@@ -25,16 +25,29 @@ class _MaintenanceContent extends StatelessWidget {
             label: l10n.gateMaintenanceUntil(context.fmt.time(endsAt, zone)),
           ),
       ],
-      action: UsaydButton(
-        label: l10n.stateRetry,
-        onPressed: onRetry,
-        variant: UsaydButtonVariant.secondaryOnNight,
-        size: UsaydButtonSize.lg,
-        icon: UsaydIcons.refreshCw,
-        loading: value.checking,
-        expand: true,
-      ),
+      action: _RetryButton(onRetry: onRetry, checking: value.checking),
       footnote: l10n.gateMaintenanceAuto,
     );
   }
+}
+
+/// Retry: a glass button on night, an outlined one on paper.
+class _RetryButton extends StatelessWidget {
+  const _RetryButton({required this.onRetry, required this.checking});
+
+  final VoidCallback onRetry;
+  final bool checking;
+
+  @override
+  Widget build(BuildContext context) => UsaydButton(
+    label: context.l10n.stateRetry,
+    onPressed: onRetry,
+    variant: context.onNight
+        ? UsaydButtonVariant.secondaryOnNight
+        : UsaydButtonVariant.secondary,
+    size: UsaydButtonSize.lg,
+    icon: UsaydIcons.refreshCw,
+    loading: checking,
+    expand: true,
+  );
 }

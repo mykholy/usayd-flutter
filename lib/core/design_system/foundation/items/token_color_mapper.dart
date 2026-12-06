@@ -1,7 +1,8 @@
 part of '../usayd_illustration.dart';
 
 /// Maps the light values baked into spot SVGs onto the active tokens
-/// (canopy, book, accent-soft, raised, line-strong, ok, err, ai).
+/// (canopy, book, accent-soft, raised, line-strong, ok, err, ai) and the
+/// ink-line art (ink line, paper fills, pastel blobs).
 class _TokenColorMapper extends ColorMapper {
   const _TokenColorMapper(this.tokens);
 
@@ -24,7 +25,14 @@ class _TokenColorMapper extends ColorMapper {
       0xA63A28 => tokens.err,
       0x2E6A4E => tokens.ok,
       0x2F5D62 => tokens.ai,
-      0xE3EFE7 => tokens.okBg,
+      0xE3EFE7 || 0xE4EEE8 => tokens.okBg,
+      // Paper-style art: ink line, white and cream fills, pastel blobs.
+      0x1C1D2B => tokens.tx,
+      0xFFFFFF => tokens.bgRaised,
+      0xFFFBEF => tokens.bgSubtle,
+      0xFFF3C4 => tokens.warnBg,
+      0xFAE4DB => tokens.clayBg,
+      0xE2EDF3 => tokens.infoBg,
       _ => null,
     };
     return mapped?.withValues(alpha: color.a) ?? color;

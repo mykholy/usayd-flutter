@@ -1,1 +1,9 @@
-<svg class="ill ill-spot" viewBox="0 0 160 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="il14g"><stop offset="0" stop-color="#F7CF77" stop-opacity=".85"/><stop offset=".4" stop-color="#E8B04B" stop-opacity=".28"/><stop offset="1" stop-color="#E8B04B" stop-opacity="0"/></radialGradient></defs><path d="M24 120 V66 A56 56 0 0 1 136 66 V120 Z" fill="#FBF0D9"/><path d="M32 120 V67 A48 48 0 0 1 128 67 V120" fill="none" stroke="#8A5F12" stroke-opacity=".25" stroke-dasharray="2 4"/><path d="M52 116 V64 A28 28 0 0 1 108 64 V116 Z" fill="#0F2529"/><path d="M58 116 V65 A22 22 0 0 1 102 65 V116" fill="none" stroke="#E8B04B" stroke-opacity=".5"/><circle cx="80" cy="80" r="7" fill="#E8B04B"/><path d="M77 84 L75 98 H85 L83 84 Z" fill="#E8B04B"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none" stroke="#1C1D2B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 64c-2-26 20-46 54-48 36-2 66 14 66 42 0 28-26 46-60 48-34 2-58-14-60-42z" fill="#FFF3C4" stroke="none"/>
+  <path d="M62 56V46a18 18 0 0 1 36 0v10"/>
+  <rect x="50" y="54" width="60" height="44" rx="12" fill="#FFD23F"/>
+  <circle cx="80" cy="73" r="5" fill="#1C1D2B" stroke="none"/>
+  <path d="M80 77v10"/>
+  <path d="M126 24.8l2.16 5.04 5.04 2.16-5.04 2.16-2.16 5.04-2.16-5.04-5.04-2.16 5.04-2.16z" fill="#FFFFFF" stroke-width="3"/>
+  <path d="M32 34.4l1.68 3.9199999999999995 3.9199999999999995 1.68-3.9199999999999995 1.68-1.68 3.9199999999999995-1.68-3.9199999999999995-3.9199999999999995-1.68 3.9199999999999995-1.68z" fill="#FFD23F" stroke-width="3"/>
+</svg>

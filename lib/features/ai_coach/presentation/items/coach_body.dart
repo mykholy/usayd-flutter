@@ -22,6 +22,7 @@ class _CoachBody extends StatelessWidget {
             title: l10n.coachBannerTitle,
             body: l10n.coachBannerBody,
             illustration: UsaydAssets.spotAi,
+            panel: context.tokens.warnBg,
           ),
           InlineAlert(title: l10n.aiSuggestionsOnly, tone: AlertTone.ai),
           const SampleDataTag(),

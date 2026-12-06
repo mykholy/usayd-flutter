@@ -1,7 +1,7 @@
 part of '../login_screen.dart';
 
-/// “Memorize Quran with a teacher who knows you” (Naskh display) + Mushaf
-/// star ornament + night scene.
+/// “Memorize Quran with a teacher who knows you” + underline ornament + the
+/// hand-drawn teacher on paper (night scene on night).
 class _LoginHero extends StatelessWidget {
   const _LoginHero();
 
@@ -23,8 +23,8 @@ class _LoginHero extends StatelessWidget {
         child: UsaydIllustration(
           context.onNight
               ? UsaydAssets.heroNightScene
-              : UsaydAssets.lanternsPaper,
-          width: 170,
+              : UsaydAssets.onboardingTeacher,
+          width: 180,
           height: 150,
         ),
       ),

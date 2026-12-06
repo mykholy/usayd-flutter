@@ -4,11 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/design_system/design_system.dart';
 
-/// Decorative divider for the auth flow: hairline · eight-point star
-/// (the Rub el Hizb motif that marks sections in the printed Mushaf) ·
-/// hairline. Purely geometric (no text, no figures) and excluded from
-/// semantics. Defaults to lamp gold, which is meant for the night header;
-/// pass `brass` on parchment (lamp is never used as ink on parchment).
+/// Decorative divider for the auth flow. On night: hairline · eight-point
+/// star (the Rub el Hizb motif that marks sections in the printed Mushaf) ·
+/// hairline. On paper: a yellow hand-drawn wavy underline. Purely geometric
+/// (no text, no figures) and excluded from semantics.
 class AuthOrnament extends StatelessWidget {
   const AuthOrnament({super.key, this.color, this.width = 132});
 
@@ -17,14 +16,15 @@ class AuthOrnament extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tint =
-        color ??
-        (context.onNight ? context.tokens.lamp : context.tokens.txAccent);
+    final night = context.onNight;
+    final tint = color ?? context.tokens.lamp;
     return ExcludeSemantics(
       child: SizedBox(
         width: width,
-        height: 22,
-        child: CustomPaint(painter: _OrnamentPainter(tint)),
+        height: night ? 22 : 12,
+        child: CustomPaint(
+          painter: night ? _OrnamentPainter(tint) : _ScribblePainter(tint),
+        ),
       ),
     );
   }
@@ -73,4 +73,34 @@ class _OrnamentPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_OrnamentPainter old) => old.color != color;
+}
+
+/// A loose wavy line, like a marker underline.
+class _ScribblePainter extends CustomPainter {
+  _ScribblePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const waves = 4;
+    final step = size.width / waves;
+    final mid = size.height / 2;
+    final path = Path()..moveTo(0, mid);
+    for (var i = 0; i < waves; i++) {
+      final lift = i.isEven ? -size.height * 0.42 : size.height * 0.42;
+      path.quadraticBezierTo(step * (i + 0.5), mid + lift, step * (i + 1), mid);
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 4
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ScribblePainter old) => old.color != color;
 }

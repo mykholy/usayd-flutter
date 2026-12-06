@@ -9,7 +9,6 @@ class _ForceUpdateContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final c = context.tokens;
     final minimum = value.minimum;
     final notes = value.status.releaseNotes;
     return _GateLayout(
@@ -32,37 +31,49 @@ class _ForceUpdateContent extends StatelessWidget {
               ),
           ],
         ),
-        if (notes != null)
-          GlassSummaryCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: UsaydSpace.s4,
-              children: [
-                Row(
-                  spacing: UsaydSpace.s8,
-                  children: [
-                    UsaydIcon(
-                      UsaydIcons.sparkles,
-                      size: UsaydSize.iconS,
-                      color: c.lamp,
-                    ),
-                    Flexible(
-                      child: Text(
-                        l10n.gateWhatsNew,
-                        style: context.type.label.copyWith(color: c.txOnBrand),
-                      ),
-                    ),
-                  ],
-                ),
-                Text(
-                  context.loc(notes),
-                  style: context.type.bodyS.copyWith(color: c.txOnBrand2),
-                ),
-              ],
-            ),
-          ),
+        if (notes != null) _ReleaseNotes(notes: context.loc(notes)),
       ],
       action: _UpdateButton(storeUrl: value.status.storeUrl),
+    );
+  }
+}
+
+/// “What's new”: glass on night, a white card on paper.
+class _ReleaseNotes extends StatelessWidget {
+  const _ReleaseNotes({required this.notes});
+
+  final String notes;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.tokens;
+    return GlassSummaryCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: UsaydSpace.s4,
+        children: [
+          Row(
+            spacing: UsaydSpace.s8,
+            children: [
+              UsaydIcon(
+                UsaydIcons.sparkles,
+                size: UsaydSize.iconS,
+                color: context.onNight ? c.lamp : c.txAccent,
+              ),
+              Flexible(
+                child: Text(
+                  context.l10n.gateWhatsNew,
+                  style: context.type.label.copyWith(color: context.surfaceTx),
+                ),
+              ),
+            ],
+          ),
+          Text(
+            notes,
+            style: context.type.bodyS.copyWith(color: context.surfaceTx2),
+          ),
+        ],
+      ),
     );
   }
 }
