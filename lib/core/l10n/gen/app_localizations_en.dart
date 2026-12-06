@@ -1534,4 +1534,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String consultationMinutes(String n) {
     return '$n min';
   }
+
+  @override
+  String get consultationLengthTitle => 'How long?';
+
+  @override
+  String get consultationDayTitle => 'Pick a day';
+
+  @override
+  String get consultationHourTitle => 'Pick an hour';
+
+  @override
+  String consultationHourTaken(String time) {
+    return '$time, taken';
+  }
+
+  @override
+  String get consultationNoSlotsDay => 'No free hours on this day.';
+
+  @override
+  String consultationZoneNote(String city, String offset) {
+    return 'Times are in $city time ($offset).';
+  }
+
+  @override
+  String get consultationQuestionLabel => 'Your question (optional)';
+
+  @override
+  String get consultationQuestionHint =>
+      'Write it briefly so the teacher can prepare.';
+
+  @override
+  String get consultationContinue => 'Continue to payment';
+
+  @override
+  String get consultationSlotTakenTitle => 'That time was just taken';
+
+  @override
+  String get consultationSlotTakenBody => 'Pick another hour.';
+
+  @override
+  String get consultationSummaryTitle => 'Review and pay';
+
+  @override
+  String get consultationRowTeacher => 'Teacher';
+
+  @override
+  String get consultationRowLength => 'Length';
+
+  @override
+  String get consultationRowTime => 'Your time';
+
+  @override
+  String get consultationRowTeacherTime => 'Teacher\'s time';
+
+  @override
+  String get consultationRowTotal => 'Total, tax included';
+
+  @override
+  String consultationHeldUntil(String time) {
+    return 'Held for you until $time';
+  }
+
+  @override
+  String consultationPay(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String get consultationPayNote => 'Sample payment: no money is taken.';
+
+  @override
+  String get consultationExpiredTitle => 'Your hold ended';
+
+  @override
+  String get consultationExpiredBody => 'Pick the time again.';
+
+  @override
+  String get consultationPayFailedTitle => 'Payment did not go through';
+
+  @override
+  String get consultationPayFailedBody => 'Nothing was charged. Try again.';
+
+  @override
+  String get consultationDoneTitle => 'Booked';
+
+  @override
+  String get consultationDoneBody =>
+      'The teacher has been notified of your booking.';
+
+  @override
+  String get consultationDoneHome => 'Back to Home';
+
+  @override
+  String get consultationStartsIn =>
+      'You can join 10 minutes before the start.';
 }

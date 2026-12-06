@@ -1541,4 +1541,96 @@ class AppLocalizationsAr extends AppLocalizations {
   String consultationMinutes(String n) {
     return '$n دقيقة';
   }
+
+  @override
+  String get consultationLengthTitle => 'كم المدة؟';
+
+  @override
+  String get consultationDayTitle => 'اختر اليوم';
+
+  @override
+  String get consultationHourTitle => 'اختر الساعة';
+
+  @override
+  String consultationHourTaken(String time) {
+    return '$time، محجوز';
+  }
+
+  @override
+  String get consultationNoSlotsDay => 'لا ساعات متاحة في هذا اليوم.';
+
+  @override
+  String consultationZoneNote(String city, String offset) {
+    return 'الأوقات بتوقيت $city ($offset).';
+  }
+
+  @override
+  String get consultationQuestionLabel => 'سؤالك (اختياري)';
+
+  @override
+  String get consultationQuestionHint => 'اكتبه باختصار ليستعد المعلم.';
+
+  @override
+  String get consultationContinue => 'تابع إلى الدفع';
+
+  @override
+  String get consultationSlotTakenTitle => 'تم حجز هذا الموعد للتو';
+
+  @override
+  String get consultationSlotTakenBody => 'اختر ساعة أخرى.';
+
+  @override
+  String get consultationSummaryTitle => 'المراجعة والدفع';
+
+  @override
+  String get consultationRowTeacher => 'المعلم';
+
+  @override
+  String get consultationRowLength => 'المدة';
+
+  @override
+  String get consultationRowTime => 'موعدك';
+
+  @override
+  String get consultationRowTeacherTime => 'بتوقيت المعلم';
+
+  @override
+  String get consultationRowTotal => 'الإجمالي شامل الضريبة';
+
+  @override
+  String consultationHeldUntil(String time) {
+    return 'محجوز لك حتى $time';
+  }
+
+  @override
+  String consultationPay(String amount) {
+    return 'ادفع $amount';
+  }
+
+  @override
+  String get consultationPayNote => 'دفع تجريبي: لا يُخصم أي مبلغ.';
+
+  @override
+  String get consultationExpiredTitle => 'انتهى حجز الموعد';
+
+  @override
+  String get consultationExpiredBody => 'اختر الوقت من جديد.';
+
+  @override
+  String get consultationPayFailedTitle => 'لم تتم عملية الدفع';
+
+  @override
+  String get consultationPayFailedBody => 'لم يُخصم أي مبلغ. حاول مرة أخرى.';
+
+  @override
+  String get consultationDoneTitle => 'تم الحجز';
+
+  @override
+  String get consultationDoneBody => 'تم إبلاغ المعلم بحجزك.';
+
+  @override
+  String get consultationDoneHome => 'العودة للرئيسية';
+
+  @override
+  String get consultationStartsIn => 'يمكنك الدخول قبل الموعد بعشر دقائق.';
 }

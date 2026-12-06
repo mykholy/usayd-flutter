@@ -154,6 +154,7 @@ class FixtureConsultationDataSource implements ConsultationRemoteDataSource {
       minutes: minutes,
       price: option.price,
       expiresAtUtc: time.clock.nowUtc().add(const Duration(minutes: 10)),
+      learnerZoneId: _zone,
       question: question,
     );
     _holds[hold.id] = hold;
@@ -178,6 +179,7 @@ class FixtureConsultationDataSource implements ConsultationRemoteDataSource {
       minutes: hold.minutes,
       price: hold.price,
       status: ConsultationStatus.awaitingTeacher,
+      learnerZoneId: hold.learnerZoneId,
       question: hold.question,
     );
     _booked.add(booking);

@@ -2755,6 +2755,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{n} min'**
   String consultationMinutes(String n);
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'How long?'**
+  String get consultationLengthTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day'**
+  String get consultationDayTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an hour'**
+  String get consultationHourTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, taken'**
+  String consultationHourTaken(String time);
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No free hours on this day.'**
+  String get consultationNoSlotsDay;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are in {city} time ({offset}).'**
+  String consultationZoneNote(String city, String offset);
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question (optional)'**
+  String get consultationQuestionLabel;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it briefly so the teacher can prepare.'**
+  String get consultationQuestionHint;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to payment'**
+  String get consultationContinue;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'That time was just taken'**
+  String get consultationSlotTakenTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another hour.'**
+  String get consultationSlotTakenBody;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and pay'**
+  String get consultationSummaryTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get consultationRowTeacher;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get consultationRowLength;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time'**
+  String get consultationRowTime;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher\'s time'**
+  String get consultationRowTeacherTime;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Total, tax included'**
+  String get consultationRowTotal;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Held for you until {time}'**
+  String consultationHeldUntil(String time);
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String consultationPay(String amount);
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample payment: no money is taken.'**
+  String get consultationPayNote;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hold ended'**
+  String get consultationExpiredTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the time again.'**
+  String get consultationExpiredBody;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment did not go through'**
+  String get consultationPayFailedTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was charged. Try again.'**
+  String get consultationPayFailedBody;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get consultationDoneTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher has been notified of your booking.'**
+  String get consultationDoneBody;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get consultationDoneHome;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'You can join 10 minutes before the start.'**
+  String get consultationStartsIn;
 }
 
 class _AppLocalizationsDelegate
