@@ -19,6 +19,8 @@ import '../../features/kids/presentation/kids_mission_screen.dart';
 import '../../features/kids/presentation/kids_path_screen.dart';
 import '../../features/kids/presentation/kids_stars_screen.dart';
 import '../../features/memory_map/presentation/memory_map_screen.dart';
+import '../../features/onboarding/presentation/cubits/onboarding_cubit.dart';
+import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/preferences/presentation/account_screen.dart';
 import '../../features/preferences/presentation/app_style_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';
@@ -34,10 +36,10 @@ import 'cubit_listenable.dart';
 import 'route_guard.dart';
 import 'tab_shell.dart';
 
-part 'items/root_routes.dart';
-part 'items/learner_shell.dart';
-part 'items/teacher_shell.dart';
 part 'items/kids_shell.dart';
+part 'items/learner_shell.dart';
+part 'items/root_routes.dart';
+part 'items/teacher_shell.dart';
 
 /// Builds the app router. Redirects re-run whenever the session, the
 /// preferences or the app status gate emits.
@@ -45,6 +47,7 @@ GoRouter buildAppRouter({
   required SessionCubit session,
   required AppPreferencesCubit preferences,
   required AppGateCubit gate,
+  required OnboardingCubit onboarding,
   required FeatureFlags flags,
   String initialLocation = AppRoute.splash,
 }) {
@@ -52,7 +55,12 @@ GoRouter buildAppRouter({
   return GoRouter(
     navigatorKey: rootKey,
     initialLocation: initialLocation,
-    refreshListenable: CubitListenable([session, preferences, gate]),
+    refreshListenable: CubitListenable([
+      session,
+      preferences,
+      gate,
+      onboarding,
+    ]),
     redirect: (context, state) => RouteGuard.gate(
       state.matchedLocation,
       gate.state.data,
@@ -63,6 +71,7 @@ GoRouter buildAppRouter({
           preferences.state.data.interfaceMode,
           flags.kidsMode,
         ),
+        onboarded: onboarding.state.data,
       ),
     ),
     routes: [

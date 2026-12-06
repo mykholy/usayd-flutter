@@ -44,6 +44,7 @@ import '../../features/memory_map/data/repositories/memory_map_repository_impl.d
 import '../../features/memory_map/domain/repositories/memory_map_repository.dart';
 import '../../features/memory_map/domain/usecases/get_memory_map_usecase.dart';
 import '../../features/memory_map/presentation/view_models/memory_map_view_model.dart';
+import '../../features/onboarding/presentation/cubits/onboarding_cubit.dart';
 import '../../features/preferences/data/repositories/preferences_repository_impl.dart';
 import '../../features/preferences/domain/repositories/preferences_repository.dart';
 import '../../features/preferences/domain/usecases/get_age_band_usecase.dart';
@@ -121,6 +122,7 @@ Future<void> configureDependencies(
     )
     ..registerLazySingleton(
       () => SessionCubit(bootstrapSession: sl(), signOutUseCase: sl()),
-    );
+    )
+    ..registerLazySingleton(() => OnboardingCubit(store: sl()));
   _registerViewModels();
 }

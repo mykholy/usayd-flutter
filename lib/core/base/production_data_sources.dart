@@ -11,6 +11,8 @@ import '../../features/exam/data/datasources/exam_remote_data_source.dart';
 import '../../features/kids/data/datasources/kids_remote_data_source.dart';
 import '../../features/kids/domain/repositories/kids_repository.dart';
 import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
+import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
+import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
@@ -63,6 +65,7 @@ void registerProductionDataSources(GetIt sl) {
       ),
     )
     ..registerLazySingleton<AppStatusLocalStore>(SecureAppStatusLocalStore.new)
+    ..registerLazySingleton<OnboardingStore>(SecureOnboardingStore.new)
     ..registerLazySingleton<StoreLauncher>(UrlStoreLauncher.new)
     ..registerLazySingleton<AuthRemoteDataSource>(
       () => AuthApiDataSource(client: sl(), storage: sl()),

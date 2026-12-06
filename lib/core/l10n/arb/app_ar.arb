@@ -416,5 +416,18 @@
   "homeHeadlineTail": "وخطوة ثابتة كل يوم.",
   "homeDueRevisions": "{count, plural, =1{مراجعة واحدة مستحقة} =2{مراجعتان مستحقتان} few{{n} مراجعات مستحقة} other{{n} مراجعة مستحقة}}",
   "homePlansChartCaption": "الحصص في الشهر وسعر كل باقة شهريًا",
-  "homePlanLessonsUnit": "{count, plural, =1{حصة في الشهر} =2{حصتان في الشهر} few{حصص في الشهر} other{حصة في الشهر}}"
+  "homePlanLessonsUnit": "{count, plural, =1{حصة في الشهر} =2{حصتان في الشهر} few{حصص في الشهر} other{حصة في الشهر}}",
+  "onboardingSkip": "تخطي",
+  "onboardingNext": "التالي",
+  "onboardingStart": "ابدأ",
+  "onboardingPage": "الصفحة {current} من {total}",
+  "onboarding1Kicker": "حيّاك في أُسَيد!",
+  "onboarding1Title": "معلّم يعرفك ويتابعك",
+  "onboarding1Body": "معلّمون بمؤهلات موثّقة يختارهم الإشراف الأكاديمي، للحفظ والتجويد وتأسيس الصغار.",
+  "onboarding2Kicker": "وِرد كل يوم",
+  "onboarding2Title": "خطة حفظ ومراجعة تمشي معك",
+  "onboarding2Body": "خطة يعتمدها معلمك، وخريطة للحفظ تذكّرك بالمراجعة في وقتها.",
+  "onboarding3Kicker": "حصة مباشرة؟",
+  "onboarding3Title": "احجز بتوقيتك وتابع تقدّمك",
+  "onboarding3Body": "مواعيد بتوقيتك المحلي، وتقرير بعد كل حصة يوصلك أول بأول."
 }

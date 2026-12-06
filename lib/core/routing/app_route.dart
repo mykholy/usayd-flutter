@@ -5,6 +5,7 @@ abstract final class AppRoute {
   /// Force update or maintenance (USYD-755); every route leads here while
   /// the app status gate is closed.
   static const appGate = '/app-gate';
+  static const onboarding = '/onboarding';
   static const auth = '/auth';
   static const register = '/auth/register';
   static const verify = '/auth/verify';

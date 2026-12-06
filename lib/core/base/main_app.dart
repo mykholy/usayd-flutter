@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +9,7 @@ import '../../app/router/route_guard.dart';
 import '../../features/app_status/presentation/app_gate_host.dart';
 import '../../features/app_status/presentation/cubits/app_gate_cubit.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
+import '../../features/onboarding/presentation/cubits/onboarding_cubit.dart';
 import '../../shared/connection/connection_frame.dart';
 import '../../shared/role_scope/role_scope.dart';
 import '../blocs/app_preferences_cubit/app_preferences_cubit.dart';
@@ -55,12 +58,14 @@ class _UsaydAppState extends State<UsaydApp> {
   final banner = sl<StatusBannerCubit>();
   final connection = sl<ConnectionCubit>();
   final gate = sl<AppGateCubit>();
+  final onboarding = sl<OnboardingCubit>();
   late GoRouter _router = _buildRouter(widget.initialLocation);
 
   GoRouter _buildRouter(String location) => buildAppRouter(
     session: session,
     preferences: preferences,
     gate: gate,
+    onboarding: onboarding,
     flags: sl<FeatureFlags>(),
     initialLocation: location,
   );
@@ -68,6 +73,7 @@ class _UsaydAppState extends State<UsaydApp> {
   @override
   void initState() {
     super.initState();
+    unawaited(onboarding.load());
     widget.reload?.addListener(_rebuildRouter);
   }
 

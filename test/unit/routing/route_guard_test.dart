@@ -119,4 +119,42 @@ void main() {
       AppRoute.teacherSettings,
     );
   });
+
+  group('onboarding (signed out)', () {
+    const out = SessionValue(status: SessionStatus.signedOut);
+    String? eval(String loc, bool? onboarded) => RouteGuard.evaluate(
+      loc,
+      out,
+      mode: InterfaceMode.pro,
+      onboarded: onboarded,
+    );
+
+    test('waits on the splash while the flag loads', () {
+      expect(eval(AppRoute.splash, null), isNull);
+      expect(eval(AppRoute.auth, null), AppRoute.splash);
+    });
+
+    test('first time: every public route leads to the welcome pages', () {
+      expect(eval(AppRoute.splash, false), AppRoute.onboarding);
+      expect(eval(AppRoute.auth, false), AppRoute.onboarding);
+      expect(eval(AppRoute.onboarding, false), isNull);
+    });
+
+    test('once seen: the welcome pages lead to sign-in', () {
+      expect(eval(AppRoute.onboarding, true), AppRoute.auth);
+      expect(eval(AppRoute.auth, true), isNull);
+    });
+
+    test('signed in: the welcome pages lead home', () {
+      expect(
+        RouteGuard.evaluate(
+          AppRoute.onboarding,
+          _in(),
+          mode: InterfaceMode.pro,
+          onboarded: false,
+        ),
+        AppRoute.home,
+      );
+    });
+  });
 }
