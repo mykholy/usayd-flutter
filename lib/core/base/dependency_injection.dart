@@ -27,6 +27,9 @@ import '../../features/competition/data/repositories/competition_repository_impl
 import '../../features/competition/domain/repositories/competition_repository.dart';
 import '../../features/competition/domain/usecases/get_competitions_usecase.dart';
 import '../../features/competition/presentation/view_models/competition_view_model.dart';
+import '../../features/consultation/data/repositories/consultation_repository_impl.dart';
+import '../../features/consultation/domain/repositories/consultation_repository.dart';
+import '../../features/consultation/presentation/view_models/consultation_teachers_view_model.dart';
 import '../../features/exam/data/repositories/exam_repository_impl.dart';
 import '../../features/exam/domain/repositories/exam_repository.dart';
 import '../../features/exam/domain/usecases/load_exam_usecase.dart';

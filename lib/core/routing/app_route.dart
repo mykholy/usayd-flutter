@@ -33,6 +33,11 @@ abstract final class AppRoute {
 
   /// All plans (UX-MOBILE-018) and all featured teachers (UX-MOBILE-016).
   static const plans = '/plans';
+
+  /// Fiqh consultation (USYD-795): teacher list and the booking of one.
+  static const consultation = '/consultation';
+  static String consultationBook(String teacherId) =>
+      '/consultation/$teacherId';
   static const teachers = '/teachers';
   static String web(WebDestination d) => '/web/${d.name}';
 

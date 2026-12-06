@@ -220,11 +220,29 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Home “Fiqh consultation” opens the teacher list', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    final book = find.text('Book a consultation');
+    await tester.scrollUntilVisible(book, 300, scrollable: _page);
+    await tester.tap(book);
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-019'), findsOneWidget);
+    expect(find.text('Choose'), findsWidgets);
+    expect(find.textContaining('From'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('list screens at text scale 2.0', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2.0;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await TestHarness.pumpApp(tester, locale: AppLocale.en);
-    for (final route in [AppRoute.plans, AppRoute.teachers]) {
+    for (final route in [
+      AppRoute.plans,
+      AppRoute.teachers,
+      AppRoute.consultation,
+    ]) {
       await _go(tester, route);
       expect(tester.takeException(), isNull, reason: route);
     }
@@ -269,6 +287,7 @@ void main() {
     AppRoute.region: 'UX-GLOB-017',
     AppRoute.plans: 'UX-MOBILE-018',
     AppRoute.teachers: 'UX-MOBILE-016',
+    AppRoute.consultation: 'UX-MOBILE-019',
     '/web/booking': 'UX-LEARNER-008',
   };
 

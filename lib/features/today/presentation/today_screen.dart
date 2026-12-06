@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/base/dependency_injection.dart';
 import '../../../core/blocs/generic_cubit/generic_cubit.dart';
+import '../../../core/config/feature_flags.dart';
 import '../../../core/constants/asset_paths.dart';
 import '../../../core/contracts/shared_views.dart';
 import '../../../core/design_system/design_system.dart';
@@ -19,6 +20,7 @@ import '../domain/entities/today_entities.dart';
 import 'view_models/today_view_model.dart';
 import 'widgets/home_showcase.dart';
 
+part 'items/consultation_section.dart';
 part 'items/next_lesson_glass_card.dart';
 part 'items/plans_rail.dart';
 part 'items/shortcuts_grid.dart';

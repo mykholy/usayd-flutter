@@ -13,6 +13,7 @@ import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/classroom/presentation/classroom_screen.dart';
 import '../../features/competition/presentation/competition_screen.dart';
+import '../../features/consultation/presentation/consultation_teachers_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
 import '../../features/kids/presentation/kids_me_screen.dart';
 import '../../features/kids/presentation/kids_mission_screen.dart';

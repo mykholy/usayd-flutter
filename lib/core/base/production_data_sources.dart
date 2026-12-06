@@ -7,6 +7,7 @@ import '../../features/app_status/data/datasources/app_status_remote_data_source
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
+import '../../features/consultation/data/datasources/consultation_remote_data_source.dart';
 import '../../features/exam/data/datasources/exam_remote_data_source.dart';
 import '../../features/kids/data/datasources/kids_remote_data_source.dart';
 import '../../features/kids/domain/repositories/kids_repository.dart';
@@ -69,6 +70,9 @@ void registerProductionDataSources(GetIt sl) {
     ..registerLazySingleton<StoreLauncher>(UrlStoreLauncher.new)
     ..registerLazySingleton<AuthRemoteDataSource>(
       () => AuthApiDataSource(client: sl(), storage: sl()),
+    )
+    ..registerLazySingleton<ConsultationRemoteDataSource>(
+      () => const PendingConsultationRemoteDataSource(),
     )
     ..registerLazySingleton<TodayRemoteDataSource>(
       () => const PendingTodayRemoteDataSource(),

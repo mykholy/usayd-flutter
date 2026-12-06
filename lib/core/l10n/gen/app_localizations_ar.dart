@@ -1496,4 +1496,49 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'مواعيد بتوقيتك المحلي، وتقرير بعد كل حصة يوصلك أول بأول.';
+
+  @override
+  String get consultationKicker => 'اسأل باطمئنان';
+
+  @override
+  String get consultationTitle => 'استشارة فقهية';
+
+  @override
+  String get consultationNote => 'مع معلم تختاره، في وقت يناسبك.';
+
+  @override
+  String get consultationBook => 'احجز استشارة';
+
+  @override
+  String get consultationStep1 => 'اختر المعلم';
+
+  @override
+  String get consultationStep2 => 'حدّد المدة واليوم والساعة';
+
+  @override
+  String get consultationStep3 => 'يصل المعلم إشعار بعد الدفع';
+
+  @override
+  String get consultationTeachersNote => 'اختر المعلم الذي تريد أن تسأله.';
+
+  @override
+  String consultationFrom(String price) {
+    return 'ابتداءً من $price';
+  }
+
+  @override
+  String consultationNextFree(String when) {
+    return 'أقرب موعد: $when';
+  }
+
+  @override
+  String get consultationNoSlot => 'لا مواعيد متاحة حاليًا';
+
+  @override
+  String get consultationChoose => 'اختيار';
+
+  @override
+  String consultationMinutes(String n) {
+    return '$n دقيقة';
+  }
 }

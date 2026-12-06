@@ -39,6 +39,7 @@ abstract final class RouteGuard {
       location.startsWith('/exam/') ||
       location.startsWith('/profiles/') ||
       location == AppRoute.plans ||
+      location.startsWith(AppRoute.consultation) ||
       location == AppRoute.teachers ||
       location == AppRoute.appStyle ||
       location == AppRoute.region ||

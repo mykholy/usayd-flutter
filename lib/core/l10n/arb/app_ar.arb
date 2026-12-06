@@ -429,5 +429,18 @@
   "onboarding2Body": "خطة يعتمدها معلمك، وخريطة للحفظ تذكّرك بالمراجعة في وقتها.",
   "onboarding3Kicker": "حصة مباشرة؟",
   "onboarding3Title": "احجز بتوقيتك وتابع تقدّمك",
-  "onboarding3Body": "مواعيد بتوقيتك المحلي، وتقرير بعد كل حصة يوصلك أول بأول."
+  "onboarding3Body": "مواعيد بتوقيتك المحلي، وتقرير بعد كل حصة يوصلك أول بأول.",
+  "consultationKicker": "اسأل باطمئنان",
+  "consultationTitle": "استشارة فقهية",
+  "consultationNote": "مع معلم تختاره، في وقت يناسبك.",
+  "consultationBook": "احجز استشارة",
+  "consultationStep1": "اختر المعلم",
+  "consultationStep2": "حدّد المدة واليوم والساعة",
+  "consultationStep3": "يصل المعلم إشعار بعد الدفع",
+  "consultationTeachersNote": "اختر المعلم الذي تريد أن تسأله.",
+  "consultationFrom": "ابتداءً من {price}",
+  "consultationNextFree": "أقرب موعد: {when}",
+  "consultationNoSlot": "لا مواعيد متاحة حاليًا",
+  "consultationChoose": "اختيار",
+  "consultationMinutes": "{n} دقيقة"
 }

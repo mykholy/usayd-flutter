@@ -10,6 +10,7 @@ import '../../features/app_status/data/datasources/app_status_remote_data_source
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
+import '../../features/consultation/data/datasources/consultation_remote_data_source.dart';
 import '../../features/exam/data/datasources/exam_remote_data_source.dart';
 import '../../features/kids/data/datasources/kids_remote_data_source.dart';
 import '../../features/kids/domain/repositories/kids_repository.dart';
@@ -22,6 +23,7 @@ import '../../features/teacher/data/datasources/teacher_remote_data_source.dart'
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import 'fixture_app_status_data_source.dart';
 import 'fixture_auth_data_source.dart';
+import 'fixture_consultation_data_source.dart';
 import 'fixture_learning_data_sources.dart';
 import 'fixture_network.dart';
 import 'fixture_profile_data_sources.dart';
@@ -57,6 +59,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<Clock>(clock)
       ..registerSingleton<FeatureFlags>(flags)
       ..registerSingleton<AuthRemoteDataSource>(auth ?? FixtureAuthDataSource())
+      ..registerSingleton<ConsultationRemoteDataSource>(
+        FixtureConsultationDataSource(s, time),
+      )
       ..registerSingleton<TodayRemoteDataSource>(
         FixtureTodayDataSource(s, time),
       )

@@ -5,6 +5,7 @@ void _registerViewModels() {
     ..registerFactory(() => LoginViewModel(signIn: sl()))
     ..registerFactory(() => RegisterViewModel(register: sl()))
     ..registerFactory(() => OtpViewModel(verify: sl(), resend: sl()))
+    ..registerFactory(() => ConsultationTeachersViewModel(repository: sl()))
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl(), clock: sl()))
     ..registerFactory(() => MemoryMapViewModel(getMemoryMap: sl()))

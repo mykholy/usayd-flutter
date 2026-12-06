@@ -40,6 +40,12 @@ List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
     parent: root,
   ),
   _screen(
+    AppRoute.consultation,
+    'UX-MOBILE-019',
+    (_) => const ConsultationTeachersScreen(),
+    parent: root,
+  ),
+  _screen(
     AppRoute.plans,
     'UX-MOBILE-018',
     (_) => const PlansScreen(),
