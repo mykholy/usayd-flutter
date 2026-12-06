@@ -46,6 +46,12 @@ List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
     parent: root,
   ),
   _screen(
+    '/consultation/:teacherId',
+    'UX-MOBILE-019-BOOK',
+    (s) => ConsultationBookingScreen(teacherId: s.pathParameters['teacherId']!),
+    parent: root,
+  ),
+  _screen(
     AppRoute.plans,
     'UX-MOBILE-018',
     (_) => const PlansScreen(),

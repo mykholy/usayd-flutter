@@ -442,5 +442,15 @@
   "consultationNextFree": "أقرب موعد: {when}",
   "consultationNoSlot": "لا مواعيد متاحة حاليًا",
   "consultationChoose": "اختيار",
-  "consultationMinutes": "{n} دقيقة"
+  "consultationMinutes": "{n} دقيقة",
+  "consultationLengthTitle": "كم المدة؟",
+  "consultationDayTitle": "اختر اليوم",
+  "consultationHourTitle": "اختر الساعة",
+  "consultationHourTaken": "{time}، محجوز",
+  "consultationZoneNote": "الأوقات بتوقيت {city} ({offset}).",
+  "consultationQuestionLabel": "سؤالك (اختياري)",
+  "consultationQuestionHint": "اكتبه باختصار ليستعد المعلم.",
+  "consultationContinue": "تابع إلى الدفع",
+  "consultationSlotTakenTitle": "تم حجز هذا الموعد للتو",
+  "consultationSlotTakenBody": "اختر ساعة أخرى."
 }

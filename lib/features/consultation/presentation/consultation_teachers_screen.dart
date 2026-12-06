@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,9 +12,9 @@ import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../../today/presentation/widgets/home_showcase.dart';
 import '../domain/entities/consultation_entities.dart';
+import 'consultation_format.dart';
 import 'view_models/consultation_teachers_view_model.dart';
 
-part 'items/consultation_money.dart';
 part 'items/consultation_teacher_card.dart';
 
 /// UX-MOBILE-019 · /consultation: pick the teacher for a fiqh consultation.

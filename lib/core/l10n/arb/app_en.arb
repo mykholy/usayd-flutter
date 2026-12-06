@@ -1208,5 +1208,58 @@
         "type": "String"
       }
     }
+  },
+  "consultationLengthTitle": "How long?",
+  "@consultationLengthTitle": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationDayTitle": "Pick a day",
+  "@consultationDayTitle": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationHourTitle": "Pick an hour",
+  "@consultationHourTitle": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationHourTaken": "{time}, taken",
+  "@consultationHourTaken": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "consultationZoneNote": "Times are in {city} time ({offset}).",
+  "@consultationZoneNote": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "consultationQuestionLabel": "Your question (optional)",
+  "@consultationQuestionLabel": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationQuestionHint": "Write it briefly so the teacher can prepare.",
+  "@consultationQuestionHint": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationContinue": "Continue to payment",
+  "@consultationContinue": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationSlotTakenTitle": "That time was just taken",
+  "@consultationSlotTakenTitle": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationSlotTakenBody": "Pick another hour.",
+  "@consultationSlotTakenBody": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
   }
 }

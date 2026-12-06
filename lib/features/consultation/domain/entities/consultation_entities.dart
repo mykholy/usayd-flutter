@@ -83,6 +83,7 @@ class ConsultationHold {
     required this.minutes,
     required this.price,
     required this.expiresAtUtc,
+    required this.learnerZoneId,
     this.question,
   });
 
@@ -92,6 +93,9 @@ class ConsultationHold {
   final int minutes;
   final ConsultationPrice price;
   final DateTime expiresAtUtc;
+
+  /// The learner's IANA time zone, for showing the time.
+  final String learnerZoneId;
   final String? question;
 }
 
@@ -107,6 +111,7 @@ class Consultation {
     required this.minutes,
     required this.price,
     required this.status,
+    required this.learnerZoneId,
     this.question,
   });
 
@@ -116,5 +121,6 @@ class Consultation {
   final int minutes;
   final ConsultationPrice price;
   final ConsultationStatus status;
+  final String learnerZoneId;
   final String? question;
 }
