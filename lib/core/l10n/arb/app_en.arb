@@ -1261,5 +1261,83 @@
   "consultationSlotTakenBody": "Pick another hour.",
   "@consultationSlotTakenBody": {
     "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationSummaryTitle": "Review and pay",
+  "@consultationSummaryTitle": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationRowTeacher": "Teacher",
+  "@consultationRowTeacher": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationRowLength": "Length",
+  "@consultationRowLength": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationRowTime": "Your time",
+  "@consultationRowTime": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationRowTeacherTime": "Teacher's time",
+  "@consultationRowTeacherTime": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationRowTotal": "Total, tax included",
+  "@consultationRowTotal": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationHeldUntil": "Held for you until {time}",
+  "@consultationHeldUntil": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "consultationPay": "Pay {amount}",
+  "@consultationPay": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "consultationPayNote": "Sample payment: no money is taken.",
+  "@consultationPayNote": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationExpiredTitle": "Your hold ended",
+  "@consultationExpiredTitle": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationExpiredBody": "Pick the time again.",
+  "@consultationExpiredBody": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationPayFailedTitle": "Payment did not go through",
+  "@consultationPayFailedTitle": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationPayFailedBody": "Nothing was charged. Try again.",
+  "@consultationPayFailedBody": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationDoneTitle": "Booked",
+  "@consultationDoneTitle": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationDoneBody": "The teacher has been notified of your booking.",
+  "@consultationDoneBody": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationDoneHome": "Back to Home",
+  "@consultationDoneHome": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStartsIn": "You can join 10 minutes before the start.",
+  "@consultationStartsIn": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
   }
 }

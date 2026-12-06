@@ -35,7 +35,9 @@ Finder _keyed(String prefix) => find.byWidgetPredicate(
 );
 
 void main() {
-  testWidgets('learner picks a teacher, length, day and hour', (tester) async {
+  testWidgets('learner books a consultation: teacher → time → pay → booked', (
+    tester,
+  ) async {
     await TestHarness.pumpApp(tester, locale: AppLocale.en);
     await _go(tester, AppRoute.consultation);
     await tester.tap(find.text('Choose').first);
@@ -66,6 +68,29 @@ void main() {
     await _tapVisible(tester, hour);
     expect(tester.widget<UsaydButton>(cont).onPressed, isNotNull);
 
+    await tester.enterText(
+      find.byType(EditableText),
+      'Is wiping over socks valid?',
+    );
+    await _tapVisible(tester, cont);
+    expect(_screen('UX-MOBILE-019-PAY'), findsOneWidget);
+    expect(find.text('Is wiping over socks valid?'), findsOneWidget);
+    expect(find.textContaining('Held for you until'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(UsaydButton, 'Pay 89 SAR'));
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-019-DONE'), findsOneWidget);
+    expect(
+      find.text('The teacher has been notified of your booking.'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('pay without a hold shows the not-found panel', (tester) async {
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    await _go(tester, AppRoute.consultationPay);
+    expect(_screen('UX-MOBILE-019-PAY'), findsOneWidget);
+    expect(find.textContaining('HOLD_NOT_FOUND'), findsOneWidget);
   });
 }

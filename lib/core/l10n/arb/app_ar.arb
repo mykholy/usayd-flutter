@@ -452,5 +452,22 @@
   "consultationQuestionHint": "اكتبه باختصار ليستعد المعلم.",
   "consultationContinue": "تابع إلى الدفع",
   "consultationSlotTakenTitle": "تم حجز هذا الموعد للتو",
-  "consultationSlotTakenBody": "اختر ساعة أخرى."
+  "consultationSlotTakenBody": "اختر ساعة أخرى.",
+  "consultationSummaryTitle": "المراجعة والدفع",
+  "consultationRowTeacher": "المعلم",
+  "consultationRowLength": "المدة",
+  "consultationRowTime": "موعدك",
+  "consultationRowTeacherTime": "بتوقيت المعلم",
+  "consultationRowTotal": "الإجمالي شامل الضريبة",
+  "consultationHeldUntil": "محجوز لك حتى {time}",
+  "consultationPay": "ادفع {amount}",
+  "consultationPayNote": "دفع تجريبي: لا يُخصم أي مبلغ.",
+  "consultationExpiredTitle": "انتهى حجز الموعد",
+  "consultationExpiredBody": "اختر الوقت من جديد.",
+  "consultationPayFailedTitle": "لم تتم عملية الدفع",
+  "consultationPayFailedBody": "لم يُخصم أي مبلغ. حاول مرة أخرى.",
+  "consultationDoneTitle": "تم الحجز",
+  "consultationDoneBody": "تم إبلاغ المعلم بحجزك.",
+  "consultationDoneHome": "العودة للرئيسية",
+  "consultationStartsIn": "يمكنك الدخول قبل الموعد بعشر دقائق."
 }
