@@ -5,6 +5,7 @@ import 'package:usayd_flutter/core/contracts/api_contract.dart';
 import 'package:usayd_flutter/features/consultation/domain/entities/consultation_entities.dart';
 import 'package:usayd_flutter/features/consultation/domain/repositories/consultation_repository.dart';
 import 'package:usayd_flutter/features/consultation/presentation/view_models/consultation_booking_view_model.dart';
+import 'package:usayd_flutter/features/consultation/presentation/view_models/consultation_pay_view_model.dart';
 
 const _price = ConsultationPrice(amountMinor: 8900, currency: 'SAR');
 const _teacher = ConsultationTeacher(
@@ -20,11 +21,12 @@ class _FixedClock implements Clock {
   DateTime nowUtc() => DateTime.utc(2026, 12, 6, 10);
 }
 
-/// Repository whose hold fails with the configured code.
+/// Repository whose hold/pay fail with the configured code.
 class _Repo implements ConsultationRepository {
-  _Repo({this.holdError});
+  _Repo({this.holdError, this.payError});
 
   final String? holdError;
+  final String? payError;
   var holds = 0;
 
   @override
@@ -64,6 +66,7 @@ class _Repo implements ConsultationRepository {
 
   @override
   Future<Consultation> pay(String holdId) async {
+    if (payError != null) throw Failure(payError!, code: 410);
     return Consultation(
       id: 'c1',
       teacherName: 'Teacher',
@@ -117,5 +120,20 @@ void main() {
     await vm.holdSelected(null);
     expect(repo.holds, 0);
     vm.dispose();
+  });
+
+  test('pay: expired hold and double tap', () async {
+    final expired = ConsultationPayViewModel(
+      repository: _Repo(payError: 'HOLD_EXPIRED'),
+    );
+    await expired.pay('h1');
+    expect(expired.outcome.state.data, PayOutcome.expired);
+    expect(expired.booked.state.data, isNull);
+
+    final ok = ConsultationPayViewModel(repository: _Repo());
+    await ok.pay('h1');
+    expect(ok.booked.state.data?.id, 'c1');
+    expired.dispose();
+    ok.dispose();
   });
 }

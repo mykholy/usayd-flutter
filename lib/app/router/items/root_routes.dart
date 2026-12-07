@@ -50,6 +50,28 @@ List<RouteBase> _rootRoutes(
     parent: root,
   ),
   _screen(
+    AppRoute.consultationPay,
+    'UX-MOBILE-019-PAY',
+    (s) => ConsultationPayScreen(
+      hold: switch (s.extra) {
+        final ConsultationHold h => h,
+        _ => null,
+      },
+    ),
+    parent: root,
+  ),
+  _screen(
+    AppRoute.consultationDone,
+    'UX-MOBILE-019-DONE',
+    (s) => ConsultationDoneScreen(
+      consultation: switch (s.extra) {
+        final Consultation c => c,
+        _ => null,
+      },
+    ),
+    parent: root,
+  ),
+  _screen(
     '/consultation/:teacherId',
     'UX-MOBILE-019-BOOK',
     (s) => ConsultationBookingScreen(teacherId: s.pathParameters['teacherId']!),

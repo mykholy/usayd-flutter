@@ -1577,6 +1577,61 @@ class AppLocalizationsAr extends AppLocalizations {
   String get consultationSlotTakenBody => 'اختر ساعة أخرى.';
 
   @override
+  String get consultationSummaryTitle => 'المراجعة والدفع';
+
+  @override
+  String get consultationRowTeacher => 'المعلم';
+
+  @override
+  String get consultationRowLength => 'المدة';
+
+  @override
+  String get consultationRowTime => 'موعدك';
+
+  @override
+  String get consultationRowTeacherTime => 'بتوقيت المعلم';
+
+  @override
+  String get consultationRowTotal => 'الإجمالي شامل الضريبة';
+
+  @override
+  String consultationHeldUntil(String time) {
+    return 'محجوز لك حتى $time';
+  }
+
+  @override
+  String consultationPay(String amount) {
+    return 'ادفع $amount';
+  }
+
+  @override
+  String get consultationPayNote => 'دفع تجريبي: لا يُخصم أي مبلغ.';
+
+  @override
+  String get consultationExpiredTitle => 'انتهى حجز الموعد';
+
+  @override
+  String get consultationExpiredBody => 'اختر الوقت من جديد.';
+
+  @override
+  String get consultationPayFailedTitle => 'لم تتم عملية الدفع';
+
+  @override
+  String get consultationPayFailedBody => 'لم يُخصم أي مبلغ. حاول مرة أخرى.';
+
+  @override
+  String get consultationDoneTitle => 'تم الحجز';
+
+  @override
+  String get consultationDoneBody => 'تم إبلاغ المعلم بحجزك.';
+
+  @override
+  String get consultationDoneHome => 'العودة للرئيسية';
+
+  @override
+  String get consultationStartsIn => 'يمكنك الدخول قبل الموعد بعشر دقائق.';
+
+  @override
   String get toastSuccess => 'نجاح';
 
   @override
