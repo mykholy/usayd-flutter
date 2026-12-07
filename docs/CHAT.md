@@ -105,6 +105,18 @@ off, the routes are not registered, and the data sources fail with
   without moving what is on screen. Further than a screen from the bottom, a
   round button goes back to the latest message and counts what arrived
   meanwhile; my own message always scrolls to the bottom.
+- **Composer.** A rounded field that grows to five lines and takes the
+  direction of what is typed (Arabic right to left, Latin left to right).
+  While it is empty the round button is the mic; with the first letter it
+  turns into a lamp-gold Send with a quick turn. Send gives a light haptic,
+  clears the field and stops “typing”. The mic says voice messages are
+  coming: recording waits for USYD-768 and `recording_v1`. Offline, a note
+  above the field says the messages go out when the connection is back.
+  Dragging the conversation hides the keyboard.
+- **Motion.** A message that arrives while the thread is open, mine or
+  theirs, rises in from its sender's side (lift, fade, slight scale), and so
+  does the typing bubble. Messages already there and older pages stay
+  still. Under reduced motion nothing moves.
 - **States.** Loading shows bubble-shaped placeholders and a quiet header;
   an error offers Retry; an empty thread says “No messages yet. Start with
   a salam.”

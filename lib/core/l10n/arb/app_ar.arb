@@ -436,6 +436,10 @@
   "chatSystem": "{event, select, booked{تم حجز حصة} moved{تغيّر موعد الحصة} other{تحديث}}",
   "chatNextLesson": "الحصة القادمة · {when}",
   "chatNotSent": "لم تُرسل. اضغط لإعادة المحاولة.",
+  "chatComposerHint": "اكتب رسالة…",
+  "chatSend": "إرسال",
+  "chatVoiceSoon": "الرسائل الصوتية قادمة في تحديث قريب.",
+  "chatOfflineHint": "أنت غير متصل. ستُرسل رسائلك عند عودة الاتصال.",
   "chatLatest": "الانتقال إلى أحدث الرسائل",
   "chatThreadEmpty": "لا توجد رسائل بعد. ابدأ بالسلام.",
   "chatEarlier": "جارٍ تحميل الرسائل السابقة"

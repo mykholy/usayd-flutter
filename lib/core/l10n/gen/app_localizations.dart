@@ -2717,6 +2717,30 @@ abstract class AppLocalizations {
   /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get chatComposerHint;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice messages are coming in an update soon.'**
+  String get chatVoiceSoon;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Your messages will go out when you\'re back.'**
+  String get chatOfflineHint;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
   /// **'Go to the latest messages'**
   String get chatLatest;
 
