@@ -111,7 +111,7 @@ class _ComposerState extends State<_Composer>
         !_recording &&
         context.read<SessionCubit>().state.data.isTeacher;
     final action = _recording
-        ? _ComposerAction.voice
+        ? (_held ? _ComposerAction.hold : _ComposerAction.voice)
         : editing != null
         ? _ComposerAction.save
         : _hasText
@@ -184,7 +184,12 @@ class _ComposerState extends State<_Composer>
                       child: AnimatedSwitcher(
                         duration: motion.fast,
                         child: _recording
-                            ? _RecorderBar(take: _take, onDelete: _dropVoice)
+                            ? _RecorderBar(
+                                take: _take,
+                                onDelete: _dropVoice,
+                                held: _held,
+                                slide: _slide,
+                              )
                             : _ComposerField(
                                 text: _text,
                                 focus: _focus,
@@ -196,16 +201,25 @@ class _ComposerState extends State<_Composer>
                               ),
                       ),
                     ),
-                    _ComposerButton(
-                      action: action,
-                      hint: _recorder.available
-                          ? l10n.chatRecordStart
-                          : l10n.chatVoiceSoon,
-                      onTap: switch (action) {
-                        _ComposerAction.mic => _record,
-                        _ComposerAction.voice => _sendVoice,
-                        _ => _send,
-                      },
+                    _HoldToRecord(
+                      enabled: action == _ComposerAction.mic,
+                      held: _recording && _held,
+                      slide: _slide,
+                      onStart: () => unawaited(_holdStart()),
+                      onMove: _holdMove,
+                      onEnd: _holdEnd,
+                      child: _ComposerButton(
+                        action: action,
+                        hint: _recorder.available
+                            ? l10n.chatRecordStart
+                            : l10n.chatVoiceSoon,
+                        onTap: switch (action) {
+                          _ComposerAction.mic => _record,
+                          _ComposerAction.voice => _sendVoice,
+                          _ComposerAction.hold => () {},
+                          _ => _send,
+                        },
+                      ),
                     ),
                   ],
                 ),

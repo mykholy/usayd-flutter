@@ -3103,6 +3103,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t start recording. Try again.'**
   String get chatRecordFailed;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide to cancel'**
+  String get chatRecordSlide;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording locked. Tap Send when you\'re done.'**
+  String get chatRecordLocked;
 }
 
 class _AppLocalizationsDelegate

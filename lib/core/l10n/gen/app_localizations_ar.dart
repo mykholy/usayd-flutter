@@ -1844,4 +1844,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatRecordFailed => 'تعذّر بدء التسجيل. حاول مرة أخرى.';
+
+  @override
+  String get chatRecordSlide => 'اسحب للإلغاء';
+
+  @override
+  String get chatRecordLocked => 'ثُبّت التسجيل. اضغط إرسال عند الانتهاء.';
 }

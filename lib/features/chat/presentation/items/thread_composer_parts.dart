@@ -1,8 +1,8 @@
 part of '../chat_thread_screen.dart';
 
 /// What the round button beside the field does: `voice` sends the voice
-/// note being recorded.
-enum _ComposerAction { mic, send, save, voice }
+/// note being recorded; `hold` is the mic held down to record.
+enum _ComposerAction { mic, send, save, voice, hold }
 
 /// Mic while the field is empty, Send once there is text or while
 /// recording, a check while editing: they swap with a quick turn and
@@ -29,6 +29,7 @@ class _ComposerButton extends StatelessWidget {
       _ComposerAction.send => (UsaydIcons.sendHorizontal, l10n.chatSend),
       _ComposerAction.save => (UsaydIcons.check, l10n.chatSave),
       _ComposerAction.voice => (UsaydIcons.sendHorizontal, l10n.chatRecordSend),
+      _ComposerAction.hold => (UsaydIcons.mic, l10n.chatRecording),
     };
     return Semantics(
       button: true,
@@ -36,40 +37,45 @@ class _ComposerButton extends StatelessWidget {
       hint: lit ? null : hint,
       onTap: onTap,
       excludeSemantics: true,
-      child: AnimatedContainer(
-        duration: context.motion.base,
-        curve: UsaydMotion.standardCurve,
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: lit ? c.lamp : c.bgRaised,
-          border: Border.all(color: lit ? c.lamp : c.line),
-          boxShadow: [
-            if (lit)
-              BoxShadow(
-                color: c.lamp.withValues(alpha: 0.35),
-                blurRadius: 14,
-                offset: const Offset(0, 4),
-              ),
-          ],
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: onTap,
-            child: AnimatedSwitcher(
-              duration: context.motion.base,
-              transitionBuilder: (child, animation) => RotationTransition(
-                turns: Tween(begin: 0.85, end: 1.0).animate(animation),
-                child: ScaleTransition(scale: animation, child: child),
-              ),
-              child: UsaydIcon(
-                icon,
-                key: ValueKey(action),
-                directional: icon == UsaydIcons.sendHorizontal,
-                color: lit ? c.onLamp : c.tx2,
+      // The held mic grows under the finger.
+      child: AnimatedScale(
+        scale: action == _ComposerAction.hold ? 1.2 : 1,
+        duration: context.motion.fast,
+        child: AnimatedContainer(
+          duration: context.motion.base,
+          curve: UsaydMotion.standardCurve,
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: lit ? c.lamp : c.bgRaised,
+            border: Border.all(color: lit ? c.lamp : c.line),
+            boxShadow: [
+              if (lit)
+                BoxShadow(
+                  color: c.lamp.withValues(alpha: 0.35),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
+                ),
+            ],
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onTap,
+              child: AnimatedSwitcher(
+                duration: context.motion.base,
+                transitionBuilder: (child, animation) => RotationTransition(
+                  turns: Tween(begin: 0.85, end: 1.0).animate(animation),
+                  child: ScaleTransition(scale: animation, child: child),
+                ),
+                child: UsaydIcon(
+                  icon,
+                  key: ValueKey(action),
+                  directional: icon == UsaydIcons.sendHorizontal,
+                  color: lit ? c.onLamp : c.tx2,
+                ),
               ),
             ),
           ),

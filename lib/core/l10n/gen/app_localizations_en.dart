@@ -1837,4 +1837,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatRecordFailed => 'Couldn\'t start recording. Try again.';
+
+  @override
+  String get chatRecordSlide => 'Slide to cancel';
+
+  @override
+  String get chatRecordLocked =>
+      'Recording locked. Tap Send when you\'re done.';
 }
