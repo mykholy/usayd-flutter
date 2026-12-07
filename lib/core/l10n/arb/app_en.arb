@@ -2117,12 +2117,204 @@
   "@scheduleContinue": {
     "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
   },
-  "scheduleSaved": "Your times are saved.",
-  "@scheduleSaved": {
-    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
-  },
   "teacherContinuePlan": "Continue with this teacher",
   "@teacherContinuePlan": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "reviewTitle": "Review and agree",
+  "@reviewTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewHoldLeft": "Your times are kept for {time}",
+  "@reviewHoldLeft": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewHoldWarn": "One minute left to keep your times.",
+  "@reviewHoldWarn": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewExpiredTitle": "Your times were released",
+  "@reviewExpiredTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewExpiredBody": "They are kept only for a short while. Hold them again if they are still free.",
+  "@reviewExpiredBody": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewHoldAgain": "Hold again",
+  "@reviewHoldAgain": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewPartialTitle": "Some times were taken",
+  "@reviewPartialTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewPartialBody": "Pick other times for these dates. The rest stay yours.",
+  "@reviewPartialBody": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewTakenTitle": "These times are no longer free",
+  "@reviewTakenTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewPickAgain": "Pick times again",
+  "@reviewPickAgain": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewNotSoldTitle": "This plan is not sold in your market yet",
+  "@reviewNotSoldTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewTooManyTitle": "Too many attempts",
+  "@reviewTooManyTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewTooManyBody": "Try again in a little while.",
+  "@reviewTooManyBody": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewTryAgain": "Try again",
+  "@reviewTryAgain": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewSummaryTitle": "Your plan",
+  "@reviewSummaryTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewTeacher": "Teacher: {name}",
+  "@reviewTeacher": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewFirstLesson": "First lesson: {date}",
+  "@reviewFirstLesson": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewDatesTitle": "All {count} dates",
+  "@reviewDatesTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewQuoteTitle": "Price",
+  "@reviewQuoteTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewMerchant": "Sold by {merchant}",
+  "@reviewMerchant": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.",
+    "placeholders": {
+      "merchant": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewSubtotal": "Subtotal",
+  "@reviewSubtotal": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewDiscount": "Discount",
+  "@reviewDiscount": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewTax": "VAT",
+  "@reviewTax": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewTaxIncluded": "VAT (included)",
+  "@reviewTaxIncluded": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewTotal": "Total",
+  "@reviewTotal": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewQuoteValid": "This price is valid until {time}",
+  "@reviewQuoteValid": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewQuoteExpiredTitle": "This price has expired",
+  "@reviewQuoteExpiredTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewQuoteRefresh": "Get a new price",
+  "@reviewQuoteRefresh": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewChangedTitle": "The price changed",
+  "@reviewChangedTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewChangedBody": "The new total is {total}. Agree again to continue.",
+  "@reviewChangedBody": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewChangedConfirm": "I have seen the new total",
+  "@reviewChangedConfirm": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewRenewalTitle": "Renewal",
+  "@reviewRenewalTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewRefundTitle": "Cancellation and refunds",
+  "@reviewRefundTitle": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewAgreeRenewal": "I agree that my plan renews by itself.",
+  "@reviewAgreeRenewal": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewPay": "Pay {total}",
+  "@reviewPay": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewPayPlain": "Pay",
+  "@reviewPayPlain": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewPayOffline": "You are offline. Connect to pay.",
+  "@reviewPayOffline": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "reviewPayNext": "Payment opens in the next step.",
+  "@reviewPayNext": {
+    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
+  },
+  "scheduleSaved": "Your times are saved.",
+  "@scheduleSaved": {
     "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
   }
 }

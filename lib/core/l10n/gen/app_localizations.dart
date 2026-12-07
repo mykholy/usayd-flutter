@@ -3797,14 +3797,242 @@ abstract class AppLocalizations {
   /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:
-  /// **'Your times are saved.'**
-  String get scheduleSaved;
+  /// **'Continue with this teacher'**
+  String get teacherContinuePlan;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and agree'**
+  String get reviewTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your times are kept for {time}'**
+  String reviewHoldLeft(String time);
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'One minute left to keep your times.'**
+  String get reviewHoldWarn;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your times were released'**
+  String get reviewExpiredTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'They are kept only for a short while. Hold them again if they are still free.'**
+  String get reviewExpiredBody;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold again'**
+  String get reviewHoldAgain;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Some times were taken'**
+  String get reviewPartialTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick other times for these dates. The rest stay yours.'**
+  String get reviewPartialBody;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'These times are no longer free'**
+  String get reviewTakenTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick times again'**
+  String get reviewPickAgain;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is not sold in your market yet'**
+  String get reviewNotSoldTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts'**
+  String get reviewTooManyTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a little while.'**
+  String get reviewTooManyBody;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get reviewTryAgain;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get reviewSummaryTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher: {name}'**
+  String reviewTeacher(String name);
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'First lesson: {date}'**
+  String reviewFirstLesson(String date);
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} dates'**
+  String reviewDatesTitle(String count);
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get reviewQuoteTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold by {merchant}'**
+  String reviewMerchant(String merchant);
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get reviewSubtotal;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get reviewDiscount;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT'**
+  String get reviewTax;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT (included)'**
+  String get reviewTaxIncluded;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get reviewTotal;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This price is valid until {time}'**
+  String reviewQuoteValid(String time);
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This price has expired'**
+  String get reviewQuoteExpiredTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a new price'**
+  String get reviewQuoteRefresh;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The price changed'**
+  String get reviewChangedTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The new total is {total}. Agree again to continue.'**
+  String reviewChangedBody(String total);
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'I have seen the new total'**
+  String get reviewChangedConfirm;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal'**
+  String get reviewRenewalTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation and refunds'**
+  String get reviewRefundTitle;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that my plan renews by itself.'**
+  String get reviewAgreeRenewal;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {total}'**
+  String reviewPay(String total);
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get reviewPayPlain;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Connect to pay.'**
+  String get reviewPayOffline;
+
+  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment opens in the next step.'**
+  String get reviewPayNext;
 
   /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:
-  /// **'Continue with this teacher'**
-  String get teacherContinuePlan;
+  /// **'Your times are saved.'**
+  String get scheduleSaved;
 }
 
 class _AppLocalizationsDelegate

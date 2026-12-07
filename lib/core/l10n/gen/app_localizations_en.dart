@@ -2246,8 +2246,140 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scheduleContinue => 'Continue';
 
   @override
-  String get scheduleSaved => 'Your times are saved.';
+  String get teacherContinuePlan => 'Continue with this teacher';
 
   @override
-  String get teacherContinuePlan => 'Continue with this teacher';
+  String get reviewTitle => 'Review and agree';
+
+  @override
+  String reviewHoldLeft(String time) {
+    return 'Your times are kept for $time';
+  }
+
+  @override
+  String get reviewHoldWarn => 'One minute left to keep your times.';
+
+  @override
+  String get reviewExpiredTitle => 'Your times were released';
+
+  @override
+  String get reviewExpiredBody =>
+      'They are kept only for a short while. Hold them again if they are still free.';
+
+  @override
+  String get reviewHoldAgain => 'Hold again';
+
+  @override
+  String get reviewPartialTitle => 'Some times were taken';
+
+  @override
+  String get reviewPartialBody =>
+      'Pick other times for these dates. The rest stay yours.';
+
+  @override
+  String get reviewTakenTitle => 'These times are no longer free';
+
+  @override
+  String get reviewPickAgain => 'Pick times again';
+
+  @override
+  String get reviewNotSoldTitle => 'This plan is not sold in your market yet';
+
+  @override
+  String get reviewTooManyTitle => 'Too many attempts';
+
+  @override
+  String get reviewTooManyBody => 'Try again in a little while.';
+
+  @override
+  String get reviewTryAgain => 'Try again';
+
+  @override
+  String get reviewSummaryTitle => 'Your plan';
+
+  @override
+  String reviewTeacher(String name) {
+    return 'Teacher: $name';
+  }
+
+  @override
+  String reviewFirstLesson(String date) {
+    return 'First lesson: $date';
+  }
+
+  @override
+  String reviewDatesTitle(String count) {
+    return 'All $count dates';
+  }
+
+  @override
+  String get reviewQuoteTitle => 'Price';
+
+  @override
+  String reviewMerchant(String merchant) {
+    return 'Sold by $merchant';
+  }
+
+  @override
+  String get reviewSubtotal => 'Subtotal';
+
+  @override
+  String get reviewDiscount => 'Discount';
+
+  @override
+  String get reviewTax => 'VAT';
+
+  @override
+  String get reviewTaxIncluded => 'VAT (included)';
+
+  @override
+  String get reviewTotal => 'Total';
+
+  @override
+  String reviewQuoteValid(String time) {
+    return 'This price is valid until $time';
+  }
+
+  @override
+  String get reviewQuoteExpiredTitle => 'This price has expired';
+
+  @override
+  String get reviewQuoteRefresh => 'Get a new price';
+
+  @override
+  String get reviewChangedTitle => 'The price changed';
+
+  @override
+  String reviewChangedBody(String total) {
+    return 'The new total is $total. Agree again to continue.';
+  }
+
+  @override
+  String get reviewChangedConfirm => 'I have seen the new total';
+
+  @override
+  String get reviewRenewalTitle => 'Renewal';
+
+  @override
+  String get reviewRefundTitle => 'Cancellation and refunds';
+
+  @override
+  String get reviewAgreeRenewal => 'I agree that my plan renews by itself.';
+
+  @override
+  String reviewPay(String total) {
+    return 'Pay $total';
+  }
+
+  @override
+  String get reviewPayPlain => 'Pay';
+
+  @override
+  String get reviewPayOffline => 'You are offline. Connect to pay.';
+
+  @override
+  String get reviewPayNext => 'Payment opens in the next step.';
+
+  @override
+  String get scheduleSaved => 'Your times are saved.';
 }
