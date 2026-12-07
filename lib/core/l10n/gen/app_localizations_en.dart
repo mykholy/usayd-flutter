@@ -1536,6 +1536,41 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get consultationLengthTitle => 'How long?';
+
+  @override
+  String get consultationDayTitle => 'Pick a day';
+
+  @override
+  String get consultationHourTitle => 'Pick an hour';
+
+  @override
+  String consultationHourTaken(String time) {
+    return '$time, taken';
+  }
+
+  @override
+  String consultationZoneNote(String city, String offset) {
+    return 'Times are in $city time ($offset).';
+  }
+
+  @override
+  String get consultationQuestionLabel => 'Your question (optional)';
+
+  @override
+  String get consultationQuestionHint =>
+      'Write it briefly so the teacher can prepare.';
+
+  @override
+  String get consultationContinue => 'Continue to payment';
+
+  @override
+  String get consultationSlotTakenTitle => 'That time was just taken';
+
+  @override
+  String get consultationSlotTakenBody => 'Pick another hour.';
+
+  @override
   String get toastSuccess => 'Success';
 
   @override

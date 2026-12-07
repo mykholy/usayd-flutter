@@ -2756,6 +2756,66 @@ abstract class AppLocalizations {
   /// **'{n} min'**
   String consultationMinutes(String n);
 
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'How long?'**
+  String get consultationLengthTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day'**
+  String get consultationDayTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an hour'**
+  String get consultationHourTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, taken'**
+  String consultationHourTaken(String time);
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Times are in {city} time ({offset}).'**
+  String consultationZoneNote(String city, String offset);
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question (optional)'**
+  String get consultationQuestionLabel;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it briefly so the teacher can prepare.'**
+  String get consultationQuestionHint;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to payment'**
+  String get consultationContinue;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'That time was just taken'**
+  String get consultationSlotTakenTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another hour.'**
+  String get consultationSlotTakenBody;
+
   /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
   ///
   /// In en, this message translates to:

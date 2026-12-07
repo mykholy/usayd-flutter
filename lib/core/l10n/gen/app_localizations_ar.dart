@@ -1543,6 +1543,40 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get consultationLengthTitle => 'كم المدة؟';
+
+  @override
+  String get consultationDayTitle => 'اختر اليوم';
+
+  @override
+  String get consultationHourTitle => 'اختر الساعة';
+
+  @override
+  String consultationHourTaken(String time) {
+    return '$time، محجوز';
+  }
+
+  @override
+  String consultationZoneNote(String city, String offset) {
+    return 'الأوقات بتوقيت $city ($offset).';
+  }
+
+  @override
+  String get consultationQuestionLabel => 'سؤالك (اختياري)';
+
+  @override
+  String get consultationQuestionHint => 'اكتبه باختصار ليستعد المعلم.';
+
+  @override
+  String get consultationContinue => 'تابع إلى الدفع';
+
+  @override
+  String get consultationSlotTakenTitle => 'تم حجز هذا الموعد للتو';
+
+  @override
+  String get consultationSlotTakenBody => 'اختر ساعة أخرى.';
+
+  @override
   String get toastSuccess => 'نجاح';
 
   @override
