@@ -11,6 +11,7 @@ class FeatureFlags {
     this.fiqhConsultationV1 = false,
     this.proposedApiV1 = false,
     this.chatV1 = false,
+    this.checkoutV1 = false,
   });
 
   /// Dev builds: show every designed experience; integrations stay off.
@@ -23,7 +24,8 @@ class FeatureFlags {
       recordingV1 = false,
       fiqhConsultationV1 = true,
       proposedApiV1 = false,
-      chatV1 = true;
+      chatV1 = true,
+      checkoutV1 = true;
 
   /// `kids_mode` — Kids app style (D-35, D-36, D-37).
   /// Off → Professional mode for everyone.
@@ -55,6 +57,11 @@ class FeatureFlags {
   /// owner adds it with the chat safeguarding policy (USYD-31). Off in
   /// production; dev builds show the inbox on sample data.
   final bool chatV1;
+
+  /// `checkout_v1` (USYD-772; owner decisions O-01, O-02 and USYD-770 D1).
+  /// Off in production: prices hidden, no Pay button, “Available soon /
+  /// Notify me” instead. Dev builds show the whole journey on sample data.
+  final bool checkoutV1;
 }
 
 /// Age bands for the default app style (D-35 proposal, remote config).
