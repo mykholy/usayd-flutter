@@ -116,6 +116,49 @@ void main() {
     }
   }
 
+  group('surface (USYD-790)', () {
+    for (final status in [
+      AppStatusScenario.forceUpdate,
+      AppStatusScenario.maintenance,
+    ]) {
+      testWidgets('${status.name}: light Pro is paper, not night', (
+        tester,
+      ) async {
+        await TestHarness.pumpApp(tester, appStatus: status);
+        expect(
+          find.descendant(of: gateScreen, matching: find.byType(PaperSurface)),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: gateScreen, matching: find.byType(NightSurface)),
+          findsNothing,
+        );
+      });
+
+      for (final night in [
+        ('dark', ThemeMode.dark, InterfaceMode.pro),
+        ('Kids', ThemeMode.light, InterfaceMode.kids),
+      ]) {
+        testWidgets('${status.name}: ${night.$1} stays night', (tester) async {
+          await TestHarness.pumpApp(
+            tester,
+            appStatus: status,
+            themeMode: night.$2,
+            mode: night.$3,
+          );
+          expect(
+            find.descendant(
+              of: gateScreen,
+              matching: find.byType(NightSurface),
+            ),
+            findsOneWidget,
+          );
+          expect(find.byType(PaperSurface), findsNothing);
+        });
+      }
+    }
+  });
+
   testWidgets('the gate holds against back and every route', (tester) async {
     await TestHarness.pumpApp(
       tester,

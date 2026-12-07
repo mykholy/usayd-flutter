@@ -20,7 +20,6 @@ abstract final class UsaydAssets {
   static const String patternStarsParchment =
       'assets/illustrations/pattern-star-paper.svg';
   static const String lanternsNight = 'assets/illustrations/lanterns-night.svg';
-  static const String lanternsPaper = 'assets/illustrations/lanterns-paper.svg';
 
   // Welcome pages: hand-drawn doodles on a pastel blob.
   static const String onboardingTeacher =

@@ -1,7 +1,7 @@
 part of '../register_screen.dart';
 
-/// “Create learner account” (Naskh display) + Mushaf star ornament +
-/// subtitle + night scene.
+/// “Create learner account” + underline ornament + subtitle + the
+/// hand-drawn wird map on paper (night scene on night).
 class _RegisterHero extends StatelessWidget {
   const _RegisterHero();
 
@@ -31,10 +31,12 @@ class _RegisterHero extends StatelessWidget {
             ],
           ),
         ),
-        const UsaydIllustration(
-          UsaydAssets.heroNightScene,
-          width: 110,
-          height: 110,
+        UsaydIllustration(
+          context.onNight
+              ? UsaydAssets.heroNightScene
+              : UsaydAssets.onboardingWird,
+          width: 120,
+          height: context.onNight ? 110 : 100,
         ),
       ],
     );

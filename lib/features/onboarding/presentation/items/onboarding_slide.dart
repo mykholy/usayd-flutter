@@ -62,6 +62,7 @@ class _OnboardingPage extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: UsaydSpace.s16),
                 child: UsaydIllustration(
                   slide.art,
+                  themed: true,
                   height: (box.maxHeight * 0.56).clamp(180, 380).toDouble(),
                 ),
               ),

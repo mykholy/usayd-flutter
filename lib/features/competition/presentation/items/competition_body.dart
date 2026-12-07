@@ -17,6 +17,7 @@ class _CompetitionBody extends StatelessWidget {
           title: l10n.compBannerTitle,
           body: l10n.compBannerBody,
           illustration: UsaydAssets.spotCompetition,
+          panel: context.tokens.okBg,
         ),
         const SampleDataTag(),
         for (final card in view.cards) _CompetitionCardView(card: card),
