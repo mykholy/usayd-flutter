@@ -44,6 +44,11 @@ abstract final class AppRoute {
   static const teachers = '/teachers';
   static String web(WebDestination d) => '/web/${d.name}';
 
+  /// Learner–teacher chat (USYD-756), behind `chatV1`.
+  static const messages = '/messages';
+  static String chatThread(String conversationId) =>
+      '$messages/$conversationId';
+
   // Teacher shell.
   static const teacher = '/teacher';
   static String teacherReport(String lessonId) => '/teacher/report/$lessonId';

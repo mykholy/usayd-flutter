@@ -8,6 +8,12 @@ void _registerViewModels() {
     ..registerFactory(() => ConsultationTeachersViewModel(repository: sl()))
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl(), clock: sl()))
+    ..registerLazySingleton(() => ChatUnreadBadge(sl()))
+    ..registerFactory(() => InboxViewModel(repository: sl(), badge: sl()))
+    ..registerLazySingleton(() => ChatOutbox(sl()), dispose: (o) => o.close())
+    ..registerFactory(
+      () => ThreadViewModel(repository: sl(), outbox: sl(), clock: sl()),
+    )
     ..registerFactory(() => MemoryMapViewModel(getMemoryMap: sl()))
     ..registerFactory(() => CoachViewModel(getSuggestions: sl()))
     ..registerFactory(() => CompetitionViewModel(getCompetitions: sl()))
