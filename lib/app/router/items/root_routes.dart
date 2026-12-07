@@ -1,7 +1,11 @@
 part of '../app_router.dart';
 
-/// Full-screen and pushed routes outside the tab shells.
-List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
+/// Full-screen and pushed routes outside the tab shells. The chat routes
+/// exist only with `chatV1`.
+List<RouteBase> _rootRoutes(
+  GlobalKey<NavigatorState> root,
+  FeatureFlags flags,
+) => [
   _screen(AppRoute.splash, 'UX-MOBILE-000', (_) => const SplashScreen()),
   _screen(AppRoute.appGate, 'UX-APP-GATE', (_) => const AppGateScreen()),
   _screen(
@@ -97,6 +101,20 @@ List<RouteBase> _rootRoutes(GlobalKey<NavigatorState> root) => [
     (_) => const RegionScreen(),
     parent: root,
   ),
+  if (flags.chatV1) ...[
+    _screen(
+      AppRoute.messages,
+      'UX-CHAT-001',
+      (_) => const InboxScreen(),
+      parent: root,
+    ),
+    _screen(
+      '${AppRoute.messages}/:id',
+      'UX-CHAT-002',
+      (s) => ChatThreadScreen(conversationId: s.pathParameters['id']!),
+      parent: root,
+    ),
+  ],
   _screen(
     '/web/:destination',
     'WEB-FALLBACK',

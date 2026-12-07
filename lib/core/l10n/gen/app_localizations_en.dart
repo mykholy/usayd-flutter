@@ -1626,4 +1626,439 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get consultationStartsIn =>
       'You can join 10 minutes before the start.';
+
+  @override
+  String get toastSuccess => 'Success';
+
+  @override
+  String get toastInfo => 'Info';
+
+  @override
+  String get toastWarning => 'Warning';
+
+  @override
+  String get toastError => 'Error';
+
+  @override
+  String get chatTitle => 'Messages';
+
+  @override
+  String chatFilter(String filter) {
+    String _temp0 = intl.Intl.selectLogic(filter, {
+      'unread': 'Unread',
+      'pinned': 'Pinned',
+      'other': 'All',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatTyping => 'typing…';
+
+  @override
+  String get chatYou => 'You';
+
+  @override
+  String chatKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'voice': 'Voice note',
+      'image': 'Photo',
+      'video': 'Video',
+      'file': 'File',
+      'recitation': 'Recitation',
+      'homework': 'Homework',
+      'quran': 'Qur’an passage',
+      'lesson': 'Lesson summary',
+      'system': 'Update',
+      'other': 'Message',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatYesterday => 'Yesterday';
+
+  @override
+  String get chatEmpty => 'No conversations yet';
+
+  @override
+  String chatNoResults(String query) {
+    return 'No conversations match “$query”';
+  }
+
+  @override
+  String chatUnread(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n unread messages',
+      one: '1 unread message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'pinned': 'Pinned',
+      'muted': 'Muted',
+      'other': 'Online',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatDelivery(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'sending': 'Sending',
+      'sent': 'Sent',
+      'delivered': 'Delivered',
+      'failed': 'Not sent',
+      'other': 'Read',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatSearchHint => 'Search conversations';
+
+  @override
+  String get chatSearchClear => 'Clear search';
+
+  @override
+  String chatAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'pin': 'Pin',
+      'unpin': 'Unpin',
+      'mute': 'Mute',
+      'unmute': 'Unmute',
+      'read': 'Mark as read',
+      'unread': 'Mark as unread',
+      'other': 'More',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatLastSeen(String when) {
+    return 'Last seen $when';
+  }
+
+  @override
+  String get chatToday => 'Today';
+
+  @override
+  String chatNewMessages(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n new messages',
+      one: '1 new message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatSystem(String event) {
+    String _temp0 = intl.Intl.selectLogic(event, {
+      'booked': 'A lesson was booked',
+      'moved': 'The lesson was moved',
+      'other': 'Update',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatNextLesson(String when) {
+    return 'Next lesson · $when';
+  }
+
+  @override
+  String get chatNotSent => 'Not sent. Tap to try again.';
+
+  @override
+  String get chatComposerHint => 'Write a message…';
+
+  @override
+  String get chatSend => 'Send';
+
+  @override
+  String get chatVoiceSoon => 'Voice messages are coming in an update soon.';
+
+  @override
+  String get chatOfflineHint =>
+      'You\'re offline. Your messages will go out when you\'re back.';
+
+  @override
+  String get chatLatest => 'Go to the latest messages';
+
+  @override
+  String get chatThreadEmpty => 'No messages yet. Start with a salam.';
+
+  @override
+  String get chatEarlier => 'Loading earlier messages';
+
+  @override
+  String chatMessageAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'reply': 'Reply',
+      'copy': 'Copy',
+      'edit': 'Edit',
+      'deleteMe': 'Delete for me',
+      'deleteAll': 'Delete for everyone',
+      'report': 'Report',
+      'other': 'More',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatReaction(String reaction) {
+    String _temp0 = intl.Intl.selectLogic(reaction, {
+      'thumbsUp': 'Like',
+      'heart': 'Love',
+      'dua': 'Dua',
+      'star': 'Excellent',
+      'check': 'Done',
+      'other': 'Reaction',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatReactions(String list) {
+    return 'Reactions: $list';
+  }
+
+  @override
+  String get chatEdited => 'Edited';
+
+  @override
+  String get chatDeleted => 'This message was deleted';
+
+  @override
+  String chatReplyingTo(String mine, String name) {
+    String _temp0 = intl.Intl.selectLogic(mine, {
+      'yes': 'Replying to your message',
+      'other': 'Replying to $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatEditing => 'Editing message';
+
+  @override
+  String get chatSave => 'Save';
+
+  @override
+  String get chatCopied => 'Message copied';
+
+  @override
+  String get chatActionFailed => 'Couldn\'t do that. Try again.';
+
+  @override
+  String get chatReported => 'Sent for review.';
+
+  @override
+  String get chatReportTitle => 'Report this message?';
+
+  @override
+  String get chatReportBody => 'It will be sent for review.';
+
+  @override
+  String chatDeleteTitle(String scope) {
+    String _temp0 = intl.Intl.selectLogic(scope, {
+      'everyone': 'Delete for everyone?',
+      'other': 'Delete for you?',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatDeleteBody(String scope) {
+    String _temp0 = intl.Intl.selectLogic(scope, {
+      'everyone': 'It disappears for both of you; a note stays in its place.',
+      'other': 'It disappears from this conversation for you only.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatDelete => 'Delete';
+
+  @override
+  String get chatQuoteMissing => 'The original message isn\'t available.';
+
+  @override
+  String get chatShowQuoted => 'Show the original message';
+
+  @override
+  String get chatPlay => 'Play';
+
+  @override
+  String get chatPause => 'Pause';
+
+  @override
+  String chatSpeed(String speed) {
+    return 'Speed $speed';
+  }
+
+  @override
+  String chatProgress(String position, String length) {
+    return '$position of $length';
+  }
+
+  @override
+  String get chatPlaybackSoon => 'Playback arrives with the audio integration.';
+
+  @override
+  String get chatGrade => 'Teacher\'s grade';
+
+  @override
+  String get chatAwaitingGrade => 'Waiting for the teacher\'s grade';
+
+  @override
+  String get chatDueToday => 'Due today';
+
+  @override
+  String get chatDueTomorrow => 'Due tomorrow';
+
+  @override
+  String chatDueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get chatOverdue => 'Overdue';
+
+  @override
+  String get chatHomeworkOpen => 'Not done yet';
+
+  @override
+  String get chatHomeworkDone => 'Done';
+
+  @override
+  String get chatMarkDone => 'Mark as done';
+
+  @override
+  String get chatMarkNotDone => 'Mark as not done';
+
+  @override
+  String chatAyahRange(String surah, String from, String to) {
+    return 'Surah $surah · ayat $from–$to';
+  }
+
+  @override
+  String get chatOpenPassage => 'Open passage';
+
+  @override
+  String get chatViewPhoto => 'View photo';
+
+  @override
+  String get chatPlayVideo => 'Play video';
+
+  @override
+  String get chatOpenFile => 'Open file';
+
+  @override
+  String get chatEmoji => 'Emoji';
+
+  @override
+  String get chatKeyboard => 'Keyboard';
+
+  @override
+  String chatEmojiGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'smileys': 'Smileys',
+      'hands': 'Hands',
+      'hearts': 'Hearts',
+      'nature': 'Nature',
+      'study': 'Study',
+      'other': 'Emoji',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatDeleteChar => 'Delete';
+
+  @override
+  String get chatAttach => 'Attach';
+
+  @override
+  String get chatAttachSoon =>
+      'Attaching photos, videos and files arrives with the media integration.';
+
+  @override
+  String get chatMediaSoon =>
+      'Photos, videos and files open with the media integration.';
+
+  @override
+  String chatFileSize(String size, String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'kb': 'KB',
+      'mb': 'MB',
+      'other': 'bytes',
+    });
+    return '$size $_temp0';
+  }
+
+  @override
+  String get chatOpenReport => 'Open report';
+
+  @override
+  String get chatMessageOptions => 'Message options';
+
+  @override
+  String get chatQuickReplies => 'Quick replies';
+
+  @override
+  String chatQuickReply(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'praise': 'Well done, may Allah bless you.',
+      'revise': 'Please revise this part before the lesson.',
+      'homework': 'I\'ll send your homework soon.',
+      'lesson': 'See you in our next lesson, in sha\' Allah.',
+      'other': 'Thank you.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatRecording => 'Recording a voice message';
+
+  @override
+  String get chatRecordStart => 'Starts recording';
+
+  @override
+  String get chatRecordDelete => 'Delete recording';
+
+  @override
+  String get chatRecordSend => 'Send voice message';
+
+  @override
+  String get chatRecordDeleted => 'Recording deleted.';
+
+  @override
+  String get chatRecordShort =>
+      'Too short to send. Tap the mic, speak, then tap Send.';
+
+  @override
+  String chatRecordLimit(String limit) {
+    return 'Voice messages stop at $limit, so this one was sent.';
+  }
+
+  @override
+  String get chatRecordFailed => 'Couldn\'t start recording. Try again.';
+
+  @override
+  String get chatRecordSlide => 'Slide to cancel';
+
+  @override
+  String get chatRecordLocked =>
+      'Recording locked. Tap Send when you\'re done.';
+
+  @override
+  String get chatAttachCamera => 'Camera';
 }

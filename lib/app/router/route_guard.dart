@@ -45,6 +45,10 @@ abstract final class RouteGuard {
       location == AppRoute.region ||
       location.startsWith('/web/');
 
+  static bool _isChat(String location) =>
+      location == AppRoute.messages ||
+      location.startsWith('${AppRoute.messages}/');
+
   /// Learner shell owning [location], or null for shared/teacher paths.
   static InterfaceMode? _learnerShell(String location) {
     if (AppRoute.proShell.contains(location)) return InterfaceMode.pro;
@@ -107,6 +111,10 @@ abstract final class RouteGuard {
       return home;
     }
     if (_isShared(location)) return null;
+    if (_isChat(location)) {
+      // No chat in Kids mode until the safeguarding policy decides (USYD-31).
+      return !session.isTeacher && mode == InterfaceMode.kids ? home : null;
+    }
     if (location.startsWith('/teacher')) {
       return session.isTeacher ? null : home;
     }

@@ -16,6 +16,7 @@ import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/display_name.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../../../shared/widgets/next_lesson_summary.dart';
+import '../../chat/presentation/widgets/messages_button.dart';
 import '../domain/entities/today_entities.dart';
 import 'view_models/today_view_model.dart';
 import 'widgets/home_showcase.dart';
@@ -29,6 +30,7 @@ part 'items/suggestion_section.dart';
 part 'items/teachers_rail.dart';
 part 'items/today_body.dart';
 part 'items/today_hero.dart';
+part 'items/today_hero_skeleton.dart';
 part 'items/wird_list.dart';
 part 'items/wird_row.dart';
 
@@ -65,6 +67,7 @@ class _TodayScreenState extends State<TodayScreen> {
         title: l10n.appName,
         titleIsScreenHeading: false,
         actions: [
+          if (sl<FeatureFlags>().chatV1) const MessagesButton(),
           HeaderActions(
             icon: UsaydIcons.bell,
             label: l10n.commonNotificationsSettings,
@@ -78,6 +81,7 @@ class _TodayScreenState extends State<TodayScreen> {
       ),
       body: CubitStateView<TodayView>(
         cubit: viewModel.today,
+        skeleton: SkeletonLayout.today,
         onRetry: viewModel.load,
         isHome: true,
         isEmpty: (v) => v.isEmpty,

@@ -79,6 +79,7 @@ class _RegionScreenState extends State<RegionScreen> {
           ),
           body: CubitStateView<RegionOptions>(
             cubit: viewModel.options,
+            skeleton: SkeletonLayout.rows,
             onRetry: _load,
             writeScreen: true,
             data: (options) =>

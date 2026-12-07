@@ -1630,4 +1630,440 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get consultationStartsIn => 'يمكنك الدخول قبل الموعد بعشر دقائق.';
+
+  @override
+  String get toastSuccess => 'نجاح';
+
+  @override
+  String get toastInfo => 'معلومة';
+
+  @override
+  String get toastWarning => 'تنبيه';
+
+  @override
+  String get toastError => 'خطأ';
+
+  @override
+  String get chatTitle => 'الرسائل';
+
+  @override
+  String chatFilter(String filter) {
+    String _temp0 = intl.Intl.selectLogic(filter, {
+      'unread': 'غير المقروءة',
+      'pinned': 'المثبّتة',
+      'other': 'الكل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatTyping => 'يكتب الآن…';
+
+  @override
+  String get chatYou => 'أنت';
+
+  @override
+  String chatKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'voice': 'رسالة صوتية',
+      'image': 'صورة',
+      'video': 'فيديو',
+      'file': 'ملف',
+      'recitation': 'تلاوة',
+      'homework': 'واجب',
+      'quran': 'مقطع قرآني',
+      'lesson': 'ملخص الحصة',
+      'system': 'تحديث',
+      'other': 'رسالة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatYesterday => 'أمس';
+
+  @override
+  String get chatEmpty => 'لا توجد محادثات بعد';
+
+  @override
+  String chatNoResults(String query) {
+    return 'لا توجد محادثات تطابق «$query»';
+  }
+
+  @override
+  String chatUnread(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n رسالة غير مقروءة',
+      few: '$n رسائل غير مقروءة',
+      two: 'رسالتان غير مقروءتين',
+      one: 'رسالة واحدة غير مقروءة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'pinned': 'مثبّتة',
+      'muted': 'مكتومة',
+      'other': 'متصل الآن',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatDelivery(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'sending': 'جارٍ الإرسال',
+      'sent': 'أُرسلت',
+      'delivered': 'وصلت',
+      'failed': 'لم تُرسل',
+      'other': 'قُرئت',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatSearchHint => 'ابحث في المحادثات';
+
+  @override
+  String get chatSearchClear => 'مسح البحث';
+
+  @override
+  String chatAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'pin': 'تثبيت',
+      'unpin': 'إلغاء التثبيت',
+      'mute': 'كتم',
+      'unmute': 'إلغاء الكتم',
+      'read': 'تعليم كمقروءة',
+      'unread': 'تعليم كغير مقروءة',
+      'other': 'المزيد',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatLastSeen(String when) {
+    return 'آخر ظهور $when';
+  }
+
+  @override
+  String get chatToday => 'اليوم';
+
+  @override
+  String chatNewMessages(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n رسالة جديدة',
+      few: '$n رسائل جديدة',
+      two: 'رسالتان جديدتان',
+      one: 'رسالة جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatSystem(String event) {
+    String _temp0 = intl.Intl.selectLogic(event, {
+      'booked': 'تم حجز حصة',
+      'moved': 'تغيّر موعد الحصة',
+      'other': 'تحديث',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatNextLesson(String when) {
+    return 'الحصة القادمة · $when';
+  }
+
+  @override
+  String get chatNotSent => 'لم تُرسل. اضغط لإعادة المحاولة.';
+
+  @override
+  String get chatComposerHint => 'اكتب رسالة…';
+
+  @override
+  String get chatSend => 'إرسال';
+
+  @override
+  String get chatVoiceSoon => 'الرسائل الصوتية قادمة في تحديث قريب.';
+
+  @override
+  String get chatOfflineHint => 'أنت غير متصل. ستُرسل رسائلك عند عودة الاتصال.';
+
+  @override
+  String get chatLatest => 'الانتقال إلى أحدث الرسائل';
+
+  @override
+  String get chatThreadEmpty => 'لا توجد رسائل بعد. ابدأ بالسلام.';
+
+  @override
+  String get chatEarlier => 'جارٍ تحميل الرسائل السابقة';
+
+  @override
+  String chatMessageAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'reply': 'رد',
+      'copy': 'نسخ',
+      'edit': 'تعديل',
+      'deleteMe': 'حذف لديّ',
+      'deleteAll': 'حذف لدى الجميع',
+      'report': 'إبلاغ',
+      'other': 'المزيد',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatReaction(String reaction) {
+    String _temp0 = intl.Intl.selectLogic(reaction, {
+      'thumbsUp': 'إعجاب',
+      'heart': 'محبة',
+      'dua': 'دعاء',
+      'star': 'ممتاز',
+      'check': 'تم',
+      'other': 'تفاعل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatReactions(String list) {
+    return 'التفاعلات: $list';
+  }
+
+  @override
+  String get chatEdited => 'معدّلة';
+
+  @override
+  String get chatDeleted => 'حُذفت هذه الرسالة';
+
+  @override
+  String chatReplyingTo(String mine, String name) {
+    String _temp0 = intl.Intl.selectLogic(mine, {
+      'yes': 'ردًّا على رسالتك',
+      'other': 'ردًّا على $name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatEditing => 'تعديل الرسالة';
+
+  @override
+  String get chatSave => 'حفظ';
+
+  @override
+  String get chatCopied => 'نُسخت الرسالة';
+
+  @override
+  String get chatActionFailed => 'تعذّر ذلك. حاول مرة أخرى.';
+
+  @override
+  String get chatReported => 'أُرسلت للمراجعة.';
+
+  @override
+  String get chatReportTitle => 'الإبلاغ عن هذه الرسالة؟';
+
+  @override
+  String get chatReportBody => 'ستُرسل الرسالة للمراجعة.';
+
+  @override
+  String chatDeleteTitle(String scope) {
+    String _temp0 = intl.Intl.selectLogic(scope, {
+      'everyone': 'حذف الرسالة لدى الجميع؟',
+      'other': 'حذف الرسالة لديك؟',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatDeleteBody(String scope) {
+    String _temp0 = intl.Intl.selectLogic(scope, {
+      'everyone': 'ستختفي لديكما معًا، وتبقى مكانها إشارة إلى الحذف.',
+      'other': 'ستختفي من هذه المحادثة لديك فقط.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatDelete => 'حذف';
+
+  @override
+  String get chatQuoteMissing => 'الرسالة الأصلية غير متاحة.';
+
+  @override
+  String get chatShowQuoted => 'عرض الرسالة الأصلية';
+
+  @override
+  String get chatPlay => 'تشغيل';
+
+  @override
+  String get chatPause => 'إيقاف مؤقت';
+
+  @override
+  String chatSpeed(String speed) {
+    return 'السرعة $speed';
+  }
+
+  @override
+  String chatProgress(String position, String length) {
+    return '$position من $length';
+  }
+
+  @override
+  String get chatPlaybackSoon => 'التشغيل يصل مع ربط الصوت.';
+
+  @override
+  String get chatGrade => 'تقييم المعلم';
+
+  @override
+  String get chatAwaitingGrade => 'بانتظار تقييم المعلم';
+
+  @override
+  String get chatDueToday => 'التسليم اليوم';
+
+  @override
+  String get chatDueTomorrow => 'التسليم غدًا';
+
+  @override
+  String chatDueOn(String date) {
+    return 'التسليم $date';
+  }
+
+  @override
+  String get chatOverdue => 'متأخر';
+
+  @override
+  String get chatHomeworkOpen => 'لم يُنجز بعد';
+
+  @override
+  String get chatHomeworkDone => 'تمّ';
+
+  @override
+  String get chatMarkDone => 'تحديد كمنجز';
+
+  @override
+  String get chatMarkNotDone => 'إلغاء الإنجاز';
+
+  @override
+  String chatAyahRange(String surah, String from, String to) {
+    return 'سورة $surah · الآيات $from–$to';
+  }
+
+  @override
+  String get chatOpenPassage => 'افتح المقطع';
+
+  @override
+  String get chatViewPhoto => 'اعرض الصورة';
+
+  @override
+  String get chatPlayVideo => 'شغّل الفيديو';
+
+  @override
+  String get chatOpenFile => 'افتح الملف';
+
+  @override
+  String get chatEmoji => 'الرموز التعبيرية';
+
+  @override
+  String get chatKeyboard => 'لوحة المفاتيح';
+
+  @override
+  String chatEmojiGroup(String group) {
+    String _temp0 = intl.Intl.selectLogic(group, {
+      'smileys': 'وجوه',
+      'hands': 'أيدٍ',
+      'hearts': 'قلوب',
+      'nature': 'طبيعة',
+      'study': 'دراسة',
+      'other': 'رموز',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatDeleteChar => 'حذف';
+
+  @override
+  String get chatAttach => 'إرفاق';
+
+  @override
+  String get chatAttachSoon =>
+      'إرفاق الصور والفيديو والملفات يصل مع ربط الوسائط.';
+
+  @override
+  String get chatMediaSoon => 'تُفتح الصور والفيديو والملفات مع ربط الوسائط.';
+
+  @override
+  String chatFileSize(String size, String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'kb': 'ك.ب',
+      'mb': 'م.ب',
+      'other': 'بايت',
+    });
+    return '$size $_temp0';
+  }
+
+  @override
+  String get chatOpenReport => 'افتح التقرير';
+
+  @override
+  String get chatMessageOptions => 'خيارات الرسالة';
+
+  @override
+  String get chatQuickReplies => 'ردود سريعة';
+
+  @override
+  String chatQuickReply(String key) {
+    String _temp0 = intl.Intl.selectLogic(key, {
+      'praise': 'أحسنت، بارك الله فيك.',
+      'revise': 'راجع هذا الجزء قبل الحصة من فضلك.',
+      'homework': 'سأرسل لك الواجب قريبًا.',
+      'lesson': 'نلتقي في الحصة القادمة إن شاء الله.',
+      'other': 'شكرًا.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatRecording => 'جارٍ تسجيل رسالة صوتية';
+
+  @override
+  String get chatRecordStart => 'يبدأ التسجيل';
+
+  @override
+  String get chatRecordDelete => 'حذف التسجيل';
+
+  @override
+  String get chatRecordSend => 'إرسال الرسالة الصوتية';
+
+  @override
+  String get chatRecordDeleted => 'حُذف التسجيل.';
+
+  @override
+  String get chatRecordShort =>
+      'التسجيل قصير جدًا فلم يُرسل. اضغط الميكروفون وتكلّم ثم اضغط إرسال.';
+
+  @override
+  String chatRecordLimit(String limit) {
+    return 'تتوقف الرسالة الصوتية عند $limit، فأُرسلت هذه.';
+  }
+
+  @override
+  String get chatRecordFailed => 'تعذّر بدء التسجيل. حاول مرة أخرى.';
+
+  @override
+  String get chatRecordSlide => 'اسحب للإلغاء';
+
+  @override
+  String get chatRecordLocked => 'ثُبّت التسجيل. اضغط إرسال عند الانتهاء.';
+
+  @override
+  String get chatAttachCamera => 'الكاميرا';
 }
