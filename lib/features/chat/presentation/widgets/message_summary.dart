@@ -64,20 +64,29 @@ String _summary(
 ) => [
   if (kind != MessageKind.text) context.l10n.chatKind(kind.name),
   if (text.isNotEmpty) text,
-  ?_clock(context, duration),
+  ?chatClock(context, duration),
 ].join(context.l10n.commonSeparator);
 
 /// “Recitation · 1:24”: the kind and the length, without the text.
 String chatKindLabel(BuildContext context, ChatMessage m) => [
   context.l10n.chatKind(m.kind.name),
-  ?_clock(context, m.duration),
+  ?chatClock(context, m.duration),
 ].join(context.l10n.commonSeparator);
 
-String? _clock(BuildContext context, Duration? d) => d == null
+/// “1:24”, in the UI's digits; null without a length.
+String? chatClock(BuildContext context, Duration? d) => d == null
     ? null
     : context.fmt.digits(
         '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}',
       );
+
+/// “1.5×” (Arabic: «١٫٥×»), for the playback speed.
+String chatSpeedLabel(BuildContext context, double speed) {
+  final number = speed == speed.roundToDouble()
+      ? '${speed.round()}'
+      : '$speed'.replaceAll('.', context.isRtl ? '٫' : '.');
+  return '${context.fmt.digits(number)}×';
+}
 
 /// “7:40 PM” today, “Yesterday”, the weekday within a week, else “2 Dec”.
 String chatWhen(BuildContext context, DateTime at, DateTime now, String zone) {

@@ -10,7 +10,7 @@ off, the routes are not registered, and the data sources fail with
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
 | USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · shared chat widgets, strings and paging retry; 4 · thread screen; 5 · composer and motion | in progress |
 | USYD-767 | Interactions, in stacked PRs: 1 · contract and message rules; 2 · view-model actions and sample data; 3 · quotes, reactions, edited and deleted lines in the bubble; 4 · long-press menu, the reply/edit bar, action notes; 5 · swipe to reply, jump to the quoted message, teacher quick replies | in progress |
-| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; then the cards, the attach sheet and emoji picker, and the recorder | in progress |
+| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; 2 · voice notes and recitations play in place (player port, waveform, speed, the teacher's grade); then the other cards, the attach sheet and emoji picker, and the recorder | in progress |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
 
 ## What the inbox does
@@ -95,8 +95,18 @@ off, the routes are not registered, and the data sources fail with
   (a lighter teal in dark mode); theirs at the start on the raised surface.
   Bubbles of one run join with small corners, and the last one has a tail.
   Time and delivery ticks sit inside the bubble, after the text when it
-  fits. Homework, recitation, voice and lesson summaries carry their kind
-  above the text. A failed message says “Not sent. Tap to try again.”
+  fits. Homework and lesson summaries carry their kind above the text. A
+  failed message says “Not sent. Tap to try again.”
+- **Voice notes and recitations (USYD-768).** They play in place: a round
+  play button (lamp gold on mine, the brand on theirs), the waveform that
+  fills as it plays (a tap jumps there, from the reading start), the time,
+  and a speed chip that goes 1× → 1.5× → 2×. One note plays at a time;
+  closing the thread stops it. A recitation names its passage and shows
+  the teacher's grade with the tajweed points as chips; mine waits for the
+  grade. Screen readers hear the progress and get Play or Pause and Speed
+  as actions. The player is the `ChatPlayback` port: dev builds simulate
+  the clock (no sound); production has no player until the audio package
+  and signed media URLs are approved, so a tap says playback is coming.
 - **Markers.** Day pills (“Today”, “Yesterday”, the weekday within a week,
   else the date); “N new messages” above the first unread message at
   opening; notices such as “A lesson was booked” as centred pills; the
@@ -355,5 +365,7 @@ and the app shows the server's refusal.
   decides before production. The server enforces it with `403` on upload.
 - **Upload limits (USYD-768):** sizes, types and the longest video belong
   to the upload contract (USYD-757), not the app.
-- **Voice and recitation (O-05, `recording_v1`):** the samples only show
-  them. Recording arrives with USYD-768, behind the existing gate.
+- **Voice and recitation (O-05, `recording_v1`):** they play on sample
+  data. Real playback needs an audio package and signed media URLs
+  (USYD-757); recording arrives with USYD-768, behind the existing gate.
+- **Copy (USYD-768):** the new strings are `COPY-PENDING (USYD-768)`.

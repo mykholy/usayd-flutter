@@ -1688,6 +1688,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatShowQuoted => 'عرض الرسالة الأصلية';
 
   @override
+  String get chatPlay => 'تشغيل';
+
+  @override
+  String get chatPause => 'إيقاف مؤقت';
+
+  @override
+  String chatSpeed(String speed) {
+    return 'السرعة $speed';
+  }
+
+  @override
+  String chatProgress(String position, String length) {
+    return '$position من $length';
+  }
+
+  @override
+  String get chatPlaybackSoon => 'التشغيل يصل مع ربط الصوت.';
+
+  @override
+  String get chatGrade => 'تقييم المعلم';
+
+  @override
+  String get chatAwaitingGrade => 'بانتظار تقييم المعلم';
+
+  @override
   String get chatMessageOptions => 'خيارات الرسالة';
 
   @override
