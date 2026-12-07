@@ -1676,6 +1676,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatQuoteMissing => 'The original message isn\'t available.';
 
   @override
+  String get chatShowQuoted => 'Show the original message';
+
+  @override
   String get chatMessageOptions => 'Message options';
 
   @override

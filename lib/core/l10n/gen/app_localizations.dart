@@ -2861,6 +2861,12 @@ abstract class AppLocalizations {
   /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:
+  /// **'Show the original message'**
+  String get chatShowQuoted;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
   /// **'Message options'**
   String get chatMessageOptions;
 

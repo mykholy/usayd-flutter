@@ -1684,6 +1684,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatQuoteMissing => 'الرسالة الأصلية غير متاحة.';
 
   @override
+  String get chatShowQuoted => 'عرض الرسالة الأصلية';
+
+  @override
   String get chatMessageOptions => 'خيارات الرسالة';
 
   @override

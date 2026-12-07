@@ -3,7 +3,8 @@ part of '../chat_thread_screen.dart';
 /// The conversation, newest at the bottom: runs of bubbles, day lines,
 /// “New messages”, notices and the typing dots. Scrolling up loads older
 /// pages without moving what is on screen. Away from the bottom, a button
-/// goes back to the latest message and counts what arrived meanwhile.
+/// goes back to the latest message and counts what arrived meanwhile. A
+/// tap on a quote goes up to the message it quotes.
 class _ThreadList extends StatefulWidget {
   const _ThreadList({
     required this.thread,
@@ -19,14 +20,13 @@ class _ThreadList extends StatefulWidget {
   State<_ThreadList> createState() => _ThreadListState();
 }
 
-class _ThreadListState extends State<_ThreadList> {
+class _ThreadListState extends State<_ThreadList> with _ThreadJump {
   /// Further than this from the bottom, the latest button shows.
   static const _awayAfter = 320.0;
 
   /// Closer than this to the top, the older page loads.
   static const _olderWithin = 480.0;
 
-  final _scroll = ScrollController();
   bool _away = false;
   int _unseen = 0;
 
@@ -39,7 +39,7 @@ class _ThreadListState extends State<_ThreadList> {
     options: _options,
     reply: widget.viewModel.startReply,
     react: _react,
-    quote: null,
+    quote: (q) => unawaited(_jumpTo(q)),
   );
 
   void _options(ChatMessage m) => unawaited(
@@ -92,20 +92,12 @@ class _ThreadListState extends State<_ThreadList> {
 
   /// New messages after the previous last one (not an older page).
   void _markArrivals(List<ChatMessage> before) {
-    final known = {for (final m in before) _keyOf(m)};
+    final known = {for (final m in before) _bubbleKey(m)};
     for (final m in widget.thread.messages.reversed) {
-      final key = _keyOf(m);
+      final key = _bubbleKey(m);
       if (known.contains(key)) break;
       _fresh.add(key);
     }
-  }
-
-  static String _keyOf(ChatMessage m) => m.clientId ?? m.id;
-
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
   }
 
   void _onScroll() {
@@ -129,29 +121,6 @@ class _ThreadListState extends State<_ThreadList> {
       unawaited(widget.viewModel.loadOlder());
     }
   });
-
-  Future<void> _toLatest() async {
-    if (!_scroll.hasClients) return;
-    final motion = context.motion;
-    if (motion.enabled) {
-      await _scroll.animateTo(
-        0,
-        duration: motion.slideExit,
-        curve: UsaydMotion.standardCurve,
-      );
-    } else {
-      _scroll.jumpTo(0);
-    }
-    // Messages that arrived while away are measured on the way down, and
-    // the list corrects its offset by their height: go the rest of the way.
-    WidgetsBinding.instance
-      ..addPostFrameCallback((_) {
-        if (mounted && _scroll.hasClients && _scroll.offset != 0) {
-          _scroll.jumpTo(0);
-        }
-      })
-      ..ensureVisualUpdate();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -184,16 +153,20 @@ class _ThreadListState extends State<_ThreadList> {
                 ? const _OlderSpinner()
                 : switch (items[i]) {
                     ThreadBubble b => _Arrival(
-                      key: ValueKey(_keyOf(b.message)),
-                      animate: _fresh.contains(_keyOf(b.message)),
+                      key: ValueKey(_bubbleKey(b.message)),
+                      animate: _fresh.contains(_bubbleKey(b.message)),
                       mine: b.message.mine,
-                      onEnd: () => _fresh.remove(_keyOf(b.message)),
-                      child: _Bubble(
-                        item: b,
-                        peer: peer,
-                        zone: zone,
-                        maxWidth: box.maxWidth * 0.78,
-                        actions: _actions,
+                      onEnd: () => _fresh.remove(_bubbleKey(b.message)),
+                      child: _Flash(
+                        key: _anchor(_bubbleKey(b.message)),
+                        on: _flashed == _bubbleKey(b.message),
+                        child: _Bubble(
+                          item: b,
+                          peer: peer,
+                          zone: zone,
+                          maxWidth: box.maxWidth * 0.78,
+                          actions: _actions,
+                        ),
                       ),
                     ),
                     ThreadDay(:final at) => _DayLine(

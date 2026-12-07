@@ -6,7 +6,8 @@ part of '../chat_thread_screen.dart';
 /// Offline, a note says the messages wait for the connection; otherwise the
 /// screen's notes (an action's result) show there. While replying, the
 /// quote sits above the field; while editing, the field holds the message
-/// and the button saves it (USYD-767).
+/// and the button saves it. A teacher gets quick replies while the field is
+/// empty (USYD-767).
 class _Composer extends StatefulWidget {
   const _Composer({
     required this.viewModel,
@@ -80,6 +81,17 @@ class _ComposerState extends State<_Composer> {
     }
   }
 
+  /// A quick reply goes into the field, not straight out.
+  void _quick(String text) {
+    unawaited(HapticFeedback.selectionClick());
+    _text.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    widget.viewModel.composing(text);
+    _focus.requestFocus();
+  }
+
   /// Recording comes with USYD-768 (and `recording_v1`): a note for now.
   void _voice() {
     unawaited(HapticFeedback.selectionClick());
@@ -95,6 +107,10 @@ class _ComposerState extends State<_Composer> {
     final thread = widget.thread;
     final editing = thread.editing;
     final target = editing ?? thread.replyTo;
+    final quick =
+        editing == null &&
+        !_hasText &&
+        context.read<SessionCubit>().state.data.isTeacher;
     final action = editing != null
         ? _ComposerAction.save
         : _hasText
@@ -102,7 +118,8 @@ class _ComposerState extends State<_Composer> {
         : _ComposerAction.mic;
     final top = ValueListenableBuilder<_Note?>(
       valueListenable: widget.note,
-      builder: (context, said, _) {
+      child: quick ? _QuickReplies(onPick: _quick) : null,
+      builder: (context, said, chips) {
         final note = thread.online
             ? said
             : (icon: UsaydIcons.wifiOff, text: l10n.chatOfflineHint);
@@ -118,6 +135,7 @@ class _ComposerState extends State<_Composer> {
                 peer: thread.conversation.peer.name,
                 onClose: widget.viewModel.cancelTarget,
               ),
+            ?chips,
           ],
         );
       },
