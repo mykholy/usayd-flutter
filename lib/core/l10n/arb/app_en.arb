@@ -2004,5 +2004,125 @@
   "planSignIn": "Sign in",
   "@planSignIn": {
     "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleTitle": "Choose your lessons",
+  "@scheduleTitle": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleIntro": "Pick {days} days a week. Your plan gives {lessons} lessons a month.",
+  "@scheduleIntro": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "lessons": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleDaysTitle": "Days and times",
+  "@scheduleDaysTitle": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleDaysFull": "Your plan has {days} lessons a week. Take a day off first.",
+  "@scheduleDaysFull": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleEarlier": "Half an hour earlier",
+  "@scheduleEarlier": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleLater": "Half an hour later",
+  "@scheduleLater": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleStartTitle": "Start date",
+  "@scheduleStartTitle": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleStartChange": "Change",
+  "@scheduleStartChange": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleZoneChanged": "Times recalculated for {city}.",
+  "@scheduleZoneChanged": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "schedulePreviewTitle": "Your first {count} lessons",
+  "@schedulePreviewTitle": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleTeacherTime": "Teacher: {time}",
+  "@scheduleTeacherTime": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduleBusy": "Teacher busy",
+  "@scheduleBusy": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleSwapTo": "Move to",
+  "@scheduleSwapTo": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleSwapped": "Moved",
+  "@scheduleSwapped": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleGapNote": "This time does not exist on this date, so the lesson moves to the next valid time.",
+  "@scheduleGapNote": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleOverlapNote": "This time happens twice on this date. The first one is used.",
+  "@scheduleOverlapNote": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleNoRoomTitle": "The teacher has no room for these times",
+  "@scheduleNoRoomTitle": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleNoRoomBody": "Try other days or times, or choose another teacher.",
+  "@scheduleNoRoomBody": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleOtherTeacher": "Choose another teacher",
+  "@scheduleOtherTeacher": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleNoTeacher": "Choose a teacher first",
+  "@scheduleNoTeacher": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleContinue": "Continue",
+  "@scheduleContinue": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "scheduleSaved": "Your times are saved.",
+  "@scheduleSaved": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "teacherContinuePlan": "Continue with this teacher",
+  "@teacherContinuePlan": {
+    "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
   }
 }

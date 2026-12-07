@@ -21,6 +21,7 @@ are **not** approved.
 | Step | Ticket | What |
 | --- | --- | --- |
 | 1 Plan | USYD-773 | Plan sheet: term switcher, price, per lesson, saving, VAT note, renewal and policy text; states: checkout off, country not served, kids/minor, signed out, ready. `/plans/:planId` opens the sheet. |
+| 3 Schedule | USYD-775 | Weekdays and a time each (the plan sets how many), start date, every date of the first cycle in the learner's and the teacher's time, DST gap/overlap notes, busy dates with nearest free times, single-date swap, "no room" state, zone change recomputes. Pure-Dart `SchedulePlanner`. "Pick times later" waits for USYD-770 D2. |
 
 `SubscribeDraft` keeps the chosen plan and term for the teacher and schedule
 steps (USYD-775).

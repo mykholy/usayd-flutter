@@ -42,6 +42,7 @@ abstract final class RouteGuard {
       location.startsWith('${AppRoute.plans}/') ||
       location.startsWith(AppRoute.consultation) ||
       location == AppRoute.teachers ||
+      location.startsWith('/subscribe/') ||
       location == AppRoute.appStyle ||
       location == AppRoute.region ||
       location.startsWith('/web/');

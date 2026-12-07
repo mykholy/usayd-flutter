@@ -45,6 +45,9 @@ abstract final class AppRoute {
   static const consultationPay = '/consultation/pay';
   static const consultationDone = '/consultation/done';
   static const teachers = '/teachers';
+
+  /// Subscription journey (USYD-772): the weekly schedule of the plan.
+  static const subscribeSchedule = '/subscribe/schedule';
   static String web(WebDestination d) => '/web/${d.name}';
 
   /// Learner–teacher chat (USYD-756), behind `chatV1`.

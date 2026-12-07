@@ -2172,4 +2172,86 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get planSignIn => 'تسجيل الدخول';
+
+  @override
+  String get scheduleTitle => 'اختر دروسك';
+
+  @override
+  String scheduleIntro(String days, String lessons) {
+    return 'اختر $days أيام في الأسبوع. باقتك تعطيك $lessons دروس في الشهر.';
+  }
+
+  @override
+  String get scheduleDaysTitle => 'الأيام والأوقات';
+
+  @override
+  String scheduleDaysFull(String days) {
+    return 'باقتك فيها $days دروس في الأسبوع. أزل يومًا أولًا.';
+  }
+
+  @override
+  String get scheduleEarlier => 'قبل نصف ساعة';
+
+  @override
+  String get scheduleLater => 'بعد نصف ساعة';
+
+  @override
+  String get scheduleStartTitle => 'تاريخ البدء';
+
+  @override
+  String get scheduleStartChange => 'تغيير';
+
+  @override
+  String scheduleZoneChanged(String city) {
+    return 'أُعيد حساب المواعيد حسب $city.';
+  }
+
+  @override
+  String schedulePreviewTitle(String count) {
+    return 'أول $count دروس لك';
+  }
+
+  @override
+  String scheduleTeacherTime(String time) {
+    return 'عند المعلم: $time';
+  }
+
+  @override
+  String get scheduleBusy => 'المعلم مشغول';
+
+  @override
+  String get scheduleSwapTo => 'انقل إلى';
+
+  @override
+  String get scheduleSwapped => 'منقول';
+
+  @override
+  String get scheduleGapNote =>
+      'هذا الوقت غير موجود في هذا التاريخ، فينتقل الدرس إلى أقرب وقت صالح.';
+
+  @override
+  String get scheduleOverlapNote =>
+      'يتكرر هذا الوقت مرتين في هذا التاريخ. نستخدم الأول.';
+
+  @override
+  String get scheduleNoRoomTitle => 'لا يتسع جدول المعلم لهذه الأوقات';
+
+  @override
+  String get scheduleNoRoomBody =>
+      'جرّب أيامًا أو أوقاتًا أخرى، أو اختر معلمًا آخر.';
+
+  @override
+  String get scheduleOtherTeacher => 'اختر معلمًا آخر';
+
+  @override
+  String get scheduleNoTeacher => 'اختر معلمًا أولًا';
+
+  @override
+  String get scheduleContinue => 'متابعة';
+
+  @override
+  String get scheduleSaved => 'حُفظت أوقاتك.';
+
+  @override
+  String get teacherContinuePlan => 'تابع مع هذا المعلم';
 }
