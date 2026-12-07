@@ -8,6 +8,7 @@ class FeatureFlags {
     this.competitionRewardsV1 = false,
     this.aiAudioAnalysis = false,
     this.recordingV1 = false,
+    this.fiqhConsultationV1 = false,
     this.proposedApiV1 = false,
     this.chatV1 = false,
   });
@@ -20,6 +21,7 @@ class FeatureFlags {
       competitionRewardsV1 = false,
       aiAudioAnalysis = false,
       recordingV1 = false,
+      fiqhConsultationV1 = true,
       proposedApiV1 = false,
       chatV1 = true;
 
@@ -41,6 +43,10 @@ class FeatureFlags {
 
   /// `recording_v1` (O-05 + provider capability).
   final bool recordingV1;
+
+  /// `fiqh_consultation_v1` (USYD-795, owner decisions USYD-808). Off → no
+  /// fiqh consultation section on Home. Not in FEATURE_FLAGS.csv yet.
+  final bool fiqhConsultationV1;
 
   /// Not in FEATURE_FLAGS.csv: gates every `@ProposedApi` call (P-xx, C-04).
   final bool proposedApiV1;

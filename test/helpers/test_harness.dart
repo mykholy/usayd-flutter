@@ -25,6 +25,8 @@ import 'package:usayd_flutter/dev/fixtures/fixture_auth_data_source.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_scenario.dart';
 import 'package:usayd_flutter/dev/fixtures/register_fixtures.dart';
 import 'package:usayd_flutter/features/auth/presentation/cubits/session_cubit.dart';
+import 'package:usayd_flutter/features/onboarding/data/datasources/onboarding_local_store.dart';
+import 'package:usayd_flutter/features/onboarding/domain/repositories/onboarding_store.dart';
 
 /// Responsive viewports for tests (design widths 360 / 390 / 430).
 enum ScreenBreakpoint {
@@ -152,6 +154,7 @@ class TestHarness {
     bool lessonNow = false,
     AppStatusScenario appStatus = AppStatusScenario.normal,
     StoreLauncher? store,
+    bool onboarded = true,
   }) async {
     setBreakpoint(tester, breakpoint);
     if (!motion) reduceMotion(tester);
@@ -166,6 +169,9 @@ class TestHarness {
       appStatus: appStatus,
       store: store,
     );
+    // Signed-out runs start at sign-in unless a test asks for the welcome
+    // pages (first launch).
+    (sl<OnboardingStore>() as InMemoryOnboardingStore).value = onboarded;
     sl<AppPreferencesCubit>().replace(
       UserPreferences(
         locale: locale,

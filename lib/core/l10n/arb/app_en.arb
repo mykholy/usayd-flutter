@@ -1082,6 +1082,66 @@
       }
     }
   },
+  "onboardingSkip": "Skip",
+  "@onboardingSkip": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "onboardingNext": "Next",
+  "@onboardingNext": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "onboardingStart": "Get started",
+  "@onboardingStart": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "onboardingPage": "Page {current} of {total}",
+  "@onboardingPage": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "onboarding1Kicker": "Welcome to Usayd!",
+  "@onboarding1Kicker": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "onboarding1Title": "A teacher who knows you",
+  "@onboarding1Title": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "onboarding1Body": "Teachers with verified credentials, chosen by academic supervision, for memorization, tajweed and children's foundations.",
+  "@onboarding1Body": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "onboarding2Kicker": "A wird every day",
+  "@onboarding2Kicker": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "onboarding2Title": "A memorization plan that keeps pace with you",
+  "@onboarding2Title": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "onboarding2Body": "A plan your teacher approves, and a memory map that reminds you to review on time.",
+  "@onboarding2Body": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "onboarding3Kicker": "A live lesson?",
+  "@onboarding3Kicker": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "onboarding3Title": "Book in your time, follow your progress",
+  "@onboarding3Title": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "onboarding3Body": "Lesson times in your local time zone, and a report after every lesson.",
+  "@onboarding3Body": {
+    "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
   "toastSuccess": "Success",
   "@toastSuccess": {
     "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."

@@ -22,6 +22,14 @@ abstract final class UsaydAssets {
   static const String lanternsNight = 'assets/illustrations/lanterns-night.svg';
   static const String lanternsPaper = 'assets/illustrations/lanterns-paper.svg';
 
+  // Welcome pages: hand-drawn doodles on a pastel blob.
+  static const String onboardingTeacher =
+      'assets/illustrations/onboarding-teacher.svg';
+  static const String onboardingWird =
+      'assets/illustrations/onboarding-wird.svg';
+  static const String onboardingProgress =
+      'assets/illustrations/onboarding-progress.svg';
+
   // Kids Adaptive Mode Assets
   static const String kidsScene = 'assets/illustrations/kids-scene.svg';
   static const String kidsFinish = 'assets/illustrations/kids-finish.svg';

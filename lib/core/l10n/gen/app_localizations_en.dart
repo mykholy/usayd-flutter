@@ -1446,6 +1446,50 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String onboardingPage(String current, String total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get onboarding1Kicker => 'Welcome to Usayd!';
+
+  @override
+  String get onboarding1Title => 'A teacher who knows you';
+
+  @override
+  String get onboarding1Body =>
+      'Teachers with verified credentials, chosen by academic supervision, for memorization, tajweed and children\'s foundations.';
+
+  @override
+  String get onboarding2Kicker => 'A wird every day';
+
+  @override
+  String get onboarding2Title => 'A memorization plan that keeps pace with you';
+
+  @override
+  String get onboarding2Body =>
+      'A plan your teacher approves, and a memory map that reminds you to review on time.';
+
+  @override
+  String get onboarding3Kicker => 'A live lesson?';
+
+  @override
+  String get onboarding3Title => 'Book in your time, follow your progress';
+
+  @override
+  String get onboarding3Body =>
+      'Lesson times in your local time zone, and a report after every lesson.';
+
+  @override
   String get toastSuccess => 'Success';
 
   @override

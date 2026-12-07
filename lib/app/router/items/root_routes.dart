@@ -8,6 +8,11 @@ List<RouteBase> _rootRoutes(
 ) => [
   _screen(AppRoute.splash, 'UX-MOBILE-000', (_) => const SplashScreen()),
   _screen(AppRoute.appGate, 'UX-APP-GATE', (_) => const AppGateScreen()),
+  _screen(
+    AppRoute.onboarding,
+    'UX-ONBOARDING-001',
+    (_) => const OnboardingScreen(),
+  ),
   _screen(AppRoute.auth, 'UX-MOBILE-001', (_) => const LoginScreen()),
   _screen(AppRoute.register, 'UX-AUTH-001', (_) => const RegisterScreen()),
   _screen(

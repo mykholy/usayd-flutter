@@ -2600,6 +2600,84 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{lesson a month} other{lessons a month}}'**
   String homePlanLessonsUnit(int count);
 
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingStart;
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String onboardingPage(String current, String total);
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Usayd!'**
+  String get onboarding1Kicker;
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'A teacher who knows you'**
+  String get onboarding1Title;
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers with verified credentials, chosen by academic supervision, for memorization, tajweed and children\'s foundations.'**
+  String get onboarding1Body;
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'A wird every day'**
+  String get onboarding2Kicker;
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'A memorization plan that keeps pace with you'**
+  String get onboarding2Title;
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'A plan your teacher approves, and a memory map that reminds you to review on time.'**
+  String get onboarding2Body;
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'A live lesson?'**
+  String get onboarding3Kicker;
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Book in your time, follow your progress'**
+  String get onboarding3Title;
+
+  /// COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson times in your local time zone, and a report after every lesson.'**
+  String get onboarding3Body;
+
   /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
   ///
   /// In en, this message translates to:

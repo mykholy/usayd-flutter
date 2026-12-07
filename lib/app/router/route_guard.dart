@@ -71,15 +71,26 @@ abstract final class RouteGuard {
   }
 
   /// Returns the redirect target, or null to allow [location].
+  ///
+  /// [onboarded]: whether the welcome pages were seen on this device (null
+  /// while the flag loads). Signed-out learners see them once, before login.
   static String? evaluate(
     String location,
     SessionValue session, {
     required InterfaceMode mode,
+    bool? onboarded = true,
   }) {
     switch (session.status) {
       case SessionStatus.bootstrapping:
         return location == AppRoute.splash ? null : AppRoute.splash;
       case SessionStatus.signedOut:
+        if (onboarded == null) {
+          return location == AppRoute.splash ? null : AppRoute.splash;
+        }
+        if (!onboarded) {
+          return location == AppRoute.onboarding ? null : AppRoute.onboarding;
+        }
+        if (location == AppRoute.onboarding) return AppRoute.auth;
         return _isPublic(location) ? null : AppRoute.auth;
       case SessionStatus.signedIn:
         break;
@@ -91,6 +102,7 @@ abstract final class RouteGuard {
 
     final home = homeFor(session, mode);
     if (location == AppRoute.splash ||
+        location == AppRoute.onboarding ||
         location == AppRoute.auth ||
         location == AppRoute.register) {
       return home;

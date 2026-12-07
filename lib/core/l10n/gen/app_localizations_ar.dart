@@ -1454,6 +1454,50 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get onboardingSkip => 'تخطي';
+
+  @override
+  String get onboardingNext => 'التالي';
+
+  @override
+  String get onboardingStart => 'ابدأ';
+
+  @override
+  String onboardingPage(String current, String total) {
+    return 'الصفحة $current من $total';
+  }
+
+  @override
+  String get onboarding1Kicker => 'حيّاك في أُسَيد!';
+
+  @override
+  String get onboarding1Title => 'معلّم يعرفك ويتابعك';
+
+  @override
+  String get onboarding1Body =>
+      'معلّمون بمؤهلات موثّقة يختارهم الإشراف الأكاديمي، للحفظ والتجويد وتأسيس الصغار.';
+
+  @override
+  String get onboarding2Kicker => 'وِرد كل يوم';
+
+  @override
+  String get onboarding2Title => 'خطة حفظ ومراجعة تمشي معك';
+
+  @override
+  String get onboarding2Body =>
+      'خطة يعتمدها معلمك، وخريطة للحفظ تذكّرك بالمراجعة في وقتها.';
+
+  @override
+  String get onboarding3Kicker => 'حصة مباشرة؟';
+
+  @override
+  String get onboarding3Title => 'احجز بتوقيتك وتابع تقدّمك';
+
+  @override
+  String get onboarding3Body =>
+      'مواعيد بتوقيتك المحلي، وتقرير بعد كل حصة يوصلك أول بأول.';
+
+  @override
   String get toastSuccess => 'نجاح';
 
   @override
