@@ -338,6 +338,14 @@ void main() {
       expect(badge.state.data, 0);
     });
 
+    test('a read on another screen clears the row', () async {
+      await vm.load();
+      source.markRead('c-abdelrahman', 42);
+      await Future<void>.delayed(Duration.zero);
+      expect(byId('c-abdelrahman').unread, 0);
+      expect(badge.state.data, 0);
+    });
+
     test('pin, mute and mark unread', () async {
       await vm.load();
       await vm.togglePin(byId('c-fatima'));

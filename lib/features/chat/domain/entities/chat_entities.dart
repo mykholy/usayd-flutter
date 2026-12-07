@@ -1,4 +1,5 @@
 import 'package:usayd_flutter/core/contracts/api_contract.dart';
+import 'package:usayd_flutter/core/contracts/learning_models.dart';
 
 /// What a message carries. Rich kinds render as cards (USYD-768).
 enum MessageKind {
@@ -49,8 +50,10 @@ class ChatMessage {
     this.text = '',
     this.duration,
     this.status = DeliveryStatus.sent,
+    this.clientId,
   });
 
+  /// The server id; for my unconfirmed messages, the [clientId].
   final String id;
   final String conversationId;
 
@@ -69,17 +72,42 @@ class ChatMessage {
   final Duration? duration;
   final DeliveryStatus status;
 
-  ChatMessage withStatus(DeliveryStatus value) => ChatMessage(
-    id: id,
+  /// My messages only: a local id the server echoes back, so a resend after
+  /// a dropped connection is not delivered twice.
+  final String? clientId;
+
+  /// Mine and not confirmed by the server yet: no [seq] (`-1`).
+  bool get pending => seq < 0;
+
+  ChatMessage copyWith({
+    String? id,
+    int? seq,
+    DateTime? sentAt,
+    DeliveryStatus? status,
+  }) => ChatMessage(
+    id: id ?? this.id,
     conversationId: conversationId,
     mine: mine,
     kind: kind,
-    sentAt: sentAt,
-    seq: seq,
+    sentAt: sentAt ?? this.sentAt,
+    seq: seq ?? this.seq,
     text: text,
     duration: duration,
-    status: value,
+    status: status ?? this.status,
+    clientId: clientId,
   );
+
+  ChatMessage withStatus(DeliveryStatus value) => copyWith(status: value);
+}
+
+/// The next lesson between the two people (the thread header chip).
+class ChatLesson {
+  const ChatLesson({required this.booking, required this.title});
+
+  final Booking booking;
+
+  /// “Tajweed · An-Nun as-sakinah”.
+  final LocalizedText title;
 }
 
 class Conversation {
@@ -93,6 +121,7 @@ class Conversation {
     this.muted = false,
     this.presence = const Presence(),
     this.typing = false,
+    this.nextLesson,
   });
 
   final String id;
@@ -110,6 +139,9 @@ class Conversation {
 
   /// The other side is typing now.
   final bool typing;
+
+  /// The next booked lesson together, if any.
+  final ChatLesson? nextLesson;
 
   bool get hasUnread => unread > 0 || markedUnread;
 
@@ -131,6 +163,7 @@ class Conversation {
     muted: muted ?? this.muted,
     presence: presence ?? this.presence,
     typing: typing ?? this.typing,
+    nextLesson: nextLesson,
   );
 }
 
@@ -168,4 +201,11 @@ final class PresenceChanged extends ChatEvent {
   const PresenceChanged(super.conversationId, this.presence);
 
   final Presence presence;
+}
+
+/// `conversation:read`: I read up to [seq], here or on another device.
+final class ConversationRead extends ChatEvent {
+  const ConversationRead(super.conversationId, this.seq);
+
+  final int seq;
 }
