@@ -29,6 +29,19 @@ class _ThreadListState extends State<_ThreadList> {
   /// yet (by `clientId ?? id`).
   final _fresh = <String>{};
 
+  late final _BubbleActions _actions = (
+    retry: widget.viewModel.retry,
+    react: _react,
+    quote: null,
+  );
+
+  /// A tap on a reaction under a bubble toggles mine. If the server refuses,
+  /// the view model puts the reactions back.
+  void _react(ChatMessage m, ChatReaction reaction) {
+    unawaited(HapticFeedback.selectionClick());
+    unawaited(widget.viewModel.react(m, reaction));
+  }
+
   @override
   void initState() {
     super.initState();
@@ -161,7 +174,7 @@ class _ThreadListState extends State<_ThreadList> {
                         peer: peer,
                         zone: zone,
                         maxWidth: box.maxWidth * 0.78,
-                        onRetry: widget.viewModel.retry,
+                        actions: _actions,
                       ),
                     ),
                     ThreadDay(:final at) => _DayLine(

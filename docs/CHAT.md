@@ -9,7 +9,7 @@ off, the routes are not registered, and the data sources fail with
 |---|---|---|
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
 | USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · shared chat widgets, strings and paging retry; 4 · thread screen; 5 · composer and motion | in progress |
-| USYD-767 | Interactions, in stacked PRs: 1 · contract, message rules, view-model actions and sample data; 2 · long-press menu, swipe to reply, quotes, reactions and quick replies | in progress |
+| USYD-767 | Interactions, in stacked PRs: 1 · contract and message rules; 2 · view-model actions and sample data; 3 · long-press menu, reactions, quotes, edited and deleted lines, the reply/edit bar; 4 · swipe to reply, jump to the quoted message, teacher quick replies | in progress |
 | USYD-768 | Rich messages + voice recorder | planned |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
 
@@ -141,12 +141,26 @@ off, the routes are not registered, and the data sources fail with
 | Report | The other side's messages | Recorded for review. |
 
 - Every action shows at once and is rolled back if the server refuses. The
-  result tells the screen whether to show the toast.
+  result tells the screen whether to say it failed.
 - A change made elsewhere (my other device, or the other side) arrives as
   `message:updated` and replaces the message by id. A reply to, or an edit
   of, a message that gets deleted ends.
 - The 15-minute windows come from the USYD-767 scope, and the server
   enforces them too. Both wait for the owner's confirmation (see below).
+
+### In the thread
+
+- **Reactions** sit as small pills under the bubble, overlapping its edge;
+  the count shows from two. Tapping a pill reacts with it, or takes mine
+  back.
+- **A reply** carries a quote on top of the bubble: an accent bar, the
+  sender and two lines of the original, as the server's `replyTo` gives
+  it.
+- **Edited and deleted.** “Edited” sits in italics before the time. A
+  deleted message keeps one italic line with a ban icon, and no quote,
+  kind or reactions.
+- **Screen readers.** A bubble also reads who it replies to, “Edited” and
+  its reactions.
 
 ## Code map
 
@@ -273,12 +287,16 @@ between the two people, or `null`.
   decides whether a guardian can see the messages.
 - **The `chatV1` flag** is not in `10_roadmap/FEATURE_FLAGS.csv` yet. The
   owner adds it along with the safeguarding policy.
-- **Copy:** every chat string is marked `COPY-PENDING (USYD-765)` in the ARB
-  files.
+- **Copy:** every chat string is marked `COPY-PENDING (USYD-765)` or
+  `(USYD-767)` in the ARB files.
 - **Edit and delete windows (USYD-767):** 15 minutes each, from the
   ticket's scope. The owner confirms them with the backend contract.
 - **Reports (USYD-767):** who reviews a reported message, what the reporter
   is told, and whether reports from minors' conversations go to a guardian.
   The owner decides, together with USYD-31.
+- **Quotes of a deleted message (USYD-767):** the app shows the `replyTo`
+  the server sends. Whether a reply keeps the quoted text after the
+  original is deleted for everyone is a privacy decision for the owner,
+  enforced by the server.
 - **Voice and recitation (O-05, `recording_v1`):** the samples only show
   them. Recording arrives with USYD-768, behind the existing gate.

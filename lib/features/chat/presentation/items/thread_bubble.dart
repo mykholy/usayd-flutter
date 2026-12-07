@@ -1,24 +1,34 @@
 part of '../chat_thread_screen.dart';
 
+/// What a bubble can ask of the thread.
+typedef _BubbleActions = ({
+  ValueChanged<ChatMessage> retry,
+  void Function(ChatMessage message, ChatReaction reaction) react,
+  ValueChanged<MessageQuote>? quote,
+});
+
 /// One message. Mine sit at the end on the brand night, theirs at the start
 /// on a raised card. The time and my tick sit inside, after the text; each
 /// message keeps its own reading direction. Rich kinds show their kind
 /// (voice, recitation, homework…) above the text until their cards land
 /// (USYD-768). A message that failed offers Retry.
+///
+/// USYD-767: a reply carries its quote on top, reactions sit under the
+/// bubble, an edited message says so, and a deleted one keeps a quiet line.
 class _Bubble extends StatelessWidget {
   const _Bubble({
     required this.item,
     required this.peer,
     required this.zone,
     required this.maxWidth,
-    required this.onRetry,
+    required this.actions,
   });
 
   final ThreadBubble item;
   final String peer;
   final String zone;
   final double maxWidth;
-  final ValueChanged<ChatMessage> onRetry;
+  final _BubbleActions actions;
 
   @override
   Widget build(BuildContext context) {
@@ -28,18 +38,24 @@ class _Bubble extends StatelessWidget {
     final m = item.message;
     final mine = m.mine;
     final failed = m.status == DeliveryStatus.failed;
-    final fg = mine ? c.txOnBrand : c.tx;
-    // The night brand on parchment; a lighter teal on the dark page.
-    final mineBase = c.isDark ? c.bgBrandSoft : c.bgBrand;
     final time = context.fmt.time(m.sentAt, zone);
-    final rtl = ThreadRules.isRtl(m.text) ?? context.isRtl;
-    final kind = chatKindIcon(m.kind);
-    final retry = failed ? () => onRetry(m) : null;
+    final retry = failed ? () => actions.retry(m) : null;
+    final shown = MessageRules.shown(m);
+    final quote = m.deleted ? null : m.quote;
     final label = chatSpoken(context, [
       if (mine) l10n.chatYou else peer,
       chatMessageSummary(context, m),
+      if (quote != null) l10n.chatReplyingTo(quote.mine ? 'yes' : 'no', peer),
+      if (m.edited && !m.deleted) l10n.chatEdited,
       time,
       if (mine) l10n.chatDelivery(m.status.name),
+      if (shown.isNotEmpty)
+        l10n.chatReactions(
+          chatSpoken(context, [
+            for (final (r, n) in shown)
+              '${l10n.chatReaction(r.name)} ${context.fmt.digits('$n')}',
+          ]),
+        ),
     ]);
     return Padding(
       padding: EdgeInsets.only(top: item.first ? UsaydSpace.s8 : UsaydSpace.s2),
@@ -60,38 +76,7 @@ class _Bubble extends StatelessWidget {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: maxWidth),
                 child: DecoratedBox(
-                  decoration: ShapeDecoration(
-                    shape: ChatBubbleBorder(
-                      mine: mine,
-                      first: item.first,
-                      last: item.last,
-                      side: mine ? BorderSide.none : BorderSide(color: c.line),
-                    ),
-                    color: mine ? null : c.bgRaised,
-                    gradient: mine
-                        ? LinearGradient(
-                            begin: AlignmentDirectional.topStart,
-                            end: AlignmentDirectional.bottomEnd,
-                            colors: [
-                              mineBase,
-                              Color.lerp(
-                                mineBase,
-                                c.lamp,
-                                c.isDark ? 0.16 : 0.12,
-                              )!,
-                            ],
-                          )
-                        : null,
-                    shadows: [
-                      BoxShadow(
-                        color: Colors.black.withValues(
-                          alpha: c.isDark ? 0.32 : 0.07,
-                        ),
-                        blurRadius: 12,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
-                  ),
+                  decoration: _bubbleShape(c, item),
                   child: Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
                       UsaydSpace.s14,
@@ -99,54 +84,20 @@ class _Bubble extends StatelessWidget {
                       UsaydSpace.s12,
                       UsaydSpace.s6,
                     ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: UsaydSpace.s4,
-                      children: [
-                        if (kind != null)
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            spacing: UsaydSpace.s6,
-                            children: [
-                              UsaydIcon(
-                                kind,
-                                size: UsaydSize.iconS,
-                                color: mine ? c.lamp : c.txBrand,
-                              ),
-                              Flexible(
-                                child: Text(
-                                  chatKindLabel(context, m),
-                                  style: t.labelS.copyWith(
-                                    color: fg,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        Wrap(
-                          alignment: WrapAlignment.end,
-                          crossAxisAlignment: WrapCrossAlignment.end,
-                          spacing: UsaydSpace.s8,
-                          runSpacing: UsaydSpace.s2,
-                          children: [
-                            if (m.text.isNotEmpty)
-                              Text(
-                                m.text,
-                                textDirection: rtl
-                                    ? TextDirection.rtl
-                                    : TextDirection.ltr,
-                                style: t.body.copyWith(color: fg),
-                              ),
-                            _BubbleMeta(time: time, message: m),
-                          ],
-                        ),
-                      ],
+                    child: _BubbleBody(
+                      message: m,
+                      peer: peer,
+                      time: time,
+                      onQuote: actions.quote,
                     ),
                   ),
                 ),
               ),
+              if (shown.isNotEmpty)
+                _BubbleReactions(
+                  message: m,
+                  onReact: (r) => actions.react(m, r),
+                ),
               if (failed)
                 ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: maxWidth),
@@ -176,42 +127,36 @@ class _Bubble extends StatelessWidget {
   }
 }
 
-/// “7:40 PM ✓✓” inside the bubble; the tick changes with a quick scale.
-class _BubbleMeta extends StatelessWidget {
-  const _BubbleMeta({required this.time, required this.message});
-
-  final String time;
-  final ChatMessage message;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.tokens;
-    final mine = message.mine;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: UsaydSpace.s4,
-      children: [
-        Text(
-          time,
-          style: context.type.caption.copyWith(
-            color: mine ? c.txOnBrand2 : c.tx3,
-            height: 1.2,
-          ),
-        ),
-        if (mine)
-          AnimatedSwitcher(
-            duration: context.motion.base,
-            transitionBuilder: (child, animation) => ScaleTransition(
-              scale: animation,
-              child: FadeTransition(opacity: animation, child: child),
-            ),
-            child: DeliveryTick(
-              key: ValueKey(message.status),
-              status: message.status,
-              onBrand: true,
-            ),
-          ),
-      ],
-    );
-  }
+/// The bubble: mine on the brand night with a faint lamp glow, theirs on a
+/// raised card with a hairline; runs join, the last one carries the tail.
+ShapeDecoration _bubbleShape(UsaydColors c, ThreadBubble item) {
+  final mine = item.message.mine;
+  // The night brand on parchment; a lighter teal on the dark page.
+  final mineBase = c.isDark ? c.bgBrandSoft : c.bgBrand;
+  return ShapeDecoration(
+    shape: ChatBubbleBorder(
+      mine: mine,
+      first: item.first,
+      last: item.last,
+      side: mine ? BorderSide.none : BorderSide(color: c.line),
+    ),
+    color: mine ? null : c.bgRaised,
+    gradient: mine
+        ? LinearGradient(
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
+            colors: [
+              mineBase,
+              Color.lerp(mineBase, c.lamp, c.isDark ? 0.16 : 0.12)!,
+            ],
+          )
+        : null,
+    shadows: [
+      BoxShadow(
+        color: Colors.black.withValues(alpha: c.isDark ? 0.32 : 0.07),
+        blurRadius: 12,
+        offset: const Offset(0, 3),
+      ),
+    ],
+  );
 }
