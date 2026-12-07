@@ -250,6 +250,13 @@ void main() {
     await expectLater(repo.conversation('c'), notIntegrated);
     await expectLater(repo.messages('c'), notIntegrated);
     await expectLater(repo.send(_m(1)), notIntegrated);
+    await expectLater(repo.editMessage('c', 'm', 'نص'), notIntegrated);
+    await expectLater(
+      repo.deleteMessage('c', 'm', everyone: true),
+      notIntegrated,
+    );
+    await expectLater(repo.react('c', 'm', ChatReaction.heart), notIntegrated);
+    await expectLater(repo.reportMessage('c', 'm'), notIntegrated);
     expect(await repo.connection.first, isFalse);
   });
 }

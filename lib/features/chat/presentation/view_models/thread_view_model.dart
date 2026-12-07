@@ -8,12 +8,16 @@ import 'package:usayd_flutter/core/common/models/failure.dart';
 import '../../domain/chat_outbox.dart';
 import '../../domain/entities/chat_entities.dart';
 import '../../domain/entities/chat_thread.dart';
+import '../../domain/message_rules.dart';
 import '../../domain/repositories/chat_repository.dart';
 import '../../domain/thread_rules.dart';
 
+part 'thread_actions.dart';
+
 /// UX-CHAT-002 · thread (USYD-766). Loads the conversation and its latest
 /// page, then follows live events, my outbox and the connection until
-/// disposed. An open thread reads what arrives.
+/// disposed. An open thread reads what arrives. The actions on one message
+/// (USYD-767) are in [ThreadActions].
 class ThreadViewModel {
   ThreadViewModel({
     required ChatRepository repository,
@@ -117,14 +121,22 @@ class ThreadViewModel {
     _typingIdle = Timer(typingIdle, _stopTyping);
   }
 
-  /// Sends [text] now, or queues it until the connection is back.
+  /// Sends [text] now, or queues it until the connection is back. While
+  /// replying it carries the quote; while editing it saves the edit.
   void send(String text) {
     final t = thread.state.data;
     final body = text.trim();
     if (t == null || body.isEmpty) return;
     _stopTyping();
-    final draft = _outbox.draft(t.conversation.id, body, now());
-    _update((t) => t.copyWith(messages: _merge(t, draft)));
+    if (t.editing != null) return unawaited(saveEdit(body));
+    final reply = t.replyTo;
+    final draft = _outbox.draft(
+      t.conversation.id,
+      body,
+      now(),
+      quote: reply == null ? null : MessageQuote.of(reply),
+    );
+    _update((t) => t.withTarget().copyWith(messages: _merge(t, draft)));
     _outbox.enqueue(draft);
   }
 
@@ -184,9 +196,7 @@ class ThreadViewModel {
           conversation: t.conversation.copyWith(presence: presence),
         ),
         ConversationRead() => t,
-        MessageUpdated(:final message) => t.copyWith(
-          messages: _merge(t, message),
-        ),
+        MessageUpdated(:final message) => _applyUpdate(t, message),
       },
     );
     // The thread is open: what arrives is read.
