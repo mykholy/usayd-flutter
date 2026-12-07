@@ -430,5 +430,14 @@
   "chatThreadSoon": "تُفتح المحادثة هنا في التحديث القادم.",
   "chatSearchHint": "ابحث في المحادثات",
   "chatSearchClear": "مسح البحث",
-  "chatAction": "{action, select, pin{تثبيت} unpin{إلغاء التثبيت} mute{كتم} unmute{إلغاء الكتم} read{تعليم كمقروءة} unread{تعليم كغير مقروءة} other{المزيد}}"
+  "chatAction": "{action, select, pin{تثبيت} unpin{إلغاء التثبيت} mute{كتم} unmute{إلغاء الكتم} read{تعليم كمقروءة} unread{تعليم كغير مقروءة} other{المزيد}}",
+  "chatLastSeen": "آخر ظهور {when}",
+  "chatToday": "اليوم",
+  "chatNewMessages": "{count, plural, =1{رسالة جديدة} =2{رسالتان جديدتان} few{{n} رسائل جديدة} other{{n} رسالة جديدة}}",
+  "chatSystem": "{event, select, booked{تم حجز حصة} moved{تغيّر موعد الحصة} other{تحديث}}",
+  "chatNextLesson": "الحصة القادمة · {when}",
+  "chatNotSent": "لم تُرسل. اضغط لإعادة المحاولة.",
+  "chatLatest": "الانتقال إلى أحدث الرسائل",
+  "chatThreadEmpty": "لا توجد رسائل بعد. ابدأ بالسلام.",
+  "chatEarlier": "جارٍ تحميل الرسائل السابقة"
 }

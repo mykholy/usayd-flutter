@@ -2683,6 +2683,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{action, select, pin{Pin} unpin{Unpin} mute{Mute} unmute{Unmute} read{Mark as read} unread{Mark as unread} other{More}}'**
   String chatAction(String action);
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen {when}'**
+  String chatLastSeen(String when);
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chatToday;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new message} other{{n} new messages}}'**
+  String chatNewMessages(int count, String n);
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{event, select, booked{A lesson was booked} moved{The lesson was moved} other{Update}}'**
+  String chatSystem(String event);
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Next lesson · {when}'**
+  String chatNextLesson(String when);
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Tap to try again.'**
+  String get chatNotSent;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the latest messages'**
+  String get chatLatest;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. Start with a salam.'**
+  String get chatThreadEmpty;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading earlier messages'**
+  String get chatEarlier;
 }
 
 class _AppLocalizationsDelegate

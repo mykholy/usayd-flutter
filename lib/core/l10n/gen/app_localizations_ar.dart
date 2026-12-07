@@ -1533,4 +1533,52 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String chatLastSeen(String when) {
+    return 'آخر ظهور $when';
+  }
+
+  @override
+  String get chatToday => 'اليوم';
+
+  @override
+  String chatNewMessages(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n رسالة جديدة',
+      few: '$n رسائل جديدة',
+      two: 'رسالتان جديدتان',
+      one: 'رسالة جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatSystem(String event) {
+    String _temp0 = intl.Intl.selectLogic(event, {
+      'booked': 'تم حجز حصة',
+      'moved': 'تغيّر موعد الحصة',
+      'other': 'تحديث',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatNextLesson(String when) {
+    return 'الحصة القادمة · $when';
+  }
+
+  @override
+  String get chatNotSent => 'لم تُرسل. اضغط لإعادة المحاولة.';
+
+  @override
+  String get chatLatest => 'الانتقال إلى أحدث الرسائل';
+
+  @override
+  String get chatThreadEmpty => 'لا توجد رسائل بعد. ابدأ بالسلام.';
+
+  @override
+  String get chatEarlier => 'جارٍ تحميل الرسائل السابقة';
 }

@@ -8,7 +8,7 @@ off, the routes are not registered, and the data sources fail with
 | Sub-task | Scope | State |
 |---|---|---|
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
-| USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · thread screen; 4 · composer and motion | in progress |
+| USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · shared chat widgets, strings and paging retry; 4 · thread screen; 5 · composer and motion | in progress |
 | USYD-767 | Interactions (reply, react, copy, delete, retry) | planned |
 | USYD-768 | Rich messages + voice recorder | planned |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
@@ -73,6 +73,9 @@ off, the routes are not registered, and the data sources fail with
   screens in step.
 - “Typing” goes out with the first letter. It stops after 4 s without a
   change, when the text is cleared, or when I send.
+- An older page that fails is asked for again when I scroll to the top,
+  and not sooner than 3 s after the failure, so a dead server is not
+  hammered.
 - In dev builds the sample socket goes down with the app connection (dev
   menu “Server down”, or airplane mode), so the outbox can be tried.
 
@@ -96,6 +99,12 @@ lib/features/chat/
                                          InboxViewModel + ChatUnreadBadge
   presentation/view_models/thread_view_model.dart
   presentation/widgets/messages_button.dart
+  presentation/widgets/chat_avatar.dart, typing_dots.dart, message_summary.dart
+                                         shared by the inbox and the thread
+  presentation/widgets/chat_bubble_border.dart
+                                         bubble shape: joined runs, tail on the last
+  presentation/widgets/next_lesson_chip.dart
+                                         next lesson together, Join inside the window
 lib/dev/fixtures/fixture_chat_*.dart     sample conversations and threads + simulated peer
 ```
 

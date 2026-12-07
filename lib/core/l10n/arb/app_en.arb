@@ -1162,5 +1162,64 @@
         "type": "String"
       }
     }
+  },
+  "chatLastSeen": "Last seen {when}",
+  "@chatLastSeen": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "chatToday": "Today",
+  "@chatToday": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatNewMessages": "{count, plural, =1{1 new message} other{{n} new messages}}",
+  "@chatNewMessages": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSystem": "{event, select, booked{A lesson was booked} moved{The lesson was moved} other{Update}}",
+  "@chatSystem": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "event": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNextLesson": "Next lesson · {when}",
+  "@chatNextLesson": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNotSent": "Not sent. Tap to try again.",
+  "@chatNotSent": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatLatest": "Go to the latest messages",
+  "@chatLatest": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatThreadEmpty": "No messages yet. Start with a salam.",
+  "@chatThreadEmpty": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatEarlier": "Loading earlier messages",
+  "@chatEarlier": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
   }
 }

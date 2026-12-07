@@ -1527,4 +1527,50 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String chatLastSeen(String when) {
+    return 'Last seen $when';
+  }
+
+  @override
+  String get chatToday => 'Today';
+
+  @override
+  String chatNewMessages(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n new messages',
+      one: '1 new message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatSystem(String event) {
+    String _temp0 = intl.Intl.selectLogic(event, {
+      'booked': 'A lesson was booked',
+      'moved': 'The lesson was moved',
+      'other': 'Update',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatNextLesson(String when) {
+    return 'Next lesson · $when';
+  }
+
+  @override
+  String get chatNotSent => 'Not sent. Tap to try again.';
+
+  @override
+  String get chatLatest => 'Go to the latest messages';
+
+  @override
+  String get chatThreadEmpty => 'No messages yet. Start with a salam.';
+
+  @override
+  String get chatEarlier => 'Loading earlier messages';
 }
