@@ -5,7 +5,8 @@ part of '../chat_thread_screen.dart';
 /// pages without moving what is on screen. Away from the bottom, a button
 /// goes back to the latest message and counts what arrived meanwhile. A
 /// tap on a quote goes up to the message it quotes. Voice notes and
-/// recitations play in place, one at a time.
+/// recitations play in place, one at a time; homework is marked done and
+/// a Qur'an passage opens from its card.
 class _ThreadList extends StatefulWidget {
   const _ThreadList({
     required this.thread,
@@ -22,7 +23,7 @@ class _ThreadList extends StatefulWidget {
 }
 
 class _ThreadListState extends State<_ThreadList>
-    with _ThreadJump, _ThreadAudio {
+    with _ThreadJump, _ThreadAudio, _ThreadCards {
   /// Further than this from the bottom, the latest button shows.
   static const _awayAfter = 320.0;
 
@@ -43,6 +44,7 @@ class _ThreadListState extends State<_ThreadList>
     react: _react,
     quote: (q) => unawaited(_jumpTo(q)),
     audio: _audio,
+    cards: _cards,
   );
 
   void _options(ChatMessage m) => unawaited(

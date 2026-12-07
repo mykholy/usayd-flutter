@@ -1,13 +1,16 @@
 part of '../chat_thread_screen.dart';
 
-/// Inside the bubble: the quote of a reply, the kind of a rich message (or
-/// the player of a voice note or recitation, USYD-768), then the text with
-/// the time and tick after it. A deleted message keeps only a quiet line.
+/// Inside the bubble: the quote of a reply, the card of a rich message
+/// (the player of a voice note or recitation, homework, a Qur'an passage or
+/// a lesson summary, USYD-768) or else its kind, then the text with the
+/// time and tick after it. A deleted message keeps only a quiet line.
 class _BubbleBody extends StatelessWidget {
   const _BubbleBody({
     required this.message,
     required this.peer,
     required this.time,
+    required this.zone,
+    required this.cards,
     this.onQuote,
     this.audio,
   });
@@ -15,6 +18,8 @@ class _BubbleBody extends StatelessWidget {
   final ChatMessage message;
   final String peer;
   final String time;
+  final String zone;
+  final _CardActions cards;
   final ValueChanged<MessageQuote>? onQuote;
 
   /// The player, for a message that plays.
@@ -29,9 +34,29 @@ class _BubbleBody extends StatelessWidget {
     final fg = mine ? c.txOnBrand : c.tx;
     final quiet = mine ? c.txOnBrand2 : c.tx3;
     final audio = m.deleted ? null : this.audio;
-    final kind = m.deleted || audio != null ? null : chatKindIcon(m.kind);
-    // A recitation's passage is in its card.
-    final text = audio != null && m.kind == MessageKind.recitation
+    final card = m.deleted || audio != null
+        ? null
+        : switch (m.body) {
+            HomeworkBody h => _HomeworkCard(
+              message: m,
+              homework: h,
+              zone: zone,
+              actions: cards,
+            ),
+            QuranBody q => _QuranCard(
+              message: m,
+              passage: q,
+              onOpen: () => cards.passage(m),
+            ),
+            LessonBody() => _LessonCard(message: m),
+            _ => null,
+          };
+    final kind = m.deleted || audio != null || card != null
+        ? null
+        : chatKindIcon(m.kind);
+    // A card shows the text itself; a recitation's card names its passage.
+    final text =
+        card != null || (audio != null && m.kind == MessageKind.recitation)
         ? ''
         : m.text;
     final quote = m.deleted ? null : m.quote;
@@ -51,6 +76,7 @@ class _BubbleBody extends StatelessWidget {
           ),
         if (audio != null)
           _AudioCard(message: m, state: audio.state, controls: audio.controls),
+        ?card,
         if (kind != null)
           Row(
             mainAxisSize: MainAxisSize.min,
