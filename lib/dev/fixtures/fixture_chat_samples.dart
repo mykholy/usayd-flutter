@@ -1,6 +1,7 @@
 import '../../core/contracts/api_contract.dart';
 import '../../core/contracts/learning_models.dart';
 import '../../features/chat/domain/entities/chat_entities.dart';
+import 'fixture_chat_media.dart';
 import 'fixture_home_catalog.dart';
 
 /// SAMPLE chat (USYD-765). Fictional people and messages; times are
@@ -47,6 +48,7 @@ List<Conversation> sampleConversations(
     text: text,
     duration: duration,
     status: mine ? status : DeliveryStatus.read,
+    body: sampleBody(kind, seq),
   );
 
   if (teacher) {
@@ -160,7 +162,7 @@ List<Conversation> sampleConversations(
       presence: Presence(lastSeenAt: now.subtract(const Duration(days: 2))),
       lastMessage: msg(
         'c-fatima',
-        5,
+        13,
         const Duration(days: 3),
         MessageKind.voice,
         duration: const Duration(seconds: 42),

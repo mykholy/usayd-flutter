@@ -1454,6 +1454,7 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(kind, {
       'voice': 'رسالة صوتية',
       'image': 'صورة',
+      'video': 'فيديو',
       'file': 'ملف',
       'recitation': 'تلاوة',
       'homework': 'واجب',

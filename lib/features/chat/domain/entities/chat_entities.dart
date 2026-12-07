@@ -1,15 +1,19 @@
 import 'package:usayd_flutter/core/contracts/api_contract.dart';
 
+import 'message_body.dart';
 import 'message_extras.dart';
 
 export 'conversation.dart';
+export 'message_body.dart';
 export 'message_extras.dart';
 
-/// What a message carries. Rich kinds render as cards (USYD-768).
+/// What a message carries. Rich kinds render as cards, with a
+/// [MessageBody] for the details (USYD-768).
 enum MessageKind {
   text,
   voice,
   image,
+  video,
   file,
   recitation,
   homework,
@@ -60,6 +64,7 @@ class ChatMessage {
     this.myReaction,
     this.editedAt,
     this.deleted = false,
+    this.body,
   });
 
   /// The server id; for my unconfirmed messages, the [clientId].
@@ -77,7 +82,7 @@ class ChatMessage {
   /// The text, a caption or a card title.
   final String text;
 
-  /// Voice notes and recitations.
+  /// Voice notes, recitations and videos.
   final Duration? duration;
   final DeliveryStatus status;
 
@@ -100,12 +105,15 @@ class ChatMessage {
   /// Deleted for everyone: only “This message was deleted” is left.
   final bool deleted;
 
+  /// The details of a rich message (USYD-768).
+  final MessageBody? body;
+
   /// Mine and not confirmed by the server yet: no [seq] (`-1`).
   bool get pending => seq < 0;
 
   bool get edited => editedAt != null;
 
-  /// A changed copy. [noReaction] clears [myReaction].
+  /// A changed copy. [noReaction] clears [myReaction], [noBody] the body.
   ChatMessage copyWith({
     String? id,
     int? seq,
@@ -117,6 +125,8 @@ class ChatMessage {
     Map<ChatReaction, int>? reactions,
     ChatReaction? myReaction,
     bool noReaction = false,
+    MessageBody? body,
+    bool noBody = false,
   }) => ChatMessage(
     id: id ?? this.id,
     conversationId: conversationId,
@@ -133,6 +143,7 @@ class ChatMessage {
     myReaction: noReaction ? null : myReaction ?? this.myReaction,
     editedAt: editedAt ?? this.editedAt,
     deleted: deleted ?? this.deleted,
+    body: noBody ? null : body ?? this.body,
   );
 
   ChatMessage withStatus(DeliveryStatus value) => copyWith(status: value);

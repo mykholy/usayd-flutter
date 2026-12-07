@@ -2621,7 +2621,7 @@ abstract class AppLocalizations {
   /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, voice{Voice note} image{Photo} file{File} recitation{Recitation} homework{Homework} quran{Qur’an passage} lesson{Lesson summary} system{Update} other{Message}}'**
+  /// **'{kind, select, voice{Voice note} image{Photo} video{Video} file{File} recitation{Recitation} homework{Homework} quran{Qur’an passage} lesson{Lesson summary} system{Update} other{Message}}'**
   String chatKind(String kind);
 
   /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.

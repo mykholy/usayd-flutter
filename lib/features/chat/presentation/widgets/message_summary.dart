@@ -38,6 +38,7 @@ IconData? chatKindIcon(MessageKind kind) => switch (kind) {
   MessageKind.text => null,
   MessageKind.voice => UsaydIcons.mic,
   MessageKind.image => UsaydIcons.image,
+  MessageKind.video => UsaydIcons.video,
   MessageKind.file => UsaydIcons.paperclip,
   MessageKind.recitation => UsaydIcons.audioLines,
   MessageKind.homework => UsaydIcons.clipboardCheck,
