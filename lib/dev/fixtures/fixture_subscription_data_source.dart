@@ -1,5 +1,7 @@
+import '../../core/common/models/failure.dart';
 import '../../core/contracts/api_contract.dart';
 import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
+import '../../features/subscription/domain/entities/checkout_entities.dart';
 import '../../features/subscription/domain/entities/schedule_entities.dart';
 import '../../features/subscription/domain/entities/subscription_entities.dart';
 import 'fixture_scenario.dart';
@@ -77,6 +79,24 @@ class FixtureSubscriptionDataSource implements SubscriptionRemoteDataSource {
   final FixtureScenario scenario;
   final FixtureTime time;
 
+  /// Dev menu and tests: times somebody else took meanwhile, so the hold
+  /// is partial (or fails when every time is taken).
+  final takenStarts = <DateTime>{};
+
+  /// Dev menu and tests: the next quote costs more than the last one.
+  bool nextQuoteChanges = false;
+
+  /// Idempotent retries: the same key gives back the same hold or quote.
+  final _holdsByKey = <String, SeriesHold>{};
+  final _quotesByKey = <String, CheckoutQuote>{};
+  final _plansByHold = <String, (String, PlanTerm)>{};
+  var _counter = 0;
+
+  /// SAMPLE hold length (10 minutes). The real length is the server's
+  /// (USYD-770 D3, undecided).
+  static const holdLength = Duration(minutes: 10);
+  static const quoteLength = Duration(minutes: 15);
+
   @override
   Future<PlanCatalog> getCatalog() => scenario.run(
     () => PlanCatalog(plans: _samplePlans),
@@ -124,4 +144,84 @@ class FixtureSubscriptionDataSource implements SubscriptionRemoteDataSource {
       freeSlots: const [],
     ),
   );
+
+  @override
+  Future<SeriesHold> holdSeries({
+    required String planId,
+    required PlanTerm term,
+    required String teacherId,
+    required List<DateTime> startsUtc,
+    required String idempotencyKey,
+  }) => scenario.run(() {
+    final again = _holdsByKey[idempotencyKey];
+    if (again != null) return again;
+    final taken = [
+      for (final s in startsUtc)
+        if (takenStarts.contains(s.toUtc())) s,
+    ];
+    if (taken.length == startsUtc.length) {
+      throw const Failure('SLOT_TAKEN', code: 409);
+    }
+    final hold = SeriesHold(
+      id: 'hold-${++_counter}',
+      expiresAtUtc: time.clock.nowUtc().add(holdLength),
+      held: [
+        for (final s in startsUtc)
+          if (!taken.contains(s)) s,
+      ],
+      taken: taken,
+    );
+    _plansByHold[hold.id] = (planId, term);
+    return _holdsByKey[idempotencyKey] = hold;
+  });
+
+  @override
+  Future<void> releaseHold(String holdId) => scenario.run<void>(() {
+    _plansByHold.remove(holdId);
+  });
+
+  /// SAMPLE quote: the sample server does the money maths so the app never
+  /// has to. VAT is included, 15/115 of the total.
+  @override
+  Future<CheckoutQuote> requestQuote({
+    required String holdId,
+    required String idempotencyKey,
+  }) => scenario.run(() {
+    final again = _quotesByKey[idempotencyKey];
+    if (again != null) return again;
+    final chosen = _plansByHold[holdId];
+    if (chosen == null) throw const Failure('HOLD_EXPIRED', code: 410);
+    final plan = _samplePlans.firstWhere((p) => p.id == chosen.$1);
+    final price = plan.termPrice(chosen.$2)!;
+    final raise = nextQuoteChanges ? 1000 : 0;
+    nextQuoteChanges = false;
+    final total = price.amountMinor + raise;
+    final saving = price.savingMinor;
+    return _quotesByKey[idempotencyKey] = CheckoutQuote(
+      id: 'quote-${++_counter}',
+      holdId: holdId,
+      merchant: const LocalizedText(
+        ar: 'أُسيد أكاديمي (عيّنة)',
+        en: 'Usayd Academy (sample)',
+      ),
+      currency: price.currency,
+      subtotalMinor: total + (saving ?? 0),
+      discountMinor: saving,
+      taxMinor: (total * 15 / 115).round(),
+      totalMinor: total,
+      expiresAtUtc: time.clock.nowUtc().add(quoteLength),
+      renewalExplain: const LocalizedText(
+        ar: 'تتجدد الباقة تلقائيًا في نهاية كل مدة بالسعر المعتمد حينها. تُخبَر قبل التجديد ويمكنك الإلغاء قبله.',
+        en: 'The plan renews by itself at the end of each term at the price then approved. You are told before, and you can cancel before.',
+      ),
+      terms: const LocalizedText(
+        ar: 'أوافق على شروط الاشتراك. (نص تجريبي)',
+        en: 'I agree to the subscription terms. (sample text)',
+      ),
+      refundSummary: const LocalizedText(
+        ar: 'يمكنك الإلغاء قبل أول درس. بعده تُطبَّق سياسة الاسترداد المعتمدة.',
+        en: 'You can cancel before the first lesson. After it, the approved refund policy applies.',
+      ),
+    );
+  });
 }

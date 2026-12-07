@@ -1,4 +1,5 @@
 import '../../../../core/contracts/api_contract.dart';
+import '../entities/checkout_entities.dart';
 import '../entities/schedule_entities.dart';
 import '../entities/subscription_entities.dart';
 
@@ -22,5 +23,30 @@ abstract interface class SubscriptionRepository {
     required String teacherId,
     required DateTime fromUtc,
     required DateTime toUtc,
+  });
+
+  /// Keeps every chosen time for a short while. Some may come back in
+  /// `taken` (partial hold). Fails with `SLOT_TAKEN` (409) when none is
+  /// free, `PLAN_NOT_SOLD` (422) or `TOO_MANY_ATTEMPTS` (429). The same
+  /// [idempotencyKey] on a retry never holds twice.
+  @ProposedApi('USYD-771', 'post__v1_subscription_holds')
+  Future<SeriesHold> holdSeries({
+    required String planId,
+    required PlanTerm term,
+    required String teacherId,
+    required List<DateTime> startsUtc,
+    required String idempotencyKey,
+  });
+
+  /// Gives the times back (leaving checkout). Best effort: the hold also
+  /// expires on its own.
+  @ProposedApi('USYD-771', 'delete__v1_subscription_holds_id')
+  Future<void> releaseHold(String holdId);
+
+  /// The price of the held plan. Totals and tax are the server's.
+  @ProposedApi('USYD-771', 'post__v1_checkout_quotes')
+  Future<CheckoutQuote> requestQuote({
+    required String holdId,
+    required String idempotencyKey,
   });
 }

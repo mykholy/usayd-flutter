@@ -10,6 +10,7 @@ import 'package:usayd_flutter/core/localization/app_locale.dart';
 import 'package:usayd_flutter/core/routing/app_route.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_scenario.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/subscription_remote_data_source.dart';
+import 'package:usayd_flutter/features/subscription/domain/entities/checkout_entities.dart';
 import 'package:usayd_flutter/features/subscription/domain/entities/schedule_entities.dart';
 import 'package:usayd_flutter/features/subscription/domain/entities/subscription_entities.dart';
 import 'package:usayd_flutter/features/subscription/presentation/plan_sheet.dart';
@@ -47,6 +48,24 @@ class _Source implements SubscriptionRemoteDataSource {
 
   @override
   Future<PlanCatalog> getCatalog() async => catalog;
+
+  @override
+  Future<SeriesHold> holdSeries({
+    required String planId,
+    required PlanTerm term,
+    required String teacherId,
+    required List<DateTime> startsUtc,
+    required String idempotencyKey,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<void> releaseHold(String holdId) => throw UnimplementedError();
+
+  @override
+  Future<CheckoutQuote> requestQuote({
+    required String holdId,
+    required String idempotencyKey,
+  }) => throw UnimplementedError();
 
   @override
   Future<TeacherAvailability> getAvailability({
