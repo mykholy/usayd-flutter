@@ -10,8 +10,11 @@ import '../../domain/entities/today_entities.dart';
 part 'items/featured_teacher_card.dart';
 part 'items/home_section.dart';
 part 'items/home_shortcut_tile.dart';
+part 'items/plan_includes_card.dart';
 part 'items/plan_price_text.dart';
+part 'items/plans_chart.dart';
 part 'items/plans_stack.dart';
+part 'items/teacher_mini_card.dart';
 part 'items/teacher_portrait.dart';
 
 /// Tile tone for the shortcut and plan badges: a status pair from the

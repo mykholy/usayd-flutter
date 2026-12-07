@@ -199,6 +199,37 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('“All plans” and “All teachers” open the list screens', (
+    tester,
+  ) async {
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    final plans = find.text('All plans');
+    await tester.scrollUntilVisible(plans, 300, scrollable: _page);
+    await tester.tap(plans);
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-018'), findsOneWidget);
+    expect(find.text('Change your plan'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    final teachers = find.text('All teachers');
+    await tester.scrollUntilVisible(teachers, 300, scrollable: _page);
+    await tester.tap(teachers);
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-016'), findsOneWidget);
+    expect(find.text('View profile'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('list screens at text scale 2.0', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    for (final route in [AppRoute.plans, AppRoute.teachers]) {
+      await _go(tester, route);
+      expect(tester.takeException(), isNull, reason: route);
+    }
+  });
+
   testWidgets('teacher profile without data shows TEACHER_NOT_FOUND', (
     tester,
   ) async {
@@ -236,6 +267,8 @@ void main() {
     '/exam/attempt-sample': 'UX-MOBILE-007',
     AppRoute.appStyle: 'UX-MOBILE-012',
     AppRoute.region: 'UX-GLOB-017',
+    AppRoute.plans: 'UX-MOBILE-018',
+    AppRoute.teachers: 'UX-MOBILE-016',
     '/web/booking': 'UX-LEARNER-008',
   };
 
