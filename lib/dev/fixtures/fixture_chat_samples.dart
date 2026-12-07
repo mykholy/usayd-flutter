@@ -203,6 +203,7 @@ List<ChatScriptStep> sampleChatScript(
           text: teacher
               ? 'أستاذ، هل يمكن تأجيل حصة الغد ساعة؟'
               : 'ملخص حصة اليوم: أحكام النون الساكنة والتنوين',
+          body: teacher ? null : const LessonBody(lessonId: 'lesson-b1'),
         ),
       ),
     ),

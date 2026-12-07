@@ -88,6 +88,30 @@ abstract final class MessageRules {
     noBody: true,
   );
 
+  /// Homework the teacher set, for the learner who got it: Done marks it,
+  /// and again takes it back (USYD-768).
+  static bool canMarkHomework(ChatMessage m) =>
+      !m.mine &&
+      _live(m) &&
+      m.kind == MessageKind.homework &&
+      m.body is HomeworkBody;
+
+  /// [m] with its homework marked [done] or not; anything else unchanged.
+  static ChatMessage markHomework(ChatMessage m, {required bool done}) =>
+      switch (m.body) {
+        HomeworkBody(:final due) => m.copyWith(
+          body: HomeworkBody(due: due, done: done),
+        ),
+        _ => m,
+      };
+
+  /// Where homework stands at [now]: done, past its due time, or open.
+  static HomeworkStatus homeworkStatus(HomeworkBody h, DateTime now) => h.done
+      ? HomeworkStatus.done
+      : h.due != null && now.isAfter(h.due!)
+      ? HomeworkStatus.overdue
+      : HomeworkStatus.open;
+
   /// A voice note or a recitation with a length: it gets the player.
   static bool playable(ChatMessage m) =>
       !m.deleted &&
@@ -117,3 +141,6 @@ abstract final class MessageRules {
       m.quote == null &&
       _largeEmoji.hasMatch(m.text.trim());
 }
+
+/// See [MessageRules.homeworkStatus].
+enum HomeworkStatus { open, overdue, done }

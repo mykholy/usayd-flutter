@@ -98,7 +98,14 @@ final Map<String, List<SampleLine>> sampleRecentLines = {
       MessageKind.text,
       'أستاذ، هل نبدأ غدًا بسورة القلم؟',
     ),
-    SampleLine(_hour + _min * 30, false, MessageKind.homework, 'القلم ١–١٦'),
+    SampleLine(
+      _hour + _min * 30,
+      false,
+      MessageKind.homework,
+      'القلم ١–١٦',
+      body: const HomeworkBody(done: true),
+      dueAfter: _day,
+    ),
     SampleLine(
       _min * 13,
       false,
