@@ -3,11 +3,16 @@ import 'package:get_it/get_it.dart';
 import '../../core/app_info/store_launcher.dart';
 import '../../core/common/clock.dart';
 import '../../core/config/feature_flags.dart';
+import '../../core/connection/connection_cubit.dart';
 import '../../core/connection/network_signals.dart';
 import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/app_status/data/datasources/app_status_local_store.dart';
 import '../../features/app_status/data/datasources/app_status_remote_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../../features/chat/data/datasources/chat_remote_data_source.dart';
+import '../../features/chat/domain/chat_media_picker.dart';
+import '../../features/chat/domain/chat_playback.dart';
+import '../../features/chat/domain/chat_recorder.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
 import '../../features/consultation/data/datasources/consultation_remote_data_source.dart';
@@ -23,6 +28,10 @@ import '../../features/teacher/data/datasources/teacher_remote_data_source.dart'
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import 'fixture_app_status_data_source.dart';
 import 'fixture_auth_data_source.dart';
+import 'fixture_chat_data_source.dart';
+import 'fixture_chat_media_picker.dart';
+import 'fixture_chat_playback.dart';
+import 'fixture_chat_recorder.dart';
 import 'fixture_consultation_data_source.dart';
 import 'fixture_learning_data_sources.dart';
 import 'fixture_network.dart';
@@ -46,6 +55,19 @@ DataSourceRegistrarFn registerFixtureDataSources({
     final s = scenario ?? FixtureScenario();
     final time = FixtureTime(clock);
     final network = FixtureNetwork(s, device: device);
+    final signIn = auth ?? FixtureAuthDataSource();
+    // The sample socket drops with the app connection (dev menu “server
+    // down”, airplane mode), so queued messages can be tried.
+    final chat = FixtureChatDataSource(
+      s,
+      clock,
+      role: () => signIn.role,
+      link: (
+        online: () => !sl<ConnectionCubit>().state.data.isOffline,
+        changes: () =>
+            sl<ConnectionCubit>().stream.map((c) => !c.data.isOffline),
+      ),
+    );
     sl
       ..registerSingleton<FixtureScenario>(s)
       ..registerSingleton<NetworkInterfaces>(network)
@@ -58,10 +80,10 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<StoreLauncher>(store)
       ..registerSingleton<Clock>(clock)
       ..registerSingleton<FeatureFlags>(flags)
-      ..registerSingleton<AuthRemoteDataSource>(auth ?? FixtureAuthDataSource())
       ..registerSingleton<ConsultationRemoteDataSource>(
         FixtureConsultationDataSource(s, time),
       )
+      ..registerSingleton<AuthRemoteDataSource>(signIn)
       ..registerSingleton<TodayRemoteDataSource>(
         FixtureTodayDataSource(s, time),
       )
@@ -86,6 +108,11 @@ DataSourceRegistrarFn registerFixtureDataSources({
         FixturePreferencesDataSource(s),
       )
       ..registerSingleton<KidsRemoteDataSource>(FixtureKidsDataSource(s, time))
+      ..registerSingleton<ChatRemoteDataSource>(chat)
+      ..registerSingleton<ChatRealtime>(chat)
+      ..registerSingleton<ChatPlayback>(FixtureChatPlayback())
+      ..registerSingleton<ChatMediaPicker>(FixtureChatMediaPicker())
+      ..registerSingleton<ChatRecorder>(FixtureChatRecorder())
       ..registerSingleton<GuardianPinVerifier>(
         const FixtureGuardianPinVerifier(),
       );
