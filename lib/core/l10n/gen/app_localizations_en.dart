@@ -2076,4 +2076,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatAttachCamera => 'Camera';
+
+  @override
+  String get planYourPlan => 'Your plan';
+
+  @override
+  String planLessonsLine(String lessons, String minutes) {
+    return '$lessons lessons a month · $minutes min each';
+  }
+
+  @override
+  String get planTermMonthly => 'Monthly';
+
+  @override
+  String get planTermQuarterly => 'Every 3 months';
+
+  @override
+  String get planTermAnnual => 'Yearly';
+
+  @override
+  String get planBilledMonthly => 'billed every month';
+
+  @override
+  String get planBilledQuarterly => 'billed every 3 months';
+
+  @override
+  String get planBilledAnnual => 'billed every year';
+
+  @override
+  String planPerLesson(String price) {
+    return '$price per lesson';
+  }
+
+  @override
+  String planSaving(String price) {
+    return 'Save $price';
+  }
+
+  @override
+  String get planVatIncluded => 'VAT included';
+
+  @override
+  String get planRenewalTitle => 'Renewal';
+
+  @override
+  String get planPolicyTitle => 'Cancellation and refund policy';
+
+  @override
+  String get planSubscribe => 'Subscribe';
+
+  @override
+  String get planContactSupport => 'Contact support';
+
+  @override
+  String get planSoonTitle => 'Available soon';
+
+  @override
+  String get planSoonBody =>
+      'Plans and prices open here soon. Add your name and we will tell you.';
+
+  @override
+  String get planNotifyMe => 'Notify me';
+
+  @override
+  String get planNotified => 'You are on the list';
+
+  @override
+  String get planNotifiedToast => 'We will tell you when plans open.';
+
+  @override
+  String get planNotifyFailed => 'Could not add you. Try again.';
+
+  @override
+  String get planCountryTitle => 'Not available in your country yet';
+
+  @override
+  String get planCountryBody =>
+      'Join the waitlist and we will tell you when it opens.';
+
+  @override
+  String get planJoinWaitlist => 'Join the waitlist';
+
+  @override
+  String get planGuardianTitle => 'Ask your guardian';
+
+  @override
+  String get planGuardianBody => 'Your guardian chooses and pays for a plan.';
+
+  @override
+  String get planSignInTitle => 'Sign in to subscribe';
+
+  @override
+  String get planSignIn => 'Sign in';
 }

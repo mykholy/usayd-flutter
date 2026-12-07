@@ -34,6 +34,9 @@ abstract final class AppRoute {
   /// All plans (UX-MOBILE-018) and all featured teachers (UX-MOBILE-016).
   static const plans = '/plans';
 
+  /// A link to one plan: the plans screen with that plan's sheet open.
+  static String plan(String planId) => '/plans/$planId';
+
   /// Fiqh consultation (USYD-795): teacher list and the booking of one.
   static const consultation = '/consultation';
   static String consultationBook(String teacherId) =>

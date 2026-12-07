@@ -2081,4 +2081,95 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatAttachCamera => 'الكاميرا';
+
+  @override
+  String get planYourPlan => 'خطتك';
+
+  @override
+  String planLessonsLine(String lessons, String minutes) {
+    return '$lessons دروس في الشهر · $minutes دقيقة للدرس';
+  }
+
+  @override
+  String get planTermMonthly => 'شهري';
+
+  @override
+  String get planTermQuarterly => 'كل ٣ أشهر';
+
+  @override
+  String get planTermAnnual => 'سنوي';
+
+  @override
+  String get planBilledMonthly => 'تُدفع كل شهر';
+
+  @override
+  String get planBilledQuarterly => 'تُدفع كل ٣ أشهر';
+
+  @override
+  String get planBilledAnnual => 'تُدفع كل سنة';
+
+  @override
+  String planPerLesson(String price) {
+    return '$price للدرس الواحد';
+  }
+
+  @override
+  String planSaving(String price) {
+    return 'وفّر $price';
+  }
+
+  @override
+  String get planVatIncluded => 'شامل ضريبة القيمة المضافة';
+
+  @override
+  String get planRenewalTitle => 'التجديد';
+
+  @override
+  String get planPolicyTitle => 'سياسة الإلغاء والاسترداد';
+
+  @override
+  String get planSubscribe => 'اشترك';
+
+  @override
+  String get planContactSupport => 'تواصل مع الدعم';
+
+  @override
+  String get planSoonTitle => 'متاح قريبًا';
+
+  @override
+  String get planSoonBody =>
+      'الباقات والأسعار تُفتح هنا قريبًا. سجّل اسمك وسنُخبرك.';
+
+  @override
+  String get planNotifyMe => 'أخبرني';
+
+  @override
+  String get planNotified => 'أنت على القائمة';
+
+  @override
+  String get planNotifiedToast => 'سنُخبرك عند فتح الباقات.';
+
+  @override
+  String get planNotifyFailed => 'تعذّرت إضافتك. حاول مرة أخرى.';
+
+  @override
+  String get planCountryTitle => 'غير متاح في بلدك بعد';
+
+  @override
+  String get planCountryBody => 'انضم إلى قائمة الانتظار وسنُخبرك عند الفتح.';
+
+  @override
+  String get planJoinWaitlist => 'انضم إلى قائمة الانتظار';
+
+  @override
+  String get planGuardianTitle => 'اسأل وليّ أمرك';
+
+  @override
+  String get planGuardianBody => 'وليّ أمرك هو من يختار الباقة ويدفع.';
+
+  @override
+  String get planSignInTitle => 'سجّل الدخول للاشتراك';
+
+  @override
+  String get planSignIn => 'تسجيل الدخول';
 }

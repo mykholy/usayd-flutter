@@ -90,6 +90,12 @@ List<RouteBase> _rootRoutes(
     parent: root,
   ),
   _screen(
+    '/plans/:planId',
+    'UX-MOBILE-018-PLAN',
+    (s) => PlansScreen(openPlanId: s.pathParameters['planId']),
+    parent: root,
+  ),
+  _screen(
     AppRoute.teachers,
     'UX-MOBILE-016',
     (_) => const TeachersScreen(),
