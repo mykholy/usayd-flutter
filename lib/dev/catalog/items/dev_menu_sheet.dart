@@ -24,6 +24,8 @@ class _DevMenuSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final prefs = sl<AppPreferencesCubit>();
     final scenario = sl<FixtureScenario>();
+    final toasts = sl<ToastController>();
+    final l10n = context.l10n;
     return ConstrainedBox(
       constraints: const BoxConstraints(maxHeight: 360),
       child: SingleChildScrollView(
@@ -74,6 +76,40 @@ class _DevMenuSheet extends StatelessWidget {
                     selected: scenario.appStatus == a,
                     onSelected: (_) => onAppStatus(a),
                   ),
+              ],
+            ),
+            Text('Toasts', style: context.type.title),
+            Wrap(
+              spacing: UsaydSpace.s8,
+              runSpacing: UsaydSpace.s8,
+              children: [
+                ActionChip(
+                  label: const Text('success'),
+                  onPressed: () => toasts.success(l10n.reportPublished),
+                ),
+                ActionChip(
+                  label: const Text('info'),
+                  onPressed: () => toasts.info(l10n.connectionRestored),
+                ),
+                ActionChip(
+                  label: const Text('warning'),
+                  onPressed: () => toasts.warning(
+                    l10n.connectionUnreachable,
+                    message: l10n.stateOfflineBodyLearner,
+                  ),
+                ),
+                ActionChip(
+                  label: const Text('error + retry'),
+                  onPressed: () => toasts.show(
+                    ToastMessage(
+                      tone: ToastTone.error,
+                      title: l10n.stateErrorTitle,
+                      message: l10n.stateErrorBody('E-500'),
+                      actionLabel: l10n.stateRetry,
+                      onAction: () => toasts.success(l10n.stateSaved),
+                    ),
+                  ),
+                ),
               ],
             ),
             Text('Crash reporting', style: context.type.title),

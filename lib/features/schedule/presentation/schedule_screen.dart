@@ -69,6 +69,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
       ),
       body: CubitStateView<ScheduleView>(
         cubit: viewModel.schedule,
+        skeleton: SkeletonLayout.rows,
         onRetry: viewModel.load,
         isEmpty: (v) => v.upcoming.isEmpty && v.past.isEmpty,
         emptyTitle: l10n.scheduleEmpty,

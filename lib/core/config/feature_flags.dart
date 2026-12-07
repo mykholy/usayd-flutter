@@ -8,7 +8,9 @@ class FeatureFlags {
     this.competitionRewardsV1 = false,
     this.aiAudioAnalysis = false,
     this.recordingV1 = false,
+    this.fiqhConsultationV1 = false,
     this.proposedApiV1 = false,
+    this.chatV1 = false,
   });
 
   /// Dev builds: show every designed experience; integrations stay off.
@@ -19,7 +21,9 @@ class FeatureFlags {
       competitionRewardsV1 = false,
       aiAudioAnalysis = false,
       recordingV1 = false,
-      proposedApiV1 = false;
+      fiqhConsultationV1 = true,
+      proposedApiV1 = false,
+      chatV1 = true;
 
   /// `kids_mode` — Kids app style (D-35, D-36, D-37).
   /// Off → Professional mode for everyone.
@@ -40,8 +44,17 @@ class FeatureFlags {
   /// `recording_v1` (O-05 + provider capability).
   final bool recordingV1;
 
+  /// `fiqh_consultation_v1` (USYD-795, owner decisions USYD-808). Off → no
+  /// fiqh consultation section on Home. Not in FEATURE_FLAGS.csv yet.
+  final bool fiqhConsultationV1;
+
   /// Not in FEATURE_FLAGS.csv: gates every `@ProposedApi` call (P-xx, C-04).
   final bool proposedApiV1;
+
+  /// Learner–teacher chat (USYD-756). Not in FEATURE_FLAGS.csv yet: the
+  /// owner adds it with the chat safeguarding policy (USYD-31). Off in
+  /// production; dev builds show the inbox on sample data.
+  final bool chatV1;
 }
 
 /// Age bands for the default app style (D-35 proposal, remote config).

@@ -5,6 +5,13 @@ import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/app_status/data/datasources/app_status_local_store.dart';
 import '../../features/app_status/data/datasources/app_status_remote_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../../features/chat/data/datasources/chat_media_picker_unavailable.dart';
+import '../../features/chat/data/datasources/chat_playback_unavailable.dart';
+import '../../features/chat/data/datasources/chat_recorder_unavailable.dart';
+import '../../features/chat/data/datasources/chat_remote_data_source.dart';
+import '../../features/chat/domain/chat_media_picker.dart';
+import '../../features/chat/domain/chat_playback.dart';
+import '../../features/chat/domain/chat_recorder.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
 import '../../features/exam/data/datasources/exam_remote_data_source.dart';
@@ -100,6 +107,17 @@ void registerProductionDataSources(GetIt sl) {
     ..registerLazySingleton<KidsRemoteDataSource>(
       () => const PendingKidsRemoteDataSource(),
     )
+    ..registerLazySingleton<ChatRemoteDataSource>(
+      () => const PendingChatRemoteDataSource(),
+    )
+    ..registerLazySingleton<ChatRealtime>(() => const UnavailableChatRealtime())
+    ..registerLazySingleton<ChatPlayback>(() => const UnavailableChatPlayback())
+    ..registerLazySingleton<ChatMediaPicker>(
+      () => const UnavailableChatMediaPicker(),
+    )
+    // O-05: a real recorder is bound only with `recording_v1` on, once the
+    // audio package is approved; none is integrated yet.
+    ..registerLazySingleton<ChatRecorder>(() => const UnavailableChatRecorder())
     ..registerLazySingleton<GuardianPinVerifier>(
       () => const _UnavailablePinVerifier(),
     );
