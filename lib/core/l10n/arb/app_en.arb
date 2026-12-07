@@ -1469,6 +1469,14 @@
   "@chatDeleteChar": {
     "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
   },
+  "chatAttach": "Attach",
+  "@chatAttach": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatAttachSoon": "Attaching photos, videos and files arrives with the media integration.",
+  "@chatAttachSoon": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
   "chatMediaSoon": "Photos, videos and files open with the media integration.",
   "@chatMediaSoon": {
     "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."

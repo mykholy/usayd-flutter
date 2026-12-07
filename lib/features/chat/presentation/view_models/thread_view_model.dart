@@ -5,6 +5,7 @@ import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit_load.dart';
 import 'package:usayd_flutter/core/common/clock.dart';
 import 'package:usayd_flutter/core/common/models/failure.dart';
 
+import '../../domain/chat_media_picker.dart';
 import '../../domain/chat_outbox.dart';
 import '../../domain/entities/chat_entities.dart';
 import '../../domain/entities/chat_thread.dart';

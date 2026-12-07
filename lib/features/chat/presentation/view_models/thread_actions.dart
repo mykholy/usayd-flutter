@@ -70,6 +70,26 @@ extension ThreadActions on ThreadViewModel {
     }
   }
 
+  /// Sends the photo, video or file I [picked] (USYD-768), as a reply while
+  /// replying. It shows at once with a clock, uploads, then goes out like
+  /// text; offline it waits in the outbox.
+  void sendMedia(PickedMedia picked) {
+    final t = thread.state.data;
+    if (t == null || t.editing != null) return;
+    final reply = t.replyTo;
+    final draft = _outbox.draft(
+      t.conversation.id,
+      '',
+      now(),
+      quote: reply == null ? null : MessageQuote.of(reply),
+      kind: picked.kind,
+      body: picked.file,
+      duration: picked.length,
+    );
+    _update((t) => t.withTarget().copyWith(messages: _merge(t, draft)));
+    _outbox.enqueue(draft);
+  }
+
   /// Deletes [m] for everyone (a “deleted” line stays) or only from my
   /// view. A failed message of mine just leaves the outbox.
   Future<bool> delete(ChatMessage m, {required bool everyone}) async {

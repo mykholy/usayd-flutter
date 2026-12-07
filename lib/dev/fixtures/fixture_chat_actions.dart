@@ -28,6 +28,9 @@ class SampleChatActions {
   /// Reported messages, newest last (tests).
   final reports = <(String, String)>[];
 
+  /// Uploaded files, newest last (tests).
+  final uploads = <AttachmentBody>[];
+
   ChatMessage _find(String conversationId, String messageId) =>
       _thread(conversationId).firstWhere(
         (m) => m.id == messageId,
@@ -72,6 +75,13 @@ class SampleChatActions {
         if (!MessageRules.canMarkHomework(m)) throw _closed;
         return _publish(MessageRules.markHomework(m, done: done));
       }, errorCode: 'HOMEWORK_NOT_SAVED');
+
+  /// Takes my file as uploaded, without its bytes (USYD-768).
+  Future<String> upload(String c, MessageKind kind, AttachmentBody file) =>
+      _scenario.run(() {
+        uploads.add(file);
+        return 'upload-${uploads.length}';
+      }, errorCode: 'UPLOAD_FAILED');
 
   static const _closed = Failure('MESSAGE_ACTION_NOT_ALLOWED', code: 409);
 }

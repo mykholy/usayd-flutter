@@ -36,6 +36,8 @@ final class AttachmentBody extends MessageBody {
     this.aspect,
     this.url,
     this.thumbnailUrl,
+    this.localPath,
+    this.uploadId,
   });
 
   final String name;
@@ -47,6 +49,25 @@ final class AttachmentBody extends MessageBody {
   final double? aspect;
   final String? url;
   final String? thumbnailUrl;
+
+  /// My own file on this device, until it is uploaded (USYD-768).
+  final String? localPath;
+
+  /// The server's upload once my file is up; `chat:send` carries it, so a
+  /// resend does not upload again.
+  final String? uploadId;
+
+  /// This file, uploaded as [id].
+  AttachmentBody uploaded(String id) => AttachmentBody(
+    name: name,
+    bytes: bytes,
+    mime: mime,
+    aspect: aspect,
+    url: url,
+    thumbnailUrl: thumbnailUrl,
+    localPath: localPath,
+    uploadId: id,
+  );
 
   /// The extension in capitals (“PDF”), or null.
   String? get extension {

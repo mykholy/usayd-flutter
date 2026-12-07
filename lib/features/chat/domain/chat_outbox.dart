@@ -11,6 +11,9 @@ import 'repositories/chat_repository.dart';
 /// in order as soon as the live connection is back. The outbox lives for
 /// the app session, so leaving the thread does not drop what is queued. A
 /// message the server refuses turns failed and waits for Retry.
+///
+/// A photo, a video or a file (USYD-768) is uploaded first, then sent with
+/// its upload's id; a retry after a failed send does not upload again.
 class ChatOutbox {
   ChatOutbox(this._repository);
 
@@ -34,12 +37,16 @@ class ChatOutbox {
       if (m.conversationId == conversationId) m,
   ];
 
-  /// A text message from me, ready for [enqueue]; [quote] makes it a reply.
+  /// A message from me, ready for [enqueue]: text, or a photo, a video or
+  /// a file ([kind] with [body] and [duration]); [quote] makes it a reply.
   ChatMessage draft(
     String conversationId,
     String text,
     DateTime nowUtc, {
     MessageQuote? quote,
+    MessageKind kind = MessageKind.text,
+    MessageBody? body,
+    Duration? duration,
   }) {
     final clientId = 'local-${nowUtc.microsecondsSinceEpoch}-${_drafts++}';
     return ChatMessage(
@@ -47,12 +54,14 @@ class ChatOutbox {
       clientId: clientId,
       conversationId: conversationId,
       mine: true,
-      kind: MessageKind.text,
+      kind: kind,
       sentAt: nowUtc,
       seq: -1,
       text: text,
       status: DeliveryStatus.sending,
       quote: quote,
+      body: body,
+      duration: duration,
     );
   }
 
@@ -98,19 +107,34 @@ class ChatOutbox {
             .firstOrNull;
         if (draft == null) break;
         try {
-          final sent = await _repository.send(draft);
+          final sent = await _repository.send(await _uploaded(draft));
           _queue.removeWhere((m) => m.clientId == draft.clientId);
           if (!_updates.isClosed) _updates.add(sent);
         } on Failure catch (f) {
           // No connection: it stays queued for the next connection.
           if (f.kind == FailureKind.offline) break;
           final at = _queue.indexWhere((m) => m.clientId == draft.clientId);
-          if (at >= 0) _replace(at, draft.withStatus(DeliveryStatus.failed));
+          // The queued copy keeps an upload that went through.
+          if (at >= 0) {
+            _replace(at, _queue[at].withStatus(DeliveryStatus.failed));
+          }
         }
       }
     } finally {
       _flushing = false;
     }
+  }
+
+  /// [draft] with its file uploaded (kept in the queue for a retry), or
+  /// as it is when it has no file to upload.
+  Future<ChatMessage> _uploaded(ChatMessage draft) async {
+    final file = draft.body;
+    if (file is! AttachmentBody || file.uploadId != null) return draft;
+    final id = await _repository.upload(draft.conversationId, draft.kind, file);
+    final next = draft.copyWith(body: file.uploaded(id));
+    final at = _queue.indexWhere((m) => m.clientId == draft.clientId);
+    if (at >= 0) _queue[at] = next;
+    return next;
   }
 
   void _replace(int at, ChatMessage next) {
