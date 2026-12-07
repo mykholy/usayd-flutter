@@ -69,6 +69,7 @@ import '../../features/schedule/presentation/view_models/schedule_view_model.dar
 import '../../features/subscription/data/repositories/subscription_repository_impl.dart';
 import '../../features/subscription/domain/repositories/subscription_repository.dart';
 import '../../features/subscription/presentation/view_models/plan_sheet_view_model.dart';
+import '../../features/subscription/presentation/view_models/schedule_builder_view_model.dart';
 import '../../features/teacher/data/repositories/teacher_repository_impl.dart';
 import '../../features/teacher/domain/repositories/teacher_repository.dart';
 import '../../features/teacher/domain/usecases/get_teacher_day_usecase.dart';

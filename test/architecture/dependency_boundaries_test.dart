@@ -38,7 +38,12 @@ void main() {
 
         if (layer == 'domain' || layer == 'application') {
           if (target == null) {
-            if (!dependency.startsWith('dart:') ||
+            // `timezone` is pure Dart (no platform channel): the schedule
+            // planner needs the tz database for DST (USYD-775).
+            final pureDart =
+                dependency.startsWith('dart:') ||
+                dependency.startsWith('package:timezone/');
+            if (!pureDart ||
                 const [
                   'dart:io',
                   'dart:ui',

@@ -1,7 +1,9 @@
 import '../../core/contracts/api_contract.dart';
 import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
+import '../../features/subscription/domain/entities/schedule_entities.dart';
 import '../../features/subscription/domain/entities/subscription_entities.dart';
 import 'fixture_scenario.dart';
+import 'fixture_time.dart';
 
 const _renewal = LocalizedText(
   ar: 'تتجدد الباقة تلقائيًا في نهاية كل مدة، وتُخبَر قبل التجديد، ويمكنك الإلغاء قبله.',
@@ -70,9 +72,10 @@ final _samplePlans = [
 /// SAMPLE subscription backend. The dev menu's “empty” state plays a country
 /// with no price book, so the waitlist screen can be seen.
 class FixtureSubscriptionDataSource implements SubscriptionRemoteDataSource {
-  FixtureSubscriptionDataSource(this.scenario);
+  FixtureSubscriptionDataSource(this.scenario, this.time);
 
   final FixtureScenario scenario;
+  final FixtureTime time;
 
   @override
   Future<PlanCatalog> getCatalog() => scenario.run(
@@ -83,4 +86,42 @@ class FixtureSubscriptionDataSource implements SubscriptionRemoteDataSource {
   @override
   Future<void> joinWaitlist({String? planId}) =>
       scenario.run<void>(() {}, empty: () {});
+
+  /// SAMPLE free times: every day 15:00–21:30 Riyadh (12:00–18:30 UTC) for
+  /// 60 days; every third day 19:00 Riyadh is busy. The dev menu's “empty”
+  /// state plays a teacher with no free time at all.
+  @override
+  Future<TeacherAvailability> getAvailability({
+    required String teacherId,
+    required DateTime fromUtc,
+    required DateTime toUtc,
+  }) => scenario.run(
+    () {
+      final now = time.clock.nowUtc();
+      final free = <DateTime>[];
+      for (var d = 0; d < 60; d++) {
+        for (var h = 12; h <= 18; h++) {
+          for (final m in const [0, 30]) {
+            final s = time.dayUtc(d, h).add(Duration(minutes: m));
+            if (!s.isAfter(now) || s.isBefore(fromUtc)) continue;
+            if (!s.isBefore(toUtc)) continue;
+            if (d % 3 == 0 && h == 16 && m == 0) continue;
+            free.add(s);
+          }
+        }
+      }
+      return TeacherAvailability(
+        teacherId: teacherId,
+        teacherZoneId: 'Africa/Cairo',
+        learnerZoneId: 'Asia/Riyadh',
+        freeSlots: free,
+      );
+    },
+    empty: () => TeacherAvailability(
+      teacherId: teacherId,
+      teacherZoneId: 'Africa/Cairo',
+      learnerZoneId: 'Asia/Riyadh',
+      freeSlots: const [],
+    ),
+  );
 }

@@ -2,6 +2,7 @@ import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit.dart';
 import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit_load.dart';
 import 'package:usayd_flutter/core/common/models/failure.dart';
 import 'package:usayd_flutter/core/config/feature_flags.dart';
+import 'package:usayd_flutter/features/subscription/domain/entities/schedule_entities.dart';
 import 'package:usayd_flutter/features/subscription/domain/entities/subscription_entities.dart';
 import 'package:usayd_flutter/features/subscription/domain/repositories/subscription_repository.dart';
 
@@ -9,6 +10,15 @@ import 'package:usayd_flutter/features/subscription/domain/repositories/subscrip
 /// journey (teacher, schedule, hold, pay).
 class SubscribeDraft {
   SubscribeSelection? selection;
+
+  /// The teacher chosen for the plan (USYD-761).
+  String? teacherId;
+
+  /// The weekly pattern and the dates it gives, after any single swaps
+  /// (USYD-775). Survives going back from the review step.
+  WeeklyPattern? pattern;
+  List<PlannedLesson> lessons = const [];
+  String? learnerZoneId;
 }
 
 /// USYD-773 · plan sheet. Decides what the learner sees instead of prices

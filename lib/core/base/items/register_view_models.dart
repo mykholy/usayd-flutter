@@ -10,6 +10,10 @@ void _registerViewModels() {
     ..registerFactory(
       () => PlanSheetViewModel(repository: sl(), flags: sl(), draft: sl()),
     )
+    ..registerFactory(
+      () =>
+          ScheduleBuilderViewModel(repository: sl(), clock: sl(), draft: sl()),
+    )
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl(), clock: sl()))
     ..registerLazySingleton(() => ChatUnreadBadge(sl()))

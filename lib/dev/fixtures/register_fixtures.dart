@@ -86,7 +86,7 @@ DataSourceRegistrarFn registerFixtureDataSources({
         FixtureConsultationDataSource(s, time),
       )
       ..registerSingleton<SubscriptionRemoteDataSource>(
-        FixtureSubscriptionDataSource(s),
+        FixtureSubscriptionDataSource(s, time),
       )
       ..registerSingleton<AuthRemoteDataSource>(signIn)
       ..registerSingleton<TodayRemoteDataSource>(
