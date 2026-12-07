@@ -1,19 +1,22 @@
 part of '../chat_thread_screen.dart';
 
-/// What the homework and Qur'an cards can ask of the thread (USYD-768).
+/// What the cards can ask of the thread (USYD-768).
 typedef _CardActions = ({
   DateTime Function() now,
   ValueChanged<ChatMessage> homework,
   ValueChanged<ChatMessage> passage,
+  ValueChanged<ChatMessage> media,
 });
 
 /// The thread's side of the cards: the learner marks homework done (or
-/// not, again), and a passage opens in a sheet.
+/// not, again), a passage opens in a sheet, and a photo, a video or a file
+/// says it opens with the media integration (signed URLs, USYD-757).
 mixin _ThreadCards on State<_ThreadList> {
   late final _CardActions _cards = (
     now: widget.viewModel.now,
     homework: (m) => unawaited(_toggleHomework(m)),
     passage: (m) => unawaited(_showPassage(context, m)),
+    media: (_) => widget.say(UsaydIcons.info, context.l10n.chatMediaSoon),
   );
 
   Future<void> _toggleHomework(ChatMessage m) async {

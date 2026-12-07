@@ -1747,6 +1747,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatOpenPassage => 'افتح المقطع';
 
   @override
+  String get chatViewPhoto => 'اعرض الصورة';
+
+  @override
+  String get chatPlayVideo => 'شغّل الفيديو';
+
+  @override
+  String get chatOpenFile => 'افتح الملف';
+
+  @override
+  String get chatMediaSoon => 'تُفتح الصور والفيديو والملفات مع ربط الوسائط.';
+
+  @override
+  String chatFileSize(String size, String unit) {
+    String _temp0 = intl.Intl.selectLogic(unit, {
+      'kb': 'ك.ب',
+      'mb': 'م.ب',
+      'other': 'بايت',
+    });
+    return '$size $_temp0';
+  }
+
+  @override
   String get chatOpenReport => 'افتح التقرير';
 
   @override
