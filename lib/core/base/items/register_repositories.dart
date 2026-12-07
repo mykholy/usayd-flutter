@@ -27,5 +27,8 @@ void _registerRepositories() {
     ..registerLazySingleton<KidsRepository>(() => KidsRepositoryImpl(sl()))
     ..registerLazySingleton<AppStatusRepository>(
       () => AppStatusRepositoryImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<ChatRepository>(
+      () => ChatRepositoryImpl(sl(), sl()),
     );
 }

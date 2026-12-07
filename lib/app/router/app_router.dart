@@ -11,6 +11,8 @@ import '../../features/auth/presentation/cubits/session_cubit.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
+import '../../features/chat/presentation/chat_thread_screen.dart';
+import '../../features/chat/presentation/inbox_screen.dart';
 import '../../features/classroom/presentation/classroom_screen.dart';
 import '../../features/competition/presentation/competition_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
@@ -75,7 +77,7 @@ GoRouter buildAppRouter({
       ),
     ),
     routes: [
-      ..._rootRoutes(rootKey),
+      ..._rootRoutes(rootKey, flags),
       _learnerShell(),
       _teacherShell(),
       _kidsShell(),
