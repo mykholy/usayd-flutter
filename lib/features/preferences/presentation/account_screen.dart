@@ -65,6 +65,7 @@ class _AccountScreenState extends State<AccountScreen> {
       ),
       body: CubitStateView<Preference>(
         cubit: viewModel.preferences,
+        skeleton: SkeletonLayout.profile,
         onRetry: viewModel.load,
         isHome: true,
         data: (_) => const _AccountBody(),

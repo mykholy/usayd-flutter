@@ -59,6 +59,7 @@ class _MemoryMapScreenState extends State<MemoryMapScreen> {
       ),
       body: CubitStateView<MemoryMapView>(
         cubit: viewModel.memoryMap,
+        skeleton: SkeletonLayout.grid,
         onRetry: viewModel.load,
         isEmpty: (v) => v.juz.isEmpty,
         data: (view) => _MemoryBody(view: view),
