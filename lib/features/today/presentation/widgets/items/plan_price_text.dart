@@ -8,7 +8,7 @@ class PlanPriceText extends StatelessWidget {
 
   final PlanPrice? price;
 
-  /// Small figure without “/ month”, for the price pill in [PlansChart]
+  /// Small figure without “/ month”, for the price pill in [PlansStack]
   /// (its caption says the prices are monthly).
   final bool compact;
 

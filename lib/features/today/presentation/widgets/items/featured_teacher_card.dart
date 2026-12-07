@@ -1,8 +1,9 @@
 part of '../home_showcase.dart';
 
-/// Rail card for a featured teacher (UX-MOBILE-016 `.u-tmini`): arch
-/// portrait, name, specialties, verified chip, audience and “View profile”.
-/// No ratings or learner counts by design.
+/// Card for a featured teacher (UX-MOBILE-016 `.u-tmini`): a pastel band
+/// with a doodle wallpaper, the portrait overlapping its edge, the verified
+/// and ijazah chips, then name, specialties, audience, a short bio and “View
+/// profile”. No ratings or learner counts by design.
 class FeaturedTeacherCard extends StatelessWidget {
   const FeaturedTeacherCard({
     super.key,
@@ -13,59 +14,151 @@ class FeaturedTeacherCard extends StatelessWidget {
   final FeaturedTeacher teacher;
   final VoidCallback onViewProfile;
 
+  static const double _band = 84;
+  static const double _portrait = 84;
+
   @override
   Widget build(BuildContext context) {
     final c = context.tokens;
     final l10n = context.l10n;
-    return UsaydCard(
-      padding: const EdgeInsets.all(UsaydSpace.s16),
-      fill: true,
-      child: Column(
-        spacing: UsaydSpace.s8,
-        children: [
-          TeacherPortrait(
-            name: teacher.name,
-            seed: teacher.id,
-            photoUrl: teacher.photoUrl,
-          ),
-          ContentSlot.data(
-            slotKey: 'teacher.name',
-            child: Text(
-              teacher.name,
-              textAlign: TextAlign.center,
-              style: context.type.title,
+    final tones = [c.warnBg, c.okBg, c.infoBg, c.clayBg];
+    final tone =
+        tones[teacher.id.codeUnits.fold(0, (a, b) => a + b) % tones.length];
+    final radius = BorderRadius.circular(UsaydRadius.lg);
+    final bio = teacher.bio;
+    return Container(
+      decoration: BoxDecoration(
+        color: c.bgRaised,
+        borderRadius: radius,
+        border: Border.all(color: c.line),
+        boxShadow: c.sh1,
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              height: _band + _portrait / 2,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    bottom: _portrait / 2,
+                    child: ColoredBox(
+                      color: tone,
+                      child: CustomPaint(
+                        painter: DoodlePatternPainter(
+                          color: c.tx.withValues(alpha: 0.07),
+                          textDirection: Directionality.of(context),
+                        ),
+                      ),
+                    ),
+                  ),
+                  PositionedDirectional(
+                    start: UsaydSpace.s16,
+                    bottom: 0,
+                    child: TeacherPortrait(
+                      name: teacher.name,
+                      seed: teacher.id,
+                      photoUrl: teacher.photoUrl,
+                      frameColor: c.bgRaised,
+                      width: _portrait,
+                      height: _portrait,
+                    ),
+                  ),
+                  PositionedDirectional(
+                    end: UsaydSpace.s12,
+                    top: UsaydSpace.s12,
+                    child: _TeacherChips(teacher: teacher),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Text(
-            context.loc(teacher.specialties),
-            textAlign: TextAlign.center,
-            style: context.type.caption.copyWith(color: c.tx2),
-          ),
-          _TeacherChips(teacher: teacher),
-          if (teacher.bio case final bio?)
-            Text(
-              context.loc(bio),
-              textAlign: TextAlign.center,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: context.type.bodyS.copyWith(color: c.tx),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                UsaydSpace.s16,
+                UsaydSpace.s4,
+                UsaydSpace.s16,
+                UsaydSpace.s16,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: UsaydSpace.s10,
+                children: [
+                  ContentSlot.data(
+                    slotKey: 'teacher.name',
+                    child: Text(
+                      teacher.name,
+                      style: context.type.h3.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  _TeacherFact(
+                    icon: UsaydIcons.bookOpen,
+                    text: context.loc(teacher.specialties),
+                    tone: c.okBg,
+                  ),
+                  _TeacherFact(
+                    icon: UsaydIcons.users,
+                    text: teacherAudienceLabel(l10n, teacher.audience),
+                    tone: c.infoBg,
+                  ),
+                  if (bio != null)
+                    Text(
+                      context.loc(bio),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.type.bodyS.copyWith(color: c.tx2),
+                    ),
+                  UsaydButton(
+                    label: l10n.homeTeacherViewProfile,
+                    trailingIcon: UsaydIcons.arrowRight,
+                    expand: true,
+                    onPressed: onViewProfile,
+                  ),
+                ],
+              ),
             ),
-          Text(
-            teacherAudienceLabel(l10n, teacher.audience),
-            textAlign: TextAlign.center,
-            style: context.type.caption.copyWith(color: c.tx2),
-          ),
-          const Spacer(),
-          UsaydButton(
-            label: l10n.homeTeacherViewProfile,
-            variant: UsaydButtonVariant.secondary,
-            expand: true,
-            onPressed: onViewProfile,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
+
+/// One line of teacher detail: a small pastel icon disc and the text.
+class _TeacherFact extends StatelessWidget {
+  const _TeacherFact({
+    required this.icon,
+    required this.text,
+    required this.tone,
+  });
+
+  final IconData icon;
+  final String text;
+  final Color tone;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    spacing: UsaydSpace.s10,
+    children: [
+      ExcludeSemantics(
+        child: Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(color: tone, shape: BoxShape.circle),
+          child: Icon(icon, size: UsaydSize.iconS, color: context.tokens.tx),
+        ),
+      ),
+      Expanded(
+        child: Text(
+          text,
+          style: context.type.label.copyWith(fontWeight: FontWeight.w600),
+        ),
+      ),
+    ],
+  );
 }
 
 /// “Teaches: …” for [audience].

@@ -25,6 +25,7 @@ class _AccountRows extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final c = context.tokens;
     return UsaydCard(
       child:
           BlocBuilder<
@@ -35,7 +36,11 @@ class _AccountRows extends StatelessWidget {
             builder: (context, state) => Column(
               children: [
                 ListRow(
-                  leadingIcon: UsaydIcons.languages,
+                  leading: DoodleBadge(
+                    icon: UsaydIcons.languages,
+                    blob: c.okBg,
+                    size: 48,
+                  ),
                   title: l10n.accountRegion,
                   subtitle: regionSummary(context, state.data),
                   trailing: UsaydLink(
@@ -44,16 +49,28 @@ class _AccountRows extends StatelessWidget {
                   ),
                 ),
                 ListRow(
-                  leadingIcon: UsaydIcons.bell,
+                  leading: DoodleBadge(
+                    icon: UsaydIcons.bell,
+                    blob: c.warnBg,
+                    size: 48,
+                  ),
                   title: l10n.accountNotifications,
                   subtitle: l10n.accountNotificationsSub,
                 ),
                 ListRow(
-                  leadingIcon: UsaydIcons.mic,
+                  leading: DoodleBadge(
+                    icon: UsaydIcons.mic,
+                    blob: c.infoBg,
+                    size: 48,
+                  ),
                   title: l10n.accountPermissions,
                 ),
                 ListRow(
-                  leadingIcon: UsaydIcons.shieldCheck,
+                  leading: DoodleBadge(
+                    icon: UsaydIcons.shieldCheck,
+                    blob: c.clayBg,
+                    size: 48,
+                  ),
                   title: l10n.accountPrivacy,
                   showDivider: false,
                 ),

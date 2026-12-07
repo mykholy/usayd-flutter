@@ -12,6 +12,7 @@ import '../../../core/config/user_preferences.dart';
 import '../../../core/contracts/session_models.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/l10n/gen/app_localizations.dart';
+import '../../../core/l10n/usayd_format.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/context_format.dart';
@@ -23,6 +24,7 @@ part 'items/account_body.dart';
 part 'items/account_rows.dart';
 part 'items/appearance_card.dart';
 part 'items/logout_button.dart';
+part 'items/profile_hero.dart';
 
 /// UX-MOBILE-011 · /settings · get/patch__api_v1_me_preferences.
 class AccountScreen extends StatefulWidget {
@@ -55,6 +57,7 @@ class _AccountScreenState extends State<AccountScreen> {
       onRefresh: viewModel.load,
       header: NightHeader(
         title: l10n.tabAccount,
+        hero: const _ProfileHero(),
         actions: [
           HeaderActions(
             icon: UsaydIcons.bell,
