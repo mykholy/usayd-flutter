@@ -2250,8 +2250,140 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scheduleContinue => 'متابعة';
 
   @override
-  String get scheduleSaved => 'حُفظت أوقاتك.';
+  String get teacherContinuePlan => 'تابع مع هذا المعلم';
 
   @override
-  String get teacherContinuePlan => 'تابع مع هذا المعلم';
+  String get reviewTitle => 'راجع ووافق';
+
+  @override
+  String reviewHoldLeft(String time) {
+    return 'أوقاتك محجوزة لمدة $time';
+  }
+
+  @override
+  String get reviewHoldWarn => 'بقيت دقيقة واحدة على حجز أوقاتك.';
+
+  @override
+  String get reviewExpiredTitle => 'أُفرجنا عن أوقاتك';
+
+  @override
+  String get reviewExpiredBody =>
+      'تُحجز لمدة قصيرة فقط. احجزها من جديد إن كانت لا تزال متاحة.';
+
+  @override
+  String get reviewHoldAgain => 'احجز من جديد';
+
+  @override
+  String get reviewPartialTitle => 'بعض الأوقات أُخذت';
+
+  @override
+  String get reviewPartialBody =>
+      'اختر أوقاتًا أخرى لهذه التواريخ. والباقي يبقى لك.';
+
+  @override
+  String get reviewTakenTitle => 'هذه الأوقات لم تعد متاحة';
+
+  @override
+  String get reviewPickAgain => 'اختر الأوقات من جديد';
+
+  @override
+  String get reviewNotSoldTitle => 'هذه الباقة غير متاحة في سوقك بعد';
+
+  @override
+  String get reviewTooManyTitle => 'محاولات كثيرة';
+
+  @override
+  String get reviewTooManyBody => 'حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get reviewTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get reviewSummaryTitle => 'باقتك';
+
+  @override
+  String reviewTeacher(String name) {
+    return 'المعلم: $name';
+  }
+
+  @override
+  String reviewFirstLesson(String date) {
+    return 'أول درس: $date';
+  }
+
+  @override
+  String reviewDatesTitle(String count) {
+    return 'كل المواعيد ($count)';
+  }
+
+  @override
+  String get reviewQuoteTitle => 'السعر';
+
+  @override
+  String reviewMerchant(String merchant) {
+    return 'البائع: $merchant';
+  }
+
+  @override
+  String get reviewSubtotal => 'المجموع الفرعي';
+
+  @override
+  String get reviewDiscount => 'الخصم';
+
+  @override
+  String get reviewTax => 'ضريبة القيمة المضافة';
+
+  @override
+  String get reviewTaxIncluded => 'ضريبة القيمة المضافة (مشمولة)';
+
+  @override
+  String get reviewTotal => 'الإجمالي';
+
+  @override
+  String reviewQuoteValid(String time) {
+    return 'هذا السعر ساري حتى $time';
+  }
+
+  @override
+  String get reviewQuoteExpiredTitle => 'انتهى هذا السعر';
+
+  @override
+  String get reviewQuoteRefresh => 'احصل على سعر جديد';
+
+  @override
+  String get reviewChangedTitle => 'تغيّر السعر';
+
+  @override
+  String reviewChangedBody(String total) {
+    return 'الإجمالي الجديد $total. وافق مرة أخرى للمتابعة.';
+  }
+
+  @override
+  String get reviewChangedConfirm => 'رأيت الإجمالي الجديد';
+
+  @override
+  String get reviewRenewalTitle => 'التجديد';
+
+  @override
+  String get reviewRefundTitle => 'الإلغاء والاسترداد';
+
+  @override
+  String get reviewAgreeRenewal => 'أوافق على أن تتجدد باقتي تلقائيًا.';
+
+  @override
+  String reviewPay(String total) {
+    return 'ادفع $total';
+  }
+
+  @override
+  String get reviewPayPlain => 'ادفع';
+
+  @override
+  String get reviewPayOffline => 'أنت غير متصل. اتصل بالإنترنت للدفع.';
+
+  @override
+  String get reviewPayNext => 'يفتح الدفع في الخطوة التالية.';
+
+  @override
+  String get scheduleSaved => 'حُفظت أوقاتك.';
 }
