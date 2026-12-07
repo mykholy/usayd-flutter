@@ -1874,5 +1874,135 @@
   "chatAttachCamera": "Camera",
   "@chatAttachCamera": {
     "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "planYourPlan": "Your plan",
+  "@planYourPlan": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planLessonsLine": "{lessons} lessons a month · {minutes} min each",
+  "@planLessonsLine": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "lessons": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "planTermMonthly": "Monthly",
+  "@planTermMonthly": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planTermQuarterly": "Every 3 months",
+  "@planTermQuarterly": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planTermAnnual": "Yearly",
+  "@planTermAnnual": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planBilledMonthly": "billed every month",
+  "@planBilledMonthly": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planBilledQuarterly": "billed every 3 months",
+  "@planBilledQuarterly": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planBilledAnnual": "billed every year",
+  "@planBilledAnnual": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planPerLesson": "{price} per lesson",
+  "@planPerLesson": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planSaving": "Save {price}",
+  "@planSaving": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planVatIncluded": "VAT included",
+  "@planVatIncluded": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planRenewalTitle": "Renewal",
+  "@planRenewalTitle": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planPolicyTitle": "Cancellation and refund policy",
+  "@planPolicyTitle": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planSubscribe": "Subscribe",
+  "@planSubscribe": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planContactSupport": "Contact support",
+  "@planContactSupport": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planSoonTitle": "Available soon",
+  "@planSoonTitle": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planSoonBody": "Plans and prices open here soon. Add your name and we will tell you.",
+  "@planSoonBody": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planNotifyMe": "Notify me",
+  "@planNotifyMe": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planNotified": "You are on the list",
+  "@planNotified": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planNotifiedToast": "We will tell you when plans open.",
+  "@planNotifiedToast": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planNotifyFailed": "Could not add you. Try again.",
+  "@planNotifyFailed": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planCountryTitle": "Not available in your country yet",
+  "@planCountryTitle": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planCountryBody": "Join the waitlist and we will tell you when it opens.",
+  "@planCountryBody": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planJoinWaitlist": "Join the waitlist",
+  "@planJoinWaitlist": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planGuardianTitle": "Ask your guardian",
+  "@planGuardianTitle": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planGuardianBody": "Your guardian chooses and pays for a plan.",
+  "@planGuardianBody": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planSignInTitle": "Sign in to subscribe",
+  "@planSignInTitle": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
+  },
+  "planSignIn": "Sign in",
+  "@planSignIn": {
+    "description": "COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review."
   }
 }

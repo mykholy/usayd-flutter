@@ -3499,6 +3499,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Camera'**
   String get chatAttachCamera;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get planYourPlan;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{lessons} lessons a month · {minutes} min each'**
+  String planLessonsLine(String lessons, String minutes);
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get planTermMonthly;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 3 months'**
+  String get planTermQuarterly;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get planTermAnnual;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'billed every month'**
+  String get planBilledMonthly;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'billed every 3 months'**
+  String get planBilledQuarterly;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'billed every year'**
+  String get planBilledAnnual;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per lesson'**
+  String planPerLesson(String price);
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {price}'**
+  String planSaving(String price);
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT included'**
+  String get planVatIncluded;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal'**
+  String get planRenewalTitle;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation and refund policy'**
+  String get planPolicyTitle;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe'**
+  String get planSubscribe;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get planContactSupport;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Available soon'**
+  String get planSoonTitle;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans and prices open here soon. Add your name and we will tell you.'**
+  String get planSoonBody;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me'**
+  String get planNotifyMe;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the list'**
+  String get planNotified;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'We will tell you when plans open.'**
+  String get planNotifiedToast;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add you. Try again.'**
+  String get planNotifyFailed;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available in your country yet'**
+  String get planCountryTitle;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the waitlist and we will tell you when it opens.'**
+  String get planCountryBody;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the waitlist'**
+  String get planJoinWaitlist;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your guardian'**
+  String get planGuardianTitle;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your guardian chooses and pays for a plan.'**
+  String get planGuardianBody;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to subscribe'**
+  String get planSignInTitle;
+
+  /// COPY-PENDING (USYD-773): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get planSignIn;
 }
 
 class _AppLocalizationsDelegate

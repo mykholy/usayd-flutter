@@ -8,7 +8,7 @@ class PlansStack extends StatelessWidget {
   const PlansStack({super.key, required this.plans, required this.onOpen});
 
   final List<PlanOffer> plans;
-  final VoidCallback onOpen;
+  final ValueChanged<PlanOffer> onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,7 @@ class PlansStack extends StatelessWidget {
               index: i,
               share: most == 0 ? 0 : plans[i].lessonsPerMonth / most,
               progress: t,
-              onOpen: onOpen,
+              onOpen: () => onOpen(plans[i]),
             ),
           ),
         Text(
