@@ -14,6 +14,9 @@ void _registerViewModels() {
       () =>
           ScheduleBuilderViewModel(repository: sl(), clock: sl(), draft: sl()),
     )
+    ..registerFactory(
+      () => CheckoutReviewViewModel(repository: sl(), clock: sl(), draft: sl()),
+    )
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl(), clock: sl()))
     ..registerLazySingleton(() => ChatUnreadBadge(sl()))

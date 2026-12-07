@@ -1,4 +1,5 @@
 import '../../../../core/network/failure_mapper.dart';
+import '../../domain/entities/checkout_entities.dart';
 import '../../domain/entities/schedule_entities.dart';
 import '../../domain/entities/subscription_entities.dart';
 import '../../domain/repositories/subscription_repository.dart';
@@ -28,5 +29,34 @@ class SubscriptionRepositoryImpl implements SubscriptionRepository {
       fromUtc: fromUtc,
       toUtc: toUtc,
     ),
+  );
+
+  @override
+  Future<SeriesHold> holdSeries({
+    required String planId,
+    required PlanTerm term,
+    required String teacherId,
+    required List<DateTime> startsUtc,
+    required String idempotencyKey,
+  }) => guardFailure(
+    () => _remote.holdSeries(
+      planId: planId,
+      term: term,
+      teacherId: teacherId,
+      startsUtc: startsUtc,
+      idempotencyKey: idempotencyKey,
+    ),
+  );
+
+  @override
+  Future<void> releaseHold(String holdId) =>
+      guardFailure(() => _remote.releaseHold(holdId));
+
+  @override
+  Future<CheckoutQuote> requestQuote({
+    required String holdId,
+    required String idempotencyKey,
+  }) => guardFailure(
+    () => _remote.requestQuote(holdId: holdId, idempotencyKey: idempotencyKey),
   );
 }

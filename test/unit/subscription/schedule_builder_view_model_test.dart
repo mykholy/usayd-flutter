@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:timezone/data/latest_10y.dart' as tzdata;
 import 'package:usayd_flutter/core/common/clock.dart';
+import 'package:usayd_flutter/features/subscription/domain/entities/checkout_entities.dart';
 import 'package:usayd_flutter/features/subscription/domain/entities/schedule_entities.dart';
 import 'package:usayd_flutter/features/subscription/domain/entities/subscription_entities.dart';
 import 'package:usayd_flutter/features/subscription/domain/repositories/subscription_repository.dart';
@@ -26,6 +27,24 @@ class _Repo implements SubscriptionRepository {
 
   @override
   Future<PlanCatalog> getCatalog() => throw UnimplementedError();
+
+  @override
+  Future<SeriesHold> holdSeries({
+    required String planId,
+    required PlanTerm term,
+    required String teacherId,
+    required List<DateTime> startsUtc,
+    required String idempotencyKey,
+  }) => throw UnimplementedError();
+
+  @override
+  Future<void> releaseHold(String holdId) => throw UnimplementedError();
+
+  @override
+  Future<CheckoutQuote> requestQuote({
+    required String holdId,
+    required String idempotencyKey,
+  }) => throw UnimplementedError();
 
   @override
   Future<void> joinWaitlist({String? planId}) => throw UnimplementedError();

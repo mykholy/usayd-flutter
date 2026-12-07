@@ -1,4 +1,5 @@
 import '../../../../core/common/models/failure.dart';
+import '../../domain/entities/checkout_entities.dart';
 import '../../domain/entities/schedule_entities.dart';
 import '../../domain/entities/subscription_entities.dart';
 
@@ -12,6 +13,21 @@ abstract interface class SubscriptionRemoteDataSource {
     required String teacherId,
     required DateTime fromUtc,
     required DateTime toUtc,
+  });
+
+  Future<SeriesHold> holdSeries({
+    required String planId,
+    required PlanTerm term,
+    required String teacherId,
+    required List<DateTime> startsUtc,
+    required String idempotencyKey,
+  });
+
+  Future<void> releaseHold(String holdId);
+
+  Future<CheckoutQuote> requestQuote({
+    required String holdId,
+    required String idempotencyKey,
   });
 }
 
@@ -34,5 +50,24 @@ class PendingSubscriptionRemoteDataSource
     required String teacherId,
     required DateTime fromUtc,
     required DateTime toUtc,
+  }) => Future.error(const Failure.notIntegrated());
+
+  @override
+  Future<SeriesHold> holdSeries({
+    required String planId,
+    required PlanTerm term,
+    required String teacherId,
+    required List<DateTime> startsUtc,
+    required String idempotencyKey,
+  }) => Future.error(const Failure.notIntegrated());
+
+  @override
+  Future<void> releaseHold(String holdId) =>
+      Future.error(const Failure.notIntegrated());
+
+  @override
+  Future<CheckoutQuote> requestQuote({
+    required String holdId,
+    required String idempotencyKey,
   }) => Future.error(const Failure.notIntegrated());
 }
