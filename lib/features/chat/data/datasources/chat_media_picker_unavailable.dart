@@ -10,6 +10,6 @@ class UnavailableChatMediaPicker implements ChatMediaPicker {
   const UnavailableChatMediaPicker();
 
   @override
-  Future<PickedMedia?> pick(MessageKind kind) =>
+  Future<PickedMedia?> pick(MessageKind kind, {bool camera = false}) =>
       Future.error(const Failure.notIntegrated());
 }

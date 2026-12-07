@@ -502,5 +502,6 @@
   "chatRecordLimit": "تتوقف الرسالة الصوتية عند {limit}، فأُرسلت هذه.",
   "chatRecordFailed": "تعذّر بدء التسجيل. حاول مرة أخرى.",
   "chatRecordSlide": "اسحب للإلغاء",
-  "chatRecordLocked": "ثُبّت التسجيل. اضغط إرسال عند الانتهاء."
+  "chatRecordLocked": "ثُبّت التسجيل. اضغط إرسال عند الانتهاء.",
+  "chatAttachCamera": "الكاميرا"
 }

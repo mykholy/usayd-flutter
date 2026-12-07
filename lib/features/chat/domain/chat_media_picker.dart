@@ -8,10 +8,12 @@ typedef PickedMedia = ({
   Duration? length,
 });
 
-/// Picks a photo, a video or a file on the device (USYD-768). Production
-/// has no picker until the media packages are approved, so [pick] fails
-/// with NOT_INTEGRATED there; dev builds pick sample files.
+/// Picks a photo, a video or a file on the device, or takes a photo with
+/// the camera (USYD-768). Production has no picker until the media
+/// packages are approved, so [pick] fails with NOT_INTEGRATED there; dev
+/// builds pick sample files.
 abstract interface class ChatMediaPicker {
-  /// [kind] is image, video or file. Null when the learner cancels.
-  Future<PickedMedia?> pick(MessageKind kind);
+  /// [kind] is image, video or file; with [camera], an image is taken with
+  /// the camera instead. Null when the learner cancels.
+  Future<PickedMedia?> pick(MessageKind kind, {bool camera = false});
 }

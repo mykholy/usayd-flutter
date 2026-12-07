@@ -52,6 +52,10 @@ void main() {
       _notIntegrated,
     );
     expect(
+      const UnavailableChatMediaPicker().pick(MessageKind.image, camera: true),
+      _notIntegrated,
+    );
+    expect(
       const ChatRepositoryImpl(
         PendingChatRemoteDataSource(),
         UnavailableChatRealtime(),
