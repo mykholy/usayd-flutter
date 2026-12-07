@@ -6,6 +6,10 @@ void _registerViewModels() {
     ..registerFactory(() => RegisterViewModel(register: sl()))
     ..registerFactory(() => OtpViewModel(verify: sl(), resend: sl()))
     ..registerFactory(() => ConsultationTeachersViewModel(repository: sl()))
+    ..registerLazySingleton(SubscribeDraft.new)
+    ..registerFactory(
+      () => PlanSheetViewModel(repository: sl(), flags: sl(), draft: sl()),
+    )
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl(), clock: sl()))
     ..registerLazySingleton(() => ChatUnreadBadge(sl()))

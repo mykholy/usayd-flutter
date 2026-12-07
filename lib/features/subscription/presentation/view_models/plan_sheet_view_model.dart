@@ -1,0 +1,80 @@
+import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit.dart';
+import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit_load.dart';
+import 'package:usayd_flutter/core/common/models/failure.dart';
+import 'package:usayd_flutter/core/config/feature_flags.dart';
+import 'package:usayd_flutter/features/subscription/domain/entities/subscription_entities.dart';
+import 'package:usayd_flutter/features/subscription/domain/repositories/subscription_repository.dart';
+
+/// The plan and term the learner chose, kept for the next steps of the
+/// journey (teacher, schedule, hold, pay).
+class SubscribeDraft {
+  SubscribeSelection? selection;
+}
+
+/// USYD-773 · plan sheet. Decides what the learner sees instead of prices
+/// and Subscribe; the app never computes a price (USYD-772).
+class PlanSheetViewModel {
+  PlanSheetViewModel({
+    required SubscriptionRepository repository,
+    required FeatureFlags flags,
+    required SubscribeDraft draft,
+  }) : _repository = repository,
+       _flags = flags,
+       _draft = draft;
+
+  final SubscriptionRepository _repository;
+  final FeatureFlags _flags;
+  final SubscribeDraft _draft;
+  bool _isDisposed = false;
+
+  final GenericCubit<PlanCatalog?> catalog = GenericCubit(null);
+  final GenericCubit<PlanTerm> term = GenericCubit(PlanTerm.monthly);
+
+  /// True once “Notify me” went through, so the button says so.
+  final GenericCubit<bool> notified = GenericCubit(false);
+
+  Future<void> load() => catalog.load(_repository.getCatalog);
+
+  void pickTerm(PlanTerm value) => term.onUpdateData(value);
+
+  /// Kids profile and minors never see a price (S11); checkout off comes
+  /// next; then sign-in; then the country.
+  PlanAvailability availability(
+    PlanCatalog value, {
+    required bool isKids,
+    required bool signedIn,
+  }) {
+    if (isKids) return PlanAvailability.guardian;
+    if (!_flags.checkoutV1) return PlanAvailability.soon;
+    if (!signedIn) return PlanAvailability.signedOut;
+    if (!value.countryServed) return PlanAvailability.countryNotServed;
+    return PlanAvailability.ready;
+  }
+
+  /// Remembers the choice for the teacher and schedule steps.
+  void choose(SubscriptionPlan plan) {
+    _draft.selection = SubscribeSelection(
+      planId: plan.id,
+      term: term.state.data,
+    );
+  }
+
+  /// Returns true when the learner is on the waitlist.
+  Future<bool> notifyMe(String planId) async {
+    try {
+      await _repository.joinWaitlist(planId: planId);
+      notified.onUpdateData(true);
+      return true;
+    } on Failure {
+      return false;
+    }
+  }
+
+  void dispose() {
+    if (_isDisposed) return;
+    _isDisposed = true;
+    catalog.close();
+    term.close();
+    notified.close();
+  }
+}

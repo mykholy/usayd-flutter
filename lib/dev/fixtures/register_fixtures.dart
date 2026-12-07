@@ -24,6 +24,7 @@ import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
 import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
+import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import 'fixture_app_status_data_source.dart';
@@ -38,6 +39,7 @@ import 'fixture_network.dart';
 import 'fixture_profile_data_sources.dart';
 import 'fixture_scenario.dart';
 import 'fixture_session_data_sources.dart';
+import 'fixture_subscription_data_source.dart';
 import 'fixture_time.dart';
 
 /// Binds SAMPLE data sources (dev flavor, tests, goldens). [device] is the
@@ -82,6 +84,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<FeatureFlags>(flags)
       ..registerSingleton<ConsultationRemoteDataSource>(
         FixtureConsultationDataSource(s, time),
+      )
+      ..registerSingleton<SubscriptionRemoteDataSource>(
+        FixtureSubscriptionDataSource(s),
       )
       ..registerSingleton<AuthRemoteDataSource>(signIn)
       ..registerSingleton<TodayRemoteDataSource>(
