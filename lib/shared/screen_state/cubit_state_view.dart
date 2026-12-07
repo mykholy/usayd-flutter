@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/blocs/generic_cubit/generic_cubit.dart';
 import '../../core/blocs/status_banner_cubit/status_banner_cubit.dart';
+import '../../core/design_system/design_system.dart';
 import 'screen_state.dart';
 import 'screen_state_view.dart';
 
@@ -20,6 +21,7 @@ class CubitStateView<T> extends StatelessWidget {
     this.emptyTitle,
     this.emptyActionLabel,
     this.onEmptyAction,
+    this.skeleton = SkeletonLayout.cards,
     this.skeletonCount = 3,
   });
 
@@ -32,6 +34,7 @@ class CubitStateView<T> extends StatelessWidget {
   final String? emptyTitle;
   final String? emptyActionLabel;
   final VoidCallback? onEmptyAction;
+  final SkeletonLayout skeleton;
   final int skeletonCount;
 
   @override
@@ -52,6 +55,7 @@ class CubitStateView<T> extends StatelessWidget {
         emptyTitle: emptyTitle,
         emptyActionLabel: emptyActionLabel,
         onEmptyAction: onEmptyAction,
+        skeleton: skeleton,
         skeletonCount: skeletonCount,
       ),
     );

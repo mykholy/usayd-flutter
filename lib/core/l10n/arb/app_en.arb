@@ -1141,5 +1141,520 @@
   "onboarding3Body": "Lesson times in your local time zone, and a report after every lesson.",
   "@onboarding3Body": {
     "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
+  },
+  "toastSuccess": "Success",
+  "@toastSuccess": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
+  },
+  "toastInfo": "Info",
+  "@toastInfo": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
+  },
+  "toastWarning": "Warning",
+  "@toastWarning": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
+  },
+  "toastError": "Error",
+  "@toastError": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
+  },
+  "chatTitle": "Messages",
+  "@chatTitle": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatFilter": "{filter, select, unread{Unread} pinned{Pinned} other{All}}",
+  "@chatFilter": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "chatTyping": "typing…",
+  "@chatTyping": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatYou": "You",
+  "@chatYou": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatKind": "{kind, select, voice{Voice note} image{Photo} video{Video} file{File} recitation{Recitation} homework{Homework} quran{Qur’an passage} lesson{Lesson summary} system{Update} other{Message}}",
+  "@chatKind": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "chatYesterday": "Yesterday",
+  "@chatYesterday": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatEmpty": "No conversations yet",
+  "@chatEmpty": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatNoResults": "No conversations match “{query}”",
+  "@chatNoResults": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "chatUnread": "{count, plural, =1{1 unread message} other{{n} unread messages}}",
+  "@chatUnread": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "chatState": "{state, select, pinned{Pinned} muted{Muted} other{Online}}",
+  "@chatState": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDelivery": "{status, select, sending{Sending} sent{Sent} delivered{Delivered} failed{Not sent} other{Read}}",
+  "@chatDelivery": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSearchHint": "Search conversations",
+  "@chatSearchHint": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatSearchClear": "Clear search",
+  "@chatSearchClear": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review."
+  },
+  "chatAction": "{action, select, pin{Pin} unpin{Unpin} mute{Mute} unmute{Unmute} read{Mark as read} unread{Mark as unread} other{More}}",
+  "@chatAction": {
+    "description": "COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "chatLastSeen": "Last seen {when}",
+  "@chatLastSeen": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "chatToday": "Today",
+  "@chatToday": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatNewMessages": "{count, plural, =1{1 new message} other{{n} new messages}}",
+  "@chatNewMessages": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "chatSystem": "{event, select, booked{A lesson was booked} moved{The lesson was moved} other{Update}}",
+  "@chatSystem": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "event": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNextLesson": "Next lesson · {when}",
+  "@chatNextLesson": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "chatNotSent": "Not sent. Tap to try again.",
+  "@chatNotSent": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatComposerHint": "Write a message…",
+  "@chatComposerHint": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatSend": "Send",
+  "@chatSend": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatVoiceSoon": "Voice messages are coming in an update soon.",
+  "@chatVoiceSoon": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatOfflineHint": "You're offline. Your messages will go out when you're back.",
+  "@chatOfflineHint": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatLatest": "Go to the latest messages",
+  "@chatLatest": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatThreadEmpty": "No messages yet. Start with a salam.",
+  "@chatThreadEmpty": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatEarlier": "Loading earlier messages",
+  "@chatEarlier": {
+    "description": "COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review."
+  },
+  "chatMessageAction": "{action, select, reply{Reply} copy{Copy} edit{Edit} deleteMe{Delete for me} deleteAll{Delete for everyone} report{Report} other{More}}",
+  "@chatMessageAction": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "chatReaction": "{reaction, select, thumbsUp{Like} heart{Love} dua{Dua} star{Excellent} check{Done} other{Reaction}}",
+  "@chatReaction": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "reaction": {
+        "type": "String"
+      }
+    }
+  },
+  "chatReactions": "Reactions: {list}",
+  "@chatReactions": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "chatEdited": "Edited",
+  "@chatEdited": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatDeleted": "This message was deleted",
+  "@chatDeleted": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatReplyingTo": "{mine, select, yes{Replying to your message} other{Replying to {name}}}",
+  "@chatReplyingTo": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "mine": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatEditing": "Editing message",
+  "@chatEditing": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatSave": "Save",
+  "@chatSave": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatCopied": "Message copied",
+  "@chatCopied": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatActionFailed": "Couldn't do that. Try again.",
+  "@chatActionFailed": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatReported": "Sent for review.",
+  "@chatReported": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatReportTitle": "Report this message?",
+  "@chatReportTitle": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatReportBody": "It will be sent for review.",
+  "@chatReportBody": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatDeleteTitle": "{scope, select, everyone{Delete for everyone?} other{Delete for you?}}",
+  "@chatDeleteTitle": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDeleteBody": "{scope, select, everyone{It disappears for both of you; a note stays in its place.} other{It disappears from this conversation for you only.}}",
+  "@chatDeleteBody": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDelete": "Delete",
+  "@chatDelete": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatQuoteMissing": "The original message isn't available.",
+  "@chatQuoteMissing": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatShowQuoted": "Show the original message",
+  "@chatShowQuoted": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatPlay": "Play",
+  "@chatPlay": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatPause": "Pause",
+  "@chatPause": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatSpeed": "Speed {speed}",
+  "@chatSpeed": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
+  "chatProgress": "{position} of {length}",
+  "@chatProgress": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "chatPlaybackSoon": "Playback arrives with the audio integration.",
+  "@chatPlaybackSoon": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatGrade": "Teacher's grade",
+  "@chatGrade": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatAwaitingGrade": "Waiting for the teacher's grade",
+  "@chatAwaitingGrade": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatDueToday": "Due today",
+  "@chatDueToday": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatDueTomorrow": "Due tomorrow",
+  "@chatDueTomorrow": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatDueOn": "Due {date}",
+  "@chatDueOn": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOverdue": "Overdue",
+  "@chatOverdue": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatHomeworkOpen": "Not done yet",
+  "@chatHomeworkOpen": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatHomeworkDone": "Done",
+  "@chatHomeworkDone": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatMarkDone": "Mark as done",
+  "@chatMarkDone": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatMarkNotDone": "Mark as not done",
+  "@chatMarkNotDone": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatAyahRange": "Surah {surah} · ayat {from}–{to}",
+  "@chatAyahRange": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenPassage": "Open passage",
+  "@chatOpenPassage": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatViewPhoto": "View photo",
+  "@chatViewPhoto": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatPlayVideo": "Play video",
+  "@chatPlayVideo": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatOpenFile": "Open file",
+  "@chatOpenFile": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatEmoji": "Emoji",
+  "@chatEmoji": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatKeyboard": "Keyboard",
+  "@chatKeyboard": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatEmojiGroup": "{group, select, smileys{Smileys} hands{Hands} hearts{Hearts} nature{Nature} study{Study} other{Emoji}}",
+  "@chatEmojiGroup": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "chatDeleteChar": "Delete",
+  "@chatDeleteChar": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatAttach": "Attach",
+  "@chatAttach": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatAttachSoon": "Attaching photos, videos and files arrives with the media integration.",
+  "@chatAttachSoon": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatMediaSoon": "Photos, videos and files open with the media integration.",
+  "@chatMediaSoon": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatFileSize": "{size} {unit, select, kb{KB} mb{MB} other{bytes}}",
+  "@chatFileSize": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "chatOpenReport": "Open report",
+  "@chatOpenReport": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatMessageOptions": "Message options",
+  "@chatMessageOptions": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatQuickReplies": "Quick replies",
+  "@chatQuickReplies": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review."
+  },
+  "chatQuickReply": "{key, select, praise{Well done, may Allah bless you.} revise{Please revise this part before the lesson.} homework{I'll send your homework soon.} lesson{See you in our next lesson, in sha' Allah.} other{Thank you.}}",
+  "@chatQuickReply": {
+    "description": "COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
+  },
+  "chatRecording": "Recording a voice message",
+  "@chatRecording": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordStart": "Starts recording",
+  "@chatRecordStart": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordDelete": "Delete recording",
+  "@chatRecordDelete": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordSend": "Send voice message",
+  "@chatRecordSend": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordDeleted": "Recording deleted.",
+  "@chatRecordDeleted": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordShort": "Too short to send. Tap the mic, speak, then tap Send.",
+  "@chatRecordShort": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordLimit": "Voice messages stop at {limit}, so this one was sent.",
+  "@chatRecordLimit": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "limit": {
+        "type": "String",
+        "example": "5:00"
+      }
+    }
+  },
+  "chatRecordFailed": "Couldn't start recording. Try again.",
+  "@chatRecordFailed": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordSlide": "Slide to cancel",
+  "@chatRecordSlide": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatRecordLocked": "Recording locked. Tap Send when you're done.",
+  "@chatRecordLocked": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
+  },
+  "chatAttachCamera": "Camera",
+  "@chatAttachCamera": {
+    "description": "COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review."
   }
 }
