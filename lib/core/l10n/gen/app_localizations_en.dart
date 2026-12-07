@@ -2168,4 +2168,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planSignIn => 'Sign in';
+
+  @override
+  String get scheduleTitle => 'Choose your lessons';
+
+  @override
+  String scheduleIntro(String days, String lessons) {
+    return 'Pick $days days a week. Your plan gives $lessons lessons a month.';
+  }
+
+  @override
+  String get scheduleDaysTitle => 'Days and times';
+
+  @override
+  String scheduleDaysFull(String days) {
+    return 'Your plan has $days lessons a week. Take a day off first.';
+  }
+
+  @override
+  String get scheduleEarlier => 'Half an hour earlier';
+
+  @override
+  String get scheduleLater => 'Half an hour later';
+
+  @override
+  String get scheduleStartTitle => 'Start date';
+
+  @override
+  String get scheduleStartChange => 'Change';
+
+  @override
+  String scheduleZoneChanged(String city) {
+    return 'Times recalculated for $city.';
+  }
+
+  @override
+  String schedulePreviewTitle(String count) {
+    return 'Your first $count lessons';
+  }
+
+  @override
+  String scheduleTeacherTime(String time) {
+    return 'Teacher: $time';
+  }
+
+  @override
+  String get scheduleBusy => 'Teacher busy';
+
+  @override
+  String get scheduleSwapTo => 'Move to';
+
+  @override
+  String get scheduleSwapped => 'Moved';
+
+  @override
+  String get scheduleGapNote =>
+      'This time does not exist on this date, so the lesson moves to the next valid time.';
+
+  @override
+  String get scheduleOverlapNote =>
+      'This time happens twice on this date. The first one is used.';
+
+  @override
+  String get scheduleNoRoomTitle => 'The teacher has no room for these times';
+
+  @override
+  String get scheduleNoRoomBody =>
+      'Try other days or times, or choose another teacher.';
+
+  @override
+  String get scheduleOtherTeacher => 'Choose another teacher';
+
+  @override
+  String get scheduleNoTeacher => 'Choose a teacher first';
+
+  @override
+  String get scheduleContinue => 'Continue';
+
+  @override
+  String get scheduleSaved => 'Your times are saved.';
+
+  @override
+  String get teacherContinuePlan => 'Continue with this teacher';
 }

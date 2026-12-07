@@ -96,6 +96,12 @@ List<RouteBase> _rootRoutes(
     parent: root,
   ),
   _screen(
+    AppRoute.subscribeSchedule,
+    'UX-MOBILE-018-SCHEDULE',
+    (_) => const ScheduleBuilderScreen(),
+    parent: root,
+  ),
+  _screen(
     AppRoute.teachers,
     'UX-MOBILE-016',
     (_) => const TeachersScreen(),

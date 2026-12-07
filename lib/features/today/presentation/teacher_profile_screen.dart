@@ -1,11 +1,14 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/base/dependency_injection.dart';
+import '../../../core/config/feature_flags.dart';
 import '../../../core/constants/asset_paths.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
+import '../../subscription/presentation/view_models/plan_sheet_view_model.dart';
 import '../domain/entities/today_entities.dart';
 import 'widgets/home_showcase.dart';
 
@@ -26,6 +29,9 @@ class TeacherProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final t = teacher;
+    // Subscribing: a plan was chosen on the plan sheet and `checkout_v1` is on.
+    final choosing =
+        sl<FeatureFlags>().checkoutV1 && sl<SubscribeDraft>().selection != null;
     return UsaydMobileScaffold(
       screenId: 'UX-MOBILE-017',
       header: NightHeader(
@@ -53,13 +59,20 @@ class TeacherProfileScreen extends StatelessWidget {
       stickyCta: t == null
           ? null
           : UsaydButton(
-              label: l10n.teacherBook,
+              label: choosing ? l10n.teacherContinuePlan : l10n.teacherBook,
               icon: UsaydIcons.calendarPlus,
               variant: UsaydButtonVariant.accent,
               size: UsaydButtonSize.lg,
               expand: true,
-              onPressed: () =>
-                  context.push(AppRoute.web(WebDestination.booking)),
+              onPressed: () {
+                if (!choosing) {
+                  context.push(AppRoute.web(WebDestination.booking));
+                  return;
+                }
+                // Subscribing: this teacher takes the plan (USYD-775).
+                sl<SubscribeDraft>().teacherId = t.id;
+                context.push(AppRoute.subscribeSchedule);
+              },
             ),
     );
   }

@@ -3667,6 +3667,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in'**
   String get planSignIn;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your lessons'**
+  String get scheduleTitle;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick {days} days a week. Your plan gives {lessons} lessons a month.'**
+  String scheduleIntro(String days, String lessons);
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Days and times'**
+  String get scheduleDaysTitle;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan has {days} lessons a week. Take a day off first.'**
+  String scheduleDaysFull(String days);
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Half an hour earlier'**
+  String get scheduleEarlier;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Half an hour later'**
+  String get scheduleLater;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get scheduleStartTitle;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get scheduleStartChange;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Times recalculated for {city}.'**
+  String scheduleZoneChanged(String city);
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first {count} lessons'**
+  String schedulePreviewTitle(String count);
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher: {time}'**
+  String scheduleTeacherTime(String time);
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher busy'**
+  String get scheduleBusy;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to'**
+  String get scheduleSwapTo;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved'**
+  String get scheduleSwapped;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'This time does not exist on this date, so the lesson moves to the next valid time.'**
+  String get scheduleGapNote;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'This time happens twice on this date. The first one is used.'**
+  String get scheduleOverlapNote;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher has no room for these times'**
+  String get scheduleNoRoomTitle;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other days or times, or choose another teacher.'**
+  String get scheduleNoRoomBody;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another teacher'**
+  String get scheduleOtherTeacher;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a teacher first'**
+  String get scheduleNoTeacher;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get scheduleContinue;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your times are saved.'**
+  String get scheduleSaved;
+
+  /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with this teacher'**
+  String get teacherContinuePlan;
 }
 
 class _AppLocalizationsDelegate

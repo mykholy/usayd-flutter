@@ -1,6 +1,7 @@
 import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit.dart';
 import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit_load.dart';
 import 'package:usayd_flutter/core/common/clock.dart';
+import 'package:usayd_flutter/core/common/models/failure.dart';
 import 'package:usayd_flutter/features/subscription/domain/entities/schedule_entities.dart';
 import 'package:usayd_flutter/features/subscription/domain/repositories/subscription_repository.dart';
 import 'package:usayd_flutter/features/subscription/domain/schedule_planner.dart';
@@ -65,11 +66,19 @@ class ScheduleBuilderViewModel {
 
   String? get teacherId => _draft.teacherId;
 
-  Future<void> load({required int lessonsPerMonth}) async {
+  /// [lessonsPerMonth] comes from the chosen plan; when it is not given the
+  /// plan is looked up in the catalogue.
+  Future<void> load({int? lessonsPerMonth}) async {
     final teacher = _draft.teacherId;
     if (teacher == null) return;
     final now = _clock.nowUtc();
     await setup.load(() async {
+      final perMonth =
+          lessonsPerMonth ??
+          (await _repository.getCatalog())
+              .byId(_draft.selection?.planId ?? '')
+              ?.lessonsPerMonth;
+      if (perMonth == null) throw const Failure('PLAN_NOT_CHOSEN');
       final availability = await _repository.getAvailability(
         teacherId: teacher,
         fromUtc: now,
@@ -77,7 +86,7 @@ class ScheduleBuilderViewModel {
       );
       return ScheduleSetup(
         availability: availability,
-        lessonsPerMonth: lessonsPerMonth,
+        lessonsPerMonth: perMonth,
         horizonDays: horizonDays,
       );
     });
