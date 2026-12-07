@@ -19,6 +19,11 @@ import '../../features/auth/presentation/cubits/session_cubit.dart';
 import '../../features/auth/presentation/view_models/login_view_model.dart';
 import '../../features/auth/presentation/view_models/otp_view_model.dart';
 import '../../features/auth/presentation/view_models/register_view_model.dart';
+import '../../features/chat/data/repositories/chat_repository_impl.dart';
+import '../../features/chat/domain/chat_outbox.dart';
+import '../../features/chat/domain/repositories/chat_repository.dart';
+import '../../features/chat/presentation/view_models/inbox_view_model.dart';
+import '../../features/chat/presentation/view_models/thread_view_model.dart';
 import '../../features/classroom/data/repositories/classroom_repository_impl.dart';
 import '../../features/classroom/domain/repositories/classroom_repository.dart';
 import '../../features/classroom/domain/usecases/join_lesson_usecase.dart';
@@ -74,6 +79,7 @@ import '../app_info/app_gate_signals.dart';
 import '../blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../blocs/status_banner_cubit/status_banner_cubit.dart';
 import '../connection/connection_cubit.dart';
+import '../design_system/components/toast/toast_controller.dart';
 
 part 'items/register_repositories.dart';
 part 'items/register_use_cases.dart';
@@ -106,6 +112,7 @@ Future<void> configureDependencies(
   sl
     ..registerLazySingleton(() => AppPreferencesCubit())
     ..registerLazySingleton(() => StatusBannerCubit())
+    ..registerLazySingleton(ToastController.new, dispose: (t) => t.dispose())
     ..registerLazySingleton(
       () => ConnectionCubit(interfaces: sl(), server: sl()),
       dispose: (cubit) => cubit.close(),

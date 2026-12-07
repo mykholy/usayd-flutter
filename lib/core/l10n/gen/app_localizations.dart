@@ -2599,6 +2599,558 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{lesson a month} other{lessons a month}}'**
   String homePlanLessonsUnit(int count);
+
+  /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Success'**
+  String get toastSuccess;
+
+  /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Info'**
+  String get toastInfo;
+
+  /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get toastWarning;
+
+  /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get toastError;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get chatTitle;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{filter, select, unread{Unread} pinned{Pinned} other{All}}'**
+  String chatFilter(String filter);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'typing…'**
+  String get chatTyping;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get chatYou;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, voice{Voice note} image{Photo} video{Video} file{File} recitation{Recitation} homework{Homework} quran{Qur’an passage} lesson{Lesson summary} system{Update} other{Message}}'**
+  String chatKind(String kind);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get chatYesterday;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations yet'**
+  String get chatEmpty;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations match “{query}”'**
+  String chatNoResults(String query);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread message} other{{n} unread messages}}'**
+  String chatUnread(int count, String n);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, pinned{Pinned} muted{Muted} other{Online}}'**
+  String chatState(String state);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, sending{Sending} sent{Sent} delivered{Delivered} failed{Not sent} other{Read}}'**
+  String chatDelivery(String status);
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Search conversations'**
+  String get chatSearchHint;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get chatSearchClear;
+
+  /// COPY-PENDING (USYD-765): chat inbox copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{action, select, pin{Pin} unpin{Unpin} mute{Mute} unmute{Unmute} read{Mark as read} unread{Mark as unread} other{More}}'**
+  String chatAction(String action);
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen {when}'**
+  String chatLastSeen(String when);
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chatToday;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new message} other{{n} new messages}}'**
+  String chatNewMessages(int count, String n);
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{event, select, booked{A lesson was booked} moved{The lesson was moved} other{Update}}'**
+  String chatSystem(String event);
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Next lesson · {when}'**
+  String chatNextLesson(String when);
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Tap to try again.'**
+  String get chatNotSent;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message…'**
+  String get chatComposerHint;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get chatSend;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice messages are coming in an update soon.'**
+  String get chatVoiceSoon;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Your messages will go out when you\'re back.'**
+  String get chatOfflineHint;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the latest messages'**
+  String get chatLatest;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet. Start with a salam.'**
+  String get chatThreadEmpty;
+
+  /// COPY-PENDING (USYD-766): chat thread copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading earlier messages'**
+  String get chatEarlier;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{action, select, reply{Reply} copy{Copy} edit{Edit} deleteMe{Delete for me} deleteAll{Delete for everyone} report{Report} other{More}}'**
+  String chatMessageAction(String action);
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{reaction, select, thumbsUp{Like} heart{Love} dua{Dua} star{Excellent} check{Done} other{Reaction}}'**
+  String chatReaction(String reaction);
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Reactions: {list}'**
+  String chatReactions(String list);
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get chatEdited;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'This message was deleted'**
+  String get chatDeleted;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{mine, select, yes{Replying to your message} other{Replying to {name}}}'**
+  String chatReplyingTo(String mine, String name);
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing message'**
+  String get chatEditing;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get chatSave;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Message copied'**
+  String get chatCopied;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t do that. Try again.'**
+  String get chatActionFailed;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent for review.'**
+  String get chatReported;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this message?'**
+  String get chatReportTitle;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'It will be sent for review.'**
+  String get chatReportBody;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope, select, everyone{Delete for everyone?} other{Delete for you?}}'**
+  String chatDeleteTitle(String scope);
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope, select, everyone{It disappears for both of you; a note stays in its place.} other{It disappears from this conversation for you only.}}'**
+  String chatDeleteBody(String scope);
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get chatDelete;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'The original message isn\'t available.'**
+  String get chatQuoteMissing;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the original message'**
+  String get chatShowQuoted;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get chatPlay;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get chatPause;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed {speed}'**
+  String chatSpeed(String speed);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} of {length}'**
+  String chatProgress(String position, String length);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback arrives with the audio integration.'**
+  String get chatPlaybackSoon;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher\'s grade'**
+  String get chatGrade;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the teacher\'s grade'**
+  String get chatAwaitingGrade;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get chatDueToday;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Due tomorrow'**
+  String get chatDueTomorrow;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String chatDueOn(String date);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get chatOverdue;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done yet'**
+  String get chatHomeworkOpen;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get chatHomeworkDone;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get chatMarkDone;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not done'**
+  String get chatMarkNotDone;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah {surah} · ayat {from}–{to}'**
+  String chatAyahRange(String surah, String from, String to);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Open passage'**
+  String get chatOpenPassage;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'View photo'**
+  String get chatViewPhoto;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Play video'**
+  String get chatPlayVideo;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Open file'**
+  String get chatOpenFile;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Emoji'**
+  String get chatEmoji;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard'**
+  String get chatKeyboard;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, smileys{Smileys} hands{Hands} hearts{Hearts} nature{Nature} study{Study} other{Emoji}}'**
+  String chatEmojiGroup(String group);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get chatDeleteChar;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach'**
+  String get chatAttach;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Attaching photos, videos and files arrives with the media integration.'**
+  String get chatAttachSoon;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos, videos and files open with the media integration.'**
+  String get chatMediaSoon;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} {unit, select, kb{KB} mb{MB} other{bytes}}'**
+  String chatFileSize(String size, String unit);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Open report'**
+  String get chatOpenReport;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Message options'**
+  String get chatMessageOptions;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick replies'**
+  String get chatQuickReplies;
+
+  /// COPY-PENDING (USYD-767): chat interaction copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{key, select, praise{Well done, may Allah bless you.} revise{Please revise this part before the lesson.} homework{I\'ll send your homework soon.} lesson{See you in our next lesson, in sha\' Allah.} other{Thank you.}}'**
+  String chatQuickReply(String key);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording a voice message'**
+  String get chatRecording;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts recording'**
+  String get chatRecordStart;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recording'**
+  String get chatRecordDelete;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Send voice message'**
+  String get chatRecordSend;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording deleted.'**
+  String get chatRecordDeleted;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Too short to send. Tap the mic, speak, then tap Send.'**
+  String get chatRecordShort;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice messages stop at {limit}, so this one was sent.'**
+  String chatRecordLimit(String limit);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start recording. Try again.'**
+  String get chatRecordFailed;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide to cancel'**
+  String get chatRecordSlide;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording locked. Tap Send when you\'re done.'**
+  String get chatRecordLocked;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get chatAttachCamera;
 }
 
 class _AppLocalizationsDelegate

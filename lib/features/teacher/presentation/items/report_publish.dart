@@ -15,9 +15,7 @@ class _ReportPublish extends StatelessWidget {
       listenWhen: (prev, curr) =>
           curr is GenericUpdatedState<bool> && curr.data,
       listener: (context, state) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.reportPublished)));
+        context.toast.success(l10n.reportPublished);
         context.go(AppRoute.teacher);
       },
       child: SlideToConfirm(
