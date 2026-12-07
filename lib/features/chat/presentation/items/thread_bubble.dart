@@ -3,6 +3,8 @@ part of '../chat_thread_screen.dart';
 /// What a bubble can ask of the thread.
 typedef _BubbleActions = ({
   ValueChanged<ChatMessage> retry,
+  ValueChanged<ChatMessage> options,
+  ValueChanged<ChatMessage> reply,
   void Function(ChatMessage message, ChatReaction reaction) react,
   ValueChanged<MessageQuote>? quote,
 });
@@ -14,7 +16,8 @@ typedef _BubbleActions = ({
 /// (USYD-768). A message that failed offers Retry.
 ///
 /// USYD-767: a reply carries its quote on top, reactions sit under the
-/// bubble, an edited message says so, and a deleted one keeps a quiet line.
+/// bubble, and a long-press (or the screen reader's) opens the message
+/// options; screen readers also get Reply as an action.
 class _Bubble extends StatelessWidget {
   const _Bubble({
     required this.item,
@@ -40,6 +43,7 @@ class _Bubble extends StatelessWidget {
     final failed = m.status == DeliveryStatus.failed;
     final time = context.fmt.time(m.sentAt, zone);
     final retry = failed ? () => actions.retry(m) : null;
+    void options() => actions.options(m);
     final shown = MessageRules.shown(m);
     final quote = m.deleted ? null : m.quote;
     final label = chatSpoken(context, [
@@ -64,17 +68,28 @@ class _Bubble extends StatelessWidget {
         label: label,
         hint: failed ? l10n.chatNotSent : null,
         onTap: retry,
+        onLongPress: options,
+        customSemanticsActions: {
+          if (MessageRules.canReply(m))
+            CustomSemanticsAction(label: l10n.chatMessageAction('reply')): () =>
+                actions.reply(m),
+        },
         excludeSemantics: true,
         child: GestureDetector(
           onTap: retry,
+          onLongPress: options,
           child: Column(
             crossAxisAlignment: mine
                 ? CrossAxisAlignment.end
                 : CrossAxisAlignment.start,
             spacing: UsaydSpace.s4,
             children: [
+              // A long-press target, so never under the touch minimum.
               ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: maxWidth),
+                constraints: BoxConstraints(
+                  maxWidth: maxWidth,
+                  minHeight: UsaydSize.touchMin,
+                ),
                 child: DecoratedBox(
                   decoration: _bubbleShape(c, item),
                   child: Padding(

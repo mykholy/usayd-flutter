@@ -150,6 +150,11 @@ off, the routes are not registered, and the data sources fail with
 
 ### In the thread
 
+- **Long-press** on a bubble (medium haptic) opens a sheet: the message in
+  a quiet card, the five reactions in large round buttons that pop in one
+  after another (mine is ringed in lamp gold), then the actions the rules
+  allow for it. Deleting and reporting ask first, in the destructive
+  confirm dialog.
 - **Reactions** sit as small pills under the bubble, overlapping its edge;
   the count shows from two. Tapping a pill reacts with it, or takes mine
   back.
@@ -159,8 +164,16 @@ off, the routes are not registered, and the data sources fail with
 - **Edited and deleted.** “Edited” sits in italics before the time. A
   deleted message keeps one italic line with a ban icon, and no quote,
   kind or reactions.
+- **The reply/edit bar** above the field shows who I reply to, or that I
+  am editing, with the message's summary and a cross that drops it.
+  Editing fills the field with the text and turns Send into a lamp-gold
+  check; Save marks the message edited and clears the field.
+- **Results** (copied, reported, failed) show for three seconds as a quiet
+  note above the field, announced to screen readers. They move to the app
+  toast once USYD-758 is in.
 - **Screen readers.** A bubble also reads who it replies to, “Edited” and
-  its reactions.
+  its reactions. Long-press is its action, and Reply is a custom action.
+  Because a bubble takes a long-press, it is never under 44 px tall.
 
 ## Code map
 
