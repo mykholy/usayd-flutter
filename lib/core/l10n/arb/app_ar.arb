@@ -415,5 +415,17 @@
   "teacherSpecialties": "التخصصات",
   "teacherApproach": "أسلوب التدريس",
   "teacherBook": "احجز تقييم مستوى مع هذا المعلم",
-  "homePlanRenews": "يتجدد يوم {date}."
+  "homePlanRenews": "يتجدد يوم {date}.",
+  "chatTitle": "الرسائل",
+  "chatFilter": "{filter, select, unread{غير المقروءة} pinned{المثبّتة} other{الكل}}",
+  "chatTyping": "يكتب الآن…",
+  "chatYou": "أنت",
+  "chatKind": "{kind, select, voice{رسالة صوتية} image{صورة} file{ملف} recitation{تلاوة} homework{واجب} quran{مقطع قرآني} lesson{ملخص الحصة} system{تحديث} other{رسالة}}",
+  "chatYesterday": "أمس",
+  "chatEmpty": "لا توجد محادثات بعد",
+  "chatNoResults": "لا توجد محادثات تطابق «{query}»",
+  "chatUnread": "{count, plural, =1{رسالة واحدة غير مقروءة} =2{رسالتان غير مقروءتين} few{{n} رسائل غير مقروءة} other{{n} رسالة غير مقروءة}}",
+  "chatState": "{state, select, pinned{مثبّتة} muted{مكتومة} other{متصل الآن}}",
+  "chatDelivery": "{status, select, sending{جارٍ الإرسال} sent{أُرسلت} delivered{وصلت} failed{لم تُرسل} other{قُرئت}}",
+  "chatThreadSoon": "تُفتح المحادثة هنا في التحديث القادم."
 }

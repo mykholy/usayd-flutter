@@ -1424,4 +1424,87 @@ class AppLocalizationsEn extends AppLocalizations {
   String homePlanRenews(String date) {
     return 'Renews on $date.';
   }
+
+  @override
+  String get chatTitle => 'Messages';
+
+  @override
+  String chatFilter(String filter) {
+    String _temp0 = intl.Intl.selectLogic(filter, {
+      'unread': 'Unread',
+      'pinned': 'Pinned',
+      'other': 'All',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatTyping => 'typing…';
+
+  @override
+  String get chatYou => 'You';
+
+  @override
+  String chatKind(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'voice': 'Voice note',
+      'image': 'Photo',
+      'file': 'File',
+      'recitation': 'Recitation',
+      'homework': 'Homework',
+      'quran': 'Qur’an passage',
+      'lesson': 'Lesson summary',
+      'system': 'Update',
+      'other': 'Message',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatYesterday => 'Yesterday';
+
+  @override
+  String get chatEmpty => 'No conversations yet';
+
+  @override
+  String chatNoResults(String query) {
+    return 'No conversations match “$query”';
+  }
+
+  @override
+  String chatUnread(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n unread messages',
+      one: '1 unread message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chatState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'pinned': 'Pinned',
+      'muted': 'Muted',
+      'other': 'Online',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String chatDelivery(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'sending': 'Sending',
+      'sent': 'Sent',
+      'delivered': 'Delivered',
+      'failed': 'Not sent',
+      'other': 'Read',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get chatThreadSoon =>
+      'The conversation opens here in the next update.';
 }
