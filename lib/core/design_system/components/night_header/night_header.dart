@@ -6,7 +6,6 @@ import '../../foundation/paper_surface.dart';
 import '../../foundation/surface_tone.dart';
 import '../../foundation/usayd_icons.dart';
 import '../../tokens/token_context.dart';
-import '../../tokens/usayd_mode_tokens.dart';
 import '../../tokens/usayd_spacing.dart';
 import '../glass_icon_button/glass_icon_button.dart';
 
@@ -17,7 +16,8 @@ part 'items/header_title.dart';
 /// overlaps by 26.
 ///
 /// Pro light: [PaperSurface] (paper + doodles, ink text, white round
-/// controls). Pro dark: ink [NightSurface]. Kids: green night + gold glow.
+/// controls). Kids light: the same with a mint wash and friendlier doodles.
+/// Dark: ink [NightSurface] (green night + gold glow for Kids).
 /// [photo] shows only on night surfaces.
 class NightHeader extends StatelessWidget {
   const NightHeader({
@@ -81,7 +81,7 @@ class NightHeader extends StatelessWidget {
         ],
       ),
     );
-    final paper = variant == HeaderVariant.pro && !context.tokens.isDark;
+    final paper = !context.tokens.isDark;
     if (paper) return PaperSurface(child: content);
     return NightSurface(
       variant: variant,

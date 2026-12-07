@@ -15,10 +15,10 @@ class _StationCard extends StatelessWidget {
     final t = context.type;
     final current = station.state == KidsStationState.current;
     final upcoming = station.state == KidsStationState.upcoming;
-    final (bg, border, borderWidth) = switch (station.state) {
-      KidsStationState.mastered => (c.bgRaised, c.line, 1.0),
-      KidsStationState.current => (c.bgAccentSoft, c.lamp, 2.0),
-      KidsStationState.upcoming => (c.bgSubtle, c.bgSubtle, 1.0),
+    final bg = switch (station.state) {
+      KidsStationState.mastered => c.okBg,
+      KidsStationState.current => c.warnBg,
+      KidsStationState.upcoming => c.bgSubtle,
     };
     final (tone, icon) = switch (station.state) {
       KidsStationState.mastered => (ChipTone.ok, UsaydIcons.check),
@@ -28,11 +28,11 @@ class _StationCard extends StatelessWidget {
     final act = action;
     return Container(
       padding: const EdgeInsets.all(UsaydSpace.s14),
-      decoration: BoxDecoration(
+      decoration: stickerDecoration(
+        context,
         color: bg,
-        borderRadius: BorderRadius.circular(context.mode.cardRadius),
-        border: Border.all(color: border, width: borderWidth),
-        boxShadow: current ? c.sh1 : null,
+        radius: context.mode.cardRadius,
+        raised: !upcoming,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

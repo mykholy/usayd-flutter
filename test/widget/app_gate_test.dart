@@ -121,9 +121,7 @@ void main() {
       AppStatusScenario.forceUpdate,
       AppStatusScenario.maintenance,
     ]) {
-      testWidgets('${status.name}: light Pro is paper, not night', (
-        tester,
-      ) async {
+      testWidgets('${status.name}: light is paper, not night', (tester) async {
         await TestHarness.pumpApp(tester, appStatus: status);
         expect(
           find.descendant(of: gateScreen, matching: find.byType(PaperSurface)),
@@ -135,9 +133,22 @@ void main() {
         );
       });
 
+      testWidgets('${status.name}: light Kids is paper too', (tester) async {
+        await TestHarness.pumpApp(
+          tester,
+          appStatus: status,
+          mode: InterfaceMode.kids,
+        );
+        expect(
+          find.descendant(of: gateScreen, matching: find.byType(PaperSurface)),
+          findsOneWidget,
+        );
+        expect(find.byType(NightSurface), findsNothing);
+      });
+
       for (final night in [
-        ('dark', ThemeMode.dark, InterfaceMode.pro),
-        ('Kids', ThemeMode.light, InterfaceMode.kids),
+        ('dark Pro', ThemeMode.dark, InterfaceMode.pro),
+        ('dark Kids', ThemeMode.dark, InterfaceMode.kids),
       ]) {
         testWidgets('${status.name}: ${night.$1} stays night', (tester) async {
           await TestHarness.pumpApp(

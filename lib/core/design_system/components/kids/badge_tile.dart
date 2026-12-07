@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../foundation/usayd_illustration.dart';
 import '../../tokens/token_context.dart';
 import '../../tokens/usayd_spacing.dart';
+import 'sticker_decoration.dart';
 
 /// Badge card (`.k-badgecard`): earned or locked medal art, title, caption.
 /// Badges are private and non-monetary (D-36 catalogue is owner content).
@@ -33,11 +34,11 @@ class BadgeTile extends StatelessWidget {
           vertical: UsaydSpace.s16,
           horizontal: UsaydSpace.s10,
         ),
-        decoration: BoxDecoration(
-          color: c.bgRaised,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: c.line),
-          boxShadow: c.sh1,
+        decoration: stickerDecoration(
+          context,
+          color: earned ? c.warnBg : c.bgSubtle,
+          radius: 24,
+          raised: earned,
         ),
         child: Column(
           spacing: UsaydSpace.s6,

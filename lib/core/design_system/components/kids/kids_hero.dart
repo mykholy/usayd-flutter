@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../constants/asset_paths.dart';
+import '../../foundation/surface_tone.dart';
 import '../../foundation/usayd_illustration.dart';
 import '../../tokens/token_context.dart';
 import '../../tokens/usayd_spacing.dart';
@@ -30,7 +31,6 @@ class KidsHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.tokens;
     final chip = chipLabel;
     final lead = leading;
     final foot = footer;
@@ -43,7 +43,7 @@ class KidsHero extends StatelessWidget {
           child: Text(
             title,
             style: context.type.h1.copyWith(
-              color: c.txOnBrand,
+              color: context.surfaceTx,
               fontSize: 30,
               height: 40 / 30,
             ),

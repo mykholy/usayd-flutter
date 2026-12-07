@@ -6,6 +6,7 @@ import '../../tokens/usayd_colors.dart';
 import '../../tokens/usayd_spacing.dart';
 import '../ornament/ornament_geometry.dart';
 import '../status_chip/status_chip.dart';
+import 'sticker_decoration.dart';
 
 part 'items/path_connector.dart';
 part 'items/path_node.dart';

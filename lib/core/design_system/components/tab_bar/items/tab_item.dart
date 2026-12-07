@@ -14,6 +14,7 @@ class _TabItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.tokens;
+    final kids = context.mode.isKids;
     const iconSize = UsaydSize.iconL;
     final label = context.type.caption.copyWith(fontSize: 11.5);
     final motion = context.motion;
@@ -44,13 +45,15 @@ class _TabItem extends StatelessWidget {
                   vertical: 3,
                 ),
                 decoration: BoxDecoration(
-                  color: selected ? c.act : Colors.transparent,
+                  color: selected
+                      ? (kids ? c.lamp : c.act)
+                      : Colors.transparent,
                   borderRadius: BorderRadius.circular(UsaydRadius.full),
                 ),
                 child: Icon(
                   item.icon,
                   size: iconSize,
-                  color: selected ? c.onAct : c.tx2,
+                  color: selected ? (kids ? c.onLamp : c.onAct) : c.tx2,
                 ),
               ),
               Text(
