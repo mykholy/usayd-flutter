@@ -1,0 +1,88 @@
+import 'entities/chat_entities.dart';
+
+/// What can be done with one message (USYD-767): the long-press menu, the
+/// swipe to reply and the reactions. Pure rules, without UI.
+///
+/// The 15-minute windows come from the USYD-767 scope; the owner confirms
+/// them with the backend contract (USYD-757).
+abstract final class MessageRules {
+  /// My text messages can be edited for this long after sending.
+  static const editWindow = Duration(minutes: 15);
+
+  /// My messages can be deleted for everyone for this long after sending.
+  static const deleteWindow = Duration(minutes: 15);
+
+  static bool _live(ChatMessage m) =>
+      !m.pending && !m.deleted && m.kind != MessageKind.system;
+
+  static bool _within(ChatMessage m, DateTime now, Duration window) =>
+      now.difference(m.sentAt) < window;
+
+  /// Confirmed, not deleted and not a system notice.
+  static bool canReply(ChatMessage m) => _live(m);
+
+  static bool canReact(ChatMessage m) => _live(m);
+
+  /// Anything with text, even before the server confirms it.
+  static bool canCopy(ChatMessage m) => !m.deleted && m.text.trim().isNotEmpty;
+
+  /// My own text, inside [editWindow].
+  static bool canEdit(ChatMessage m, DateTime now) =>
+      m.mine &&
+      _live(m) &&
+      m.kind == MessageKind.text &&
+      _within(m, now, editWindow);
+
+  /// Mine, inside [deleteWindow].
+  static bool canDeleteForEveryone(ChatMessage m, DateTime now) =>
+      m.mine && _live(m) && _within(m, now, deleteWindow);
+
+  /// Any message can leave my view, except a system notice. Of my messages
+  /// not confirmed yet, only a failed one: it just leaves the outbox (one
+  /// still sending may be on the wire already).
+  static bool canDeleteForMe(ChatMessage m) =>
+      m.kind != MessageKind.system &&
+      (!m.pending || m.status == DeliveryStatus.failed);
+
+  /// Only the other side's messages.
+  static bool canReport(ChatMessage m) => !m.mine && _live(m);
+
+  /// My reaction after choosing [reaction]: the same one again takes it
+  /// back; another one replaces it.
+  static ChatReaction? nextReaction(ChatMessage m, ChatReaction reaction) =>
+      m.myReaction == reaction ? null : reaction;
+
+  /// [m] with my reaction set to [mine] (null: none), counts adjusted.
+  static ChatMessage react(ChatMessage m, ChatReaction? mine) {
+    final counts = {...m.reactions};
+    final before = m.myReaction;
+    if (before != null) {
+      final left = (counts[before] ?? 1) - 1;
+      left > 0 ? counts[before] = left : counts.remove(before);
+    }
+    if (mine != null) counts[mine] = (counts[mine] ?? 0) + 1;
+    return m.copyWith(
+      reactions: counts,
+      myReaction: mine,
+      noReaction: mine == null,
+    );
+  }
+
+  /// The reactions to show, in the picker's order.
+  static List<(ChatReaction, int)> shown(ChatMessage m) => [
+    for (final r in ChatReaction.values)
+      if ((m.reactions[r] ?? 0) > 0) (r, m.reactions[r]!),
+  ];
+
+  /// [m] with new text, marked edited at [now].
+  static ChatMessage edit(ChatMessage m, String text, DateTime now) =>
+      m.copyWith(text: text.trim(), editedAt: now);
+
+  /// What is left after a delete for everyone: no text, no reactions.
+  static ChatMessage tombstone(ChatMessage m) => m.copyWith(
+    text: '',
+    deleted: true,
+    reactions: const {},
+    noReaction: true,
+  );
+}

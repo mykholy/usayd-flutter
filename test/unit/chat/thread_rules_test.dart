@@ -261,4 +261,5 @@ String _event(ChatEvent e) => switch (e) {
   TypingChanged() => 'typing',
   PresenceChanged() => 'presence',
   ConversationRead() => 'read receipt',
+  MessageUpdated() => 'updated',
 };

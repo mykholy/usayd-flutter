@@ -19,6 +19,8 @@ class ChatThread {
     this.loadingOlder = false,
     this.unreadAtOpen = 0,
     this.online = true,
+    this.replyTo,
+    this.editing,
   });
 
   final Conversation conversation;
@@ -38,6 +40,12 @@ class ChatThread {
   /// outbox and go out when it returns.
   final bool online;
 
+  /// The message my next one replies to (its quote above the composer).
+  final ChatMessage? replyTo;
+
+  /// My message being edited in the composer.
+  final ChatMessage? editing;
+
   ChatThread copyWith({
     Conversation? conversation,
     List<ChatMessage>? messages,
@@ -51,5 +59,20 @@ class ChatThread {
     loadingOlder: loadingOlder ?? this.loadingOlder,
     unreadAtOpen: unreadAtOpen,
     online: online ?? this.online,
+    replyTo: replyTo,
+    editing: editing,
   );
+
+  /// What the composer is working on: a reply, an edit, or neither.
+  ChatThread withTarget({ChatMessage? replyTo, ChatMessage? editing}) =>
+      ChatThread(
+        conversation: conversation,
+        messages: messages,
+        hasMore: hasMore,
+        loadingOlder: loadingOlder,
+        unreadAtOpen: unreadAtOpen,
+        online: online,
+        replyTo: replyTo,
+        editing: editing,
+      );
 }

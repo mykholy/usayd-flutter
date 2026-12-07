@@ -189,7 +189,7 @@ class FixtureChatDataSource implements ChatRemoteDataSource, ChatRealtime {
       _ => event,
     };
     switch (recorded) {
-      case MessageReceived(:final message):
+      case MessageReceived(:final message) || MessageUpdated(:final message):
         _threads[id] = ThreadRules.merge(_thread(id), [message]);
       case MessageStatusChanged(:final messageId, :final status):
         _threads[id] = ThreadRules.receipt(_thread(id), messageId, status);

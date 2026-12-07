@@ -1,5 +1,9 @@
 import 'package:usayd_flutter/core/contracts/api_contract.dart';
-import 'package:usayd_flutter/core/contracts/learning_models.dart';
+
+import 'message_extras.dart';
+
+export 'conversation.dart';
+export 'message_extras.dart';
 
 /// What a message carries. Rich kinds render as cards (USYD-768).
 enum MessageKind {
@@ -51,6 +55,11 @@ class ChatMessage {
     this.duration,
     this.status = DeliveryStatus.sent,
     this.clientId,
+    this.quote,
+    this.reactions = const {},
+    this.myReaction,
+    this.editedAt,
+    this.deleted = false,
   });
 
   /// The server id; for my unconfirmed messages, the [clientId].
@@ -76,14 +85,38 @@ class ChatMessage {
   /// a dropped connection is not delivered twice.
   final String? clientId;
 
+  /// The message this one replies to (USYD-767).
+  final MessageQuote? quote;
+
+  /// How many people chose each reaction, me included.
+  final Map<ChatReaction, int> reactions;
+
+  /// My own reaction, if any: one per person.
+  final ChatReaction? myReaction;
+
+  /// When the sender last edited the text.
+  final DateTime? editedAt;
+
+  /// Deleted for everyone: only “This message was deleted” is left.
+  final bool deleted;
+
   /// Mine and not confirmed by the server yet: no [seq] (`-1`).
   bool get pending => seq < 0;
 
+  bool get edited => editedAt != null;
+
+  /// A changed copy. [noReaction] clears [myReaction].
   ChatMessage copyWith({
     String? id,
     int? seq,
     DateTime? sentAt,
     DeliveryStatus? status,
+    String? text,
+    DateTime? editedAt,
+    bool? deleted,
+    Map<ChatReaction, int>? reactions,
+    ChatReaction? myReaction,
+    bool noReaction = false,
   }) => ChatMessage(
     id: id ?? this.id,
     conversationId: conversationId,
@@ -91,80 +124,18 @@ class ChatMessage {
     kind: kind,
     sentAt: sentAt ?? this.sentAt,
     seq: seq ?? this.seq,
-    text: text,
+    text: text ?? this.text,
     duration: duration,
     status: status ?? this.status,
     clientId: clientId,
+    quote: quote,
+    reactions: reactions ?? this.reactions,
+    myReaction: noReaction ? null : myReaction ?? this.myReaction,
+    editedAt: editedAt ?? this.editedAt,
+    deleted: deleted ?? this.deleted,
   );
 
   ChatMessage withStatus(DeliveryStatus value) => copyWith(status: value);
-}
-
-/// The next lesson between the two people (the thread header chip).
-class ChatLesson {
-  const ChatLesson({required this.booking, required this.title});
-
-  final Booking booking;
-
-  /// “Tajweed · An-Nun as-sakinah”.
-  final LocalizedText title;
-}
-
-class Conversation {
-  const Conversation({
-    required this.id,
-    required this.peer,
-    this.lastMessage,
-    this.unread = 0,
-    this.markedUnread = false,
-    this.pinned = false,
-    this.muted = false,
-    this.presence = const Presence(),
-    this.typing = false,
-    this.nextLesson,
-  });
-
-  final String id;
-  final ChatPerson peer;
-  final ChatMessage? lastMessage;
-
-  /// Messages from the other side not read yet.
-  final int unread;
-
-  /// Marked unread by hand (swipe), with nothing new.
-  final bool markedUnread;
-  final bool pinned;
-  final bool muted;
-  final Presence presence;
-
-  /// The other side is typing now.
-  final bool typing;
-
-  /// The next booked lesson together, if any.
-  final ChatLesson? nextLesson;
-
-  bool get hasUnread => unread > 0 || markedUnread;
-
-  Conversation copyWith({
-    ChatMessage? lastMessage,
-    int? unread,
-    bool? markedUnread,
-    bool? pinned,
-    bool? muted,
-    Presence? presence,
-    bool? typing,
-  }) => Conversation(
-    id: id,
-    peer: peer,
-    lastMessage: lastMessage ?? this.lastMessage,
-    unread: unread ?? this.unread,
-    markedUnread: markedUnread ?? this.markedUnread,
-    pinned: pinned ?? this.pinned,
-    muted: muted ?? this.muted,
-    presence: presence ?? this.presence,
-    typing: typing ?? this.typing,
-    nextLesson: nextLesson,
-  );
 }
 
 /// Realtime events (PROPOSED Socket.IO `/chat`, USYD-757).
@@ -208,4 +179,12 @@ final class ConversationRead extends ChatEvent {
   const ConversationRead(super.conversationId, this.seq);
 
   final int seq;
+}
+
+/// `message:updated`: the server's latest version of a message, after an
+/// edit, a delete for everyone or a reaction (USYD-767).
+final class MessageUpdated extends ChatEvent {
+  MessageUpdated(this.message) : super(message.conversationId);
+
+  final ChatMessage message;
 }
