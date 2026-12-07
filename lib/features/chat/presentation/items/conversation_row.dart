@@ -1,7 +1,8 @@
 part of '../inbox_screen.dart';
 
-/// One conversation: avatar, name and last message, time and unread badge.
-/// Tap opens it.
+/// One conversation. Tap opens it; swipe in the reading direction toggles
+/// read, the other way toggles pin; long press (or the screen reader's
+/// actions) offers pin, mute and read.
 class _ConversationRow extends StatelessWidget {
   const _ConversationRow({
     super.key,
@@ -20,42 +21,82 @@ class _ConversationRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final c = context.tokens;
     void open() {
       viewModel.open(item);
       unawaited(context.push(AppRoute.chatThread(item.id)));
     }
 
+    void more() =>
+        unawaited(_showConversationActions(context, item, viewModel));
+    final readAction = item.hasUnread ? 'read' : 'unread';
+    final pinAction = item.pinned ? 'unpin' : 'pin';
+    final row = Semantics(
+      container: true,
+      button: true,
+      label: _rowLabel(context, item, now, zone),
+      excludeSemantics: true,
+      onTap: open,
+      onLongPress: more,
+      customSemanticsActions: {
+        CustomSemanticsAction(label: l10n.chatAction(readAction)): () =>
+            unawaited(viewModel.toggleRead(item)),
+        CustomSemanticsAction(label: l10n.chatAction(pinAction)): () =>
+            unawaited(viewModel.togglePin(item)),
+        CustomSemanticsAction(
+          label: l10n.chatAction(item.muted ? 'unmute' : 'mute'),
+        ): () =>
+            unawaited(viewModel.toggleMute(item)),
+      },
+      child: InkWell(
+        onTap: open,
+        onLongPress: more,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            UsaydSpace.s14,
+            UsaydSpace.s12,
+            UsaydSpace.s14,
+            UsaydSpace.s12,
+          ),
+          child: Row(
+            spacing: UsaydSpace.s12,
+            children: [
+              _ConversationAvatar(person: item.peer, presence: item.presence),
+              Expanded(child: _ConversationText(item: item)),
+              _ConversationMeta(item: item, now: now, zone: zone),
+            ],
+          ),
+        ),
+      ),
+    );
     return Column(
       children: [
-        Semantics(
-          container: true,
-          button: true,
-          label: _rowLabel(context, item, now, zone),
-          excludeSemantics: true,
-          onTap: open,
-          child: InkWell(
-            onTap: open,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                UsaydSpace.s14,
-                UsaydSpace.s12,
-                UsaydSpace.s14,
-                UsaydSpace.s12,
-              ),
-              child: Row(
-                spacing: UsaydSpace.s12,
-                children: [
-                  _ConversationAvatar(
-                    person: item.peer,
-                    presence: item.presence,
-                  ),
-                  Expanded(child: _ConversationText(item: item)),
-                  _ConversationMeta(item: item, now: now, zone: zone),
-                ],
-              ),
-            ),
+        Dismissible(
+          key: ValueKey('swipe-${item.id}'),
+          confirmDismiss: (direction) async {
+            unawaited(
+              direction == DismissDirection.startToEnd
+                  ? viewModel.toggleRead(item)
+                  : viewModel.togglePin(item),
+            );
+            return false;
+          },
+          background: _SwipeAction(
+            icon: item.hasUnread ? UsaydIcons.mailOpen : UsaydIcons.mail,
+            label: l10n.chatAction(readAction),
+            color: c.bgBrand,
+            onColor: c.txOnBrand,
+            start: true,
           ),
+          secondaryBackground: _SwipeAction(
+            icon: item.pinned ? UsaydIcons.pinOff : UsaydIcons.pin,
+            label: l10n.chatAction(pinAction),
+            color: c.lamp,
+            onColor: c.onLamp,
+            start: false,
+          ),
+          child: row,
         ),
         if (divider)
           Padding(

@@ -5,11 +5,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/base/dependency_injection.dart';
 import '../../../core/common/clock.dart';
+import '../../../core/config/feature_flags.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
+import '../../chat/presentation/widgets/messages_button.dart';
 import '../domain/entities/teacher_entities.dart';
 import 'view_models/teacher_today_view_model.dart';
 
@@ -51,6 +53,7 @@ class _TeacherTodayScreenState extends State<TeacherTodayScreen> {
         title: l10n.teacherTitle,
         titleIsScreenHeading: false,
         actions: [
+          if (sl<FeatureFlags>().chatV1) const MessagesButton(),
           HeaderActions(
             icon: UsaydIcons.bell,
             label: l10n.commonNotificationsSettings,

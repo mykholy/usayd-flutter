@@ -1513,4 +1513,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatThreadSoon => 'تُفتح المحادثة هنا في التحديث القادم.';
+
+  @override
+  String get chatSearchHint => 'ابحث في المحادثات';
+
+  @override
+  String get chatSearchClear => 'مسح البحث';
+
+  @override
+  String chatAction(String action) {
+    String _temp0 = intl.Intl.selectLogic(action, {
+      'pin': 'تثبيت',
+      'unpin': 'إلغاء التثبيت',
+      'mute': 'كتم',
+      'unmute': 'إلغاء الكتم',
+      'read': 'تعليم كمقروءة',
+      'unread': 'تعليم كغير مقروءة',
+      'other': 'المزيد',
+    });
+    return '$_temp0';
+  }
 }

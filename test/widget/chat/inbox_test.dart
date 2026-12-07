@@ -1,13 +1,23 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:usayd_flutter/core/base/dependency_injection.dart';
+import 'package:usayd_flutter/core/base/main_app.dart';
+import 'package:usayd_flutter/core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
+import 'package:usayd_flutter/core/config/feature_flags.dart';
+import 'package:usayd_flutter/core/config/interface_mode.dart';
+import 'package:usayd_flutter/core/config/user_preferences.dart';
+import 'package:usayd_flutter/core/design_system/design_system.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
-import 'package:usayd_flutter/core/routing/app_route.dart';
+import 'package:usayd_flutter/dev/fixtures/fixture_auth_data_source.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_scenario.dart';
 import 'package:usayd_flutter/features/chat/presentation/inbox_screen.dart';
+import 'package:usayd_flutter/features/chat/presentation/view_models/inbox_view_model.dart';
+import 'package:usayd_flutter/features/chat/presentation/widgets/messages_button.dart';
 
-import '../../helpers/a11y_matrix.dart';
 import '../../helpers/test_harness.dart';
 
+final _button = find.byType(MessagesButton);
 final _inbox = find.byType(InboxScreen);
 
 /// The row of the conversation with [name] (its own semantics node).
@@ -25,24 +35,27 @@ Future<void> _openInbox(
   String role = 'learner',
   AppLocale locale = AppLocale.ar,
   ThemeMode theme = ThemeMode.light,
-  FixtureState state = FixtureState.data,
 }) async {
   await TestHarness.pumpApp(
     tester,
     role: role,
     locale: locale,
     themeMode: theme,
-    state: state,
   );
-  await goTo(tester, AppRoute.messages);
+  await tester.tap(_button);
+  await tester.pumpAndSettle();
   expect(_inbox, findsOneWidget);
 }
 
 void main() {
-  testWidgets('pinned first, then by last activity; rows read in full', (
+  testWidgets('home shows the unread badge; the inbox lists pinned first', (
     tester,
   ) async {
-    await _openInbox(tester);
+    await TestHarness.pumpApp(tester);
+    expect(find.bySemanticsLabel('الرسائل، رسالتان غير مقروءتين'), findsOne);
+    await tester.tap(_button);
+    await tester.pumpAndSettle();
+
     final names = [
       'عبد الرحمن السيد',
       'مريم الشافعي',
@@ -95,6 +108,64 @@ void main() {
     expect(_label(tester, 'فاطمة يوسف'), contains('متصل الآن'));
   });
 
+  testWidgets('swipes toggle read and pin; long press offers mute', (
+    tester,
+  ) async {
+    await _openInbox(tester);
+    // RTL: the reading direction is right → left.
+    await tester.drag(_row('عبد الرحمن السيد'), const Offset(-300, 0));
+    await tester.pumpAndSettle();
+    expect(_label(tester, 'عبد الرحمن السيد'), isNot(contains('غير مقروءة')));
+    expect(sl<ChatUnreadBadge>().state.data, 0);
+
+    await tester.drag(_row('فاطمة يوسف'), const Offset(300, 0));
+    await tester.pumpAndSettle();
+    expect(_label(tester, 'فاطمة يوسف'), contains('مثبّتة'));
+    expect(
+      tester.getTopLeft(_row('فاطمة يوسف')).dy,
+      lessThan(tester.getTopLeft(_row('مريم الشافعي')).dy),
+      reason: 'pinned rows move up',
+    );
+
+    await tester.longPress(_row('مريم الشافعي'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('كتم'));
+    await tester.pumpAndSettle();
+    expect(_label(tester, 'مريم الشافعي'), contains('مكتومة'));
+  });
+
+  testWidgets('screen reader actions mirror the swipes', (tester) async {
+    await _openInbox(tester);
+    final node = tester.getSemantics(_row('فاطمة يوسف'));
+    final pin = CustomSemanticsAction.getIdentifier(
+      const CustomSemanticsAction(label: 'تثبيت'),
+    );
+    expect(node.getSemanticsData().customSemanticsActionIds, contains(pin));
+    node.owner!.performAction(node.id, SemanticsAction.customAction, pin);
+    await tester.pumpAndSettle();
+    expect(_label(tester, 'فاطمة يوسف'), contains('مثبّتة'));
+  });
+
+  testWidgets('search, filters and the empty result', (tester) async {
+    await _openInbox(tester);
+    await tester.enterText(find.byType(TextField), 'فاطمه');
+    await tester.pumpAndSettle();
+    expect(_row('فاطمة يوسف'), findsOneWidget);
+    expect(_row('مريم الشافعي'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.pumpAndSettle();
+    expect(find.text('لا توجد محادثات تطابق «zzz»'), findsOneWidget);
+    await tester.tap(find.byTooltip('مسح البحث'));
+    await tester.pumpAndSettle();
+    expect(_row('مريم الشافعي'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('غير المقروءة، ٢'));
+    await tester.pumpAndSettle();
+    expect(_row('مريم الشافعي'), findsNothing);
+    expect(_row('خالد عبد العزيز'), findsOneWidget);
+  });
+
   testWidgets('opening a conversation reads it', (tester) async {
     await _openInbox(tester);
     await tester.tap(_row('عبد الرحمن السيد'));
@@ -105,15 +176,41 @@ void main() {
     expect(_label(tester, 'عبد الرحمن السيد'), isNot(contains('غير مقروءة')));
   });
 
-  testWidgets('teachers see their learners', (tester) async {
+  testWidgets('teachers reach their learners from the teacher header', (
+    tester,
+  ) async {
     await _openInbox(tester, role: 'teacher', theme: ThemeMode.dark);
     expect(_row('يوسف عبد الله'), findsOneWidget);
     expect(_label(tester, 'ليلى إبراهيم'), contains('Thank you, teacher!'));
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a failed load hides the badge', (tester) async {
+    await TestHarness.pumpApp(tester, state: FixtureState.error);
+    expect(_button, findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('^الرسائل، ')), findsNothing);
+  });
+
   testWidgets('the empty state', (tester) async {
-    await _openInbox(tester, state: FixtureState.empty);
+    await TestHarness.pumpApp(tester, state: FixtureState.empty);
+    await tester.tap(_button);
+    await tester.pumpAndSettle();
     expect(find.text('لا توجد محادثات بعد'), findsOneWidget);
+  });
+
+  testWidgets('without chatV1 there is no messages button', (tester) async {
+    TestHarness.reduceMotion(tester);
+    await TestHarness.configureFixtures(
+      auth: FixtureAuthDataSource(startSignedIn: true),
+      flags: const FeatureFlags(),
+    );
+    sl<AppPreferencesCubit>().replace(
+      const UserPreferences(interfaceMode: InterfaceMode.pro),
+    );
+    await tester.pumpWidget(const UsaydApp());
+    await tester.pump(const Duration(milliseconds: 900));
+    await tester.pumpAndSettle();
+    expect(find.byType(UsaydMobileScaffold), findsWidgets);
+    expect(_button, findsNothing);
   });
 }
