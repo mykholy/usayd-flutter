@@ -28,6 +28,7 @@ class ScreenStateView<T> extends StatelessWidget {
     this.emptyBody,
     this.emptyActionLabel,
     this.onEmptyAction,
+    this.skeleton = SkeletonLayout.cards,
     this.skeletonCount = 3,
   });
 
@@ -46,15 +47,18 @@ class ScreenStateView<T> extends StatelessWidget {
   final String? emptyBody;
   final String? emptyActionLabel;
   final VoidCallback? onEmptyAction;
+
+  /// The loading skeleton's shape, close to the screen's real layout.
+  final SkeletonLayout skeleton;
   final int skeletonCount;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final s = state;
-    return switch (s) {
+    final content = switch (s) {
       ScreenLoading(:final previous) when previous != null => data(previous),
-      ScreenLoading() => SkeletonList(count: skeletonCount),
+      ScreenLoading() => SkeletonView(layout: skeleton, count: skeletonCount),
       ScreenData(data: final value) => data(value),
       ScreenEmpty() => StatePanel(
         kind: StatePanelKind.empty,
@@ -86,5 +90,9 @@ class ScreenStateView<T> extends StatelessWidget {
         child: data(value),
       ),
     };
+    return SkeletonReveal(
+      loading: s is ScreenLoading<T> && s.previous == null,
+      child: content,
+    );
   }
 }
