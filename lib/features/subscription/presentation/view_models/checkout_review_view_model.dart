@@ -8,29 +8,14 @@ import 'package:usayd_flutter/features/subscription/presentation/view_models/pla
 
 /// Where the review step is.
 enum CheckoutPhase {
-  /// Asking the server to keep the times.
-  holding,
-
-  /// Times are kept; the quote may be showing.
-  held,
-
-  /// Some times were taken meanwhile: back to the schedule with them marked.
-  partial,
-
-  /// Every time was taken (409): back to the schedule.
-  taken,
-
-  /// The hold ran out: “Your times were released”.
-  expired,
-
-  /// 422: the plan is not sold in this market (the plan sheet says so).
-  notSold,
-
-  /// 429: too many attempts.
-  tooMany,
-
-  /// Anything else (retry).
-  failed,
+  holding, // asking the server to keep the times
+  held, // kept; the quote may be showing
+  partial, // some were taken: back to the schedule with them marked
+  taken, // all were taken (409)
+  expired, // the hold ran out: “Your times were released”
+  notSold, // 422: the plan is not sold in this market
+  tooMany, // 429
+  failed, // anything else (retry)
 }
 
 /// USYD-776 · hold the chosen times, show the server's quote and gate Pay on
@@ -61,7 +46,7 @@ class CheckoutReviewViewModel {
   final GenericCubit<SeriesHold?> hold = GenericCubit(null);
   final GenericCubit<CheckoutQuote?> quote = GenericCubit(null);
 
-  /// The last quote ran out; a new one is needed before paying.
+  /// The last quote ran out: a new one is needed.
   final GenericCubit<bool> quoteExpired = GenericCubit(false);
 
   /// A new quote has a different total: the learner confirms it again.
@@ -70,6 +55,9 @@ class CheckoutReviewViewModel {
   /// The learner agrees to the terms, and to renewal when the plan renews.
   final GenericCubit<bool> agreedTerms = GenericCubit(false);
   final GenericCubit<bool> agreedRenewal = GenericCubit(false);
+
+  /// [canPay], kept as a cubit so the Pay button follows every change.
+  final GenericCubit<bool> ready = GenericCubit(false);
 
   /// Set once when [warnAt] is reached, so the screen reader says it once.
   final GenericCubit<bool> oneMinuteLeft = GenericCubit(false);
@@ -106,15 +94,20 @@ class CheckoutReviewViewModel {
       );
       hold.onUpdateData(held);
       oneMinuteLeft.onUpdateData(false);
+      _draft.takenStarts = {for (final t in held.taken) t.toUtc()};
       if (held.isPartial) {
         phase.onUpdateData(CheckoutPhase.partial);
         return;
       }
       phase.onUpdateData(CheckoutPhase.held);
       await refreshQuote();
+      _sync();
     } on Failure catch (f) {
       lastFailure = f;
       phase.onUpdateData(_phaseFor(f));
+      if (f.errorMessage == 'SLOT_TAKEN') {
+        _draft.takenStarts = {for (final s in _starts) s.toUtc()};
+      }
     }
   }
 
@@ -153,6 +146,7 @@ class CheckoutReviewViewModel {
         phase.onUpdateData(_phaseFor(f));
       }
     }
+    _sync();
   }
 
   /// Called every second by the screen: expiry of the hold and the quote,
@@ -163,6 +157,7 @@ class CheckoutReviewViewModel {
     if (left == null) return;
     if (left == Duration.zero) {
       phase.onUpdateData(CheckoutPhase.expired);
+      _sync();
       return;
     }
     if (left <= warnAt && !oneMinuteLeft.state.data) {
@@ -172,6 +167,7 @@ class CheckoutReviewViewModel {
     if (q != null && !_clock.nowUtc().isBefore(q.expiresAtUtc)) {
       quoteExpired.onUpdateData(true);
     }
+    _sync();
   }
 
   /// “Hold again”: the same times, a new hold. If any is gone the phase
@@ -186,11 +182,24 @@ class CheckoutReviewViewModel {
     return start();
   }
 
-  void confirmChange() => totalChanged.onUpdateData(false);
+  void confirmChange() {
+    totalChanged.onUpdateData(false);
+    _sync();
+  }
 
-  void setTerms({required bool agreed}) => agreedTerms.onUpdateData(agreed);
+  void _sync() {
+    if (!_isDisposed) ready.onUpdateData(canPay);
+  }
 
-  void setRenewal({required bool agreed}) => agreedRenewal.onUpdateData(agreed);
+  void setTerms({required bool agreed}) {
+    agreedTerms.onUpdateData(agreed);
+    _sync();
+  }
+
+  void setRenewal({required bool agreed}) {
+    agreedRenewal.onUpdateData(agreed);
+    _sync();
+  }
 
   /// Pay is allowed only with a live hold, a live quote whose total the
   /// learner has seen, and every agreement given. Offline is checked by the
@@ -208,7 +217,9 @@ class CheckoutReviewViewModel {
   /// Leaving checkout gives the times back. Best effort.
   Future<void> leave() async {
     final h = hold.state.data;
-    if (h == null) return;
+    // A partial hold keeps the times that are free while the learner picks
+    // new ones for the rest.
+    if (h == null || h.isPartial) return;
     hold.onUpdateData(null);
     try {
       await _repository.releaseHold(h.id);
@@ -229,6 +240,7 @@ class CheckoutReviewViewModel {
       agreedTerms,
       agreedRenewal,
       oneMinuteLeft,
+      ready,
     ]) {
       c.close();
     }

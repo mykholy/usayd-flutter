@@ -48,6 +48,9 @@ abstract final class AppRoute {
 
   /// Subscription journey (USYD-772): the weekly schedule of the plan.
   static const subscribeSchedule = '/subscribe/schedule';
+
+  /// Hold, quote and agreement before paying (USYD-776).
+  static const subscribeReview = '/subscribe/review';
   static String web(WebDestination d) => '/web/${d.name}';
 
   /// Learner–teacher chat (USYD-756), behind `chatV1`.

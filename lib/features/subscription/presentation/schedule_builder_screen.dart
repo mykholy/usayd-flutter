@@ -91,7 +91,7 @@ class _ScheduleBuilderScreenState extends State<ScheduleBuilderScreen> {
               onPressed: viewModel.canContinue
                   ? () {
                       viewModel.save();
-                      context.toast.success(l10n.scheduleSaved);
+                      unawaited(context.push(AppRoute.subscribeReview));
                     }
                   : null,
             ),

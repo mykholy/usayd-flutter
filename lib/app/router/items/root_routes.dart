@@ -102,6 +102,12 @@ List<RouteBase> _rootRoutes(
     parent: root,
   ),
   _screen(
+    AppRoute.subscribeReview,
+    'UX-MOBILE-018-REVIEW',
+    (_) => const CheckoutReviewScreen(),
+    parent: root,
+  ),
+  _screen(
     AppRoute.teachers,
     'UX-MOBILE-016',
     (_) => const TeachersScreen(),

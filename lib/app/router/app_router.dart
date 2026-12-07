@@ -34,6 +34,7 @@ import '../../features/preferences/presentation/app_style_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
+import '../../features/subscription/presentation/checkout_review_screen.dart';
 import '../../features/subscription/presentation/schedule_builder_screen.dart';
 import '../../features/teacher/presentation/teacher_report_screen.dart';
 import '../../features/teacher/presentation/teacher_today_screen.dart';

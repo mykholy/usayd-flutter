@@ -95,7 +95,7 @@ void main() {
     expect(_rows(), findsNWidgets(4));
   });
 
-  testWidgets('every busy date swapped: Continue saves the times', (
+  testWidgets('every busy date swapped: Continue opens the review', (
     tester,
   ) async {
     await _open(tester);
@@ -110,10 +110,12 @@ void main() {
     }
     expect(_continue(tester).onPressed, isNotNull);
     await tester.tap(find.widgetWithText(UsaydButton, 'Continue'));
-    await tester.pump();
-    expect(find.text('Your times are saved.'), findsOneWidget);
+    await tester.pumpAndSettle();
     expect(sl<SubscribeDraft>().lessons, hasLength(4));
-    await tester.pumpAndSettle(const Duration(seconds: 5));
+    expect(
+      find.byKey(const ValueKey('screen-UX-MOBILE-018-REVIEW')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('no room: the teacher is full, another teacher is offered', (
