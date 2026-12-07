@@ -8,8 +8,8 @@ part of '../chat_thread_screen.dart';
 /// quote sits above the field; while editing, the field holds the message
 /// and the button saves it. A teacher gets quick replies while the field is
 /// empty (USYD-767). The emoji key opens the emoji panel in place of the
-/// keyboard, and the paperclip attaches a photo, a video or a file
-/// (USYD-768).
+/// keyboard, the paperclip attaches a photo, a video or a file, and the
+/// mic records a voice note (USYD-768).
 class _Composer extends StatefulWidget {
   const _Composer({
     required this.viewModel,
@@ -28,7 +28,7 @@ class _Composer extends StatefulWidget {
 }
 
 class _ComposerState extends State<_Composer>
-    with _ComposerEmoji, _ComposerAttach {
+    with _ComposerEmoji, _ComposerAttach, _ComposerRecord {
   @override
   final _text = TextEditingController();
   @override
@@ -97,12 +97,6 @@ class _ComposerState extends State<_Composer>
     _focus.requestFocus();
   }
 
-  /// Recording comes with USYD-768 (and `recording_v1`): a note for now.
-  void _voice() {
-    unawaited(HapticFeedback.selectionClick());
-    widget.say(UsaydIcons.mic, context.l10n.chatVoiceSoon);
-  }
-
   @override
   Widget build(BuildContext context) {
     final c = context.tokens;
@@ -114,8 +108,11 @@ class _ComposerState extends State<_Composer>
     final quick =
         editing == null &&
         !_hasText &&
+        !_recording &&
         context.read<SessionCubit>().state.data.isTeacher;
-    final action = editing != null
+    final action = _recording
+        ? _ComposerAction.voice
+        : editing != null
         ? _ComposerAction.save
         : _hasText
         ? _ComposerAction.send
@@ -145,8 +142,11 @@ class _ComposerState extends State<_Composer>
       },
     );
     return PopScope(
-      canPop: !_emoji,
-      onPopInvokedWithResult: (didPop, _) => didPop ? null : _closeEmoji(),
+      canPop: !_emoji && !_recording,
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) return;
+        _recording ? unawaited(_dropVoice()) : _closeEmoji();
+      },
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: c.bgPage,
@@ -181,19 +181,31 @@ class _ComposerState extends State<_Composer>
                   spacing: UsaydSpace.s8,
                   children: [
                     Expanded(
-                      child: _ComposerField(
-                        text: _text,
-                        focus: _focus,
-                        emoji: _emoji,
-                        onEmoji: _toggleEmoji,
-                        onChanged: widget.viewModel.composing,
-                        onTap: _closeEmoji,
-                        onAttach: editing == null ? _attach : null,
+                      child: AnimatedSwitcher(
+                        duration: motion.fast,
+                        child: _recording
+                            ? _RecorderBar(take: _take, onDelete: _dropVoice)
+                            : _ComposerField(
+                                text: _text,
+                                focus: _focus,
+                                emoji: _emoji,
+                                onEmoji: _toggleEmoji,
+                                onChanged: widget.viewModel.composing,
+                                onTap: _closeEmoji,
+                                onAttach: editing == null ? _attach : null,
+                              ),
                       ),
                     ),
                     _ComposerButton(
                       action: action,
-                      onTap: action == _ComposerAction.mic ? _voice : _send,
+                      hint: _recorder.available
+                          ? l10n.chatRecordStart
+                          : l10n.chatVoiceSoon,
+                      onTap: switch (action) {
+                        _ComposerAction.mic => _record,
+                        _ComposerAction.voice => _sendVoice,
+                        _ => _send,
+                      },
                     ),
                   ],
                 ),

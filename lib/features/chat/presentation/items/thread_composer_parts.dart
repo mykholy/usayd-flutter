@@ -1,14 +1,21 @@
 part of '../chat_thread_screen.dart';
 
-/// What the round button beside the field does.
-enum _ComposerAction { mic, send, save }
+/// What the round button beside the field does: `voice` sends the voice
+/// note being recorded.
+enum _ComposerAction { mic, send, save, voice }
 
-/// Mic while the field is empty, Send once there is text, a check while
-/// editing: they swap with a quick turn and scale.
+/// Mic while the field is empty, Send once there is text or while
+/// recording, a check while editing: they swap with a quick turn and
+/// scale. The mic's [hint] says what a tap does.
 class _ComposerButton extends StatelessWidget {
-  const _ComposerButton({required this.action, required this.onTap});
+  const _ComposerButton({
+    required this.action,
+    required this.hint,
+    required this.onTap,
+  });
 
   final _ComposerAction action;
+  final String hint;
   final VoidCallback onTap;
 
   @override
@@ -21,11 +28,12 @@ class _ComposerButton extends StatelessWidget {
       _ComposerAction.mic => (UsaydIcons.mic, l10n.chatKind('voice')),
       _ComposerAction.send => (UsaydIcons.sendHorizontal, l10n.chatSend),
       _ComposerAction.save => (UsaydIcons.check, l10n.chatSave),
+      _ComposerAction.voice => (UsaydIcons.sendHorizontal, l10n.chatRecordSend),
     };
     return Semantics(
       button: true,
       label: label,
-      hint: lit ? null : l10n.chatVoiceSoon,
+      hint: lit ? null : hint,
       onTap: onTap,
       excludeSemantics: true,
       child: AnimatedContainer(
@@ -60,7 +68,7 @@ class _ComposerButton extends StatelessWidget {
               child: UsaydIcon(
                 icon,
                 key: ValueKey(action),
-                directional: action == _ComposerAction.send,
+                directional: icon == UsaydIcons.sendHorizontal,
                 color: lit ? c.onLamp : c.tx2,
               ),
             ),

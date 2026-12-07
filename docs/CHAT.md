@@ -10,7 +10,7 @@ off, the routes are not registered, and the data sources fail with
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
 | USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · shared chat widgets, strings and paging retry; 4 · thread screen; 5 · composer and motion | in progress |
 | USYD-767 | Interactions, in stacked PRs: 1 · contract and message rules; 2 · view-model actions and sample data; 3 · quotes, reactions, edited and deleted lines in the bubble; 4 · long-press menu, the reply/edit bar, action notes; 5 · swipe to reply, jump to the quoted message, teacher quick replies | in progress |
-| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; 2 · voice notes and recitations play in place (player port, waveform, speed, the teacher's grade); 3 · homework (marked done by the learner), Qur'an passage and lesson summary cards; 4 · photo, video and file cards, and large emoji; 5 · the emoji panel in the composer; 6 · attaching a photo, a video or a file (picker port, proposed upload, outbox); then the attach sheet and emoji picker, and the recorder | in progress |
+| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; 2 · voice notes and recitations play in place (player port, waveform, speed, the teacher's grade); 3 · homework (marked done by the learner), Qur'an passage and lesson summary cards; 4 · photo, video and file cards, and large emoji; 5 · the emoji panel in the composer; 6 · attaching a photo, a video or a file (picker port, proposed upload, outbox); 7 · recording a voice note (recorder port, recording bar) | in progress |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
 
 ## What the inbox does
@@ -140,8 +140,8 @@ off, the routes are not registered, and the data sources fail with
   direction of what is typed (Arabic right to left, Latin left to right).
   While it is empty the round button is the mic; with the first letter it
   turns into a lamp-gold Send with a quick turn. Send gives a light haptic,
-  clears the field and stops “typing”. The mic says voice messages are
-  coming: recording waits for USYD-768 and `recording_v1`. Offline, a note
+  clears the field and stops “typing”. The mic records a voice note (see
+  below). Offline, a note
   above the field says the messages go out when the connection is back.
   Dragging the conversation hides the keyboard.
 - **Emoji (USYD-768).** The smile key at the start of the field swaps the
@@ -160,6 +160,22 @@ off, the routes are not registered, and the data sources fail with
   already up. The picker is the `ChatMediaPicker` port: dev builds pick
   sample files; production has none until the media packages are
   approved, so the paperclip says attaching is coming.
+- **Recording a voice note (USYD-768).** A tap on the mic starts
+  recording, with a firm haptic. The field gives way to the recording bar:
+  Delete, a red dot that breathes (still under reduced motion), the time,
+  and the live levels with the newest at the end edge (the left in
+  Arabic). The round button turns into a lamp-gold Send, and the keyboard
+  and the emoji panel close. Send puts the voice note in the thread at
+  once, with its waveform; it uploads and goes out like a photo, as a
+  reply while replying. Delete, Back or leaving the thread throws the
+  recording away (“Recording deleted.”). Under a second is not sent, and
+  a note says so. At 5:00 (provisional) it is sent as it is, and a note
+  says so. Screen readers hear “Recording a voice message” when it starts;
+  the bar reads that with the time, and the keys are “Delete recording”
+  and “Send voice message”. The recorder is the `ChatRecorder` port: dev
+  builds simulate one without the microphone (nothing is heard or kept);
+  production has none, so the mic says voice messages are coming (also as
+  its screen-reader hint).
 - **Motion.** A message that arrives while the thread is open, mine or
   theirs, rises in from its sender's side (lift, fade, slight scale), and so
   does the typing bubble. Messages already there and older pages stay
@@ -404,7 +420,12 @@ and the app shows the server's refusal.
   to the upload contract (USYD-757), not the app.
 - **Voice and recitation (O-05, `recording_v1`):** they play on sample
   data. Real playback needs an audio package and signed media URLs
-  (USYD-757); recording arrives with USYD-768, behind the existing gate.
+  (USYD-757). Recording (USYD-768) is built against the `ChatRecorder`
+  port: a real recorder needs the audio package, the microphone permission
+  text and O-05 consent, and is bound only with `recording_v1` on.
+  Recordings from minors follow the media decision (USYD-31).
+- **Longest voice note (USYD-768):** the app stops at 5:00 and sends. That
+  is provisional; the upload contract (USYD-757) sets the real limit.
 - **Homework done (USYD-768):** marking from the chat uses the proposed
   `patch__…_homework`. If lesson reports' `homeworkTasks` get their own
   done state, the owner picks one source of truth and the card follows it.

@@ -1817,4 +1817,31 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get chatRecording => 'جارٍ تسجيل رسالة صوتية';
+
+  @override
+  String get chatRecordStart => 'يبدأ التسجيل';
+
+  @override
+  String get chatRecordDelete => 'حذف التسجيل';
+
+  @override
+  String get chatRecordSend => 'إرسال الرسالة الصوتية';
+
+  @override
+  String get chatRecordDeleted => 'حُذف التسجيل.';
+
+  @override
+  String get chatRecordShort =>
+      'التسجيل قصير جدًا فلم يُرسل. اضغط الميكروفون وتكلّم ثم اضغط إرسال.';
+
+  @override
+  String chatRecordLimit(String limit) {
+    return 'تتوقف الرسالة الصوتية عند $limit، فأُرسلت هذه.';
+  }
+
+  @override
+  String get chatRecordFailed => 'تعذّر بدء التسجيل. حاول مرة أخرى.';
 }

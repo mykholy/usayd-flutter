@@ -3055,6 +3055,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{key, select, praise{Well done, may Allah bless you.} revise{Please revise this part before the lesson.} homework{I\'ll send your homework soon.} lesson{See you in our next lesson, in sha\' Allah.} other{Thank you.}}'**
   String chatQuickReply(String key);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording a voice message'**
+  String get chatRecording;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts recording'**
+  String get chatRecordStart;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recording'**
+  String get chatRecordDelete;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Send voice message'**
+  String get chatRecordSend;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording deleted.'**
+  String get chatRecordDeleted;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Too short to send. Tap the mic, speak, then tap Send.'**
+  String get chatRecordShort;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice messages stop at {limit}, so this one was sent.'**
+  String chatRecordLimit(String limit);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start recording. Try again.'**
+  String get chatRecordFailed;
 }
 
 class _AppLocalizationsDelegate
