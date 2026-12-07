@@ -70,7 +70,9 @@ class TeacherProfileScreen extends StatelessWidget {
                   return;
                 }
                 // Subscribing: this teacher takes the plan (USYD-775).
-                sl<SubscribeDraft>().teacherId = t.id;
+                sl<SubscribeDraft>()
+                  ..teacherId = t.id
+                  ..teacherName = t.name;
                 context.push(AppRoute.subscribeSchedule);
               },
             ),

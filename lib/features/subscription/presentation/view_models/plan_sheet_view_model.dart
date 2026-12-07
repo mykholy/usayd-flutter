@@ -13,6 +13,10 @@ class SubscribeDraft {
 
   /// The teacher chosen for the plan (USYD-761).
   String? teacherId;
+  String? teacherName;
+
+  /// Times the review step found taken: the schedule marks them busy.
+  Set<DateTime> takenStarts = {};
 
   /// The weekly pattern and the dates it gives, after any single swaps
   /// (USYD-775). Survives going back from the review step.

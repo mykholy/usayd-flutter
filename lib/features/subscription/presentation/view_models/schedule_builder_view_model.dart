@@ -97,7 +97,6 @@ class ScheduleBuilderViewModel {
     _recompute();
   }
 
-  /// The earliest free day, in the learner's zone.
   DateTime _firstDay(ScheduleSetup s) {
     final from = s.availability.earliest ?? _clock.nowUtc();
     final local = SchedulePlanner.inZone(from, _zone(s));
@@ -184,7 +183,6 @@ class ScheduleBuilderViewModel {
     return current;
   }
 
-  /// All weekdays picked, every date free: the learner may go on.
   bool get canContinue {
     final s = setup.state.data;
     final v = view.state.data;
@@ -195,7 +193,6 @@ class ScheduleBuilderViewModel {
         v.check.isClear;
   }
 
-  /// Keeps the dates for the review step.
   void save() {
     final v = view.state.data;
     if (v == null) return;
@@ -234,7 +231,10 @@ class ScheduleBuilderViewModel {
         lessons: lessons,
         check: SchedulePlanner.check(
           lessons: lessons,
-          freeSlots: s.availability.freeSlots,
+          freeSlots: [
+            for (final f in s.availability.freeSlots)
+              if (!_draft.takenStarts.contains(f.toUtc())) f,
+          ],
         ),
         learnerZoneId: zone,
       ),
