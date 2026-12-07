@@ -88,6 +88,12 @@ abstract final class MessageRules {
     noBody: true,
   );
 
+  /// A voice note or a recitation with a length: it gets the player.
+  static bool playable(ChatMessage m) =>
+      !m.deleted &&
+      (m.kind == MessageKind.voice || m.kind == MessageKind.recitation) &&
+      (m.duration ?? Duration.zero) > Duration.zero;
+
   /// At most this many emoji show large (USYD-768).
   static const largeEmojiMax = 3;
 
