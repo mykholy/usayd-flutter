@@ -2678,6 +2678,84 @@ abstract class AppLocalizations {
   /// **'Lesson times in your local time zone, and a report after every lesson.'**
   String get onboarding3Body;
 
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask with confidence'**
+  String get consultationKicker;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiqh consultation'**
+  String get consultationTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'One-to-one with a teacher you choose, at a time that suits you.'**
+  String get consultationNote;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a consultation'**
+  String get consultationBook;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a teacher'**
+  String get consultationStep1;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the length, day and hour'**
+  String get consultationStep2;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher is told once you pay'**
+  String get consultationStep3;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the teacher you want to ask.'**
+  String get consultationTeachersNote;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'From {price}'**
+  String consultationFrom(String price);
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Next free: {when}'**
+  String consultationNextFree(String when);
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No free time right now'**
+  String get consultationNoSlot;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get consultationChoose;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min'**
+  String consultationMinutes(String n);
+
   /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
   ///
   /// In en, this message translates to:

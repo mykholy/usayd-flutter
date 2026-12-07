@@ -15,6 +15,7 @@ import '../../features/chat/domain/chat_playback.dart';
 import '../../features/chat/domain/chat_recorder.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
+import '../../features/consultation/data/datasources/consultation_remote_data_source.dart';
 import '../../features/exam/data/datasources/exam_remote_data_source.dart';
 import '../../features/kids/data/datasources/kids_remote_data_source.dart';
 import '../../features/kids/domain/repositories/kids_repository.dart';
@@ -31,6 +32,7 @@ import 'fixture_chat_data_source.dart';
 import 'fixture_chat_media_picker.dart';
 import 'fixture_chat_playback.dart';
 import 'fixture_chat_recorder.dart';
+import 'fixture_consultation_data_source.dart';
 import 'fixture_learning_data_sources.dart';
 import 'fixture_network.dart';
 import 'fixture_profile_data_sources.dart';
@@ -78,6 +80,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<StoreLauncher>(store)
       ..registerSingleton<Clock>(clock)
       ..registerSingleton<FeatureFlags>(flags)
+      ..registerSingleton<ConsultationRemoteDataSource>(
+        FixtureConsultationDataSource(s, time),
+      )
       ..registerSingleton<AuthRemoteDataSource>(signIn)
       ..registerSingleton<TodayRemoteDataSource>(
         FixtureTodayDataSource(s, time),

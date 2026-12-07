@@ -21,6 +21,7 @@ import '../domain/entities/today_entities.dart';
 import 'view_models/today_view_model.dart';
 import 'widgets/home_showcase.dart';
 
+part 'items/consultation_section.dart';
 part 'items/next_lesson_glass_card.dart';
 part 'items/plans_rail.dart';
 part 'items/shortcuts_grid.dart';

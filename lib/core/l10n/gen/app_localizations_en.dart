@@ -1490,6 +1490,52 @@ class AppLocalizationsEn extends AppLocalizations {
       'Lesson times in your local time zone, and a report after every lesson.';
 
   @override
+  String get consultationKicker => 'Ask with confidence';
+
+  @override
+  String get consultationTitle => 'Fiqh consultation';
+
+  @override
+  String get consultationNote =>
+      'One-to-one with a teacher you choose, at a time that suits you.';
+
+  @override
+  String get consultationBook => 'Book a consultation';
+
+  @override
+  String get consultationStep1 => 'Choose a teacher';
+
+  @override
+  String get consultationStep2 => 'Pick the length, day and hour';
+
+  @override
+  String get consultationStep3 => 'The teacher is told once you pay';
+
+  @override
+  String get consultationTeachersNote => 'Choose the teacher you want to ask.';
+
+  @override
+  String consultationFrom(String price) {
+    return 'From $price';
+  }
+
+  @override
+  String consultationNextFree(String when) {
+    return 'Next free: $when';
+  }
+
+  @override
+  String get consultationNoSlot => 'No free time right now';
+
+  @override
+  String get consultationChoose => 'Choose';
+
+  @override
+  String consultationMinutes(String n) {
+    return '$n min';
+  }
+
+  @override
   String get toastSuccess => 'Success';
 
   @override

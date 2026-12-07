@@ -1142,6 +1142,73 @@
   "@onboarding3Body": {
     "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
   },
+  "consultationKicker": "Ask with confidence",
+  "@consultationKicker": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationTitle": "Fiqh consultation",
+  "@consultationTitle": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationNote": "One-to-one with a teacher you choose, at a time that suits you.",
+  "@consultationNote": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationBook": "Book a consultation",
+  "@consultationBook": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStep1": "Choose a teacher",
+  "@consultationStep1": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStep2": "Pick the length, day and hour",
+  "@consultationStep2": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStep3": "The teacher is told once you pay",
+  "@consultationStep3": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationTeachersNote": "Choose the teacher you want to ask.",
+  "@consultationTeachersNote": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationFrom": "From {price}",
+  "@consultationFrom": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "consultationNextFree": "Next free: {when}",
+  "@consultationNextFree": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "consultationNoSlot": "No free time right now",
+  "@consultationNoSlot": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationChoose": "Choose",
+  "@consultationChoose": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationMinutes": "{n} min",
+  "@consultationMinutes": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "toastSuccess": "Success",
   "@toastSuccess": {
     "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
