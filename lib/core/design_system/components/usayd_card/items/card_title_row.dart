@@ -16,19 +16,19 @@ class _CardTitleRow extends StatelessWidget {
       spacing: UsaydSpace.s12,
       children: [
         if (glyph != null)
-          Container(
-            width: UsaydSize.iconBox,
-            height: UsaydSize.iconBox,
-            decoration: BoxDecoration(
-              color: c.bgSubtle,
-              borderRadius: BorderRadius.circular(UsaydRadius.ico),
-            ),
-            child: Icon(glyph, size: UsaydSize.iconM, color: c.tx2),
+          // Paper style: an ink doodle over a soft yellow swatch.
+          DoodleBadge(
+            icon: glyph,
+            blob: c.lamp.withValues(alpha: c.isDark ? 0.28 : 0.5),
+            size: 44,
           ),
         Expanded(
           child: Semantics(
             header: true,
-            child: Text(title, style: context.type.h3),
+            child: Text(
+              title,
+              style: context.type.h3.copyWith(fontWeight: FontWeight.w800),
+            ),
           ),
         ),
         ?end,

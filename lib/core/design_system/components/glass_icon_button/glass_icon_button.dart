@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../foundation/surface_tone.dart';
 import '../../foundation/usayd_icon.dart';
 import '../../tokens/token_context.dart';
 import '../../tokens/usayd_colors.dart';
 import '../../tokens/usayd_spacing.dart';
 
-/// Circular 44 px glass control for night surfaces (`.u-circ`).
+/// Circular 44 px header control: glass on night surfaces (`.u-circ`), a
+/// white disc with a sand ring on paper.
 ///
 /// [label] is required: it is the tooltip and the accessible name.
 class GlassIconButton extends StatelessWidget {
@@ -34,6 +36,10 @@ class GlassIconButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.tokens;
     final active = toggled ?? false;
+    final night = context.onNight;
+    final fill = night ? UsaydPalette.glassFill : tokens.bgRaised;
+    final ring = night ? UsaydPalette.glassBorder : tokens.bgSunken;
+    final ink = night ? tokens.txOnBrand : tokens.tx;
     // The 44 px circle sits in a larger touch target: the Android minimum
     // (48) or the mode's (Kids 56). A tap around the circle still counts.
     final modeMin = context.mode.minTarget;
@@ -44,10 +50,11 @@ class GlassIconButton extends StatelessWidget {
     final control = Tooltip(
       message: label,
       child: Material(
-        color: active ? tokens.lamp : UsaydPalette.glassFill,
+        color: active ? tokens.lamp : fill,
         shape: CircleBorder(
           side: BorderSide(
-            color: active ? tokens.lamp : UsaydPalette.glassBorder,
+            color: active ? tokens.lamp : ring,
+            width: night ? 1 : 1.5,
           ),
         ),
         clipBehavior: Clip.antiAlias,
@@ -59,7 +66,7 @@ class GlassIconButton extends StatelessWidget {
               child: UsaydIcon(
                 icon,
                 directional: directional,
-                color: active ? tokens.onLamp : tokens.txOnBrand,
+                color: active ? tokens.onLamp : ink,
               ),
             ),
           ),

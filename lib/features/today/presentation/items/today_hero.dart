@@ -1,7 +1,7 @@
 part of '../today_screen.dart';
 
-/// Night hero (`.u-mhero` v2): wird progress ring beside the greeting, the
-/// next-lesson glass card and slide-to-join.
+/// Home hero: a handwritten greeting over a two-tone headline, today's
+/// progress chips, then the next-lesson card and slide-to-join.
 class _TodayHero extends StatelessWidget {
   const _TodayHero({required this.viewModel});
 
@@ -20,42 +20,65 @@ class _TodayHero extends StatelessWidget {
         if (view == null && loading) return const _TodayHeroSkeleton();
         final lesson = view?.nextLesson;
         final progress = view?.startHere?.progress;
+        final due = view?.summary.dueRevisions ?? 0;
+        final headline = context.type.h1.copyWith(
+          color: context.surfaceTx,
+          fontSize: 30,
+          height: 1.4,
+        );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: UsaydSpace.s14,
+          spacing: UsaydSpace.s16,
           children: [
-            Row(
-              spacing: UsaydSpace.s14,
-              children: [
-                if (progress != null) _WirdRing(progress: progress),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: UsaydSpace.s4,
-                    children: [
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          l10n.todayGreeting(
-                            firstName(view?.learnerName ?? ''),
-                          ),
-                          style: context.type.h2.copyWith(
-                            color: c.txOnBrand,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+            // One heading for screen readers: greeting + headline.
+            MergeSemantics(
+              child: Semantics(
+                header: true,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.todayGreeting(firstName(view?.learnerName ?? '')),
+                      style: context.type.hand.copyWith(
+                        color: context.onNight ? c.lamp : c.txAccent,
+                        fontSize: 22,
                       ),
-                      Text(
-                        l10n.todaySubtitle,
-                        style: context.type.bodyS.copyWith(color: c.txOnBrand2),
+                    ),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(text: '${l10n.homeHeadlineLead}\n'),
+                          TextSpan(
+                            text: l10n.homeHeadlineTail,
+                            style: TextStyle(
+                              color: context.onNight ? c.lamp : c.txAccent,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                      style: headline,
+                    ),
+                  ],
                 ),
-                if (progress == null)
-                  const UsaydIllustration(UsaydAssets.lanternsNight, width: 96),
-              ],
+              ),
             ),
+            if (progress != null || due > 0)
+              Wrap(
+                spacing: UsaydSpace.s8,
+                runSpacing: UsaydSpace.s8,
+                children: [
+                  if (progress != null) _WirdChip(progress: progress),
+                  if (due > 0)
+                    _HeroChip(
+                      leading: UsaydIcon(
+                        UsaydIcons.refreshCw,
+                        size: UsaydSize.iconS,
+                        color: context.surfaceTx,
+                      ),
+                      label: l10n.homeDueRevisions(due, context.fmt.count(due)),
+                    ),
+                ],
+              ),
             if (lesson != null)
               _NextLessonGlassCard(lesson: lesson, viewModel: viewModel),
           ],
@@ -65,23 +88,71 @@ class _TodayHero extends StatelessWidget {
   }
 }
 
-/// “40% of today’s wird done” ring with the percentage in the centre.
-class _WirdRing extends StatelessWidget {
-  const _WirdRing({required this.progress});
+/// “40% of today's wird done” with a small ring.
+class _WirdChip extends StatelessWidget {
+  const _WirdChip({required this.progress});
 
   final double progress;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
+    final c = context.tokens;
     final pct = context.fmt.count((progress.clamp(0, 1) * 100).round());
-    return ProgressRing(
-      value: progress,
-      label: l10n.homeWirdDone(pct),
-      child: Text(
-        l10n.homePercent(pct),
-        textScaler: TextScaler.noScaling,
-        style: context.type.title.copyWith(color: context.tokens.txOnBrand),
+    return _HeroChip(
+      leading: SizedBox.square(
+        dimension: 18,
+        child: CircularProgressIndicator(
+          value: progress.clamp(0, 1).toDouble(),
+          strokeWidth: 3,
+          strokeCap: StrokeCap.round,
+          color: context.onNight ? c.lamp : c.ok,
+          backgroundColor: context.onNight
+              ? c.txOnBrand.withValues(alpha: 0.18)
+              : c.bgSunken,
+        ),
+      ),
+      label: context.l10n.homeWirdDone(pct),
+    );
+  }
+}
+
+/// White pill on paper (glass on night) with a leading mark.
+class _HeroChip extends StatelessWidget {
+  const _HeroChip({required this.leading, required this.label});
+
+  final Widget leading;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.tokens;
+    final night = context.onNight;
+    return Container(
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        UsaydSpace.s10,
+        UsaydSpace.s6,
+        UsaydSpace.s14,
+        UsaydSpace.s6,
+      ),
+      decoration: BoxDecoration(
+        color: night ? UsaydPalette.glassFill : c.bgRaised,
+        borderRadius: BorderRadius.circular(UsaydRadius.full),
+        border: Border.all(
+          color: night ? UsaydPalette.glassBorderSoft : c.line,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: UsaydSpace.s8,
+        children: [
+          ExcludeSemantics(child: leading),
+          Flexible(
+            child: Text(
+              label,
+              style: context.type.labelS.copyWith(color: context.surfaceTx),
+            ),
+          ),
+        ],
       ),
     );
   }

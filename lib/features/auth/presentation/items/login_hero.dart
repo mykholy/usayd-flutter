@@ -14,14 +14,16 @@ class _LoginHero extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: 300),
         child: Text(
           context.l10n.loginHero,
-          style: context.type.h2.copyWith(color: context.tokens.txOnBrand),
+          style: context.type.h2.copyWith(color: context.surfaceTx),
         ),
       ),
       const AuthOrnament(),
-      const Align(
+      Align(
         alignment: AlignmentDirectional.centerEnd,
         child: UsaydIllustration(
-          UsaydAssets.heroNightScene,
+          context.onNight
+              ? UsaydAssets.heroNightScene
+              : UsaydAssets.lanternsPaper,
           width: 170,
           height: 150,
         ),

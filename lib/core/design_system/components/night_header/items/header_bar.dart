@@ -29,9 +29,9 @@ class _HeaderBar extends StatelessWidget {
               onPressed: back,
             )
           else
-            const SizedBox.square(
+            SizedBox.square(
               dimension: UsaydSize.headerControl,
-              child: Center(child: BrandMark()),
+              child: Center(child: BrandMark(onNight: context.onNight)),
             ),
           Expanded(
             child: _HeaderTitle(title: title, heading: heading),

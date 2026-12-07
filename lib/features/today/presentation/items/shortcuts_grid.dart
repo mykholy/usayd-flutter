@@ -1,8 +1,12 @@
 part of '../today_screen.dart';
 
-/// Shortcuts (`.z-grid`): six zellige tiles, three per row, equal heights.
+/// Shortcuts as a two-column bento: six coloured tiles (yellow, sky, mint,
+/// blush, ink, butter) in equal-height pairs. Today's review carries the
+/// number of reviews due.
 class _ShortcutsGrid extends StatelessWidget {
-  const _ShortcutsGrid();
+  const _ShortcutsGrid({required this.dueRevisions});
+
+  final int dueRevisions;
 
   @override
   Widget build(BuildContext context) {
@@ -10,8 +14,14 @@ class _ShortcutsGrid extends StatelessWidget {
     final tiles = [
       HomeShortcutTile(
         label: l10n.homeShortcutReview,
+        subtitle: dueRevisions > 0
+            ? l10n.homeDueRevisions(
+                dueRevisions,
+                context.fmt.count(dueRevisions),
+              )
+            : null,
         icon: UsaydIcons.refreshCw,
-        tone: HomeTone.warn,
+        tone: HomeTone.lamp,
         onTap: () => context.push(AppRoute.web(WebDestination.revision)),
       ),
       HomeShortcutTile(
@@ -35,28 +45,28 @@ class _ShortcutsGrid extends StatelessWidget {
       HomeShortcutTile(
         label: l10n.homeShortcutLessons,
         icon: UsaydIcons.calendarDays,
-        tone: HomeTone.brand,
+        tone: HomeTone.ink,
         onTap: () => context.go(AppRoute.schedule),
       ),
       HomeShortcutTile(
         label: l10n.homeShortcutChallenges,
         icon: UsaydIcons.trophy,
-        tone: HomeTone.ok,
+        tone: HomeTone.warn,
         onTap: () => context.go(AppRoute.competition),
       ),
     ];
     return HomeSection(
       title: l10n.homeShortcuts,
       child: Column(
-        spacing: UsaydSpace.s10,
+        spacing: UsaydSpace.s12,
         children: [
-          for (var r = 0; r < tiles.length; r += 3)
+          for (var r = 0; r < tiles.length; r += 2)
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: UsaydSpace.s10,
+                spacing: UsaydSpace.s12,
                 children: [
-                  for (final t in tiles.skip(r).take(3)) Expanded(child: t),
+                  for (final t in tiles.skip(r).take(2)) Expanded(child: t),
                 ],
               ),
             ),

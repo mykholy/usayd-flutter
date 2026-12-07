@@ -168,22 +168,6 @@
   "@gateLater": {
     "description": "COPY-PENDING (USYD-755): not present in the design exports; needs copy review."
   },
-  "toastSuccess": "Success",
-  "@toastSuccess": {
-    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
-  },
-  "toastInfo": "Info",
-  "@toastInfo": {
-    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
-  },
-  "toastWarning": "Warning",
-  "@toastWarning": {
-    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
-  },
-  "toastError": "Error",
-  "@toastError": {
-    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
-  },
   "stateUpToDate": "This view is up to date",
   "stateSaved": "Your changes were saved",
   "stateReady": "Ready",
@@ -1064,6 +1048,55 @@
         "type": "String"
       }
     }
+  },
+  "homeHeadlineLead": "Today's wird is ready,",
+  "@homeHeadlineLead": {
+    "description": "COPY-PENDING (paper redesign): new home copy, not in the design exports; needs copy review."
+  },
+  "homeHeadlineTail": "one steady step a day.",
+  "@homeHeadlineTail": {
+    "description": "COPY-PENDING (paper redesign): new home copy, not in the design exports; needs copy review."
+  },
+  "homeDueRevisions": "{count, plural, =1{1 review due} other{{n} reviews due}}",
+  "@homeDueRevisions": {
+    "description": "COPY-PENDING (paper redesign): new home copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "homePlansChartCaption": "Lessons a month and monthly price per plan",
+  "@homePlansChartCaption": {
+    "description": "COPY-PENDING (paper redesign): new home copy, not in the design exports; needs copy review."
+  },
+  "homePlanLessonsUnit": "{count, plural, =1{lesson a month} other{lessons a month}}",
+  "@homePlanLessonsUnit": {
+    "description": "COPY-PENDING (paper redesign): new home copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toastSuccess": "Success",
+  "@toastSuccess": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
+  },
+  "toastInfo": "Info",
+  "@toastInfo": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
+  },
+  "toastWarning": "Warning",
+  "@toastWarning": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
+  },
+  "toastError": "Error",
+  "@toastError": {
+    "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
   },
   "chatTitle": "Messages",
   "@chatTitle": {

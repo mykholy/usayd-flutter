@@ -1,15 +1,8 @@
 part of '../home_showcase.dart';
 
-/// Faceless Al-Azhar architecture shown behind the placeholder initial.
-const _portraitBackdrops = [
-  UsaydAssets.photoAzharMinaret,
-  UsaydAssets.photoAzharMihrab,
-];
-
-/// Teacher portrait in a mihrab [ArchFrame]: the approved [photoUrl] when
-/// there is one; otherwise (or if it fails to load) Al-Azhar architecture
-/// under a night tint with the name's initial in lamp gold. The backdrop is
-/// picked from [seed] so each teacher keeps the same one.
+/// Teacher portrait: a round avatar showing the approved [photoUrl] when
+/// there is one; otherwise (or if it fails to load) the name's initial on a
+/// soft colour picked from [seed], so each teacher keeps the same one.
 /// Decorative — the card states the name in text.
 class TeacherPortrait extends StatelessWidget {
   const TeacherPortrait({
@@ -24,39 +17,50 @@ class TeacherPortrait extends StatelessWidget {
 
   final String name;
 
-  /// Stable id used to pick the backdrop.
+  /// Stable id used to pick the placeholder colour.
   final String seed;
   final String? photoUrl;
 
-  /// Arch outline; lamp on night surfaces (defaults per [ArchFrame]).
+  /// Ring around the avatar; a sand hairline by default.
   final Color? frameColor;
+
+  /// The avatar is a circle [width] wide; [height] reserves the space the
+  /// arch portrait used, so existing layouts keep their rhythm.
   final double width;
   final double height;
 
   @override
   Widget build(BuildContext context) {
+    final c = context.tokens;
     final url = photoUrl;
-    final backdrop =
-        _portraitBackdrops[seed.codeUnits.fold(0, (a, b) => a + b) %
-            _portraitBackdrops.length];
-    final placeholder = _Placeholder(
-      name: name,
-      height: height,
-      backdrop: backdrop,
-    );
+    final tones = [c.warnBg, c.okBg, c.infoBg, c.clayBg];
+    final tone = tones[seed.codeUnits.fold(0, (a, b) => a + b) % tones.length];
+    final placeholder = _Placeholder(name: name, size: width, color: tone);
+    final ring = frameColor;
     return ExcludeSemantics(
-      child: ArchFrame(
+      child: SizedBox(
         width: width,
-        height: height,
-        frameColor: frameColor,
-        child: SizedBox.expand(
-          child: url == null
-              ? placeholder
-              : Image.network(
-                  url,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => placeholder,
-                ),
+        height: height < width ? width : height,
+        child: Center(
+          child: Container(
+            width: width,
+            height: width,
+            padding: EdgeInsets.all(ring == null ? 0 : 3),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: ring ?? c.bgRaised,
+              border: ring == null ? Border.all(color: c.line, width: 2) : null,
+            ),
+            child: ClipOval(
+              child: url == null
+                  ? placeholder
+                  : Image.network(
+                      url,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => placeholder,
+                    ),
+            ),
+          ),
         ),
       ),
     );
@@ -66,47 +70,30 @@ class TeacherPortrait extends StatelessWidget {
 class _Placeholder extends StatelessWidget {
   const _Placeholder({
     required this.name,
-    required this.height,
-    required this.backdrop,
+    required this.size,
+    required this.color,
   });
 
   final String name;
-  final double height;
-  final String backdrop;
+  final double size;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
     final initial = name.isEmpty ? '' : String.fromCharCode(name.runes.first);
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        Image.asset(
-          backdrop,
-          fit: BoxFit.cover,
-          cacheWidth: 240,
-          color: UsaydPalette.nightBrand.withValues(alpha: 0.62),
-          colorBlendMode: BlendMode.srcOver,
-          errorBuilder: (_, _, _) =>
-              const ColoredBox(color: UsaydPalette.nightBrand),
-        ),
-        Padding(
-          padding: EdgeInsets.only(top: height * 0.2),
-          child: Center(
-            child: Text(
-              initial,
-              textScaler: TextScaler.noScaling,
-              style: context.type.h1.copyWith(
-                color: UsaydPalette.nightLamp,
-                fontSize: height * 0.36,
-                height: 1,
-                shadows: const [
-                  Shadow(color: UsaydPalette.nightBrand, blurRadius: 8),
-                ],
-              ),
-            ),
+    return ColoredBox(
+      color: color,
+      child: Center(
+        child: Text(
+          initial,
+          textScaler: TextScaler.noScaling,
+          style: context.type.h1.copyWith(
+            color: context.tokens.tx,
+            fontSize: size * 0.4,
+            height: 1,
           ),
         ),
-      ],
+      ),
     );
   }
 }

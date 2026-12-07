@@ -11,7 +11,7 @@ part 'items/header_sheet_parent_data.dart';
 part 'items/render_header_sheet.dart';
 part 'items/sticky_cta.dart';
 
-/// Mobile page: night header + overlapping parchment sheet (26 px overlap),
+/// Mobile page: header + overlapping content sheet (26 px overlap),
 /// optional sticky CTA and pull-to-refresh. The tab bar belongs to the shell.
 ///
 /// Header and sheet scroll together so large text (×2.0) never clips.
@@ -55,8 +55,12 @@ class UsaydMobileScaffold extends StatelessWidget {
         child: scroll,
       );
     }
+    // The light Pro header is paper: dark status-bar icons over it.
+    final paperHeader = !tokens.isDark && !context.mode.isKids;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: paperHeader
+          ? SystemUiOverlayStyle.dark
+          : SystemUiOverlayStyle.light,
       child: Scaffold(
         key: ValueKey('screen-$screenId'),
         backgroundColor: tokens.bgPage,

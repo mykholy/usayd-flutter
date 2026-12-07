@@ -1,7 +1,8 @@
 part of '../today_screen.dart';
 
-/// Plans (UX-MOBILE-015/018 on Today): horizontal rail of plan cards with
-/// the learner's plan framed, then what every plan includes.
+/// Plans (UX-MOBILE-015/018 on Today): the plans as a bar chart, the
+/// learner's usage this month, a change-plan button, then what every plan
+/// includes.
 class _PlansSection extends StatelessWidget {
   const _PlansSection({required this.plans});
 
@@ -11,6 +12,11 @@ class _PlansSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     void openPlans() => context.push(AppRoute.web(WebDestination.plans));
+    PlanOffer? current;
+    for (final p in plans) {
+      if (p.isCurrent) current = p;
+    }
+    final used = current?.lessonsUsed;
     return HomeSection(
       title: l10n.homePlansTitle,
       note: l10n.homePlansNote,
@@ -20,13 +26,15 @@ class _PlansSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: UsaydSpace.s16,
         children: [
-          _HomeRail(
-            label: l10n.homePlansTitle,
-            itemWidth: 236,
-            children: [
-              for (var i = 0; i < plans.length; i++)
-                PlanOfferCard(plan: plans[i], index: i, onSwitch: openPlans),
-            ],
+          PlansChart(plans: plans, onOpen: openPlans),
+          if (current != null && used != null)
+            PlanUsageMeter(used: used, total: current.lessonsPerMonth),
+          UsaydButton(
+            label: l10n.homePlanChange,
+            variant: UsaydButtonVariant.secondary,
+            trailingIcon: UsaydIcons.arrowRight,
+            expand: true,
+            onPressed: openPlans,
           ),
           const _PlanIncludesCard(),
         ],
@@ -62,9 +70,15 @@ class _PlanIncludesCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: UsaydSpace.s10,
               children: [
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(top: UsaydSpace.s4),
-                  child: OrnamentStar(size: 10, color: c.ok),
+                Container(
+                  margin: const EdgeInsetsDirectional.only(top: UsaydSpace.s2),
+                  width: 20,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    color: c.ok,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(UsaydIcons.check, size: 13, color: c.bgRaised),
                 ),
                 Expanded(child: Text(item, style: context.type.bodyS)),
               ],

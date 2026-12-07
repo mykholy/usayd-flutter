@@ -30,16 +30,16 @@ class UsaydMode extends ThemeExtension<UsaydMode> {
     mode: InterfaceMode.kids,
     buttonHeight: 56,
     minTarget: 56,
-    cardRadius: 24,
+    cardRadius: 28,
     header: HeaderVariant.kids,
     motion: UsaydMotion.gentleMotion,
   );
 
   static const pro = UsaydMode._(
     mode: InterfaceMode.pro,
-    buttonHeight: 52,
+    buttonHeight: 56,
     minTarget: 44,
-    cardRadius: 20,
+    cardRadius: 24,
     header: HeaderVariant.pro,
     motion: UsaydMotion.standard,
   );

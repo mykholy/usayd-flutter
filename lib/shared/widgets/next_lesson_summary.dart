@@ -25,7 +25,6 @@ class NextLessonSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final c = context.tokens;
     final fmt = context.fmt;
     final b = lesson.booking;
     final zone = b.timezone ?? 'UTC';
@@ -54,7 +53,9 @@ class NextLessonSummary extends StatelessWidget {
                 children: [
                   Text(
                     l10n.todayNextLesson(day),
-                    style: context.type.caption.copyWith(color: c.txOnBrand2),
+                    style: context.type.caption.copyWith(
+                      color: context.surfaceTx2,
+                    ),
                   ),
                   if (program != null)
                     ContentSlot.data(
@@ -66,7 +67,9 @@ class NextLessonSummary extends StatelessWidget {
                                 context.loc(program),
                                 teacher,
                               ),
-                        style: context.type.title.copyWith(color: c.txOnBrand),
+                        style: context.type.title.copyWith(
+                          color: context.surfaceTx,
+                        ),
                       ),
                     ),
                   Row(
@@ -76,14 +79,14 @@ class NextLessonSummary extends StatelessWidget {
                         child: Icon(
                           UsaydIcons.clock,
                           size: UsaydSize.iconS,
-                          color: c.txOnBrand2,
+                          color: context.surfaceTx2,
                         ),
                       ),
                       Flexible(
                         child: Text(
                           time,
                           style: context.type.label.copyWith(
-                            color: c.txOnBrand,
+                            color: context.surfaceTx,
                           ),
                         ),
                       ),
@@ -107,16 +110,24 @@ class _LessonGlyph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.tokens;
+    // Night: lamp-tinted glass. Paper: a solid yellow tile with an ink glyph.
+    final night = context.onNight;
     return ExcludeSemantics(
       child: Container(
         width: UsaydSize.iconBox,
         height: UsaydSize.iconBox,
         decoration: BoxDecoration(
-          color: c.lamp.withValues(alpha: 0.16),
+          color: night ? c.lamp.withValues(alpha: 0.16) : c.lamp,
           borderRadius: BorderRadius.circular(UsaydRadius.ico),
-          border: Border.all(color: c.lamp.withValues(alpha: 0.32)),
+          border: night
+              ? Border.all(color: c.lamp.withValues(alpha: 0.32))
+              : null,
         ),
-        child: Icon(UsaydIcons.video, size: UsaydSize.iconM, color: c.lamp),
+        child: Icon(
+          UsaydIcons.video,
+          size: UsaydSize.iconM,
+          color: night ? c.lamp : c.onLamp,
+        ),
       ),
     );
   }

@@ -8,7 +8,8 @@ part 'items/type_scale_en.dart';
 
 /// Locale-specific type scale (§5.2 of the UI build prompt, `tokens.json`).
 ///
-/// Arabic body line-height never drops below 1.6. Kids mode raises body to
+/// Headings use Alexandria, body copy IBM Plex Sans Arabic and the [hand]
+/// kicker Aref Ruqaa. Arabic body line-height never drops below 1.6. Kids mode raises body to
 /// 16 px (`AGE_ADAPTIVE_UI.md`).
 @immutable
 class UsaydTypography extends ThemeExtension<UsaydTypography> {
@@ -26,6 +27,7 @@ class UsaydTypography extends ThemeExtension<UsaydTypography> {
     required this.label,
     required this.labelS,
     required this.numeric,
+    required this.hand,
     required this.quranReaderL,
     required this.quranReaderM,
     required this.quranInline,
@@ -48,6 +50,9 @@ class UsaydTypography extends ThemeExtension<UsaydTypography> {
   final TextStyle displayXL, displayL, h1, h2, h3, title;
   final TextStyle bodyL, body, bodyS, caption, label, labelS, numeric;
 
+  /// Handwritten kicker (Aref Ruqaa) above a heading: one short line only.
+  final TextStyle hand;
+
   /// Reserved for licensed Quran text only (O-06). Never used for UI copy.
   final TextStyle quranReaderL, quranReaderM, quranInline;
 
@@ -65,6 +70,7 @@ class UsaydTypography extends ThemeExtension<UsaydTypography> {
     label: f(label),
     labelS: f(labelS),
     numeric: f(numeric),
+    hand: f(hand),
     quranReaderL: f(quranReaderL),
     quranReaderM: f(quranReaderM),
     quranInline: f(quranInline),
@@ -99,6 +105,7 @@ class UsaydTypography extends ThemeExtension<UsaydTypography> {
     label: label ?? this.label,
     labelS: labelS ?? this.labelS,
     numeric: numeric,
+    hand: hand,
     quranReaderL: quranReaderL,
     quranReaderM: quranReaderM,
     quranInline: quranInline,

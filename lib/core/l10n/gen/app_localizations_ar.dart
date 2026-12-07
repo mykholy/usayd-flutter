@@ -232,18 +232,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gateLater => 'لاحقًا';
 
   @override
-  String get toastSuccess => 'نجاح';
-
-  @override
-  String get toastInfo => 'معلومة';
-
-  @override
-  String get toastWarning => 'تنبيه';
-
-  @override
-  String get toastError => 'خطأ';
-
-  @override
   String get stateUpToDate => 'البيانات محدَّثة الآن';
 
   @override
@@ -1429,6 +1417,53 @@ class AppLocalizationsAr extends AppLocalizations {
   String homePlanRenews(String date) {
     return 'يتجدد يوم $date.';
   }
+
+  @override
+  String get homeHeadlineLead => 'وِردك اليوم جاهز،';
+
+  @override
+  String get homeHeadlineTail => 'وخطوة ثابتة كل يوم.';
+
+  @override
+  String homeDueRevisions(int count, String n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n مراجعة مستحقة',
+      few: '$n مراجعات مستحقة',
+      two: 'مراجعتان مستحقتان',
+      one: 'مراجعة واحدة مستحقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePlansChartCaption => 'الحصص في الشهر وسعر كل باقة شهريًا';
+
+  @override
+  String homePlanLessonsUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'حصة في الشهر',
+      few: 'حصص في الشهر',
+      two: 'حصتان في الشهر',
+      one: 'حصة في الشهر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get toastSuccess => 'نجاح';
+
+  @override
+  String get toastInfo => 'معلومة';
+
+  @override
+  String get toastWarning => 'تنبيه';
+
+  @override
+  String get toastError => 'خطأ';
 
   @override
   String get chatTitle => 'الرسائل';
