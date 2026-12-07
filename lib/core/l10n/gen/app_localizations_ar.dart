@@ -232,6 +232,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gateLater => 'لاحقًا';
 
   @override
+  String get toastSuccess => 'نجاح';
+
+  @override
+  String get toastInfo => 'معلومة';
+
+  @override
+  String get toastWarning => 'تنبيه';
+
+  @override
+  String get toastError => 'خطأ';
+
+  @override
   String get stateUpToDate => 'البيانات محدَّثة الآن';
 
   @override

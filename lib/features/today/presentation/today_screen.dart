@@ -27,6 +27,7 @@ part 'items/suggestion_section.dart';
 part 'items/teachers_rail.dart';
 part 'items/today_body.dart';
 part 'items/today_hero.dart';
+part 'items/today_hero_skeleton.dart';
 part 'items/wird_list.dart';
 part 'items/wird_row.dart';
 
@@ -76,6 +77,7 @@ class _TodayScreenState extends State<TodayScreen> {
       ),
       body: CubitStateView<TodayView>(
         cubit: viewModel.today,
+        skeleton: SkeletonLayout.today,
         onRetry: viewModel.load,
         isHome: true,
         isEmpty: (v) => v.isEmpty,
