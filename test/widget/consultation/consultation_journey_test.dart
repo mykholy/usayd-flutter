@@ -84,6 +84,20 @@ void main() {
       find.text('The teacher has been notified of your booking.'),
       findsOneWidget,
     );
+
+    // The booking is listed with its status.
+    await tester.tap(find.widgetWithText(UsaydButton, 'My consultations'));
+    await tester.pumpAndSettle();
+    expect(_screen('UX-MOBILE-019-MINE'), findsOneWidget);
+    expect(find.text('Waiting for the teacher'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('My consultations is empty before any booking', (tester) async {
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    await _go(tester, AppRoute.consultationMine);
+    expect(_screen('UX-MOBILE-019-MINE'), findsOneWidget);
+    expect(find.text('Waiting for the teacher'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

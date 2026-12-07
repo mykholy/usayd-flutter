@@ -2918,6 +2918,36 @@ abstract class AppLocalizations {
   /// **'You can join 10 minutes before the start.'**
   String get consultationStartsIn;
 
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'My consultations'**
+  String get consultationMineTitle;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the teacher'**
+  String get consultationStatusAwaiting;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get consultationStatusConfirmed;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get consultationStatusCompleted;
+
+  /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get consultationStatusCancelled;
+
   /// COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud.
   ///
   /// In en, this message translates to:

@@ -72,6 +72,12 @@ class _ConsultationSection extends StatelessWidget {
                   expand: true,
                   onPressed: () => context.push(AppRoute.consultation),
                 ),
+                Align(
+                  child: UsaydLink(
+                    label: l10n.consultationMineTitle,
+                    onPressed: () => context.push(AppRoute.consultationMine),
+                  ),
+                ),
               ],
             ),
           ),

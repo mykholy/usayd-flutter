@@ -21,14 +21,13 @@ class _BookingBody extends StatelessWidget {
       spacing: UsaydSpace.s20,
       children: [
         const SampleDataTag(),
-        Row(
-          spacing: UsaydSpace.s10,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: UsaydSpace.s2,
           children: [
-            Expanded(
-              child: Text(
-                setup.teacher.name,
-                style: context.type.title.copyWith(fontWeight: FontWeight.w800),
-              ),
+            Text(
+              setup.teacher.name,
+              style: context.type.title.copyWith(fontWeight: FontWeight.w800),
             ),
             Text(
               context.loc(setup.teacher.specialties),

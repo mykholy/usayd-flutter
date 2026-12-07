@@ -1632,6 +1632,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get consultationStartsIn => 'يمكنك الدخول قبل الموعد بعشر دقائق.';
 
   @override
+  String get consultationMineTitle => 'استشاراتي';
+
+  @override
+  String get consultationStatusAwaiting => 'بانتظار المعلم';
+
+  @override
+  String get consultationStatusConfirmed => 'مؤكدة';
+
+  @override
+  String get consultationStatusCompleted => 'منتهية';
+
+  @override
+  String get consultationStatusCancelled => 'ملغاة';
+
+  @override
   String get toastSuccess => 'نجاح';
 
   @override

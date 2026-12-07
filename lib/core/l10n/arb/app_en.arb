@@ -1340,6 +1340,26 @@
   "@consultationStartsIn": {
     "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
   },
+  "consultationMineTitle": "My consultations",
+  "@consultationMineTitle": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStatusAwaiting": "Waiting for the teacher",
+  "@consultationStatusAwaiting": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStatusConfirmed": "Confirmed",
+  "@consultationStatusConfirmed": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStatusCompleted": "Completed",
+  "@consultationStatusCompleted": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
+  "consultationStatusCancelled": "Cancelled",
+  "@consultationStatusCancelled": {
+    "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
+  },
   "toastSuccess": "Success",
   "@toastSuccess": {
     "description": "COPY-PENDING (USYD-758): not present in the design exports; needs copy review. Tone named before the text when a toast is read aloud."
