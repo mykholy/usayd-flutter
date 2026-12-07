@@ -2987,6 +2987,30 @@ abstract class AppLocalizations {
   /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:
+  /// **'Emoji'**
+  String get chatEmoji;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard'**
+  String get chatKeyboard;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{group, select, smileys{Smileys} hands{Hands} hearts{Hearts} nature{Nature} study{Study} other{Emoji}}'**
+  String chatEmojiGroup(String group);
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get chatDeleteChar;
+
+  /// COPY-PENDING (USYD-768): rich message copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
   /// **'Photos, videos and files open with the media integration.'**
   String get chatMediaSoon;
 

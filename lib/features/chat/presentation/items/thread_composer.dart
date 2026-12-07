@@ -7,7 +7,8 @@ part of '../chat_thread_screen.dart';
 /// screen's notes (an action's result) show there. While replying, the
 /// quote sits above the field; while editing, the field holds the message
 /// and the button saves it. A teacher gets quick replies while the field is
-/// empty (USYD-767).
+/// empty (USYD-767). The emoji key opens the emoji panel in place of the
+/// keyboard (USYD-768).
 class _Composer extends StatefulWidget {
   const _Composer({
     required this.viewModel,
@@ -25,8 +26,10 @@ class _Composer extends StatefulWidget {
   State<_Composer> createState() => _ComposerState();
 }
 
-class _ComposerState extends State<_Composer> {
+class _ComposerState extends State<_Composer> with _ComposerEmoji {
+  @override
   final _text = TextEditingController();
+  @override
   final _focus = FocusNode();
 
   bool get _hasText => _text.text.trim().isNotEmpty;
@@ -103,7 +106,6 @@ class _ComposerState extends State<_Composer> {
     final c = context.tokens;
     final l10n = context.l10n;
     final motion = context.motion;
-    final rtl = ThreadRules.isRtl(_text.text) ?? context.isRtl;
     final thread = widget.thread;
     final editing = thread.editing;
     final target = editing ?? thread.replyTo;
@@ -140,82 +142,62 @@ class _ComposerState extends State<_Composer> {
         );
       },
     );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: c.bgPage,
-        border: Border(top: BorderSide(color: c.line)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            UsaydSpace.gutter,
-            UsaydSpace.s8,
-            UsaydSpace.s12,
-            UsaydSpace.s10,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // AnimatedSize cannot run with a zero duration (reduced
-              // motion): the note and the quote then just appear.
-              if (motion.enabled)
-                AnimatedSize(
-                  duration: motion.base,
-                  curve: UsaydMotion.standardCurve,
-                  alignment: Alignment.bottomCenter,
-                  child: top,
-                )
-              else
-                top,
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                spacing: UsaydSpace.s8,
-                children: [
-                  Expanded(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: c.bgRaised,
-                        borderRadius: BorderRadius.circular(UsaydRadius.xl),
-                        border: Border.all(color: c.line),
-                      ),
-                      child: TextField(
-                        controller: _text,
-                        focusNode: _focus,
-                        minLines: 1,
-                        maxLines: 5,
-                        keyboardType: TextInputType.multiline,
-                        textCapitalization: TextCapitalization.sentences,
-                        textDirection: rtl
-                            ? TextDirection.rtl
-                            : TextDirection.ltr,
+    return PopScope(
+      canPop: !_emoji,
+      onPopInvokedWithResult: (didPop, _) => didPop ? null : _closeEmoji(),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: c.bgPage,
+          border: Border(top: BorderSide(color: c.line)),
+        ),
+        child: SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              UsaydSpace.gutter,
+              UsaydSpace.s8,
+              UsaydSpace.s12,
+              UsaydSpace.s10,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // AnimatedSize cannot run with a zero duration (reduced
+                // motion): the note and the quote then just appear.
+                if (motion.enabled)
+                  AnimatedSize(
+                    duration: motion.base,
+                    curve: UsaydMotion.standardCurve,
+                    alignment: Alignment.bottomCenter,
+                    child: top,
+                  )
+                else
+                  top,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  spacing: UsaydSpace.s8,
+                  children: [
+                    Expanded(
+                      child: _ComposerField(
+                        text: _text,
+                        focus: _focus,
+                        emoji: _emoji,
+                        onEmoji: _toggleEmoji,
                         onChanged: widget.viewModel.composing,
-                        style: context.type.body.copyWith(color: c.tx),
-                        cursorColor: c.txBrand,
-                        decoration: InputDecoration(
-                          hintText: l10n.chatComposerHint,
-                          hintStyle: context.type.body.copyWith(color: c.tx3),
-                          filled: false,
-                          isDense: true,
-                          border: InputBorder.none,
-                          enabledBorder: InputBorder.none,
-                          focusedBorder: InputBorder.none,
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: UsaydSpace.s16,
-                            vertical: UsaydSpace.s12,
-                          ),
-                        ),
+                        onTap: _closeEmoji,
                       ),
                     ),
-                  ),
-                  _ComposerButton(
-                    action: action,
-                    onTap: action == _ComposerAction.mic ? _voice : _send,
-                  ),
-                ],
-              ),
-            ],
+                    _ComposerButton(
+                      action: action,
+                      onTap: action == _ComposerAction.mic ? _voice : _send,
+                    ),
+                  ],
+                ),
+                if (_emoji)
+                  _EmojiPanel(onEmoji: _insertEmoji, onDelete: _deleteBack),
+              ],
+            ),
           ),
         ),
       ),

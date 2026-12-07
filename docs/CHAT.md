@@ -10,7 +10,7 @@ off, the routes are not registered, and the data sources fail with
 | USYD-765 | Foundation + inbox, in three stacked PRs: 1 · domain, data, sample peer, view model; 2 · inbox screen and routes; 3 · messages button, search, filters, swipe and quick actions | in review |
 | USYD-766 | Conversation thread, in stacked PRs: 1 · contract, thread rules and sample threads; 2 · view model and outbox; 3 · shared chat widgets, strings and paging retry; 4 · thread screen; 5 · composer and motion | in progress |
 | USYD-767 | Interactions, in stacked PRs: 1 · contract and message rules; 2 · view-model actions and sample data; 3 · quotes, reactions, edited and deleted lines in the bubble; 4 · long-press menu, the reply/edit bar, action notes; 5 · swipe to reply, jump to the quoted message, teacher quick replies | in progress |
-| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; 2 · voice notes and recitations play in place (player port, waveform, speed, the teacher's grade); 3 · homework (marked done by the learner), Qur'an passage and lesson summary cards; 4 · photo, video and file cards, and large emoji; then the attach sheet and emoji picker, and the recorder | in progress |
+| USYD-768 | Rich messages, in stacked PRs: 1 · message bodies, the `video` kind, large emoji, samples and the proposed upload contract; 2 · voice notes and recitations play in place (player port, waveform, speed, the teacher's grade); 3 · homework (marked done by the learner), Qur'an passage and lesson summary cards; 4 · photo, video and file cards, and large emoji; 5 · the emoji panel in the composer; then the attach sheet and emoji picker, and the recorder | in progress |
 | USYD-757 | Backend: REST + Socket.IO `/chat` | PROPOSED, not approved |
 
 ## What the inbox does
@@ -144,6 +144,13 @@ off, the routes are not registered, and the data sources fail with
   coming: recording waits for USYD-768 and `recording_v1`. Offline, a note
   above the field says the messages go out when the connection is back.
   Dragging the conversation hides the keyboard.
+- **Emoji (USYD-768).** The smile key at the start of the field swaps the
+  keyboard for the emoji panel (and the keyboard key swaps it back; a tap
+  in the field or Back does too). Five tabs — smileys, hands, hearts,
+  nature, study — hold a short, curated set; no emoji package. A tap types
+  the emoji where the cursor is; Delete takes away one whole emoji, even
+  one made of several code points, and points the way the language reads.
+  The panel stays open after Send; one to three emoji alone arrive large.
 - **Motion.** A message that arrives while the thread is open, mine or
   theirs, rises in from its sender's side (lift, fade, slight scale), and so
   does the typing bubble. Messages already there and older pages stay
