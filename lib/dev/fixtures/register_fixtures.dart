@@ -12,6 +12,7 @@ import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/chat/data/datasources/chat_remote_data_source.dart';
 import '../../features/chat/domain/chat_media_picker.dart';
 import '../../features/chat/domain/chat_playback.dart';
+import '../../features/chat/domain/chat_recorder.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
 import '../../features/exam/data/datasources/exam_remote_data_source.dart';
@@ -27,6 +28,7 @@ import 'fixture_auth_data_source.dart';
 import 'fixture_chat_data_source.dart';
 import 'fixture_chat_media_picker.dart';
 import 'fixture_chat_playback.dart';
+import 'fixture_chat_recorder.dart';
 import 'fixture_learning_data_sources.dart';
 import 'fixture_network.dart';
 import 'fixture_profile_data_sources.dart';
@@ -102,6 +104,7 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<ChatRealtime>(chat)
       ..registerSingleton<ChatPlayback>(FixtureChatPlayback())
       ..registerSingleton<ChatMediaPicker>(FixtureChatMediaPicker())
+      ..registerSingleton<ChatRecorder>(FixtureChatRecorder())
       ..registerSingleton<GuardianPinVerifier>(
         const FixtureGuardianPinVerifier(),
       );

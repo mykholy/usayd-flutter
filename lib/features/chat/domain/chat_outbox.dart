@@ -12,8 +12,9 @@ import 'repositories/chat_repository.dart';
 /// the app session, so leaving the thread does not drop what is queued. A
 /// message the server refuses turns failed and waits for Retry.
 ///
-/// A photo, a video or a file (USYD-768) is uploaded first, then sent with
-/// its upload's id; a retry after a failed send does not upload again.
+/// A photo, a video, a file or my voice note (USYD-768) is uploaded first,
+/// then sent with its upload's id; a retry after a failed send does not
+/// upload again.
 class ChatOutbox {
   ChatOutbox(this._repository);
 
@@ -37,8 +38,9 @@ class ChatOutbox {
       if (m.conversationId == conversationId) m,
   ];
 
-  /// A message from me, ready for [enqueue]: text, or a photo, a video or
-  /// a file ([kind] with [body] and [duration]); [quote] makes it a reply.
+  /// A message from me, ready for [enqueue]: text, or a photo, a video, a
+  /// file or a voice note ([kind] with [body] and [duration]); [quote]
+  /// makes it a reply.
   ChatMessage draft(
     String conversationId,
     String text,
@@ -128,10 +130,18 @@ class ChatOutbox {
   /// [draft] with its file uploaded (kept in the queue for a retry), or
   /// as it is when it has no file to upload.
   Future<ChatMessage> _uploaded(ChatMessage draft) async {
-    final file = draft.body;
-    if (file is! AttachmentBody || file.uploadId != null) return draft;
+    final body = draft.body;
+    final file = switch (body) {
+      AttachmentBody() => body,
+      AudioBody(:final file) => file,
+      _ => null,
+    };
+    if (file == null || file.uploadId != null) return draft;
     final id = await _repository.upload(draft.conversationId, draft.kind, file);
-    final next = draft.copyWith(body: file.uploaded(id));
+    final up = file.uploaded(id);
+    final next = draft.copyWith(
+      body: body is AudioBody ? body.withFile(up) : up,
+    );
     final at = _queue.indexWhere((m) => m.clientId == draft.clientId);
     if (at >= 0) _queue[at] = next;
     return next;
