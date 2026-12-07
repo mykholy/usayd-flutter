@@ -9,6 +9,7 @@ class FeatureFlags {
     this.aiAudioAnalysis = false,
     this.recordingV1 = false,
     this.proposedApiV1 = false,
+    this.chatV1 = false,
   });
 
   /// Dev builds: show every designed experience; integrations stay off.
@@ -19,7 +20,8 @@ class FeatureFlags {
       competitionRewardsV1 = false,
       aiAudioAnalysis = false,
       recordingV1 = false,
-      proposedApiV1 = false;
+      proposedApiV1 = false,
+      chatV1 = true;
 
   /// `kids_mode` — Kids app style (D-35, D-36, D-37).
   /// Off → Professional mode for everyone.
@@ -42,6 +44,11 @@ class FeatureFlags {
 
   /// Not in FEATURE_FLAGS.csv: gates every `@ProposedApi` call (P-xx, C-04).
   final bool proposedApiV1;
+
+  /// Learner–teacher chat (USYD-756). Not in FEATURE_FLAGS.csv yet: the
+  /// owner adds it with the chat safeguarding policy (USYD-31). Off in
+  /// production; dev builds show the inbox on sample data.
+  final bool chatV1;
 }
 
 /// Age bands for the default app style (D-35 proposal, remote config).

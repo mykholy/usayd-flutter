@@ -7,6 +7,8 @@ void _registerViewModels() {
     ..registerFactory(() => OtpViewModel(verify: sl(), resend: sl()))
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl(), clock: sl()))
+    ..registerLazySingleton(() => ChatUnreadBadge(sl()))
+    ..registerFactory(() => InboxViewModel(repository: sl(), badge: sl()))
     ..registerFactory(() => MemoryMapViewModel(getMemoryMap: sl()))
     ..registerFactory(() => CoachViewModel(getSuggestions: sl()))
     ..registerFactory(() => CompetitionViewModel(getCompetitions: sl()))
