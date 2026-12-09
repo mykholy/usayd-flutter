@@ -23,6 +23,7 @@ import '../../features/memory_map/data/datasources/memory_map_remote_data_source
 import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
 import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
+import '../../features/schedule/data/datasources/lesson_change_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/subscription/data/datasources/billing_remote_data_source.dart';
 import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
@@ -39,6 +40,7 @@ import 'fixture_chat_playback.dart';
 import 'fixture_chat_recorder.dart';
 import 'fixture_consultation_data_source.dart';
 import 'fixture_learning_data_sources.dart';
+import 'fixture_lesson_change_data_source.dart';
 import 'fixture_network.dart';
 import 'fixture_profile_data_sources.dart';
 import 'fixture_scenario.dart';
@@ -64,6 +66,7 @@ DataSourceRegistrarFn registerFixtureDataSources({
     final time = FixtureTime(clock);
     final network = FixtureNetwork(s, device: device);
     final signIn = auth ?? FixtureAuthDataSource();
+    final lessonChanges = FixtureLessonChangeDataSource(s, time);
     // The sample socket drops with the app connection (dev menu “server
     // down”, airplane mode), so queued messages can be tried.
     final chat = FixtureChatDataSource(
@@ -102,8 +105,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<TodayRemoteDataSource>(
         FixtureTodayDataSource(s, time),
       )
+      ..registerSingleton<LessonChangeRemoteDataSource>(lessonChanges)
       ..registerSingleton<ScheduleRemoteDataSource>(
-        FixtureScheduleDataSource(s, time),
+        FixtureScheduleDataSource(s, time, lessonChanges.changes),
       )
       ..registerSingleton<MemoryMapRemoteDataSource>(
         FixtureMemoryMapDataSource(s),
