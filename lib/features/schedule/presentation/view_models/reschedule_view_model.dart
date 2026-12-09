@@ -104,11 +104,12 @@ class RescheduleViewModel {
     }
   }
 
-  /// Back to the times after a failed confirmation (same slot, same key).
-  void backToTimes() {
-    if (phase.state.data == ReschedulePhase.failed) {
-      phase.onUpdateData(ReschedulePhase.ready);
-    }
+  /// After a failure: reload when there are no times yet, otherwise back to
+  /// the chosen time (the same Idempotency-Key is reused).
+  Future<void> retry() async {
+    if (phase.state.data != ReschedulePhase.failed) return;
+    if (options.state.data == null) return start();
+    phase.onUpdateData(ReschedulePhase.ready);
   }
 
   void _fail(Failure f) {

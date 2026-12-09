@@ -12,6 +12,7 @@ import '../../../../shared/widgets/context_format.dart';
 import '../../domain/entities/lesson_change_entities.dart';
 import '../../domain/repositories/lesson_change_repository.dart';
 import '../view_models/cancel_lesson_view_model.dart';
+import 'change_loading.dart';
 
 /// Cancel a lesson (USYD-781): the server says what happens to the credit,
 /// the learner confirms exactly that. Nothing is cancelled until then, and a
@@ -65,7 +66,7 @@ class _CancelLessonFlowState extends State<CancelLessonFlow> {
     >(
       bloc: viewModel.phase,
       builder: (context, state) => switch (state.data) {
-        CancelPhase.loading => const _Loading(),
+        CancelPhase.loading => const ChangeLoading(),
         CancelPhase.failed => _Failed(
           onRetry: () => unawaited(viewModel.retry()),
           onBack: widget.onBack,
@@ -84,16 +85,6 @@ class _CancelLessonFlowState extends State<CancelLessonFlow> {
       },
     );
   }
-}
-
-class _Loading extends StatelessWidget {
-  const _Loading();
-
-  @override
-  Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.all(UsaydSpace.s24),
-    child: Center(child: CircularProgressIndicator.adaptive()),
-  );
 }
 
 class _Review extends StatelessWidget {
