@@ -2382,4 +2382,223 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleSaved => 'Your times are saved.';
+
+  @override
+  String get billingTitle => 'My subscription';
+
+  @override
+  String get billingNoneTitle => 'No subscription yet';
+
+  @override
+  String get billingNoneBody =>
+      'Choose a plan and a teacher to start your lessons.';
+
+  @override
+  String get billingSeePlans => 'See plans';
+
+  @override
+  String get billingPendingTitle => 'Confirming your payment';
+
+  @override
+  String get billingPendingBody =>
+      'Your lessons start once the payment is confirmed.';
+
+  @override
+  String get billingPendingAction => 'Check payment';
+
+  @override
+  String billingPlanLine(String plan, String term) {
+    return '$plan · $term';
+  }
+
+  @override
+  String billingRenewsOn(String date, String amount) {
+    return 'Renews on $date for $amount';
+  }
+
+  @override
+  String get billingAutoRenewOn => 'Auto-renewal is on';
+
+  @override
+  String get billingAutoRenewOff => 'Auto-renewal is off';
+
+  @override
+  String get billingManageRenewal => 'Manage renewal';
+
+  @override
+  String get billingDueSoonTitle => 'Renews soon';
+
+  @override
+  String get billingReviewRenewal => 'Review renewal';
+
+  @override
+  String get billingPastDueTitle => 'Payment needed';
+
+  @override
+  String get billingPayNow => 'Pay now';
+
+  @override
+  String get billingCancelledTitle => 'Cancelled';
+
+  @override
+  String billingEndsOn(String date) {
+    return 'Ends on $date';
+  }
+
+  @override
+  String get billingExpiredTitle => 'Ended';
+
+  @override
+  String billingEndedOn(String date) {
+    return 'Ended on $date';
+  }
+
+  @override
+  String get billingResubscribe => 'Subscribe again';
+
+  @override
+  String get billingNextStep => 'This step opens in the next update.';
+
+  @override
+  String get billingWalletTitle => 'Lesson credits';
+
+  @override
+  String get billingCreditAvailable => 'Available';
+
+  @override
+  String get billingCreditReserved => 'Booked';
+
+  @override
+  String get billingCreditConsumed => 'Used';
+
+  @override
+  String get billingCreditReturned => 'Returned';
+
+  @override
+  String get billingCreditExpired => 'Expired';
+
+  @override
+  String get billingCreditExpiringSoon => 'Expiring soon';
+
+  @override
+  String billingExpiringOn(String date) {
+    return 'Expires on $date';
+  }
+
+  @override
+  String get billingHistoryTitle => 'History';
+
+  @override
+  String get billingHistoryEmpty => 'No credit movements yet.';
+
+  @override
+  String get billingReasonBooked => 'Lesson booked';
+
+  @override
+  String get billingReasonDone => 'Lesson done';
+
+  @override
+  String get billingReasonCancelledInTime => 'Cancelled in time';
+
+  @override
+  String get billingReasonLateCancel => 'Late cancellation';
+
+  @override
+  String get billingReasonTeacherAbsence => 'Teacher was absent';
+
+  @override
+  String get billingReasonExpired => 'Credit expired';
+
+  @override
+  String get billingReasonRefund => 'Refund';
+
+  @override
+  String get billingReasonRenewal => 'Renewal';
+
+  @override
+  String billingCreditUp(String count) {
+    return 'Adds $count to your credits';
+  }
+
+  @override
+  String billingCreditDown(String count) {
+    return 'Takes $count from your credits';
+  }
+
+  @override
+  String get billingPaymentsTitle => 'Payments';
+
+  @override
+  String get billingPaymentsEmpty => 'No payments yet.';
+
+  @override
+  String get billingPaymentPaid => 'Paid';
+
+  @override
+  String get billingPaymentPending => 'Pending';
+
+  @override
+  String get billingPaymentFailed => 'Failed';
+
+  @override
+  String get billingPaymentRefunded => 'Refunded';
+
+  @override
+  String get billingPaymentDetail => 'Payment details';
+
+  @override
+  String get billingPaymentMethod => 'Method';
+
+  @override
+  String get billingPaymentReference => 'Reference';
+
+  @override
+  String get billingPaymentDate => 'Date';
+
+  @override
+  String get billingRefundRequest => 'Request a refund';
+
+  @override
+  String get billingInvoicesTitle => 'Invoices and receipts';
+
+  @override
+  String get billingInvoicesEmpty => 'No invoices yet.';
+
+  @override
+  String get billingInvoiceKind => 'Invoice';
+
+  @override
+  String get billingReceiptKind => 'Receipt';
+
+  @override
+  String get billingOpenPdf => 'Open PDF';
+
+  @override
+  String get billingOpening => 'Opening…';
+
+  @override
+  String get billingOpenFailed => 'We couldn’t open this document. Try again.';
+
+  @override
+  String get billingChangeTitle => 'Change or cancel your plan';
+
+  @override
+  String get billingChangeBody => 'Our team will help you with this.';
+
+  @override
+  String get billingContactSupport => 'Contact support';
+
+  @override
+  String billingAsOf(String time) {
+    return 'Showing your last view from $time. Actions are off until you reconnect.';
+  }
+
+  @override
+  String get accountSubscription => 'Subscription';
+
+  @override
+  String get accountSubscriptionSub => 'Plan, credits, payments and invoices';
+
+  @override
+  String get billingPlanTitle => 'Your plan';
 }

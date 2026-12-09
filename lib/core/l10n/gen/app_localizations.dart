@@ -4033,6 +4033,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your times are saved.'**
   String get scheduleSaved;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'My subscription'**
+  String get billingTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscription yet'**
+  String get billingNoneTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a plan and a teacher to start your lessons.'**
+  String get billingNoneBody;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get billingSeePlans;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming your payment'**
+  String get billingPendingTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lessons start once the payment is confirmed.'**
+  String get billingPendingBody;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Check payment'**
+  String get billingPendingAction;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} · {term}'**
+  String billingPlanLine(String plan, String term);
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on {date} for {amount}'**
+  String billingRenewsOn(String date, String amount);
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-renewal is on'**
+  String get billingAutoRenewOn;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-renewal is off'**
+  String get billingAutoRenewOff;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage renewal'**
+  String get billingManageRenewal;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews soon'**
+  String get billingDueSoonTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Review renewal'**
+  String get billingReviewRenewal;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment needed'**
+  String get billingPastDueTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay now'**
+  String get billingPayNow;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get billingCancelledTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {date}'**
+  String billingEndsOn(String date);
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get billingExpiredTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {date}'**
+  String billingEndedOn(String date);
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe again'**
+  String get billingResubscribe;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This step opens in the next update.'**
+  String get billingNextStep;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson credits'**
+  String get billingWalletTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get billingCreditAvailable;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get billingCreditReserved;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Used'**
+  String get billingCreditConsumed;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get billingCreditReturned;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get billingCreditExpired;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon'**
+  String get billingCreditExpiringSoon;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires on {date}'**
+  String billingExpiringOn(String date);
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get billingHistoryTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'No credit movements yet.'**
+  String get billingHistoryEmpty;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson booked'**
+  String get billingReasonBooked;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson done'**
+  String get billingReasonDone;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled in time'**
+  String get billingReasonCancelledInTime;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Late cancellation'**
+  String get billingReasonLateCancel;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher was absent'**
+  String get billingReasonTeacherAbsence;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit expired'**
+  String get billingReasonExpired;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get billingReasonRefund;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal'**
+  String get billingReasonRenewal;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds {count} to your credits'**
+  String billingCreditUp(String count);
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes {count} from your credits'**
+  String billingCreditDown(String count);
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get billingPaymentsTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'No payments yet.'**
+  String get billingPaymentsEmpty;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get billingPaymentPaid;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get billingPaymentPending;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get billingPaymentFailed;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get billingPaymentRefunded;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details'**
+  String get billingPaymentDetail;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get billingPaymentMethod;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get billingPaymentReference;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get billingPaymentDate;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a refund'**
+  String get billingRefundRequest;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices and receipts'**
+  String get billingInvoicesTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices yet.'**
+  String get billingInvoicesEmpty;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get billingInvoiceKind;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get billingReceiptKind;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Open PDF'**
+  String get billingOpenPdf;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening…'**
+  String get billingOpening;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t open this document. Try again.'**
+  String get billingOpenFailed;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Change or cancel your plan'**
+  String get billingChangeTitle;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Our team will help you with this.'**
+  String get billingChangeBody;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get billingContactSupport;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing your last view from {time}. Actions are off until you reconnect.'**
+  String billingAsOf(String time);
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get accountSubscription;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan, credits, payments and invoices'**
+  String get accountSubscriptionSub;
+
+  /// COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan'**
+  String get billingPlanTitle;
 }
 
 class _AppLocalizationsDelegate
