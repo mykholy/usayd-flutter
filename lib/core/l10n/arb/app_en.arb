@@ -2316,5 +2316,319 @@
   "scheduleSaved": "Your times are saved.",
   "@scheduleSaved": {
     "description": "COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review."
+  },
+  "billingTitle": "My subscription",
+  "@billingTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingNoneTitle": "No subscription yet",
+  "@billingNoneTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingNoneBody": "Choose a plan and a teacher to start your lessons.",
+  "@billingNoneBody": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingSeePlans": "See plans",
+  "@billingSeePlans": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPendingTitle": "Confirming your payment",
+  "@billingPendingTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPendingBody": "Your lessons start once the payment is confirmed.",
+  "@billingPendingBody": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPendingAction": "Check payment",
+  "@billingPendingAction": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPlanLine": "{plan} · {term}",
+  "@billingPlanLine": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "billingRenewsOn": "Renews on {date} for {amount}",
+  "@billingRenewsOn": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billingAutoRenewOn": "Auto-renewal is on",
+  "@billingAutoRenewOn": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingAutoRenewOff": "Auto-renewal is off",
+  "@billingAutoRenewOff": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingManageRenewal": "Manage renewal",
+  "@billingManageRenewal": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingDueSoonTitle": "Renews soon",
+  "@billingDueSoonTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingReviewRenewal": "Review renewal",
+  "@billingReviewRenewal": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPastDueTitle": "Payment needed",
+  "@billingPastDueTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPayNow": "Pay now",
+  "@billingPayNow": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingCancelledTitle": "Cancelled",
+  "@billingCancelledTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingEndsOn": "Ends on {date}",
+  "@billingEndsOn": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "billingExpiredTitle": "Ended",
+  "@billingExpiredTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingEndedOn": "Ended on {date}",
+  "@billingEndedOn": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "billingResubscribe": "Subscribe again",
+  "@billingResubscribe": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingNextStep": "This step opens in the next update.",
+  "@billingNextStep": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingWalletTitle": "Lesson credits",
+  "@billingWalletTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingCreditAvailable": "Available",
+  "@billingCreditAvailable": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingCreditReserved": "Booked",
+  "@billingCreditReserved": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingCreditConsumed": "Used",
+  "@billingCreditConsumed": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingCreditReturned": "Returned",
+  "@billingCreditReturned": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingCreditExpired": "Expired",
+  "@billingCreditExpired": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingCreditExpiringSoon": "Expiring soon",
+  "@billingCreditExpiringSoon": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingExpiringOn": "Expires on {date}",
+  "@billingExpiringOn": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "billingHistoryTitle": "History",
+  "@billingHistoryTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingHistoryEmpty": "No credit movements yet.",
+  "@billingHistoryEmpty": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingReasonBooked": "Lesson booked",
+  "@billingReasonBooked": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingReasonDone": "Lesson done",
+  "@billingReasonDone": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingReasonCancelledInTime": "Cancelled in time",
+  "@billingReasonCancelledInTime": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingReasonLateCancel": "Late cancellation",
+  "@billingReasonLateCancel": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingReasonTeacherAbsence": "Teacher was absent",
+  "@billingReasonTeacherAbsence": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingReasonExpired": "Credit expired",
+  "@billingReasonExpired": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingReasonRefund": "Refund",
+  "@billingReasonRefund": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingReasonRenewal": "Renewal",
+  "@billingReasonRenewal": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingCreditUp": "Adds {count} to your credits",
+  "@billingCreditUp": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "billingCreditDown": "Takes {count} from your credits",
+  "@billingCreditDown": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "billingPaymentsTitle": "Payments",
+  "@billingPaymentsTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPaymentsEmpty": "No payments yet.",
+  "@billingPaymentsEmpty": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPaymentPaid": "Paid",
+  "@billingPaymentPaid": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPaymentPending": "Pending",
+  "@billingPaymentPending": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPaymentFailed": "Failed",
+  "@billingPaymentFailed": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPaymentRefunded": "Refunded",
+  "@billingPaymentRefunded": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPaymentDetail": "Payment details",
+  "@billingPaymentDetail": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPaymentMethod": "Method",
+  "@billingPaymentMethod": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPaymentReference": "Reference",
+  "@billingPaymentReference": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPaymentDate": "Date",
+  "@billingPaymentDate": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingRefundRequest": "Request a refund",
+  "@billingRefundRequest": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingInvoicesTitle": "Invoices and receipts",
+  "@billingInvoicesTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingInvoicesEmpty": "No invoices yet.",
+  "@billingInvoicesEmpty": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingInvoiceKind": "Invoice",
+  "@billingInvoiceKind": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingReceiptKind": "Receipt",
+  "@billingReceiptKind": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingOpenPdf": "Open PDF",
+  "@billingOpenPdf": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingOpening": "Opening…",
+  "@billingOpening": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingOpenFailed": "We couldn’t open this document. Try again.",
+  "@billingOpenFailed": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingChangeTitle": "Change or cancel your plan",
+  "@billingChangeTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingChangeBody": "Our team will help you with this.",
+  "@billingChangeBody": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingContactSupport": "Contact support",
+  "@billingContactSupport": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingAsOf": "Showing your last view from {time}. Actions are off until you reconnect.",
+  "@billingAsOf": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "accountSubscription": "Subscription",
+  "@accountSubscription": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "accountSubscriptionSub": "Plan, credits, payments and invoices",
+  "@accountSubscriptionSub": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "billingPlanTitle": "Your plan",
+  "@billingPlanTitle": {
+    "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
   }
 }
