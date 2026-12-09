@@ -91,6 +91,14 @@ class MakeupViewModel {
     }
   }
 
+  /// After a failure: reload when there is no offer yet, otherwise back to
+  /// the times (the same Idempotency-Keys are reused).
+  Future<void> retry() async {
+    if (phase.state.data != MakeupPhase.failed) return;
+    if (offer.state.data == null) return start();
+    phase.onUpdateData(MakeupPhase.ready);
+  }
+
   void _handle(Failure f) {
     if (_isDisposed) return;
     lastFailure = f;
