@@ -8,6 +8,7 @@ import '../../../core/base/dependency_injection.dart';
 import '../../../core/blocs/generic_cubit/generic_cubit.dart';
 import '../../../core/common/clock.dart';
 import '../../../core/common/join_window.dart';
+import '../../../core/config/feature_flags.dart';
 import '../../../core/contracts/learning_models.dart';
 import '../../../core/contracts/session_models.dart';
 import '../../../core/contracts/shared_views.dart';
@@ -19,10 +20,12 @@ import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../../../shared/widgets/next_lesson_summary.dart';
 import '../domain/entities/schedule_entities.dart';
+import 'change/lesson_manage_sheet.dart';
 import 'view_models/schedule_view_model.dart';
 
 part 'items/date_leaf.dart';
 part 'items/lesson_card.dart';
+part 'items/lesson_manage_link.dart';
 part 'items/schedule_body.dart';
 part 'items/schedule_hero.dart';
 
