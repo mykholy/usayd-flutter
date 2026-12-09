@@ -2603,4 +2603,168 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get billingPlanTitle => 'باقتك';
+
+  @override
+  String get lessonManageAction => 'إدارة الحصة';
+
+  @override
+  String get lessonManageTitle => 'إدارة هذه الحصة';
+
+  @override
+  String get lessonManageCancel => 'إلغاء الحصة';
+
+  @override
+  String get lessonManageMove => 'تغيير الموعد';
+
+  @override
+  String get lessonManageMakeup => 'حجز حصة تعويضية';
+
+  @override
+  String get lessonManageNone => 'لا يمكن تغيير هذه الحصة.';
+
+  @override
+  String get lessonManageFailed => 'تعذّر تحميل خيارات هذه الحصة.';
+
+  @override
+  String lessonRequestPending(String time) {
+    return 'بانتظار ردّ المعلم على طلبك لموعد $time.';
+  }
+
+  @override
+  String get lessonRequestApproved => 'وافق المعلم على الموعد الجديد.';
+
+  @override
+  String get lessonRequestDeclined =>
+      'لم يتمكن المعلم من هذا الموعد، وتبقى حصتك كما هي.';
+
+  @override
+  String get lessonRequestExpired => 'انتهت مهلة الطلب، وتبقى حصتك كما هي.';
+
+  @override
+  String get lessonRequestSuggested => 'مواعيد يقترحها المعلم';
+
+  @override
+  String get lessonCancelTitle => 'إلغاء هذه الحصة؟';
+
+  @override
+  String get lessonCancelReturned => 'يعود رصيدك';
+
+  @override
+  String get lessonCancelUsed => 'يُستهلك رصيد الحصة';
+
+  @override
+  String get lessonCancelKeep => 'إبقاء الحصة';
+
+  @override
+  String get lessonCancelNoUndo => 'لا يمكن التراجع عن الإلغاء.';
+
+  @override
+  String get lessonCancelChanged =>
+      'تغيّرت النتيجة منذ فتحت الشاشة. اقرأها مرة أخرى.';
+
+  @override
+  String get lessonCancelDoneReturned => 'أُلغيت الحصة وأُعيد رصيدك.';
+
+  @override
+  String get lessonCancelDoneUsed => 'أُلغيت الحصة واستُهلك رصيدها.';
+
+  @override
+  String get lessonCancelBookAgain => 'احجز من جديد';
+
+  @override
+  String get lessonCancelFailed => 'تعذّر إلغاء الحصة، ولم يتغير شيء.';
+
+  @override
+  String get lessonMoveTitle => 'تغيير الموعد';
+
+  @override
+  String lessonMoveYourZone(String zone) {
+    return 'المواعيد بتوقيتك ($zone)';
+  }
+
+  @override
+  String lessonMoveTeacherTime(String time) {
+    return 'بتوقيت المعلم: $time';
+  }
+
+  @override
+  String get lessonMoveNoRoom => 'لا يوجد وقت متاح لدى المعلم الآن.';
+
+  @override
+  String get lessonMoveTaken => 'حُجز هذا الموعد للتو. اختر موعدًا آخر.';
+
+  @override
+  String get lessonMoveConfirm => 'تأكيد الموعد الجديد';
+
+  @override
+  String get lessonMoveSend => 'إرسال الطلب إلى المعلم';
+
+  @override
+  String lessonMoveDone(String time) {
+    return 'انتقلت حصتك إلى $time.';
+  }
+
+  @override
+  String get lessonMoveRequested =>
+      'أُرسل الطلب. تبقى حصتك كما هي حتى يردّ المعلم.';
+
+  @override
+  String get lessonMoveFailed => 'تعذّر تغيير الموعد، وحصتك كما هي.';
+
+  @override
+  String get makeupTitle => 'حجز حصة تعويضية';
+
+  @override
+  String get makeupBody =>
+      'أُعيد رصيدك. اختر موعدًا لحصة تعويضية أو احتفظ بالرصيد.';
+
+  @override
+  String makeupEnds(String time) {
+    return 'ينتهي هذا العرض $time';
+  }
+
+  @override
+  String get makeupBook => 'احجز هذا الموعد';
+
+  @override
+  String get makeupKeep => 'احتفظ بالرصيد';
+
+  @override
+  String makeupBooked(String time) {
+    return 'حُجزت الحصة التعويضية في $time.';
+  }
+
+  @override
+  String get makeupKept => 'يبقى الرصيد في محفظتك.';
+
+  @override
+  String get makeupExpired => 'انتهى هذا العرض ويبقى رصيدك في محفظتك.';
+
+  @override
+  String get makeupFailed => 'تعذّر إتمام ذلك، ولم يتغير شيء.';
+
+  @override
+  String get creditsLeftTitle => 'رصيد الحصص';
+
+  @override
+  String creditsLeftCount(String count) {
+    return 'المتبقي $count';
+  }
+
+  @override
+  String get creditsLeftBook => 'احجز حصة إضافية';
+
+  @override
+  String get creditsLeftNone => 'لا يوجد رصيد';
+
+  @override
+  String creditsLeftRenews(String date) {
+    return 'تتجدد باقتك في $date.';
+  }
+
+  @override
+  String get creditsLeftChange => 'تغيير الباقة';
+
+  @override
+  String get creditsLeftTopUp => 'شحن الرصيد';
 }

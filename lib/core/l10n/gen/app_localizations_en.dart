@@ -2601,4 +2601,175 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingPlanTitle => 'Your plan';
+
+  @override
+  String get lessonManageAction => 'Manage lesson';
+
+  @override
+  String get lessonManageTitle => 'Manage this lesson';
+
+  @override
+  String get lessonManageCancel => 'Cancel the lesson';
+
+  @override
+  String get lessonManageMove => 'Change the time';
+
+  @override
+  String get lessonManageMakeup => 'Book a makeup lesson';
+
+  @override
+  String get lessonManageNone => 'Nothing can be changed on this lesson.';
+
+  @override
+  String get lessonManageFailed =>
+      'We couldn\'t load the options for this lesson.';
+
+  @override
+  String lessonRequestPending(String time) {
+    return 'Waiting for the teacher to answer your request for $time.';
+  }
+
+  @override
+  String get lessonRequestApproved => 'The teacher approved the new time.';
+
+  @override
+  String get lessonRequestDeclined =>
+      'The teacher couldn\'t make that time. Your lesson stays as it is.';
+
+  @override
+  String get lessonRequestExpired =>
+      'The request expired. Your lesson stays as it is.';
+
+  @override
+  String get lessonRequestSuggested => 'Times the teacher suggests';
+
+  @override
+  String get lessonCancelTitle => 'Cancel this lesson?';
+
+  @override
+  String get lessonCancelReturned => 'Your credit comes back';
+
+  @override
+  String get lessonCancelUsed => 'The lesson credit is used';
+
+  @override
+  String get lessonCancelKeep => 'Keep the lesson';
+
+  @override
+  String get lessonCancelNoUndo => 'This can\'t be undone.';
+
+  @override
+  String get lessonCancelChanged =>
+      'The outcome changed since you opened this. Please read it again.';
+
+  @override
+  String get lessonCancelDoneReturned =>
+      'Lesson cancelled. Your credit was returned.';
+
+  @override
+  String get lessonCancelDoneUsed =>
+      'Lesson cancelled. The lesson credit was used.';
+
+  @override
+  String get lessonCancelBookAgain => 'Book again';
+
+  @override
+  String get lessonCancelFailed =>
+      'We couldn\'t cancel the lesson. Nothing changed.';
+
+  @override
+  String get lessonMoveTitle => 'Change the time';
+
+  @override
+  String lessonMoveYourZone(String zone) {
+    return 'Times in your time zone ($zone)';
+  }
+
+  @override
+  String lessonMoveTeacherTime(String time) {
+    return 'Teacher\'s time: $time';
+  }
+
+  @override
+  String get lessonMoveNoRoom => 'The teacher has no free times right now.';
+
+  @override
+  String get lessonMoveTaken => 'That time was just taken. Choose another.';
+
+  @override
+  String get lessonMoveConfirm => 'Confirm the new time';
+
+  @override
+  String get lessonMoveSend => 'Send the request to the teacher';
+
+  @override
+  String lessonMoveDone(String time) {
+    return 'Your lesson moved to $time.';
+  }
+
+  @override
+  String get lessonMoveRequested =>
+      'Request sent. Your lesson stays as it is until the teacher answers.';
+
+  @override
+  String get lessonMoveFailed =>
+      'We couldn\'t change the time. Your lesson is unchanged.';
+
+  @override
+  String get makeupTitle => 'Book a makeup lesson';
+
+  @override
+  String get makeupBody =>
+      'Your credit was returned. Choose a time for a makeup lesson, or keep the credit.';
+
+  @override
+  String makeupEnds(String time) {
+    return 'This offer ends $time';
+  }
+
+  @override
+  String get makeupBook => 'Book this time';
+
+  @override
+  String get makeupKeep => 'Keep the credit';
+
+  @override
+  String makeupBooked(String time) {
+    return 'Makeup lesson booked for $time.';
+  }
+
+  @override
+  String get makeupKept => 'The credit stays in your wallet.';
+
+  @override
+  String get makeupExpired =>
+      'This offer has ended. Your credit stays in your wallet.';
+
+  @override
+  String get makeupFailed => 'We couldn\'t complete that. Nothing changed.';
+
+  @override
+  String get creditsLeftTitle => 'Lesson credits';
+
+  @override
+  String creditsLeftCount(String count) {
+    return '$count left';
+  }
+
+  @override
+  String get creditsLeftBook => 'Book another lesson';
+
+  @override
+  String get creditsLeftNone => 'No credits left';
+
+  @override
+  String creditsLeftRenews(String date) {
+    return 'Your plan renews on $date.';
+  }
+
+  @override
+  String get creditsLeftChange => 'Change plan';
+
+  @override
+  String get creditsLeftTopUp => 'Top up';
 }

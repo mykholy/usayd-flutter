@@ -4435,6 +4435,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your plan'**
   String get billingPlanTitle;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage lesson'**
+  String get lessonManageAction;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage this lesson'**
+  String get lessonManageTitle;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the lesson'**
+  String get lessonManageCancel;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the time'**
+  String get lessonManageMove;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a makeup lesson'**
+  String get lessonManageMakeup;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing can be changed on this lesson.'**
+  String get lessonManageNone;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load the options for this lesson.'**
+  String get lessonManageFailed;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the teacher to answer your request for {time}.'**
+  String lessonRequestPending(String time);
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher approved the new time.'**
+  String get lessonRequestApproved;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher couldn\'t make that time. Your lesson stays as it is.'**
+  String get lessonRequestDeclined;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The request expired. Your lesson stays as it is.'**
+  String get lessonRequestExpired;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Times the teacher suggests'**
+  String get lessonRequestSuggested;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this lesson?'**
+  String get lessonCancelTitle;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your credit comes back'**
+  String get lessonCancelReturned;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The lesson credit is used'**
+  String get lessonCancelUsed;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the lesson'**
+  String get lessonCancelKeep;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone.'**
+  String get lessonCancelNoUndo;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The outcome changed since you opened this. Please read it again.'**
+  String get lessonCancelChanged;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson cancelled. Your credit was returned.'**
+  String get lessonCancelDoneReturned;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson cancelled. The lesson credit was used.'**
+  String get lessonCancelDoneUsed;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Book again'**
+  String get lessonCancelBookAgain;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t cancel the lesson. Nothing changed.'**
+  String get lessonCancelFailed;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the time'**
+  String get lessonMoveTitle;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Times in your time zone ({zone})'**
+  String lessonMoveYourZone(String zone);
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher\'s time: {time}'**
+  String lessonMoveTeacherTime(String time);
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The teacher has no free times right now.'**
+  String get lessonMoveNoRoom;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'That time was just taken. Choose another.'**
+  String get lessonMoveTaken;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the new time'**
+  String get lessonMoveConfirm;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the request to the teacher'**
+  String get lessonMoveSend;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lesson moved to {time}.'**
+  String lessonMoveDone(String time);
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. Your lesson stays as it is until the teacher answers.'**
+  String get lessonMoveRequested;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t change the time. Your lesson is unchanged.'**
+  String get lessonMoveFailed;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a makeup lesson'**
+  String get makeupTitle;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your credit was returned. Choose a time for a makeup lesson, or keep the credit.'**
+  String get makeupBody;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This offer ends {time}'**
+  String makeupEnds(String time);
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Book this time'**
+  String get makeupBook;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the credit'**
+  String get makeupKeep;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Makeup lesson booked for {time}.'**
+  String makeupBooked(String time);
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The credit stays in your wallet.'**
+  String get makeupKept;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This offer has ended. Your credit stays in your wallet.'**
+  String get makeupExpired;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t complete that. Nothing changed.'**
+  String get makeupFailed;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson credits'**
+  String get creditsLeftTitle;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left'**
+  String creditsLeftCount(String count);
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Book another lesson'**
+  String get creditsLeftBook;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'No credits left'**
+  String get creditsLeftNone;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan renews on {date}.'**
+  String creditsLeftRenews(String date);
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Change plan'**
+  String get creditsLeftChange;
+
+  /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up'**
+  String get creditsLeftTopUp;
 }
 
 class _AppLocalizationsDelegate
