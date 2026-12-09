@@ -42,10 +42,18 @@ class _LessonCard extends StatelessWidget {
             Container(height: UsaydSize.hairline, color: c.line),
             Padding(
               padding: const EdgeInsets.all(UsaydSpace.s12),
-              child: _JoinFooter(
-                entry: entry,
-                open: open,
-                viewModel: viewModel,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: UsaydSpace.s6,
+                children: [
+                  _JoinFooter(entry: entry, open: open, viewModel: viewModel),
+                  if (_ManageLink.shows(context))
+                    _ManageLink(
+                      entry: entry,
+                      zoneId: zoneId,
+                      viewModel: viewModel,
+                    ),
+                ],
               ),
             ),
           ],
