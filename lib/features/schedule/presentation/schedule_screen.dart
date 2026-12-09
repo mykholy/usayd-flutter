@@ -20,12 +20,13 @@ import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../../../shared/widgets/next_lesson_summary.dart';
 import '../domain/entities/schedule_entities.dart';
+import 'change/credits_left_card.dart';
 import 'change/lesson_manage_sheet.dart';
 import 'view_models/schedule_view_model.dart';
 
 part 'items/date_leaf.dart';
 part 'items/lesson_card.dart';
-part 'items/lesson_manage_link.dart';
+part 'items/lesson_card_footer.dart';
 part 'items/schedule_body.dart';
 part 'items/schedule_hero.dart';
 

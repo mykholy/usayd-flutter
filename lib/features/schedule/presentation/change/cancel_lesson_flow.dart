@@ -204,8 +204,9 @@ class _Done extends StatelessWidget {
           icon: UsaydIcons.calendarPlus,
           expand: true,
           onPressed: () {
+            final router = GoRouter.of(context);
             Navigator.of(context).pop();
-            context.push(AppRoute.web(WebDestination.booking));
+            unawaited(router.push(AppRoute.web(WebDestination.booking)));
           },
         ),
         UsaydButton(

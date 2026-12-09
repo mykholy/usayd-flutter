@@ -86,6 +86,8 @@ class _ScheduleBody extends StatelessWidget {
                       ),
                     ),
               ),
+            if (sl<FeatureFlags>().lessonChangesV1 && upcoming)
+              CreditsLeftCard(zoneId: view.zoneId, refreshOn: view),
             UsaydButton(
               label: l10n.scheduleBook,
               icon: UsaydIcons.calendarPlus,
