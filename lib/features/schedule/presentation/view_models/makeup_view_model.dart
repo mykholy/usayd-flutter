@@ -28,7 +28,9 @@ class MakeupViewModel {
   final String offerId;
   bool _isDisposed = false;
 
-  final String _acceptKey = newIdempotencyKey();
+  /// One key per chosen time, reused when the same time is retried.
+  String _acceptKey = newIdempotencyKey();
+  DateTime? _acceptKeyFor;
   final String _keepKey = newIdempotencyKey();
 
   final GenericCubit<MakeupPhase> phase = GenericCubit(MakeupPhase.loading);
@@ -59,6 +61,10 @@ class MakeupViewModel {
     final slot = selected.state.data;
     if (slot == null || phase.state.data != MakeupPhase.ready) return;
     phase.onUpdateData(MakeupPhase.submitting);
+    if (_acceptKeyFor != slot) {
+      _acceptKey = newIdempotencyKey();
+      _acceptKeyFor = slot;
+    }
     try {
       final at = await _repository.acceptMakeup(
         offerId: offerId,
