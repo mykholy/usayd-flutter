@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../shared/widgets/context_format.dart';
 import '../../today/presentation/widgets/home_showcase.dart';
+import '../domain/entities/billing_entities.dart';
 import '../domain/entities/subscription_entities.dart';
 
 /// “349 SAR” · “٣٤٩ ر.س”: integer minor units, no floating point; whole
@@ -35,4 +36,10 @@ extension PlanTermLabels on PlanTerm {
     PlanTerm.quarterly => context.l10n.planBilledQuarterly,
     PlanTerm.annual => context.l10n.planBilledAnnual,
   };
+}
+
+extension MoneyText on Money {
+  /// The amount as the server sent it, in the learner's digits.
+  String text(BuildContext context) =>
+      planMoney(context, minor, currency, exponent: exponent);
 }
