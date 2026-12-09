@@ -1,0 +1,136 @@
+part of '../billing_screen.dart';
+
+/// One card per state. The main action opens the screen that owns it; the
+/// pay, confirm and renewal screens are later steps (USYD-777, 780), so
+/// those actions say so for now.
+class _StatusCard extends StatelessWidget {
+  const _StatusCard({
+    required this.summary,
+    required this.zone,
+    required this.readOnly,
+  });
+
+  final SubscriptionSummary summary;
+  final String zone;
+  final bool readOnly;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final c = context.tokens;
+    final fmt = context.fmt;
+    final s = summary;
+    final next = s.nextChargeUtc;
+    final amount = s.nextCharge;
+    final plan = s.planName;
+    final term = s.term;
+    final (title, label, action) = _copy(context);
+    return UsaydCard(
+      key: ValueKey('billing-status-${s.status.name}'),
+      variant: UsaydCardVariant.featured,
+      title: title,
+      icon: UsaydIcons.sparkles,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: UsaydSpace.s8,
+        children: [
+          if (s.status == BillingStatus.none)
+            Text(l10n.billingNoneBody, style: context.type.body),
+          if (s.status == BillingStatus.pendingPayment)
+            Text(l10n.billingPendingBody, style: context.type.body),
+          if (plan != null && term != null)
+            Text(
+              l10n.billingPlanLine(context.loc(plan), term.label(context)),
+              style: context.type.label,
+            ),
+          if (next != null && amount != null)
+            Text(
+              l10n.billingRenewsOn(
+                fmt.longDate(next, zone),
+                amount.text(context),
+              ),
+              style: context.type.body,
+            ),
+          if (s.status == BillingStatus.active ||
+              s.status == BillingStatus.renewalDueSoon)
+            Text(
+              s.autoRenews ? l10n.billingAutoRenewOn : l10n.billingAutoRenewOff,
+              style: context.type.caption.copyWith(color: c.tx2),
+            ),
+          _note(context, s.priceChange, AlertTone.warn),
+          _note(context, s.issue, AlertTone.err),
+          _note(context, s.atRisk, AlertTone.warn),
+          if (s.status == BillingStatus.cancelled && s.endsAtUtc != null)
+            Text(
+              l10n.billingEndsOn(fmt.longDate(s.endsAtUtc!, zone)),
+              style: context.type.body,
+            ),
+          if (s.status == BillingStatus.expired && s.endsAtUtc != null)
+            Text(
+              l10n.billingEndedOn(fmt.longDate(s.endsAtUtc!, zone)),
+              style: context.type.body,
+            ),
+          _note(context, s.unusedCreditsNote, AlertTone.info),
+          if (label != null)
+            UsaydButton(
+              key: const ValueKey('billing-status-action'),
+              label: label,
+              onPressed: readOnly ? null : action,
+              disabledReason: readOnly ? l10n.stateOfflineTitle : null,
+              expand: true,
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _note(BuildContext context, LocalizedText? text, AlertTone tone) =>
+      text == null
+      ? const SizedBox.shrink()
+      : InlineAlert(title: context.loc(text), tone: tone);
+
+  /// The title, the action label (null: no action) and what
+  /// the action does.
+  (String, String?, VoidCallback?) _copy(BuildContext context) {
+    final l10n = context.l10n;
+    void later() => context.toast.info(l10n.billingNextStep);
+    void plans() => unawaited(context.push(AppRoute.plans));
+    return switch (summary.status) {
+      BillingStatus.none => (
+        l10n.billingNoneTitle,
+        l10n.billingSeePlans,
+        plans,
+      ),
+      BillingStatus.pendingPayment => (
+        l10n.billingPendingTitle,
+        l10n.billingPendingAction,
+        later,
+      ),
+      BillingStatus.active => (
+        l10n.billingPlanTitle,
+        l10n.billingManageRenewal,
+        later,
+      ),
+      BillingStatus.renewalDueSoon => (
+        l10n.billingDueSoonTitle,
+        l10n.billingReviewRenewal,
+        later,
+      ),
+      BillingStatus.pastDue => (
+        l10n.billingPastDueTitle,
+        l10n.billingPayNow,
+        later,
+      ),
+      BillingStatus.cancelled => (
+        l10n.billingCancelledTitle,
+        summary.canResubscribe ? l10n.billingResubscribe : null,
+        plans,
+      ),
+      BillingStatus.expired => (
+        l10n.billingExpiredTitle,
+        summary.canResubscribe ? l10n.billingResubscribe : null,
+        plans,
+      ),
+    };
+  }
+}
