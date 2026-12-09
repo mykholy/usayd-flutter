@@ -12,6 +12,7 @@ import '../../domain/repositories/lesson_change_repository.dart';
 import '../view_models/lesson_manage_view_model.dart';
 import 'cancel_lesson_flow.dart';
 import 'change_format.dart';
+import 'reschedule_flow.dart';
 
 /// Opens “Manage lesson” for [entry] (USYD-781). What can be done comes from
 /// the server; [onChanged] refreshes the Schedule after a change.
@@ -29,7 +30,7 @@ Future<void> showLessonManage(
       LessonManageSheet(entry: entry, zoneId: zoneId, onChanged: onChanged),
 );
 
-enum _Stage { menu, cancel }
+enum _Stage { menu, cancel, move }
 
 class LessonManageSheet extends StatefulWidget {
   const LessonManageSheet({
@@ -108,10 +109,17 @@ class _LessonManageSheetState extends State<LessonManageSheet> {
                     manage: m,
                     zoneId: widget.zoneId,
                     onCancel: () => _show(_Stage.cancel),
+                    onMove: () => _show(_Stage.move),
                   ),
                 ),
                 _Stage.cancel => CancelLessonFlow(
                   bookingId: booking.id,
+                  onBack: _back,
+                  onChanged: _changed,
+                ),
+                _Stage.move => RescheduleFlow(
+                  bookingId: booking.id,
+                  zoneId: widget.zoneId,
                   onBack: _back,
                   onChanged: _changed,
                 ),
@@ -130,18 +138,24 @@ class _ManageMenu extends StatelessWidget {
     required this.manage,
     required this.zoneId,
     required this.onCancel,
+    required this.onMove,
   });
 
   final LessonManage manage;
   final String zoneId;
   final VoidCallback onCancel;
+  final VoidCallback onMove;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final note = manage.outcomeNote;
     final request = manage.request;
-    final any = manage.canCancel || request != null || note != null;
+    final any =
+        manage.canCancel ||
+        manage.canReschedule ||
+        request != null ||
+        note != null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: UsaydSpace.s12,
@@ -149,6 +163,13 @@ class _ManageMenu extends StatelessWidget {
         if (note != null)
           InlineAlert(tone: AlertTone.info, title: context.loc(note)),
         if (request != null) _RequestAlert(request: request, zoneId: zoneId),
+        if (manage.canReschedule)
+          ListRow(
+            key: const ValueKey('manage-move'),
+            leadingIcon: UsaydIcons.calendarClock,
+            title: l10n.lessonManageMove,
+            onTap: onMove,
+          ),
         if (manage.canCancel)
           ListRow(
             key: const ValueKey('manage-cancel'),
