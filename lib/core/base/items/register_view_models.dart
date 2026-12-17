@@ -22,6 +22,7 @@ void _registerViewModels() {
     )
     ..registerFactory(() => RenewalViewModel(repository: sl()))
     ..registerFactory(() => PriceGateViewModel(repository: sl(), flags: sl()))
+    ..registerFactory(() => RenewNowViewModel(repository: sl()))
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl(), clock: sl()))
     ..registerLazySingleton(() => ChatUnreadBadge(sl()))

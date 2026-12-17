@@ -1,8 +1,8 @@
 part of '../billing_screen.dart';
 
 /// One card per state. The main action opens the screen that owns it; the
-/// pay, confirm and renewal screens are later steps (USYD-777, 780), so
-/// those actions say so for now.
+/// pay and confirm screens are a later step (USYD-777), so those actions say
+/// so for now.
 class _StatusCard extends StatelessWidget {
   const _StatusCard({
     required this.summary,
@@ -101,6 +101,15 @@ class _StatusCard extends StatelessWidget {
     final l10n = context.l10n;
     void later() => context.toast.info(l10n.billingNextStep);
     void plans() => unawaited(context.push(AppRoute.plans));
+    // The server's offer fills the plan, the teacher and, when those times are
+    // still free, the weekly pattern; without an offer the learner picks again.
+    void resubscribe() {
+      final offer = renewal?.resubscribe;
+      if (offer == null) return plans();
+      prefillResubscribe(sl<SubscribeDraft>(), offer);
+      unawaited(context.push(AppRoute.subscribeSchedule));
+    }
+
     return switch (summary.status) {
       BillingStatus.none => (
         l10n.billingNoneTitle,
@@ -138,22 +147,25 @@ class _StatusCard extends StatelessWidget {
                   onChanged: onChanged,
                 ),
               )
+            // The learner completes this renewal: the server's quote (G6).
+            : renewal?.charge == RenewalCharge.learner
+            ? () => unawaited(showRenewNowSheet(context, zone: zone))
             : later,
       ),
       BillingStatus.pastDue => (
         l10n.billingPastDueTitle,
         l10n.billingPayNow,
-        later,
+        () => unawaited(showRenewNowSheet(context, zone: zone)),
       ),
       BillingStatus.cancelled => (
         l10n.billingCancelledTitle,
         summary.canResubscribe ? l10n.billingResubscribe : null,
-        plans,
+        resubscribe,
       ),
       BillingStatus.expired => (
         l10n.billingExpiredTitle,
         summary.canResubscribe ? l10n.billingResubscribe : null,
-        plans,
+        resubscribe,
       ),
     };
   }
