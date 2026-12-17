@@ -2601,4 +2601,122 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get billingPlanTitle => 'Your plan';
+
+  @override
+  String get renewalAutoRenew => 'Auto-renew';
+
+  @override
+  String get renewalServerCharges =>
+      'We charge your saved payment method on the renewal date and tell you the result.';
+
+  @override
+  String get renewalLearnerCharges => 'This renewal needs you to complete it.';
+
+  @override
+  String renewalGraceEnds(String date) {
+    return 'Grace period ends on $date.';
+  }
+
+  @override
+  String renewalCreditsExpire(String date) {
+    return 'Unused credits expire on $date.';
+  }
+
+  @override
+  String get renewalReviewPrice => 'Review the new price';
+
+  @override
+  String renewalPriceAlert(String date, String from, String to) {
+    return 'The renewal price changes on $date: $from → $to';
+  }
+
+  @override
+  String get renewalRenewNow => 'Renew now';
+
+  @override
+  String get renewalOffTitle => 'Turn off auto-renew?';
+
+  @override
+  String get renewalOnTitle => 'Turn on auto-renew?';
+
+  @override
+  String get renewalOffConfirm => 'Turn off auto-renew';
+
+  @override
+  String get renewalOnConfirm => 'Turn on auto-renew';
+
+  @override
+  String renewalConsent(String price) {
+    return 'I agree to renew automatically at $price.';
+  }
+
+  @override
+  String get renewalChanged =>
+      'This changed since you opened it. Please read it again.';
+
+  @override
+  String get renewalDoneOff => 'Auto-renew is off.';
+
+  @override
+  String get renewalDoneOn => 'Auto-renew is on.';
+
+  @override
+  String get renewalFailed =>
+      'We couldn\'t change auto-renew. Nothing changed.';
+
+  @override
+  String get priceChangeTitle => 'The renewal price is changing';
+
+  @override
+  String priceChangeFrom(String price) {
+    return 'Now: $price';
+  }
+
+  @override
+  String priceChangeTo(String date, String price) {
+    return 'From $date: $price';
+  }
+
+  @override
+  String get priceChangeAccept => 'Accept the new price';
+
+  @override
+  String get priceChangeTurnOff => 'Turn off renewal';
+
+  @override
+  String get priceChangePlan => 'Change plan';
+
+  @override
+  String get priceChangeChanged =>
+      'The price changed again. Please read it again.';
+
+  @override
+  String get priceChangeMust =>
+      'Please answer before you continue. Your plan does not renew at a new price without your answer.';
+
+  @override
+  String get priceChangeSaved => 'Your answer is saved.';
+
+  @override
+  String get priceChangeFailed =>
+      'We couldn\'t save your answer. Nothing changed.';
+
+  @override
+  String get renewNowTitle => 'Renew your plan';
+
+  @override
+  String renewNowTotal(String price) {
+    return 'Total: $price';
+  }
+
+  @override
+  String renewNowValid(String time) {
+    return 'This quote is valid until $time.';
+  }
+
+  @override
+  String get renewNowLater => 'Payment arrives in a later step.';
+
+  @override
+  String get renewNowFailed => 'We couldn\'t get a quote. Nothing changed.';
 }
