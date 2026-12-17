@@ -129,7 +129,16 @@ class _StatusCard extends StatelessWidget {
       BillingStatus.renewalDueSoon => (
         l10n.billingDueSoonTitle,
         l10n.billingReviewRenewal,
-        later,
+        renewal?.priceChange != null
+            ? () => unawaited(
+                showPriceChangeSheet(
+                  context,
+                  notice: renewal!.priceChange!,
+                  zone: zone,
+                  onChanged: onChanged,
+                ),
+              )
+            : later,
       ),
       BillingStatus.pastDue => (
         l10n.billingPastDueTitle,

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/design_system/design_system.dart';
 import '../../core/l10n/gen/app_localizations.dart';
+import '../../features/subscription/presentation/price_change_gate.dart';
 
 /// Which tab set a shell shows (§7.2).
 enum ShellKind { learner, teacher, kids }
@@ -37,12 +38,17 @@ class TabShell extends StatelessWidget {
       };
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: shell,
-    bottomNavigationBar: UsaydTabBar(
-      items: itemsFor(kind, context.l10n),
-      currentIndex: shell.currentIndex,
-      onTap: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final tabs = Scaffold(
+      body: shell,
+      bottomNavigationBar: UsaydTabBar(
+        items: itemsFor(kind, context.l10n),
+        currentIndex: shell.currentIndex,
+        onTap: (i) =>
+            shell.goBranch(i, initialLocation: i == shell.currentIndex),
+      ),
+    );
+    // A renewal price change must be answered (USYD-780).
+    return kind == ShellKind.learner ? PriceChangeGate(child: tabs) : tabs;
+  }
 }

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -155,6 +157,10 @@ class TestHarness {
     AppStatusScenario appStatus = AppStatusScenario.normal,
     StoreLauncher? store,
     bool onboarded = true,
+
+    /// Runs after the fixtures exist and before the app starts, so a test
+    /// can set the sample server up for what the first screen asks.
+    FutureOr<void> Function()? beforeLaunch,
   }) async {
     setBreakpoint(tester, breakpoint);
     if (!motion) reduceMotion(tester);
@@ -179,6 +185,7 @@ class TestHarness {
         interfaceMode: mode,
       ),
     );
+    await beforeLaunch?.call();
     await tester.pumpWidget(const UsaydApp(showSampleMarkers: true));
     await tester.pump(const Duration(milliseconds: 900));
     await tester.pumpAndSettle();
