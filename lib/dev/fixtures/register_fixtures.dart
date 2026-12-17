@@ -25,6 +25,7 @@ import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/subscription/data/datasources/billing_remote_data_source.dart';
+import '../../features/subscription/data/datasources/renewal_remote_data_source.dart';
 import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
 import '../../features/subscription/data/url_invoice_opener.dart';
 import '../../features/subscription/domain/invoice_opener.dart';
@@ -41,6 +42,7 @@ import 'fixture_consultation_data_source.dart';
 import 'fixture_learning_data_sources.dart';
 import 'fixture_network.dart';
 import 'fixture_profile_data_sources.dart';
+import 'fixture_renewal_data_source.dart';
 import 'fixture_scenario.dart';
 import 'fixture_session_data_sources.dart';
 import 'fixture_subscription_data_source.dart';
@@ -64,6 +66,7 @@ DataSourceRegistrarFn registerFixtureDataSources({
     final time = FixtureTime(clock);
     final network = FixtureNetwork(s, device: device);
     final signIn = auth ?? FixtureAuthDataSource();
+    final billing = FixtureBillingDataSource(s, time);
     // The sample socket drops with the app connection (dev menu “server
     // down”, airplane mode), so queued messages can be tried.
     final chat = FixtureChatDataSource(
@@ -94,8 +97,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<SubscriptionRemoteDataSource>(
         FixtureSubscriptionDataSource(s, time),
       )
-      ..registerSingleton<BillingRemoteDataSource>(
-        FixtureBillingDataSource(s, time),
+      ..registerSingleton<BillingRemoteDataSource>(billing)
+      ..registerSingleton<RenewalRemoteDataSource>(
+        FixtureRenewalDataSource(s, time, billing),
       )
       ..registerSingleton<InvoiceOpener>(invoices)
       ..registerSingleton<AuthRemoteDataSource>(signIn)

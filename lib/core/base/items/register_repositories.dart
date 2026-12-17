@@ -12,6 +12,9 @@ void _registerRepositories() {
     ..registerLazySingleton<BillingRepository>(
       () => BillingRepositoryImpl(sl()),
     )
+    ..registerLazySingleton<RenewalRepository>(
+      () => RenewalRepositoryImpl(sl()),
+    )
     ..registerLazySingleton<TodayRepository>(() => TodayRepositoryImpl(sl()))
     ..registerLazySingleton<ScheduleRepository>(
       () => ScheduleRepositoryImpl(sl()),
