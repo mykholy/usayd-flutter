@@ -4435,6 +4435,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your plan'**
   String get billingPlanTitle;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-renew'**
+  String get renewalAutoRenew;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We charge your saved payment method on the renewal date and tell you the result.'**
+  String get renewalServerCharges;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This renewal needs you to complete it.'**
+  String get renewalLearnerCharges;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Grace period ends on {date}.'**
+  String renewalGraceEnds(String date);
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Unused credits expire on {date}.'**
+  String renewalCreditsExpire(String date);
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the new price'**
+  String get renewalReviewPrice;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The renewal price changes on {date}: {from} → {to}'**
+  String renewalPriceAlert(String date, String from, String to);
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew now'**
+  String get renewalRenewNow;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off auto-renew?'**
+  String get renewalOffTitle;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on auto-renew?'**
+  String get renewalOnTitle;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off auto-renew'**
+  String get renewalOffConfirm;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on auto-renew'**
+  String get renewalOnConfirm;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to renew automatically at {price}.'**
+  String renewalConsent(String price);
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This changed since you opened it. Please read it again.'**
+  String get renewalChanged;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-renew is off.'**
+  String get renewalDoneOff;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-renew is on.'**
+  String get renewalDoneOn;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t change auto-renew. Nothing changed.'**
+  String get renewalFailed;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The renewal price is changing'**
+  String get priceChangeTitle;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {price}'**
+  String priceChangeFrom(String price);
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}: {price}'**
+  String priceChangeTo(String date, String price);
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the new price'**
+  String get priceChangeAccept;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off renewal'**
+  String get priceChangeTurnOff;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Change plan'**
+  String get priceChangePlan;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The price changed again. Please read it again.'**
+  String get priceChangeChanged;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Please answer before you continue. Your plan does not renew at a new price without your answer.'**
+  String get priceChangeMust;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is saved.'**
+  String get priceChangeSaved;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t save your answer. Nothing changed.'**
+  String get priceChangeFailed;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew your plan'**
+  String get renewNowTitle;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: {price}'**
+  String renewNowTotal(String price);
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This quote is valid until {time}.'**
+  String renewNowValid(String time);
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment arrives in a later step.'**
+  String get renewNowLater;
+
+  /// COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t get a quote. Nothing changed.'**
+  String get renewNowFailed;
 }
 
 class _AppLocalizationsDelegate
