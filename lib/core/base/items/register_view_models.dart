@@ -20,6 +20,7 @@ void _registerViewModels() {
     ..registerFactory(
       () => BillingViewModel(repository: sl(), clock: sl(), opener: sl()),
     )
+    ..registerFactory(() => RenewalViewModel(repository: sl()))
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl(), clock: sl()))
     ..registerLazySingleton(() => ChatUnreadBadge(sl()))
