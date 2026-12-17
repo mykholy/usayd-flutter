@@ -8,11 +8,15 @@ class _StatusCard extends StatelessWidget {
     required this.summary,
     required this.zone,
     required this.readOnly,
+    required this.onChanged,
+    this.renewal,
   });
 
   final SubscriptionSummary summary;
   final String zone;
   final bool readOnly;
+  final RenewalState? renewal;
+  final Future<void> Function() onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +58,9 @@ class _StatusCard extends StatelessWidget {
           if (s.status == BillingStatus.active ||
               s.status == BillingStatus.renewalDueSoon)
             Text(
-              s.autoRenews ? l10n.billingAutoRenewOn : l10n.billingAutoRenewOff,
+              (renewal?.autoRenew ?? s.autoRenews)
+                  ? l10n.billingAutoRenewOn
+                  : l10n.billingAutoRenewOff,
               style: context.type.caption.copyWith(color: c.tx2),
             ),
           _note(context, s.priceChange, AlertTone.warn),
@@ -109,7 +115,16 @@ class _StatusCard extends StatelessWidget {
       BillingStatus.active => (
         l10n.billingPlanTitle,
         l10n.billingManageRenewal,
-        later,
+        renewal?.canToggle == true
+            ? () => unawaited(
+                showAutoRenewSheet(
+                  context,
+                  subscriptionId: renewal!.subscriptionId,
+                  enable: !renewal!.autoRenew,
+                  onChanged: onChanged,
+                ),
+              )
+            : later,
       ),
       BillingStatus.renewalDueSoon => (
         l10n.billingDueSoonTitle,
