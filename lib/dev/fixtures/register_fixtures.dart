@@ -25,6 +25,7 @@ import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/subscription/data/datasources/billing_remote_data_source.dart';
+import '../../features/subscription/data/datasources/refund_remote_data_source.dart';
 import '../../features/subscription/data/datasources/renewal_remote_data_source.dart';
 import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
 import '../../features/subscription/data/url_invoice_opener.dart';
@@ -42,6 +43,7 @@ import 'fixture_consultation_data_source.dart';
 import 'fixture_learning_data_sources.dart';
 import 'fixture_network.dart';
 import 'fixture_profile_data_sources.dart';
+import 'fixture_refund_data_source.dart';
 import 'fixture_renewal_data_source.dart';
 import 'fixture_scenario.dart';
 import 'fixture_session_data_sources.dart';
@@ -100,6 +102,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<BillingRemoteDataSource>(billing)
       ..registerSingleton<RenewalRemoteDataSource>(
         FixtureRenewalDataSource(s, time, billing),
+      )
+      ..registerSingleton<RefundRemoteDataSource>(
+        FixtureRefundDataSource(s, time),
       )
       ..registerSingleton<InvoiceOpener>(invoices)
       ..registerSingleton<AuthRemoteDataSource>(signIn)
