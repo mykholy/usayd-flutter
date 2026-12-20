@@ -2717,4 +2717,102 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get renewNowFailed => 'تعذّر الحصول على عرض سعر، ولم يتغير شيء.';
+
+  @override
+  String get refundTitle => 'طلب استرداد';
+
+  @override
+  String get refundReasonLabel => 'ما سبب طلب الاسترداد؟';
+
+  @override
+  String get refundNoteLabel => 'هل هناك ما تود إخبارنا به؟ (اختياري)';
+
+  @override
+  String get refundSeePreview => 'اعرض ما سيحدث';
+
+  @override
+  String refundPreviewAmount(String amount) {
+    return 'المبلغ المسترد: $amount';
+  }
+
+  @override
+  String refundPreviewDeduction(String amount) {
+    return 'الخصم: $amount';
+  }
+
+  @override
+  String refundPreviewDuration(String duration) {
+    return 'المدة: $duration';
+  }
+
+  @override
+  String get refundChanged => 'تغيّر هذا. يرجى قراءته مرة أخرى.';
+
+  @override
+  String get refundConfirm => 'اطلب الاسترداد';
+
+  @override
+  String get refundEdit => 'تعديل إجابتي';
+
+  @override
+  String get refundDone => 'تم إرسال طلب الاسترداد.';
+
+  @override
+  String get refundFailed => 'تعذّر إرسال طلبك. لم يتغيّر شيء.';
+
+  @override
+  String get refundLoadFailed => 'تعذّر تحميل هذه الصفحة. لم يتغيّر شيء.';
+
+  @override
+  String get refundNotEligibleTitle => 'لا يمكن استرداد هذه الدفعة';
+
+  @override
+  String get refundGuardianOnly =>
+      'وليّ الأمر وحده يمكنه طلب الاسترداد في حساب الطفل.';
+
+  @override
+  String get refundTrackingTitle => 'طلب الاسترداد الخاص بك';
+
+  @override
+  String get refundViewRequest => 'عرض طلب الاسترداد';
+
+  @override
+  String get refundStatusRequested => 'تم الطلب';
+
+  @override
+  String get refundStatusUnderReview => 'قيد المراجعة';
+
+  @override
+  String get refundStatusApproved => 'تمت الموافقة';
+
+  @override
+  String get refundStatusRejected => 'مرفوض';
+
+  @override
+  String get refundStatusPaidOut => 'تم الدفع';
+
+  @override
+  String refundChip(String status) {
+    return 'الاسترداد: $status';
+  }
+
+  @override
+  String refundRequestedOn(String date) {
+    return 'تاريخ الطلب: $date';
+  }
+
+  @override
+  String refundRejectedWhy(String reason) {
+    return 'السبب: $reason';
+  }
+
+  @override
+  String refundPaidOn(String date) {
+    return 'تم الدفع بتاريخ $date';
+  }
+
+  @override
+  String refundPaidTo(String method) {
+    return 'وسيلة الدفع: $method';
+  }
 }

@@ -4627,6 +4627,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t get a quote. Nothing changed.'**
   String get renewNowFailed;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a refund'**
+  String get refundTitle;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you asking for a refund?'**
+  String get refundReasonLabel;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else we should know? (optional)'**
+  String get refundNoteLabel;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'See what happens'**
+  String get refundSeePreview;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'You get back: {amount}'**
+  String refundPreviewAmount(String amount);
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Deduction: {amount}'**
+  String refundPreviewDeduction(String amount);
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'How long it takes: {duration}'**
+  String refundPreviewDuration(String duration);
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This changed. Please read it again.'**
+  String get refundChanged;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Request the refund'**
+  String get refundConfirm;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my answer'**
+  String get refundEdit;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your refund request was sent.'**
+  String get refundDone;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t send your request. Nothing changed.'**
+  String get refundFailed;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load this. Nothing changed.'**
+  String get refundLoadFailed;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment can\'t be refunded'**
+  String get refundNotEligibleTitle;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a guardian can ask for a refund on a child\'s account.'**
+  String get refundGuardianOnly;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your refund request'**
+  String get refundTrackingTitle;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'View refund request'**
+  String get refundViewRequest;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get refundStatusRequested;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get refundStatusUnderReview;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get refundStatusApproved;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get refundStatusRejected;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out'**
+  String get refundStatusPaidOut;
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund: {status}'**
+  String refundChip(String status);
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested on {date}'**
+  String refundRequestedOn(String date);
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Why: {reason}'**
+  String refundRejectedWhy(String reason);
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid out on {date}'**
+  String refundPaidOn(String date);
+
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid to: {method}'**
+  String refundPaidTo(String method);
 }
 
 class _AppLocalizationsDelegate

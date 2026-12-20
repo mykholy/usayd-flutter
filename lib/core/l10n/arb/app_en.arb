@@ -2807,5 +2807,153 @@
   "renewNowFailed": "We couldn't get a quote. Nothing changed.",
   "@renewNowFailed": {
     "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "refundTitle": "Request a refund",
+  "@refundTitle": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundReasonLabel": "Why are you asking for a refund?",
+  "@refundReasonLabel": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundNoteLabel": "Anything else we should know? (optional)",
+  "@refundNoteLabel": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundSeePreview": "See what happens",
+  "@refundSeePreview": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundPreviewAmount": "You get back: {amount}",
+  "@refundPreviewAmount": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "refundPreviewDeduction": "Deduction: {amount}",
+  "@refundPreviewDeduction": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "refundPreviewDuration": "How long it takes: {duration}",
+  "@refundPreviewDuration": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "refundChanged": "This changed. Please read it again.",
+  "@refundChanged": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundConfirm": "Request the refund",
+  "@refundConfirm": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundEdit": "Change my answer",
+  "@refundEdit": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundDone": "Your refund request was sent.",
+  "@refundDone": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundFailed": "We couldn't send your request. Nothing changed.",
+  "@refundFailed": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundLoadFailed": "We couldn't load this. Nothing changed.",
+  "@refundLoadFailed": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundNotEligibleTitle": "This payment can't be refunded",
+  "@refundNotEligibleTitle": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundGuardianOnly": "Only a guardian can ask for a refund on a child's account.",
+  "@refundGuardianOnly": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundTrackingTitle": "Your refund request",
+  "@refundTrackingTitle": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundViewRequest": "View refund request",
+  "@refundViewRequest": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundStatusRequested": "Requested",
+  "@refundStatusRequested": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundStatusUnderReview": "Under review",
+  "@refundStatusUnderReview": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundStatusApproved": "Approved",
+  "@refundStatusApproved": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundStatusRejected": "Rejected",
+  "@refundStatusRejected": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundStatusPaidOut": "Paid out",
+  "@refundStatusPaidOut": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
+  "refundChip": "Refund: {status}",
+  "@refundChip": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "refundRequestedOn": "Requested on {date}",
+  "@refundRequestedOn": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "refundRejectedWhy": "Why: {reason}",
+  "@refundRejectedWhy": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "refundPaidOn": "Paid out on {date}",
+  "@refundPaidOn": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "refundPaidTo": "Paid to: {method}",
+  "@refundPaidTo": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
   }
 }

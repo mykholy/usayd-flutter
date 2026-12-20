@@ -2719,4 +2719,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get renewNowFailed => 'We couldn\'t get a quote. Nothing changed.';
+
+  @override
+  String get refundTitle => 'Request a refund';
+
+  @override
+  String get refundReasonLabel => 'Why are you asking for a refund?';
+
+  @override
+  String get refundNoteLabel => 'Anything else we should know? (optional)';
+
+  @override
+  String get refundSeePreview => 'See what happens';
+
+  @override
+  String refundPreviewAmount(String amount) {
+    return 'You get back: $amount';
+  }
+
+  @override
+  String refundPreviewDeduction(String amount) {
+    return 'Deduction: $amount';
+  }
+
+  @override
+  String refundPreviewDuration(String duration) {
+    return 'How long it takes: $duration';
+  }
+
+  @override
+  String get refundChanged => 'This changed. Please read it again.';
+
+  @override
+  String get refundConfirm => 'Request the refund';
+
+  @override
+  String get refundEdit => 'Change my answer';
+
+  @override
+  String get refundDone => 'Your refund request was sent.';
+
+  @override
+  String get refundFailed => 'We couldn\'t send your request. Nothing changed.';
+
+  @override
+  String get refundLoadFailed => 'We couldn\'t load this. Nothing changed.';
+
+  @override
+  String get refundNotEligibleTitle => 'This payment can\'t be refunded';
+
+  @override
+  String get refundGuardianOnly =>
+      'Only a guardian can ask for a refund on a child\'s account.';
+
+  @override
+  String get refundTrackingTitle => 'Your refund request';
+
+  @override
+  String get refundViewRequest => 'View refund request';
+
+  @override
+  String get refundStatusRequested => 'Requested';
+
+  @override
+  String get refundStatusUnderReview => 'Under review';
+
+  @override
+  String get refundStatusApproved => 'Approved';
+
+  @override
+  String get refundStatusRejected => 'Rejected';
+
+  @override
+  String get refundStatusPaidOut => 'Paid out';
+
+  @override
+  String refundChip(String status) {
+    return 'Refund: $status';
+  }
+
+  @override
+  String refundRequestedOn(String date) {
+    return 'Requested on $date';
+  }
+
+  @override
+  String refundRejectedWhy(String reason) {
+    return 'Why: $reason';
+  }
+
+  @override
+  String refundPaidOn(String date) {
+    return 'Paid out on $date';
+  }
+
+  @override
+  String refundPaidTo(String method) {
+    return 'Paid to: $method';
+  }
 }
