@@ -11,6 +11,7 @@ import '../../features/schedule/domain/entities/schedule_entities.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import '../../features/today/domain/entities/today_entities.dart';
 import 'fixture_home_catalog.dart';
+import 'fixture_lesson_change_state.dart';
 import 'fixture_scenario.dart';
 import 'fixture_time.dart';
 
@@ -115,67 +116,72 @@ class FixtureTodayDataSource implements TodayRemoteDataSource {
 
 /// SAMPLE schedule.
 class FixtureScheduleDataSource implements ScheduleRemoteDataSource {
-  const FixtureScheduleDataSource(this.scenario, this.time);
+  const FixtureScheduleDataSource(this.scenario, this.time, [this.changes]);
 
   final FixtureScenario scenario;
   final FixtureTime time;
 
+  /// Lesson changes the sample server made (USYD-781).
+  final FixtureLessonChanges? changes;
+
   @override
   Future<ScheduleView> getBookings() => scenario.run(
-    () => ScheduleView(
-      zoneId: 'Asia/Riyadh',
-      upcoming: [
-        LessonEntry(
-          // Dev “lesson starting now” opens this lesson's join window.
-          booking: _booking(
-            'b1',
-            scenario.lessonNow ? time.startingSoon() : time.dayUtc(0, 16),
-          ),
-          program: _tajweed,
-          teacherName: sampleTeacherName,
-          joinMode: JoinMode.embedded,
-        ),
-        LessonEntry(
-          booking: _booking('b2', time.dayUtc(2, 16)),
-          program: _memorization,
-          joinMode: JoinMode.external,
-          providerName: 'Google Meet',
-        ),
-        LessonEntry(
-          booking: _booking(
-            'b3',
-            time.dayUtc(7, 16),
-            status: BookingStatus.reserved,
-          ),
-          program: _tajweed,
-          teacherName: sampleTeacherName,
-          joinMode: JoinMode.embedded,
-        ),
-      ],
-      past: [
-        LessonEntry(
-          booking: _booking(
-            'b0',
-            time.dayUtc(-5, 16),
-            status: BookingStatus.completed,
-          ),
-          program: _tajweed,
-          teacherName: sampleTeacherName,
-          joinMode: JoinMode.embedded,
-        ),
-        LessonEntry(
-          booking: _booking(
-            'b-1',
-            time.dayUtc(-8, 16),
-            status: BookingStatus.cancelled,
-          ),
-          program: _memorization,
-          joinMode: JoinMode.external,
-          providerName: 'Google Meet',
-        ),
-      ],
-    ),
+    () => (changes ?? FixtureLessonChanges()).apply(_sample()),
     empty: () => const ScheduleView(zoneId: 'Asia/Riyadh'),
+  );
+
+  ScheduleView _sample() => ScheduleView(
+    zoneId: 'Asia/Riyadh',
+    upcoming: [
+      LessonEntry(
+        // Dev “lesson starting now” opens this lesson's join window.
+        booking: _booking(
+          'b1',
+          scenario.lessonNow ? time.startingSoon() : time.dayUtc(0, 16),
+        ),
+        program: _tajweed,
+        teacherName: sampleTeacherName,
+        joinMode: JoinMode.embedded,
+      ),
+      LessonEntry(
+        booking: _booking('b2', time.dayUtc(2, 16)),
+        program: _memorization,
+        joinMode: JoinMode.external,
+        providerName: 'Google Meet',
+      ),
+      LessonEntry(
+        booking: _booking(
+          'b3',
+          time.dayUtc(7, 16),
+          status: BookingStatus.reserved,
+        ),
+        program: _tajweed,
+        teacherName: sampleTeacherName,
+        joinMode: JoinMode.embedded,
+      ),
+    ],
+    past: [
+      LessonEntry(
+        booking: _booking(
+          'b0',
+          time.dayUtc(-5, 16),
+          status: BookingStatus.completed,
+        ),
+        program: _tajweed,
+        teacherName: sampleTeacherName,
+        joinMode: JoinMode.embedded,
+      ),
+      LessonEntry(
+        booking: _booking(
+          'b-1',
+          time.dayUtc(-8, 16),
+          status: BookingStatus.cancelled,
+        ),
+        program: _memorization,
+        joinMode: JoinMode.external,
+        providerName: 'Google Meet',
+      ),
+    ],
   );
 }
 
