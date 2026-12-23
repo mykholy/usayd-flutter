@@ -23,6 +23,11 @@ void _registerViewModels() {
     ..registerFactory(() => RenewalViewModel(repository: sl()))
     ..registerFactory(() => PriceGateViewModel(repository: sl(), flags: sl()))
     ..registerFactory(() => RenewNowViewModel(repository: sl()))
+    ..registerFactory(() => AskGuardianViewModel(repository: sl()))
+    ..registerFactory(() => GuardianFamilyViewModel(repository: sl()))
+    ..registerFactoryParam<GuardianInvitationViewModel, String, void>(
+      (token, _) => GuardianInvitationViewModel(repository: sl(), token: token),
+    )
     ..registerFactory(() => RefundsViewModel(repository: sl()))
     ..registerFactory(
       () => ActivationViewModel(repository: sl(), calendar: sl()),
