@@ -2818,4 +2818,95 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get refundWhyNot => 'هل يمكنني استرداد المبلغ؟';
+
+  @override
+  String get activationTitle => 'تم اشتراكك';
+
+  @override
+  String get activationProcessingTitle => 'نجهّز حصصك…';
+
+  @override
+  String get activationProcessingBody => 'تم تأكيد الدفع. قد يستغرق هذا لحظات.';
+
+  @override
+  String activationPlanLine(String plan, String term) {
+    return '$plan · $term';
+  }
+
+  @override
+  String activationRenews(String date) {
+    return 'يتجدد في $date';
+  }
+
+  @override
+  String activationEnds(String date) {
+    return 'ينتهي في $date';
+  }
+
+  @override
+  String activationCredits(int count) {
+    return 'تمت إضافة $count حصص إلى حسابك';
+  }
+
+  @override
+  String activationFirstIn(String when) {
+    return 'حصتك الأولى $when';
+  }
+
+  @override
+  String get activationLessonsTitle => 'حصصك المحجوزة';
+
+  @override
+  String activationLessonLine(String teacher, int minutes) {
+    return '$teacher · $minutes دقيقة';
+  }
+
+  @override
+  String activationPartial(int count) {
+    return 'بقي $count حصص للحجز. رصيدك محفوظ.';
+  }
+
+  @override
+  String get activationBookThem => 'احجزها';
+
+  @override
+  String get activationCreditsFirst => 'رصيدك جاهز. اختر حصتك الأولى.';
+
+  @override
+  String get activationBookFirst => 'احجز حصتك الأولى';
+
+  @override
+  String get activationAddAll => 'أضف الكل إلى التقويم';
+
+  @override
+  String get activationAddOne => 'أضف إلى التقويم';
+
+  @override
+  String get activationInCalendar => 'في تقويمك';
+
+  @override
+  String get activationCalendarAdded => 'أُضيفت الحصص إلى تقويمك.';
+
+  @override
+  String get activationCalendarDenied =>
+      'الوصول إلى التقويم مغلق. فعّله من الإعدادات لإضافة الحصص.';
+
+  @override
+  String get activationOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get activationCalendarUnavailable =>
+      'التقويم غير متاح في هذا الإصدار بعد.';
+
+  @override
+  String get activationCalendarFailed => 'تعذّرت إضافة الحصص. لم تُضف أي حصة.';
+
+  @override
+  String get activationReceipt => 'الإيصال';
+
+  @override
+  String get activationDone => 'الذهاب إلى اليوم';
+
+  @override
+  String get activationFailed => 'تعذّر تحميل اشتراكك. لم يتغيّر شيء.';
 }

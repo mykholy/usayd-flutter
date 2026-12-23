@@ -4795,6 +4795,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Can I get a refund?'**
   String get refundWhyNot;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re subscribed'**
+  String get activationTitle;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up your lessons…'**
+  String get activationProcessingTitle;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment is confirmed. This can take a moment.'**
+  String get activationProcessingBody;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} · {term}'**
+  String activationPlanLine(String plan, String term);
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on {date}'**
+  String activationRenews(String date);
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {date}'**
+  String activationEnds(String date);
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} lessons added to your account'**
+  String activationCredits(int count);
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first lesson is {when}'**
+  String activationFirstIn(String when);
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your booked lessons'**
+  String get activationLessonsTitle;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'{teacher} · {minutes} min'**
+  String activationLessonLine(String teacher, int minutes);
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} lessons still to book. Your credits are safe.'**
+  String activationPartial(int count);
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Book them'**
+  String get activationBookThem;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your credits are ready. Pick your first lesson.'**
+  String get activationCreditsFirst;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Book your first lesson'**
+  String get activationBookFirst;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Add all to calendar'**
+  String get activationAddAll;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get activationAddOne;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'In your calendar'**
+  String get activationInCalendar;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'The lessons are in your calendar.'**
+  String get activationCalendarAdded;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar access is off. Turn it on in Settings to add lessons.'**
+  String get activationCalendarDenied;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get activationOpenSettings;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar isn\'t available in this version yet.'**
+  String get activationCalendarUnavailable;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t add the lessons. Nothing was added.'**
+  String get activationCalendarFailed;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get activationReceipt;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Today'**
+  String get activationDone;
+
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your subscription. Nothing changed.'**
+  String get activationFailed;
 }
 
 class _AppLocalizationsDelegate

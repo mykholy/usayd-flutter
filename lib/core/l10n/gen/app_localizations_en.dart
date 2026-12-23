@@ -2820,4 +2820,99 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refundWhyNot => 'Can I get a refund?';
+
+  @override
+  String get activationTitle => 'You\'re subscribed';
+
+  @override
+  String get activationProcessingTitle => 'Setting up your lessons…';
+
+  @override
+  String get activationProcessingBody =>
+      'Your payment is confirmed. This can take a moment.';
+
+  @override
+  String activationPlanLine(String plan, String term) {
+    return '$plan · $term';
+  }
+
+  @override
+  String activationRenews(String date) {
+    return 'Renews on $date';
+  }
+
+  @override
+  String activationEnds(String date) {
+    return 'Ends on $date';
+  }
+
+  @override
+  String activationCredits(int count) {
+    return '$count lessons added to your account';
+  }
+
+  @override
+  String activationFirstIn(String when) {
+    return 'Your first lesson is $when';
+  }
+
+  @override
+  String get activationLessonsTitle => 'Your booked lessons';
+
+  @override
+  String activationLessonLine(String teacher, int minutes) {
+    return '$teacher · $minutes min';
+  }
+
+  @override
+  String activationPartial(int count) {
+    return '$count lessons still to book. Your credits are safe.';
+  }
+
+  @override
+  String get activationBookThem => 'Book them';
+
+  @override
+  String get activationCreditsFirst =>
+      'Your credits are ready. Pick your first lesson.';
+
+  @override
+  String get activationBookFirst => 'Book your first lesson';
+
+  @override
+  String get activationAddAll => 'Add all to calendar';
+
+  @override
+  String get activationAddOne => 'Add to calendar';
+
+  @override
+  String get activationInCalendar => 'In your calendar';
+
+  @override
+  String get activationCalendarAdded => 'The lessons are in your calendar.';
+
+  @override
+  String get activationCalendarDenied =>
+      'Calendar access is off. Turn it on in Settings to add lessons.';
+
+  @override
+  String get activationOpenSettings => 'Open settings';
+
+  @override
+  String get activationCalendarUnavailable =>
+      'Calendar isn\'t available in this version yet.';
+
+  @override
+  String get activationCalendarFailed =>
+      'We couldn\'t add the lessons. Nothing was added.';
+
+  @override
+  String get activationReceipt => 'Receipt';
+
+  @override
+  String get activationDone => 'Go to Today';
+
+  @override
+  String get activationFailed =>
+      'We couldn\'t load your subscription. Nothing changed.';
 }
