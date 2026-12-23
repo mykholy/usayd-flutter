@@ -2817,4 +2817,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String refundPaidTo(String method) {
     return 'Paid to: $method';
   }
+
+  @override
+  String get refundWhyNot => 'Can I get a refund?';
 }

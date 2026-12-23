@@ -60,9 +60,9 @@ steps (USYD-775).
   written to disk, so nothing can leak across accounts; USYD-74's
   account-scoped storage is still a draft). A failed refresh keeps it and
   shows “as of …”, with every action off.
-* **Placeholders, on purpose:** pending payment → confirm (USYD-777) and
-  Request a refund (USYD-782) show “This step opens in the next update” until
-  those screens exist. Pay now and Manage renewal were built in USYD-780. Change or cancel
+* **Placeholders, on purpose:** pending payment → confirm (USYD-777) shows
+  “This step opens in the next update” until that screen exists. Pay now and
+  Manage renewal were built in USYD-780, and Request a refund in USYD-782. Change or cancel
   goes to support until the owner decides D5 and D6, so no G8 operation is
   called.
 * **Ports (PROPOSED, USYD-771 G6, G7):** `BillingRepository.getSummary`,
@@ -102,3 +102,31 @@ steps (USYD-775).
   `previewAutoRenew`, `setAutoRenew` (USYD-480 `setRenewalConsent`),
   `answerPriceChange`, `getRenewalQuote` (USYD-411). Production binding:
   `PendingRenewalRemoteDataSource` (NOT_INTEGRATED).
+
+## Refund requests (USYD-782)
+
+* **Where:** a payment's detail on My subscription. The “Request a refund”
+  button shows only when the server marks the payment eligible. For another
+  paid payment, “Can I get a refund?” opens the server's reason and Contact
+  support.
+* **Steps:** a reason from the server's list and an optional note → the
+  server's preview (amount, deduction, what happens to credits and booked
+  lessons, how long it takes) → confirm. The app adds up nothing.
+* **One open request per payment:** a payment that already has a request
+  shows where that request is instead of a new form. If a second request
+  races in (`ALREADY_REQUESTED`) the existing one is shown.
+* **Statuses:** requested, under review, approved, rejected (with the server's
+  reason), paid out (with the date and the method label). They show on the
+  payment and in its row on My subscription.
+* **Idempotency:** one key per decision (preview, reason and note), reused on
+  retry. A different reason or note, or a preview that moved
+  (`PREVIEW_CHANGED`), is a new decision with a new key.
+* **Minors:** when the server says the account is a child's, the sheet tells
+  the learner only a guardian can ask (O-04; the guardian screens, S11, are
+  not built).
+* **Not built:** push on each status change (USYD-771 G13); the store-refund
+  link if D1 ends up as in-app purchase; the Contact support link opens the
+  support page (USYD-763 is the screen that will own it).
+* **Ports (PROPOSED, USYD-771 G9, G13):** `RefundRepository.getRefunds`,
+  `getRefundForm`, `previewRefund`, `requestRefund` (USYD-495). Production
+  binding: `PendingRefundRemoteDataSource` (NOT_INTEGRATED).

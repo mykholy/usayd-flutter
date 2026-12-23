@@ -781,5 +781,6 @@
   "refundRequestedOn": "تاريخ الطلب: {date}",
   "refundRejectedWhy": "السبب: {reason}",
   "refundPaidOn": "تم الدفع بتاريخ {date}",
-  "refundPaidTo": "وسيلة الدفع: {method}"
+  "refundPaidTo": "وسيلة الدفع: {method}",
+  "refundWhyNot": "هل يمكنني استرداد المبلغ؟"
 }

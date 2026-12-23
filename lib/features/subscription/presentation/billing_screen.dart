@@ -18,13 +18,17 @@ import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../domain/entities/billing_entities.dart';
+import '../domain/entities/refund_entities.dart';
 import '../domain/entities/renewal_entities.dart';
 import 'auto_renew_sheet.dart';
 import 'plan_money.dart';
 import 'price_change_view.dart';
+import 'refund_sheet.dart';
+import 'refund_tracking.dart';
 import 'renew_now_sheet.dart';
 import 'view_models/billing_view_model.dart';
 import 'view_models/plan_sheet_view_model.dart';
+import 'view_models/refunds_view_model.dart';
 import 'view_models/renewal_view_model.dart';
 import 'view_models/resubscribe_prefill.dart';
 
@@ -48,8 +52,10 @@ class BillingScreen extends StatefulWidget {
 class _BillingScreenState extends State<BillingScreen> {
   final viewModel = sl<BillingViewModel>();
   final renewal = sl<RenewalViewModel>();
+  final refunds = sl<RefundsViewModel>();
 
-  Future<void> _load() => Future.wait([viewModel.load(), renewal.load()]);
+  Future<void> _load() =>
+      Future.wait([viewModel.load(), renewal.load(), refunds.load()]);
 
   @override
   void initState() {
@@ -61,6 +67,7 @@ class _BillingScreenState extends State<BillingScreen> {
   void dispose() {
     viewModel.dispose();
     renewal.dispose();
+    refunds.dispose();
     super.dispose();
   }
 
@@ -110,6 +117,7 @@ class _BillingScreenState extends State<BillingScreen> {
                   data: (s) => _Body(
                     viewModel: viewModel,
                     renewal: renewal,
+                    refunds: refunds,
                     onChanged: _load,
                     snapshot: s,
                     readOnly: deviceOffline || failedOffline,
@@ -125,6 +133,7 @@ class _Body extends StatelessWidget {
   const _Body({
     required this.viewModel,
     required this.renewal,
+    required this.refunds,
     required this.onChanged,
     required this.snapshot,
     required this.readOnly,
@@ -132,6 +141,7 @@ class _Body extends StatelessWidget {
 
   final BillingViewModel viewModel;
   final RenewalViewModel renewal;
+  final RefundsViewModel refunds;
   final Future<void> Function() onChanged;
   final BillingSnapshot snapshot;
 
@@ -183,7 +193,19 @@ class _Body extends StatelessWidget {
           ),
         ),
         _Wallet(wallet: snapshot.wallet, zone: zone),
-        _Payments(payments: snapshot.payments, zone: zone, readOnly: readOnly),
+        BlocBuilder<
+          GenericCubit<Map<String, RefundRequest>>,
+          GenericCubitState<Map<String, RefundRequest>>
+        >(
+          bloc: refunds.byPayment,
+          builder: (context, r) => _Payments(
+            payments: snapshot.payments,
+            refunds: r.data,
+            zone: zone,
+            readOnly: readOnly,
+            onChanged: onChanged,
+          ),
+        ),
         _Invoices(
           viewModel: viewModel,
           invoices: snapshot.invoices,

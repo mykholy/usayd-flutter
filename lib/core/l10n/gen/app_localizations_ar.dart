@@ -2815,4 +2815,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String refundPaidTo(String method) {
     return 'وسيلة الدفع: $method';
   }
+
+  @override
+  String get refundWhyNot => 'هل يمكنني استرداد المبلغ؟';
 }

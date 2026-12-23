@@ -5,13 +5,19 @@ part of '../billing_screen.dart';
 class _Payments extends StatelessWidget {
   const _Payments({
     required this.payments,
+    required this.refunds,
     required this.zone,
     required this.readOnly,
+    required this.onChanged,
   });
 
   final List<PaymentRecord> payments;
+
+  /// Where each refund request is, by payment id (USYD-782).
+  final Map<String, RefundRequest> refunds;
   final String zone;
   final bool readOnly;
+  final Future<void> Function() onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +34,11 @@ class _Payments extends StatelessWidget {
                   ListRow(
                     key: ValueKey('billing-payment-${p.id}'),
                     title: p.amount.text(context),
-                    subtitle: context.fmt.longDate(p.atUtc, zone),
+                    subtitle: [
+                      context.fmt.longDate(p.atUtc, zone),
+                      if (refunds[p.id] case final r?)
+                        l10n.refundChip(refundStatusLabel(context, r.status)),
+                    ].join(' · '),
                     showChevron: true,
                     showDivider: i != payments.length - 1,
                     trailing: StatusChip(
@@ -41,10 +51,22 @@ class _Payments extends StatelessWidget {
                         isScrollControlled: true,
                         useSafeArea: true,
                         backgroundColor: Colors.transparent,
-                        builder: (_) => _PaymentSheet(
+                        builder: (sheet) => _PaymentSheet(
                           payment: p,
+                          refund: refunds[p.id],
                           zone: zone,
                           readOnly: readOnly,
+                          onRefund: () {
+                            Navigator.of(sheet).pop();
+                            unawaited(
+                              showRefundSheet(
+                                context,
+                                paymentId: p.id,
+                                zone: zone,
+                                onChanged: onChanged,
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ),
@@ -75,13 +97,17 @@ ChipTone _statusTone(PaymentStatus s) => switch (s) {
 class _PaymentSheet extends StatelessWidget {
   const _PaymentSheet({
     required this.payment,
+    required this.refund,
     required this.zone,
     required this.readOnly,
+    required this.onRefund,
   });
 
   final PaymentRecord payment;
+  final RefundRequest? refund;
   final String zone;
   final bool readOnly;
+  final VoidCallback onRefund;
 
   @override
   Widget build(BuildContext context) {
@@ -116,14 +142,24 @@ class _PaymentSheet extends StatelessWidget {
                 payment.amount.text(context),
                 strong: true,
               ),
-              if (payment.refundEligible)
+              if (refund case final r?)
+                RefundTracking(request: r, zone: zone)
+              else if (payment.refundEligible)
                 UsaydButton(
                   key: const ValueKey('billing-refund'),
                   label: l10n.billingRefundRequest,
                   variant: UsaydButtonVariant.secondary,
-                  onPressed: readOnly
-                      ? null
-                      : () => context.toast.info(l10n.billingNextStep),
+                  onPressed: readOnly ? null : onRefund,
+                  disabledReason: readOnly ? l10n.stateOfflineTitle : null,
+                  expand: true,
+                )
+              else if (payment.status == PaymentStatus.succeeded)
+                // The server says why not, and where to ask (USYD-782).
+                UsaydButton(
+                  key: const ValueKey('billing-refund-why'),
+                  label: l10n.refundWhyNot,
+                  variant: UsaydButtonVariant.ghost,
+                  onPressed: readOnly ? null : onRefund,
                   disabledReason: readOnly ? l10n.stateOfflineTitle : null,
                   expand: true,
                 ),
