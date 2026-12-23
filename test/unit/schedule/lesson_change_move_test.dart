@@ -119,7 +119,7 @@ void main() {
       expect(vm.phase.state.data, ReschedulePhase.failed);
       expect(t.data.changes.moved, isEmpty);
       t.s.value = FixtureState.data;
-      vm.backToTimes();
+      await vm.retry();
       expect(vm.phase.state.data, ReschedulePhase.ready);
       await vm.confirm();
       expect(vm.phase.state.data, ReschedulePhase.confirmed);
