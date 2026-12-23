@@ -24,14 +24,17 @@ import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
 import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
+import '../../features/subscription/data/datasources/activation_remote_data_source.dart';
 import '../../features/subscription/data/datasources/billing_remote_data_source.dart';
 import '../../features/subscription/data/datasources/refund_remote_data_source.dart';
 import '../../features/subscription/data/datasources/renewal_remote_data_source.dart';
 import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
 import '../../features/subscription/data/url_invoice_opener.dart';
 import '../../features/subscription/domain/invoice_opener.dart';
+import '../../features/subscription/domain/repositories/lesson_calendar.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
+import 'fixture_activation_data_source.dart';
 import 'fixture_app_status_data_source.dart';
 import 'fixture_auth_data_source.dart';
 import 'fixture_billing_data_source.dart';
@@ -103,6 +106,10 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<RenewalRemoteDataSource>(
         FixtureRenewalDataSource(s, time, billing),
       )
+      ..registerSingleton<ActivationRemoteDataSource>(
+        FixtureActivationDataSource(s, time),
+      )
+      ..registerSingleton<LessonCalendar>(FixtureLessonCalendar())
       ..registerSingleton<RefundRemoteDataSource>(
         FixtureRefundDataSource(s, time),
       )
