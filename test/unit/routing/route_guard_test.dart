@@ -157,4 +157,33 @@ void main() {
       );
     });
   });
+
+  group('My subscription (USYD-779)', () {
+    test('an adult learner in Professional reaches it', () {
+      expect(_eval(AppRoute.billing, _in()), isNull);
+    });
+
+    test('Kids is sent to the Kids home', () {
+      expect(
+        _eval(AppRoute.billing, _in(), InterfaceMode.kids),
+        AppRoute.kidsToday,
+      );
+    });
+
+    test('a teacher is sent to the teacher home', () {
+      final teacher = _in(_user(role: 'teacher'));
+      expect(_eval(AppRoute.billing, teacher), AppRoute.teacher);
+    });
+
+    test('signed out goes to sign-in', () {
+      expect(
+        RouteGuard.evaluate(
+          AppRoute.billing,
+          const SessionValue(status: SessionStatus.signedOut),
+          mode: InterfaceMode.pro,
+        ),
+        AppRoute.auth,
+      );
+    });
+  });
 }

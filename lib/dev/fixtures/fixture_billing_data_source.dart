@@ -27,6 +27,10 @@ class FixtureBillingDataSource implements BillingRemoteDataSource {
   /// Dev menu and tests: which of the seven cards the sample server returns.
   BillingStatus status = BillingStatus.active;
 
+  /// Dev menu and tests: whether a cancelled or ended plan may be bought
+  /// again (the server's call, per policy).
+  bool canResubscribe = true;
+
   /// Tests: the last invoice id whose link was asked for.
   String? lastLinkFor;
 
@@ -86,14 +90,14 @@ class FixtureBillingDataSource implements BillingRemoteDataSource {
       planName: _plan,
       term: PlanTerm.monthly,
       endsAtUtc: time.dayUtc(12, 9),
-      canResubscribe: true,
+      canResubscribe: canResubscribe,
     ),
     BillingStatus.expired => SubscriptionSummary(
       status: status,
       planName: _plan,
       term: PlanTerm.monthly,
       endsAtUtc: time.dayUtc(-5, 9),
-      canResubscribe: true,
+      canResubscribe: canResubscribe,
       unusedCreditsNote: const LocalizedText(
         ar: 'تبقى الحصص غير المستخدمة صالحة حسب السياسة المعتمدة.',
         en: 'Unused credits stay valid as the approved policy says.',

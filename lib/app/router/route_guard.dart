@@ -112,6 +112,10 @@ abstract final class RouteGuard {
         location == AppRoute.register) {
       return home;
     }
+    if (location == AppRoute.billing) {
+      // Money screens are for adult learners only (USYD-779).
+      return session.isTeacher || mode == InterfaceMode.kids ? home : null;
+    }
     if (_isShared(location)) return null;
     if (_isChat(location)) {
       // No chat in Kids mode until the safeguarding policy decides (USYD-31).

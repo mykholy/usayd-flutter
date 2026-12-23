@@ -22,6 +22,8 @@ are **not** approved.
 | --- | --- | --- |
 | 1 Plan | USYD-773 | Plan sheet: term switcher, price, per lesson, saving, VAT note, renewal and policy text; states: checkout off, country not served, kids/minor, signed out, ready. `/plans/:planId` opens the sheet. |
 | 3 Schedule | USYD-775 | Weekdays and a time each (the plan sets how many), start date, every date of the first cycle in the learner's and the teacher's time, DST gap/overlap notes, busy dates with nearest free times, single-date swap, "no room" state, zone change recomputes. Pure-Dart `SchedulePlanner`. "Pick times later" waits for USYD-770 D2. |
+| 4 Hold and quote | USYD-776 | Every chosen time is held on Continue; the countdown and the server's expiry; partial hold, taken, expired and re-hold; the server's quote (merchant, subtotal, discount, tax, total, validity); a changed total needs a new agreement; Pay opens only after the agreements. The hold length is the server's (D3 is undecided; the sample uses 10 minutes). Idempotency-Key on every write. |
+| 7 My subscription | USYD-779 | `/settings/subscription` (UX-LEARNER-029): one status card per server state (none, pending payment, active, renewal due soon, past due, cancelled, expired), the credit wallet (every balance and every reason), payments with a detail sheet, invoices and receipts, and “Contact support” for change or cancel. Read-only. |
 
 `SubscribeDraft` keeps the chosen plan and term for the teacher and schedule
 steps (USYD-775).
@@ -37,3 +39,34 @@ steps (USYD-775).
   support” for other plans until the owner decides.
 * The plans list behind the sheet (USYD-761) still shows its own sample
   prices to Kids; that is closed in USYD-783 (minors).
+
+## My subscription (USYD-779)
+
+* **Entry:** Profile and settings → Subscription, only while `checkout_v1` is
+  on and never for teachers. Kids and teachers are sent home by the route
+  guard, and the screen blocks itself too. The Today banner, Notifications
+  and the S6 receipt link are not built yet (they need their own screens:
+  760 and 778).
+* **The server names every judgment:** the status, “expiring soon” and its
+  date, refund eligibility and whether the learner may subscribe again. The
+  app does no date math to decide “due soon” or “past due”.
+* **No card data:** a payment carries only a method label the server wrote and
+  the provider reference. There is no card or last-4 field.
+* **Invoices:** the list holds no link. Opening one asks for a fresh signed
+  link (G7) and opens it outside the app, `https` only. Sharing uses the system
+  viewer's own share action; a share sheet inside the app needs `share_plus`,
+  which is not a dependency yet.
+* **Offline:** the last good view lives in the open screen only (nothing is
+  written to disk, so nothing can leak across accounts; USYD-74's
+  account-scoped storage is still a draft). A failed refresh keeps it and
+  shows “as of …”, with every action off.
+* **Placeholders, on purpose:** pending payment → confirm (USYD-777), Pay now
+  and Manage renewal (USYD-780) and Request a refund (USYD-782) show “This
+  step opens in the next update” until those screens exist. Change or cancel
+  goes to support until the owner decides D5 and D6, so no G8 operation is
+  called.
+* **Ports (PROPOSED, USYD-771 G6, G7):** `BillingRepository.getSummary`,
+  `getWallet`, `getPayments`, `getInvoices`, `getInvoiceLink`. The operation
+  ids are proposals: this repository holds no OpenAPI file to check which of
+  the payment and checkout reads already exist (USYD-366, 368, 480). Production
+  binding: `PendingBillingRemoteDataSource` (NOT_INTEGRATED).

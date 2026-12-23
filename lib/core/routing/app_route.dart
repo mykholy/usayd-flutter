@@ -23,6 +23,10 @@ abstract final class AppRoute {
   // Shared pushed / full-screen.
   static const appStyle = '/settings/app-style';
   static const region = '/settings/region';
+
+  /// My subscription and billing (USYD-779). Learners only, behind
+  /// `checkoutV1`; Kids and teachers are sent home by the route guard.
+  static const billing = '/settings/subscription';
   static String classroom(String lessonId) => '/lesson/$lessonId/classroom';
   static String exam(String attemptId) => '/exam/$attemptId';
 

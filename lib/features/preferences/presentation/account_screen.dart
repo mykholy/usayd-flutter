@@ -25,6 +25,7 @@ part 'items/account_rows.dart';
 part 'items/appearance_card.dart';
 part 'items/logout_button.dart';
 part 'items/profile_hero.dart';
+part 'items/subscription_row.dart';
 
 /// UX-MOBILE-011 · /settings · get/patch__api_v1_me_preferences.
 class AccountScreen extends StatefulWidget {

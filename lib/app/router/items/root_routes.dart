@@ -120,6 +120,12 @@ List<RouteBase> _rootRoutes(
     parent: root,
   ),
   _screen(
+    AppRoute.billing,
+    'UX-LEARNER-029',
+    (_) => const BillingScreen(),
+    parent: root,
+  ),
+  _screen(
     AppRoute.region,
     'UX-GLOB-017',
     (_) => const RegionScreen(),
