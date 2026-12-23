@@ -23,7 +23,10 @@ import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
 import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
+import '../../features/subscription/data/datasources/billing_remote_data_source.dart';
 import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
+import '../../features/subscription/data/url_invoice_opener.dart';
+import '../../features/subscription/domain/invoice_opener.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import '../app_info/app_gate_http_client.dart';
@@ -85,6 +88,10 @@ void registerProductionDataSources(GetIt sl) {
     ..registerLazySingleton<SubscriptionRemoteDataSource>(
       () => const PendingSubscriptionRemoteDataSource(),
     )
+    ..registerLazySingleton<BillingRemoteDataSource>(
+      () => const PendingBillingRemoteDataSource(),
+    )
+    ..registerLazySingleton<InvoiceOpener>(UrlInvoiceOpener.new)
     ..registerLazySingleton<TodayRemoteDataSource>(
       () => const PendingTodayRemoteDataSource(),
     )

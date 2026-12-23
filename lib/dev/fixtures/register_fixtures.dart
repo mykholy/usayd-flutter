@@ -24,11 +24,15 @@ import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
 import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
+import '../../features/subscription/data/datasources/billing_remote_data_source.dart';
 import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
+import '../../features/subscription/data/url_invoice_opener.dart';
+import '../../features/subscription/domain/invoice_opener.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import 'fixture_app_status_data_source.dart';
 import 'fixture_auth_data_source.dart';
+import 'fixture_billing_data_source.dart';
 import 'fixture_chat_data_source.dart';
 import 'fixture_chat_media_picker.dart';
 import 'fixture_chat_playback.dart';
@@ -44,7 +48,8 @@ import 'fixture_time.dart';
 
 /// Binds SAMPLE data sources (dev flavor, tests, goldens). [device] is the
 /// real network signal in dev builds; tests stay always connected.
-/// [store] opens the store page (tests pass a recorder).
+/// [store] opens the store page and [invoices] opens an invoice PDF (tests
+/// pass recorders).
 DataSourceRegistrarFn registerFixtureDataSources({
   Clock clock = const SystemClock(),
   FixtureScenario? scenario,
@@ -52,6 +57,7 @@ DataSourceRegistrarFn registerFixtureDataSources({
   FeatureFlags flags = const FeatureFlags.designPreview(),
   NetworkInterfaces device = const AlwaysConnected(),
   StoreLauncher store = const UrlStoreLauncher(),
+  InvoiceOpener invoices = const UrlInvoiceOpener(),
 }) {
   return (GetIt sl) {
     final s = scenario ?? FixtureScenario();
@@ -88,6 +94,10 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<SubscriptionRemoteDataSource>(
         FixtureSubscriptionDataSource(s, time),
       )
+      ..registerSingleton<BillingRemoteDataSource>(
+        FixtureBillingDataSource(s, time),
+      )
+      ..registerSingleton<InvoiceOpener>(invoices)
       ..registerSingleton<AuthRemoteDataSource>(signIn)
       ..registerSingleton<TodayRemoteDataSource>(
         FixtureTodayDataSource(s, time),
