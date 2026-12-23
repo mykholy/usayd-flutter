@@ -146,6 +146,9 @@ class TestHarness {
   static Future<void> pumpApp(
     WidgetTester tester, {
     String? role = 'learner',
+
+    /// A minor in limited mode (O-04), as a restored session.
+    bool minor = false,
     AppLocale locale = AppLocale.ar,
     ThemeMode themeMode = ThemeMode.light,
     InterfaceMode mode = InterfaceMode.pro,
@@ -168,6 +171,7 @@ class TestHarness {
       auth: FixtureAuthDataSource(
         startSignedIn: role != null,
         role: role ?? 'learner',
+        minor: minor,
       ),
       state: state,
       clock: clock,

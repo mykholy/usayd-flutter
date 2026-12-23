@@ -98,19 +98,19 @@ List<RouteBase> _rootRoutes(
   _screen(
     AppRoute.subscribeSchedule,
     'UX-MOBILE-018-SCHEDULE',
-    (_) => const ScheduleBuilderScreen(),
+    (_) => const ChildMoneyGate(child: ScheduleBuilderScreen()),
     parent: root,
   ),
   _screen(
     AppRoute.subscribeReview,
     'UX-MOBILE-018-REVIEW',
-    (_) => const CheckoutReviewScreen(),
+    (_) => const ChildMoneyGate(child: CheckoutReviewScreen()),
     parent: root,
   ),
   _screen(
     AppRoute.subscribeWelcome,
     'UX-MOBILE-018-WELCOME',
-    (_) => const ActivationScreen(),
+    (_) => const ChildMoneyGate(child: ActivationScreen()),
     parent: root,
   ),
   _screen(
@@ -128,7 +128,7 @@ List<RouteBase> _rootRoutes(
   _screen(
     AppRoute.billing,
     'UX-LEARNER-029',
-    (_) => const BillingScreen(),
+    (_) => const ChildMoneyGate(child: BillingScreen()),
     parent: root,
   ),
   _screen(

@@ -66,7 +66,7 @@ class _CheckoutReviewScreenState extends State<CheckoutReviewScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final blocked = !sl<FeatureFlags>().checkoutV1 || context.mode.isKids;
+    final blocked = !sl<FeatureFlags>().checkoutV1;
     return BlocListener<GenericCubit<bool>, GenericCubitState<bool>>(
       bloc: viewModel.oneMinuteLeft,
       listener: (context, state) {
@@ -88,12 +88,8 @@ class _CheckoutReviewScreenState extends State<CheckoutReviewScreen> {
         ),
         body: blocked
             ? InlineAlert(
-                title: context.mode.isKids
-                    ? l10n.planGuardianTitle
-                    : l10n.planSoonTitle,
-                body: context.mode.isKids
-                    ? l10n.planGuardianBody
-                    : l10n.planSoonBody,
+                title: l10n.planSoonTitle,
+                body: l10n.planSoonBody,
                 tone: AlertTone.lock,
               )
             : BlocBuilder<

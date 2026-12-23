@@ -51,14 +51,14 @@ class PlanSheetViewModel {
 
   void pickTerm(PlanTerm value) => term.onUpdateData(value);
 
-  /// Kids profile and minors never see a price (S11); checkout off comes
-  /// next; then sign-in; then the country.
+  /// A child (Kids profile, or a minor in limited mode) never sees a price
+  /// (S11); checkout off comes next; then sign-in; then the country.
   PlanAvailability availability(
     PlanCatalog value, {
-    required bool isKids,
+    required bool isChild,
     required bool signedIn,
   }) {
-    if (isKids) return PlanAvailability.guardian;
+    if (isChild) return PlanAvailability.guardian;
     if (!_flags.checkoutV1) return PlanAvailability.soon;
     if (!signedIn) return PlanAvailability.signedOut;
     if (!value.countryServed) return PlanAvailability.countryNotServed;

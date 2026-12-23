@@ -89,7 +89,7 @@ class _PlanBar extends StatelessWidget {
     final label = [
       name,
       lessons,
-      planPriceLabel(context, plan.price),
+      if (!context.isChildAccount) planPriceLabel(context, plan.price),
       if (current) l10n.homePlanYours,
     ].join('. ');
     const radius = BorderRadius.vertical(top: Radius.circular(22));
@@ -163,18 +163,20 @@ class _PlanBar extends StatelessWidget {
                         fontSize: 14,
                       ),
                     ),
-                    const SizedBox(height: UsaydSpace.s6),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: UsaydSpace.s10,
-                        vertical: UsaydSpace.s4,
+                    if (!context.isChildAccount) ...[
+                      const SizedBox(height: UsaydSpace.s6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: UsaydSpace.s10,
+                          vertical: UsaydSpace.s4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: c.bgRaised,
+                          borderRadius: BorderRadius.circular(UsaydRadius.full),
+                        ),
+                        child: PlanPriceText(price: plan.price, compact: true),
                       ),
-                      decoration: BoxDecoration(
-                        color: c.bgRaised,
-                        borderRadius: BorderRadius.circular(UsaydRadius.full),
-                      ),
-                      child: PlanPriceText(price: plan.price, compact: true),
-                    ),
+                    ],
                   ],
                 ),
               ),

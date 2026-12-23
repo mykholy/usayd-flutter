@@ -14,6 +14,9 @@ class PlanPriceText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A child never sees a price, even if a caller forgets to hide it
+    // (USYD-783).
+    if (context.isChildAccount) return const SizedBox.shrink();
     final c = context.tokens;
     final l10n = context.l10n;
     final p = price;
@@ -63,6 +66,7 @@ String _planAmount(PlanPrice p) {
 /// The price as one phrase for screen readers (“199 SAR / month”).
 String planPriceLabel(BuildContext context, PlanPrice? price) {
   final l10n = context.l10n;
+  if (context.isChildAccount) return '';
   if (price == null) return l10n.homePlanPriceSoon;
   final amount = context.fmt.digits(_planAmount(price));
   return '$amount ${currencyLabel(l10n, price.currency)} '

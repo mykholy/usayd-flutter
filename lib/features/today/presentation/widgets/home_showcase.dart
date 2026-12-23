@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../shared/widgets/context_format.dart';
+import '../../../auth/presentation/child_account.dart';
 import '../../domain/entities/today_entities.dart';
 
 part 'items/featured_teacher_card.dart';

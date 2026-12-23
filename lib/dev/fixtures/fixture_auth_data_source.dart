@@ -12,7 +12,11 @@ import 'fixture_home_catalog.dart';
 /// the verification code [demoOtp]. A wrong password for the demo phone is
 /// rejected like a real account.
 class FixtureAuthDataSource implements AuthRemoteDataSource {
-  FixtureAuthDataSource({this.startSignedIn = false, this.role = 'learner'});
+  FixtureAuthDataSource({
+    this.startSignedIn = false,
+    this.role = 'learner',
+    bool minor = false,
+  }) : _minor = minor;
 
   static const demoPhone = '+201069103550';
   static const demoPassword = '123456';
@@ -21,7 +25,7 @@ class FixtureAuthDataSource implements AuthRemoteDataSource {
   bool startSignedIn;
   String role;
   bool _session = false;
-  bool _minor = false;
+  bool _minor;
   bool _demo = false;
 
   @override

@@ -37,8 +37,8 @@ steps (USYD-775).
 
 * USYD-770 D5 (change plan while subscribed): the sheet shows “Contact
   support” for other plans until the owner decides.
-* The plans list behind the sheet (USYD-761) still shows its own sample
-  prices to Kids; that is closed in USYD-783 (minors).
+* The plans list behind the sheet (USYD-761) hid nothing from a child; that is
+  closed in USYD-783 (see Minors below).
 
 ## My subscription (USYD-779)
 
@@ -165,3 +165,22 @@ steps (USYD-775).
   still when animations are off.
 * **Ports (PROPOSED, USYD-771 G5):** `ActivationRepository.getActivation`.
   Production binding: `PendingActivationRemoteDataSource` (NOT_INTEGRATED).
+
+## Minors (USYD-783)
+
+A **child** is the Kids profile *or* a minor learner in limited mode (O-04).
+`isChildAccount(session, mode)` is the one answer every money surface asks. It
+never sits behind a feature flag: hiding money from a child fails safe.
+
+* **Never built for a child:** My subscription, the schedule step, the review
+  step and the welcome step. The route guard sends a child home for billing
+  and every `/subscribe/*` path; `ChildMoneyGate` is the second lock: it does
+  not build the screen at all, so nothing loads, holds or quotes.
+* **Plans:** no price pill, no price in the screen-reader label, no “Change
+  your plan”; the plan sheet shows “Ask your guardian”. `PlanPriceText` draws
+  nothing for a child even if a caller forgets to hide it.
+* **Settings:** the Subscription row is not shown.
+* **Test:** `child_lockdown_test.dart` runs every money route and both locks
+  alone, for a Kids profile and for a limited minor.
+* **Not covered here:** the fiqh consultation pay screens (USYD-795) are a
+  separate journey; see USYD-795 for the same rule there.

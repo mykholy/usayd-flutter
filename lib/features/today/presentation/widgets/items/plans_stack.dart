@@ -74,7 +74,7 @@ class _PlanCard extends StatelessWidget {
     final label = [
       name,
       lessons,
-      planPriceLabel(context, plan.price),
+      if (!context.isChildAccount) planPriceLabel(context, plan.price),
       if (current) l10n.homePlanYours,
     ].join('. ');
     final ink = current ? c.onLamp : c.tx;
@@ -132,28 +132,29 @@ class _PlanCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Flexible(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: UsaydSpace.s12,
-                            vertical: UsaydSpace.s6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: c.bgRaised,
-                            borderRadius: BorderRadius.circular(
-                              UsaydRadius.full,
+                    if (!context.isChildAccount)
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: UsaydSpace.s12,
+                              vertical: UsaydSpace.s6,
                             ),
-                            border: Border.all(color: c.line),
-                          ),
-                          child: PlanPriceText(
-                            price: plan.price,
-                            compact: true,
+                            decoration: BoxDecoration(
+                              color: c.bgRaised,
+                              borderRadius: BorderRadius.circular(
+                                UsaydRadius.full,
+                              ),
+                              border: Border.all(color: c.line),
+                            ),
+                            child: PlanPriceText(
+                              price: plan.price,
+                              compact: true,
+                            ),
                           ),
                         ),
                       ),
-                    ),
                   ],
                 ),
                 ExcludeSemantics(

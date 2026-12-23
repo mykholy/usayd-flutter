@@ -37,6 +37,7 @@ import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/subscription/presentation/activation_screen.dart';
 import '../../features/subscription/presentation/billing_screen.dart';
 import '../../features/subscription/presentation/checkout_review_screen.dart';
+import '../../features/subscription/presentation/child_money_gate.dart';
 import '../../features/subscription/presentation/schedule_builder_screen.dart';
 import '../../features/teacher/presentation/teacher_report_screen.dart';
 import '../../features/teacher/presentation/teacher_today_screen.dart';

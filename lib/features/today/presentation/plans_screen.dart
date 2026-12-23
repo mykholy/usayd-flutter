@@ -9,6 +9,7 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/header_actions.dart';
+import '../../auth/presentation/child_account.dart';
 import '../../subscription/presentation/plan_sheet.dart';
 import '../domain/entities/today_entities.dart';
 import 'view_models/today_view_model.dart';
@@ -102,12 +103,13 @@ class _PlansScreenState extends State<PlansScreen> {
               ),
               if (current != null && used != null)
                 PlanUsageMeter(used: used, total: current.lessonsPerMonth),
-              UsaydButton(
-                label: l10n.homePlanChange,
-                trailingIcon: UsaydIcons.arrowRight,
-                expand: true,
-                onPressed: change,
-              ),
+              if (!context.isChildAccount)
+                UsaydButton(
+                  label: l10n.homePlanChange,
+                  trailingIcon: UsaydIcons.arrowRight,
+                  expand: true,
+                  onPressed: change,
+                ),
               const PlanIncludesCard(),
             ],
           );
