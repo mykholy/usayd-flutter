@@ -34,6 +34,10 @@ class _Notice extends StatelessWidget {
       ),
       _ => (l10n.planSignInTitle, null, AlertTone.info),
     };
+    if (availability == PlanAvailability.guardian &&
+        sl<FeatureFlags>().guardianConsentV1) {
+      return const AskGuardianCard();
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: UsaydSpace.s14,
