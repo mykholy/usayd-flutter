@@ -2956,6 +2956,10 @@
       }
     }
   },
+  "refundWhyNot": "Can I get a refund?",
+  "@refundWhyNot": {
+    "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
+  },
   "lessonManageAction": "Manage lesson",
   "@lessonManageAction": {
     "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."

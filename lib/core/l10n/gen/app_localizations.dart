@@ -4790,6 +4790,12 @@ abstract class AppLocalizations {
   /// **'Paid to: {method}'**
   String refundPaidTo(String method);
 
+  /// COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I get a refund?'**
+  String get refundWhyNot;
+
   /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
   ///
   /// In en, this message translates to:

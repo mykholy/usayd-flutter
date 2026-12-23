@@ -782,6 +782,7 @@
   "refundRejectedWhy": "السبب: {reason}",
   "refundPaidOn": "تم الدفع بتاريخ {date}",
   "refundPaidTo": "وسيلة الدفع: {method}",
+  "refundWhyNot": "هل يمكنني استرداد المبلغ؟",
   "lessonManageAction": "إدارة الحصة",
   "lessonManageTitle": "إدارة هذه الحصة",
   "lessonManageCancel": "إلغاء الحصة",

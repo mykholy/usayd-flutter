@@ -2819,6 +2819,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get refundWhyNot => 'Can I get a refund?';
+
+  @override
   String get lessonManageAction => 'Manage lesson';
 
   @override

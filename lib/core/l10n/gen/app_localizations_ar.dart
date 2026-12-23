@@ -2817,6 +2817,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get refundWhyNot => 'هل يمكنني استرداد المبلغ؟';
+
+  @override
   String get lessonManageAction => 'إدارة الحصة';
 
   @override
