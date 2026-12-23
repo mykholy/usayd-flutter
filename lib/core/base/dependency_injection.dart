@@ -68,10 +68,12 @@ import '../../features/schedule/domain/repositories/lesson_change_repository.dar
 import '../../features/schedule/domain/repositories/schedule_repository.dart';
 import '../../features/schedule/domain/usecases/get_schedule_usecase.dart';
 import '../../features/schedule/presentation/view_models/schedule_view_model.dart';
+import '../../features/subscription/data/repositories/activation_repository_impl.dart';
 import '../../features/subscription/data/repositories/billing_repository_impl.dart';
 import '../../features/subscription/data/repositories/refund_repository_impl.dart';
 import '../../features/subscription/data/repositories/renewal_repository_impl.dart';
 import '../../features/subscription/data/repositories/subscription_repository_impl.dart';
+import '../../features/subscription/domain/repositories/activation_repository.dart';
 import '../../features/subscription/domain/repositories/billing_repository.dart';
 import '../../features/subscription/domain/repositories/refund_repository.dart';
 import '../../features/subscription/domain/repositories/renewal_repository.dart';

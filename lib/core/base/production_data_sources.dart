@@ -24,12 +24,14 @@ import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
 import '../../features/schedule/data/datasources/lesson_change_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
+import '../../features/subscription/data/datasources/activation_remote_data_source.dart';
 import '../../features/subscription/data/datasources/billing_remote_data_source.dart';
 import '../../features/subscription/data/datasources/refund_remote_data_source.dart';
 import '../../features/subscription/data/datasources/renewal_remote_data_source.dart';
 import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
 import '../../features/subscription/data/url_invoice_opener.dart';
 import '../../features/subscription/domain/invoice_opener.dart';
+import '../../features/subscription/domain/repositories/lesson_calendar.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import '../app_info/app_gate_http_client.dart';
@@ -96,6 +98,12 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<RenewalRemoteDataSource>(
       () => const PendingRenewalRemoteDataSource(),
+    )
+    ..registerLazySingleton<ActivationRemoteDataSource>(
+      () => const PendingActivationRemoteDataSource(),
+    )
+    ..registerLazySingleton<LessonCalendar>(
+      () => const UnavailableLessonCalendar(),
     )
     ..registerLazySingleton<RefundRemoteDataSource>(
       () => const PendingRefundRemoteDataSource(),
