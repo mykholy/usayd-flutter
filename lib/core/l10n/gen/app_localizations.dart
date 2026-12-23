@@ -5239,6 +5239,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Top up'**
   String get creditsLeftTopUp;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your guardian chooses the plan and pays. We will send them a request.'**
+  String get askIntro;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your guardian answers on their own device, not in your account.'**
+  String get askNotice;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail'**
+  String get askChannelEmail;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Text message'**
+  String get askChannelSms;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your guardian\'s e-mail'**
+  String get askContactEmail;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your guardian\'s phone number'**
+  String get askContactSms;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your guardian\'s contact.'**
+  String get askContactEmpty;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the contact and try again.'**
+  String get askContactInvalid;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the request'**
+  String get askSend;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get askPendingTitle;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent it to {contact}. Your guardian has to open it.'**
+  String askPendingBody(String contact);
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind my guardian'**
+  String get askRemind;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder sent.'**
+  String get askRemindSent;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'You can remind again a little later.'**
+  String get askRemindTooSoon;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not send it. Try again.'**
+  String get askRemindFailed;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your guardian said yes'**
+  String get askApprovedTitle;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'They will choose the plan for you.'**
+  String get askApprovedBody;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for now'**
+  String get askDeclinedTitle;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your guardian decided not to go ahead for now. You can keep learning with what you have.'**
+  String get askDeclinedBody;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'The request expired'**
+  String get askExpiredTitle;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it again so your guardian can open it.'**
+  String get askExpiredBody;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it again'**
+  String get askSendAgain;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval for your child'**
+  String get guardianInvTitle;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'{child} asked you to approve their lessons on Usayd Academy.'**
+  String guardianInvIntro(String child);
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'What you would agree to'**
+  String get guardianInvWhat;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy version {version}'**
+  String guardianInvPolicy(String version);
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Open until {date}'**
+  String guardianInvExpires(String date);
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify it is you'**
+  String get guardianInvVerify;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Live lessons'**
+  String get purposeLessons;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording lessons'**
+  String get purposeRecording;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Competitions'**
+  String get purposeCompetitions;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'AI feedback on recitation audio'**
+  String get purposeAiProcessing;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code'**
+  String get guardianOtpTitle;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a code to {contact}.'**
+  String guardianOtpBody(String contact);
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get guardianOtpField;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get guardianOtpVerify;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the code again'**
+  String get guardianOtpResend;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not right.'**
+  String get guardianOtpWrong;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many codes. Try again in a moment.'**
+  String get guardianOtpTooMany;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not send the code. Try again.'**
+  String get guardianOtpFailed;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision'**
+  String get guardianDecideTitle;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose for each item. Nothing is chosen for you.'**
+  String get guardianDecideHint;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get guardianAllow;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not allow'**
+  String get guardianDeny;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Declaration'**
+  String get guardianDeclTitle;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'The declaration text is being prepared by the academy.'**
+  String get guardianDeclPending;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your full name'**
+  String get guardianNameLabel;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm I am this child\'s guardian and these choices are mine.'**
+  String get guardianAgree;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Send my decision'**
+  String get guardianSubmit;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you'**
+  String get guardianDoneTitle;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision was recorded. You can change it later from your account.'**
+  String get guardianDoneGranted;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Your decision was recorded. Nothing was allowed.'**
+  String get guardianDoneDenied;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Already answered'**
+  String get guardianAlreadyTitle;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'This request already has an answer.'**
+  String get guardianAlreadyBody;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'This link has expired'**
+  String get guardianExpiredTitle;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your child to send the request again.'**
+  String get guardianExpiredBody;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not open this request. Try again.'**
+  String get guardianInvFailed;
 }
 
 class _AppLocalizationsDelegate

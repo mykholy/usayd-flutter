@@ -3086,4 +3086,188 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get creditsLeftTopUp => 'شحن الرصيد';
+
+  @override
+  String get askIntro => 'وليّ أمرك هو من يختار الباقة ويدفع. سنرسل له طلبًا.';
+
+  @override
+  String get askNotice => 'يردّ وليّ أمرك من جهازه هو، وليس من حسابك.';
+
+  @override
+  String get askChannelEmail => 'البريد الإلكتروني';
+
+  @override
+  String get askChannelSms => 'رسالة نصية';
+
+  @override
+  String get askContactEmail => 'بريد وليّ أمرك الإلكتروني';
+
+  @override
+  String get askContactSms => 'رقم جوال وليّ أمرك';
+
+  @override
+  String get askContactEmpty => 'اكتب وسيلة التواصل مع وليّ أمرك.';
+
+  @override
+  String get askContactInvalid => 'تحقّق من وسيلة التواصل وأعد المحاولة.';
+
+  @override
+  String get askSend => 'أرسل الطلب';
+
+  @override
+  String get askPendingTitle => 'تم إرسال الطلب';
+
+  @override
+  String askPendingBody(String contact) {
+    return 'أرسلناه إلى $contact. على وليّ أمرك أن يفتحه.';
+  }
+
+  @override
+  String get askRemind => 'ذكّر وليّ أمري';
+
+  @override
+  String get askRemindSent => 'تم إرسال التذكير.';
+
+  @override
+  String get askRemindTooSoon => 'يمكنك التذكير مرة أخرى بعد قليل.';
+
+  @override
+  String get askRemindFailed => 'تعذّر الإرسال. أعد المحاولة.';
+
+  @override
+  String get askApprovedTitle => 'وافق وليّ أمرك';
+
+  @override
+  String get askApprovedBody => 'سيختار لك الباقة.';
+
+  @override
+  String get askDeclinedTitle => 'ليس الآن';
+
+  @override
+  String get askDeclinedBody =>
+      'قرّر وليّ أمرك ألا يمضي في ذلك الآن. يمكنك مواصلة التعلّم بما لديك.';
+
+  @override
+  String get askExpiredTitle => 'انتهت مدة الطلب';
+
+  @override
+  String get askExpiredBody => 'أرسله مرة أخرى ليتمكّن وليّ أمرك من فتحه.';
+
+  @override
+  String get askSendAgain => 'أرسله مرة أخرى';
+
+  @override
+  String get guardianInvTitle => 'موافقة لابنك';
+
+  @override
+  String guardianInvIntro(String child) {
+    return 'طلب منك $child الموافقة على دروسه في أكاديمية أُسيد.';
+  }
+
+  @override
+  String get guardianInvWhat => 'ما ستوافق عليه';
+
+  @override
+  String guardianInvPolicy(String version) {
+    return 'إصدار السياسة $version';
+  }
+
+  @override
+  String guardianInvExpires(String date) {
+    return 'متاح حتى $date';
+  }
+
+  @override
+  String get guardianInvVerify => 'تحقّق من هويتك';
+
+  @override
+  String get purposeLessons => 'الدروس المباشرة';
+
+  @override
+  String get purposeRecording => 'تسجيل الدروس';
+
+  @override
+  String get purposeCompetitions => 'المسابقات';
+
+  @override
+  String get purposeAiProcessing => 'ملاحظات الذكاء الاصطناعي على التلاوة';
+
+  @override
+  String get guardianOtpTitle => 'اكتب الرمز';
+
+  @override
+  String guardianOtpBody(String contact) {
+    return 'أرسلنا رمزًا إلى $contact.';
+  }
+
+  @override
+  String get guardianOtpField => 'الرمز';
+
+  @override
+  String get guardianOtpVerify => 'تحقّق';
+
+  @override
+  String get guardianOtpResend => 'أرسل الرمز مرة أخرى';
+
+  @override
+  String get guardianOtpWrong => 'الرمز غير صحيح.';
+
+  @override
+  String get guardianOtpTooMany => 'طلبات رموز كثيرة. حاول بعد قليل.';
+
+  @override
+  String get guardianOtpFailed => 'تعذّر إرسال الرمز. أعد المحاولة.';
+
+  @override
+  String get guardianDecideTitle => 'قرارك';
+
+  @override
+  String get guardianDecideHint => 'اختر لكل بند. لا شيء مختار نيابةً عنك.';
+
+  @override
+  String get guardianAllow => 'أسمح';
+
+  @override
+  String get guardianDeny => 'لا أسمح';
+
+  @override
+  String get guardianDeclTitle => 'الإقرار';
+
+  @override
+  String get guardianDeclPending => 'نصّ الإقرار قيد الإعداد من الأكاديمية.';
+
+  @override
+  String get guardianNameLabel => 'اسمك الكامل';
+
+  @override
+  String get guardianAgree =>
+      'أقرّ بأنني وليّ أمر هذا الطفل وأن هذه الاختيارات اختياراتي.';
+
+  @override
+  String get guardianSubmit => 'أرسل قراري';
+
+  @override
+  String get guardianDoneTitle => 'شكرًا لك';
+
+  @override
+  String get guardianDoneGranted =>
+      'تم تسجيل قرارك. يمكنك تغييره لاحقًا من حسابك.';
+
+  @override
+  String get guardianDoneDenied => 'تم تسجيل قرارك. لم يُسمح بشيء.';
+
+  @override
+  String get guardianAlreadyTitle => 'تمت الإجابة من قبل';
+
+  @override
+  String get guardianAlreadyBody => 'هذا الطلب له إجابة بالفعل.';
+
+  @override
+  String get guardianExpiredTitle => 'انتهت صلاحية هذا الرابط';
+
+  @override
+  String get guardianExpiredBody => 'اطلب من ابنك أن يرسل الطلب مرة أخرى.';
+
+  @override
+  String get guardianInvFailed => 'تعذّر فتح هذا الطلب. أعد المحاولة.';
 }
