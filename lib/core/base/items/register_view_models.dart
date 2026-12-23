@@ -24,6 +24,9 @@ void _registerViewModels() {
     ..registerFactory(() => PriceGateViewModel(repository: sl(), flags: sl()))
     ..registerFactory(() => RenewNowViewModel(repository: sl()))
     ..registerFactory(() => RefundsViewModel(repository: sl()))
+    ..registerFactory(
+      () => ActivationViewModel(repository: sl(), calendar: sl()),
+    )
     ..registerFactoryParam<RefundViewModel, String, void>(
       (paymentId, _) => RefundViewModel(repository: sl(), paymentId: paymentId),
     )
