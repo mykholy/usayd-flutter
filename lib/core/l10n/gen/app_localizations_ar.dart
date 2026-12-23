@@ -2386,4 +2386,221 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scheduleSaved => 'حُفظت أوقاتك.';
+
+  @override
+  String get billingTitle => 'اشتراكي';
+
+  @override
+  String get billingNoneTitle => 'لا يوجد اشتراك بعد';
+
+  @override
+  String get billingNoneBody => 'اختر باقة ومعلّمًا لتبدأ حصصك.';
+
+  @override
+  String get billingSeePlans => 'عرض الباقات';
+
+  @override
+  String get billingPendingTitle => 'نتأكد من دفعتك';
+
+  @override
+  String get billingPendingBody => 'تبدأ حصصك بعد تأكيد الدفع.';
+
+  @override
+  String get billingPendingAction => 'تحقق من الدفع';
+
+  @override
+  String billingPlanLine(String plan, String term) {
+    return '$plan · $term';
+  }
+
+  @override
+  String billingRenewsOn(String date, String amount) {
+    return 'تتجدد في $date بمبلغ $amount';
+  }
+
+  @override
+  String get billingAutoRenewOn => 'التجديد التلقائي مفعّل';
+
+  @override
+  String get billingAutoRenewOff => 'التجديد التلقائي متوقف';
+
+  @override
+  String get billingManageRenewal => 'إدارة التجديد';
+
+  @override
+  String get billingDueSoonTitle => 'يتجدد قريبًا';
+
+  @override
+  String get billingReviewRenewal => 'مراجعة التجديد';
+
+  @override
+  String get billingPastDueTitle => 'مطلوب سداد';
+
+  @override
+  String get billingPayNow => 'ادفع الآن';
+
+  @override
+  String get billingCancelledTitle => 'ملغاة';
+
+  @override
+  String billingEndsOn(String date) {
+    return 'تنتهي في $date';
+  }
+
+  @override
+  String get billingExpiredTitle => 'انتهت';
+
+  @override
+  String billingEndedOn(String date) {
+    return 'انتهت في $date';
+  }
+
+  @override
+  String get billingResubscribe => 'اشترك مجددًا';
+
+  @override
+  String get billingNextStep => 'تُفتح هذه الخطوة في التحديث القادم.';
+
+  @override
+  String get billingWalletTitle => 'رصيد الحصص';
+
+  @override
+  String get billingCreditAvailable => 'متاح';
+
+  @override
+  String get billingCreditReserved => 'محجوز';
+
+  @override
+  String get billingCreditConsumed => 'مستخدم';
+
+  @override
+  String get billingCreditReturned => 'مُعاد';
+
+  @override
+  String get billingCreditExpired => 'منتهٍ';
+
+  @override
+  String get billingCreditExpiringSoon => 'ينتهي قريبًا';
+
+  @override
+  String billingExpiringOn(String date) {
+    return 'ينتهي في $date';
+  }
+
+  @override
+  String get billingHistoryTitle => 'السجل';
+
+  @override
+  String get billingHistoryEmpty => 'لا حركات على الرصيد بعد.';
+
+  @override
+  String get billingReasonBooked => 'حُجزت حصة';
+
+  @override
+  String get billingReasonDone => 'تمت الحصة';
+
+  @override
+  String get billingReasonCancelledInTime => 'أُلغيت في الوقت';
+
+  @override
+  String get billingReasonLateCancel => 'إلغاء متأخر';
+
+  @override
+  String get billingReasonTeacherAbsence => 'غاب المعلّم';
+
+  @override
+  String get billingReasonExpired => 'انتهى الرصيد';
+
+  @override
+  String get billingReasonRefund => 'استرداد';
+
+  @override
+  String get billingReasonRenewal => 'تجديد';
+
+  @override
+  String billingCreditUp(String count) {
+    return 'تضيف $count إلى رصيدك';
+  }
+
+  @override
+  String billingCreditDown(String count) {
+    return 'تخصم $count من رصيدك';
+  }
+
+  @override
+  String get billingPaymentsTitle => 'المدفوعات';
+
+  @override
+  String get billingPaymentsEmpty => 'لا مدفوعات بعد.';
+
+  @override
+  String get billingPaymentPaid => 'مدفوعة';
+
+  @override
+  String get billingPaymentPending => 'قيد التأكيد';
+
+  @override
+  String get billingPaymentFailed => 'فشلت';
+
+  @override
+  String get billingPaymentRefunded => 'مستردة';
+
+  @override
+  String get billingPaymentDetail => 'تفاصيل الدفعة';
+
+  @override
+  String get billingPaymentMethod => 'طريقة الدفع';
+
+  @override
+  String get billingPaymentReference => 'المرجع';
+
+  @override
+  String get billingPaymentDate => 'التاريخ';
+
+  @override
+  String get billingRefundRequest => 'طلب استرداد';
+
+  @override
+  String get billingInvoicesTitle => 'الفواتير والإيصالات';
+
+  @override
+  String get billingInvoicesEmpty => 'لا فواتير بعد.';
+
+  @override
+  String get billingInvoiceKind => 'فاتورة';
+
+  @override
+  String get billingReceiptKind => 'إيصال';
+
+  @override
+  String get billingOpenPdf => 'فتح PDF';
+
+  @override
+  String get billingOpening => 'جارٍ الفتح…';
+
+  @override
+  String get billingOpenFailed => 'تعذّر فتح المستند. حاول مرة أخرى.';
+
+  @override
+  String get billingChangeTitle => 'تغيير الباقة أو إلغاؤها';
+
+  @override
+  String get billingChangeBody => 'سيساعدك فريقنا في ذلك.';
+
+  @override
+  String get billingContactSupport => 'تواصل مع الدعم';
+
+  @override
+  String billingAsOf(String time) {
+    return 'نعرض آخر ما حُمّل في $time. الإجراءات متوقفة حتى يعود الاتصال.';
+  }
+
+  @override
+  String get accountSubscription => 'الاشتراك';
+
+  @override
+  String get accountSubscriptionSub => 'الباقة والرصيد والمدفوعات والفواتير';
+
+  @override
+  String get billingPlanTitle => 'باقتك';
 }
