@@ -12,6 +12,7 @@ class FeatureFlags {
     this.proposedApiV1 = false,
     this.chatV1 = false,
     this.checkoutV1 = false,
+    this.lessonChangesV1 = false,
   });
 
   /// Dev builds: show every designed experience; integrations stay off.
@@ -25,7 +26,8 @@ class FeatureFlags {
       fiqhConsultationV1 = true,
       proposedApiV1 = false,
       chatV1 = true,
-      checkoutV1 = true;
+      checkoutV1 = true,
+      lessonChangesV1 = true;
 
   /// `kids_mode` — Kids app style (D-35, D-36, D-37).
   /// Off → Professional mode for everyone.
@@ -62,6 +64,13 @@ class FeatureFlags {
   /// Off in production: prices hidden, no Pay button, “Available soon /
   /// Notify me” instead. Dev builds show the whole journey on sample data.
   final bool checkoutV1;
+
+  /// `lesson_changes_v1` (USYD-781; owner decisions O-02 and USYD-770 D13,
+  /// D4, D5). Off in production: Schedule looks exactly as before and no
+  /// cancel, reschedule, makeup or credits card is shown, because the
+  /// operations behind them are not approved yet. Dev builds show them on
+  /// sample data.
+  final bool lessonChangesV1;
 }
 
 /// Age bands for the default app style (D-35 proposal, remote config).
