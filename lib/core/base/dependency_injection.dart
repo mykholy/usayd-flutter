@@ -41,6 +41,8 @@ import '../../features/exam/domain/usecases/load_exam_usecase.dart';
 import '../../features/exam/domain/usecases/save_exam_checkpoint_usecase.dart';
 import '../../features/exam/domain/usecases/submit_exam_usecase.dart';
 import '../../features/exam/presentation/view_models/exam_view_model.dart';
+import '../../features/guardian/data/repositories/guardian_repository_impl.dart';
+import '../../features/guardian/domain/repositories/guardian_repository.dart';
 import '../../features/kids/data/repositories/kids_repository_impl.dart';
 import '../../features/kids/domain/repositories/kids_repository.dart';
 import '../../features/kids/domain/usecases/get_kids_mission_usecase.dart';
