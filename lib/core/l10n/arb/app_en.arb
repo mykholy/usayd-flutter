@@ -2960,6 +2960,147 @@
   "@refundWhyNot": {
     "description": "COPY-PENDING (USYD-782): refund copy, not in the design exports; needs copy review. Amounts, reasons, statuses and timing come from the server."
   },
+  "activationTitle": "You're subscribed",
+  "@activationTitle": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationProcessingTitle": "Setting up your lessons…",
+  "@activationProcessingTitle": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationProcessingBody": "Your payment is confirmed. This can take a moment.",
+  "@activationProcessingBody": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationPlanLine": "{plan} · {term}",
+  "@activationPlanLine": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.",
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      },
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "activationRenews": "Renews on {date}",
+  "@activationRenews": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "activationEnds": "Ends on {date}",
+  "@activationEnds": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "activationCredits": "{count} lessons added to your account",
+  "@activationCredits": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activationFirstIn": "Your first lesson is {when}",
+  "@activationFirstIn": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "activationLessonsTitle": "Your booked lessons",
+  "@activationLessonsTitle": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationLessonLine": "{teacher} · {minutes} min",
+  "@activationLessonLine": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.",
+    "placeholders": {
+      "teacher": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "activationPartial": "{count} lessons still to book. Your credits are safe.",
+  "@activationPartial": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activationBookThem": "Book them",
+  "@activationBookThem": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationCreditsFirst": "Your credits are ready. Pick your first lesson.",
+  "@activationCreditsFirst": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationBookFirst": "Book your first lesson",
+  "@activationBookFirst": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationAddAll": "Add all to calendar",
+  "@activationAddAll": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationAddOne": "Add to calendar",
+  "@activationAddOne": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationInCalendar": "In your calendar",
+  "@activationInCalendar": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationCalendarAdded": "The lessons are in your calendar.",
+  "@activationCalendarAdded": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationCalendarDenied": "Calendar access is off. Turn it on in Settings to add lessons.",
+  "@activationCalendarDenied": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationOpenSettings": "Open settings",
+  "@activationOpenSettings": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationCalendarUnavailable": "Calendar isn't available in this version yet.",
+  "@activationCalendarUnavailable": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationCalendarFailed": "We couldn't add the lessons. Nothing was added.",
+  "@activationCalendarFailed": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationReceipt": "Receipt",
+  "@activationReceipt": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationDone": "Go to Today",
+  "@activationDone": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
+  "activationFailed": "We couldn't load your subscription. Nothing changed.",
+  "@activationFailed": {
+    "description": "COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server."
+  },
   "lessonManageAction": "Manage lesson",
   "@lessonManageAction": {
     "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
