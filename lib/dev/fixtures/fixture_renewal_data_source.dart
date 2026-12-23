@@ -68,7 +68,8 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
           : null,
       priceChange: s == BillingStatus.renewalDueSoon && !priceChangeAnswered
           ? PriceChange(
-              id: 'pc-$_version',
+              // The id stays; the price moves: the app must not reuse the old key.
+              id: 'pc-1',
               oldPrice: _sar(34900),
               newPrice: _sar(37900 + 1000 * _version),
               effectiveUtc: time.dayUtc(3, 9),
@@ -110,7 +111,7 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
     required bool enable,
   }) => scenario.run(
     () => AutoRenewPreview(
-      id: 'rp-${enable ? 'on' : 'off'}-$_version',
+      id: 'rp-${enable ? 'on' : 'off'}',
       enable: enable,
       price: enable ? _sar(_currentMinor) : null,
       explain: enable
