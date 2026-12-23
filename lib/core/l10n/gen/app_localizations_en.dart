@@ -3287,4 +3287,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianInvFailed => 'We could not open this request. Try again.';
+
+  @override
+  String get familyTitle => 'My children';
+
+  @override
+  String get familyEmpty => 'No children are linked to your account yet.';
+
+  @override
+  String get familyConsents => 'What you agreed to';
+
+  @override
+  String get familyNoConsents => 'Nothing agreed yet.';
+
+  @override
+  String get consentApproved => 'Allowed';
+
+  @override
+  String get consentPending => 'Waiting';
+
+  @override
+  String get consentRevoked => 'Withdrawn';
+
+  @override
+  String get consentExpired => 'Expired';
+
+  @override
+  String get consentWithdraw => 'Withdraw';
+
+  @override
+  String get withdrawTitle => 'Withdraw this consent?';
+
+  @override
+  String withdrawBody(String child, String purpose) {
+    return '$child will no longer be covered by “$purpose”.';
+  }
+
+  @override
+  String get withdrawImpact =>
+      'Withdrawing may affect your child\'s lessons. You will see what changes after you confirm.';
+
+  @override
+  String get withdrawConfirm => 'Withdraw';
+
+  @override
+  String get withdrawKeep => 'Keep it';
+
+  @override
+  String get withdrawDone => 'The consent was withdrawn.';
+
+  @override
+  String get withdrawFailed => 'We could not withdraw it. Try again.';
+
+  @override
+  String get switcherTitle => 'Buying for';
+
+  @override
+  String switcherFor(String child) {
+    return 'For $child';
+  }
+
+  @override
+  String get switcherNone => 'Choose a child first.';
+
+  @override
+  String get guardianInvDone => 'Done';
 }
