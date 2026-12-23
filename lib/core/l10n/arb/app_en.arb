@@ -2631,6 +2631,183 @@
   "@billingPlanTitle": {
     "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
   },
+  "renewalAutoRenew": "Auto-renew",
+  "@renewalAutoRenew": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalServerCharges": "We charge your saved payment method on the renewal date and tell you the result.",
+  "@renewalServerCharges": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalLearnerCharges": "This renewal needs you to complete it.",
+  "@renewalLearnerCharges": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalGraceEnds": "Grace period ends on {date}.",
+  "@renewalGraceEnds": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "renewalCreditsExpire": "Unused credits expire on {date}.",
+  "@renewalCreditsExpire": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "renewalReviewPrice": "Review the new price",
+  "@renewalReviewPrice": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalPriceAlert": "The renewal price changes on {date}: {from} → {to}",
+  "@renewalPriceAlert": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "renewalRenewNow": "Renew now",
+  "@renewalRenewNow": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalOffTitle": "Turn off auto-renew?",
+  "@renewalOffTitle": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalOnTitle": "Turn on auto-renew?",
+  "@renewalOnTitle": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalOffConfirm": "Turn off auto-renew",
+  "@renewalOffConfirm": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalOnConfirm": "Turn on auto-renew",
+  "@renewalOnConfirm": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalConsent": "I agree to renew automatically at {price}.",
+  "@renewalConsent": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "renewalChanged": "This changed since you opened it. Please read it again.",
+  "@renewalChanged": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalDoneOff": "Auto-renew is off.",
+  "@renewalDoneOff": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalDoneOn": "Auto-renew is on.",
+  "@renewalDoneOn": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewalFailed": "We couldn't change auto-renew. Nothing changed.",
+  "@renewalFailed": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "priceChangeTitle": "The renewal price is changing",
+  "@priceChangeTitle": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "priceChangeFrom": "Now: {price}",
+  "@priceChangeFrom": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "priceChangeTo": "From {date}: {price}",
+  "@priceChangeTo": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "priceChangeAccept": "Accept the new price",
+  "@priceChangeAccept": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "priceChangeTurnOff": "Turn off renewal",
+  "@priceChangeTurnOff": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "priceChangePlan": "Change plan",
+  "@priceChangePlan": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "priceChangeChanged": "The price changed again. Please read it again.",
+  "@priceChangeChanged": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "priceChangeMust": "Please answer before you continue. Your plan does not renew at a new price without your answer.",
+  "@priceChangeMust": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "priceChangeSaved": "Your answer is saved.",
+  "@priceChangeSaved": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "priceChangeFailed": "We couldn't save your answer. Nothing changed.",
+  "@priceChangeFailed": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewNowTitle": "Renew your plan",
+  "@renewNowTitle": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewNowTotal": "Total: {price}",
+  "@renewNowTotal": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "renewNowValid": "This quote is valid until {time}.",
+  "@renewNowValid": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "renewNowLater": "Payment arrives in a later step.",
+  "@renewNowLater": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
+  "renewNowFailed": "We couldn't get a quote. Nothing changed.",
+  "@renewNowFailed": {
+    "description": "COPY-PENDING (USYD-780): renewal copy, not in the design exports; needs copy review. Prices, dates, consequences and who charges come from the server."
+  },
   "lessonManageAction": "Manage lesson",
   "@lessonManageAction": {
     "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."

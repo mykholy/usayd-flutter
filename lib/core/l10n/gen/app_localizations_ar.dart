@@ -2605,6 +2605,120 @@ class AppLocalizationsAr extends AppLocalizations {
   String get billingPlanTitle => 'باقتك';
 
   @override
+  String get renewalAutoRenew => 'التجديد التلقائي';
+
+  @override
+  String get renewalServerCharges =>
+      'نخصم من وسيلة الدفع المحفوظة في يوم التجديد ونُعلمك بالنتيجة.';
+
+  @override
+  String get renewalLearnerCharges => 'يحتاج هذا التجديد أن تُكمله بنفسك.';
+
+  @override
+  String renewalGraceEnds(String date) {
+    return 'تنتهي فترة السماح في $date.';
+  }
+
+  @override
+  String renewalCreditsExpire(String date) {
+    return 'ينتهي رصيد الحصص غير المستخدم في $date.';
+  }
+
+  @override
+  String get renewalReviewPrice => 'راجع السعر الجديد';
+
+  @override
+  String renewalPriceAlert(String date, String from, String to) {
+    return 'يتغيّر سعر التجديد في $date: $from ← $to';
+  }
+
+  @override
+  String get renewalRenewNow => 'جدّد الآن';
+
+  @override
+  String get renewalOffTitle => 'إيقاف التجديد التلقائي؟';
+
+  @override
+  String get renewalOnTitle => 'تشغيل التجديد التلقائي؟';
+
+  @override
+  String get renewalOffConfirm => 'أوقف التجديد التلقائي';
+
+  @override
+  String get renewalOnConfirm => 'شغّل التجديد التلقائي';
+
+  @override
+  String renewalConsent(String price) {
+    return 'أوافق على التجديد التلقائي بسعر $price.';
+  }
+
+  @override
+  String get renewalChanged => 'تغيّر هذا منذ فتحت الشاشة. اقرأه مرة أخرى.';
+
+  @override
+  String get renewalDoneOff => 'أُوقف التجديد التلقائي.';
+
+  @override
+  String get renewalDoneOn => 'شُغّل التجديد التلقائي.';
+
+  @override
+  String get renewalFailed => 'تعذّر تغيير التجديد التلقائي، ولم يتغير شيء.';
+
+  @override
+  String get priceChangeTitle => 'سعر التجديد سيتغيّر';
+
+  @override
+  String priceChangeFrom(String price) {
+    return 'الآن: $price';
+  }
+
+  @override
+  String priceChangeTo(String date, String price) {
+    return 'من $date: $price';
+  }
+
+  @override
+  String get priceChangeAccept => 'أقبل السعر الجديد';
+
+  @override
+  String get priceChangeTurnOff => 'أوقف التجديد';
+
+  @override
+  String get priceChangePlan => 'غيّر الباقة';
+
+  @override
+  String get priceChangeChanged => 'تغيّر السعر مرة أخرى. اقرأه من جديد.';
+
+  @override
+  String get priceChangeMust =>
+      'أجب قبل أن تتابع. لن تتجدد باقتك بسعر جديد دون إجابتك.';
+
+  @override
+  String get priceChangeSaved => 'حُفظت إجابتك.';
+
+  @override
+  String get priceChangeFailed => 'تعذّر حفظ إجابتك، ولم يتغير شيء.';
+
+  @override
+  String get renewNowTitle => 'تجديد باقتك';
+
+  @override
+  String renewNowTotal(String price) {
+    return 'الإجمالي: $price';
+  }
+
+  @override
+  String renewNowValid(String time) {
+    return 'هذا العرض صالح حتى $time.';
+  }
+
+  @override
+  String get renewNowLater => 'الدفع يأتي في خطوة لاحقة.';
+
+  @override
+  String get renewNowFailed => 'تعذّر الحصول على عرض سعر، ولم يتغير شيء.';
+
+  @override
   String get lessonManageAction => 'إدارة الحصة';
 
   @override
