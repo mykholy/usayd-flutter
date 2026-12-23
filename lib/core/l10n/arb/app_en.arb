@@ -2630,5 +2630,237 @@
   "billingPlanTitle": "Your plan",
   "@billingPlanTitle": {
     "description": "COPY-PENDING (USYD-779): billing copy, not in the design exports; needs copy review. Amounts, states and policy text come from the server."
+  },
+  "lessonManageAction": "Manage lesson",
+  "@lessonManageAction": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonManageTitle": "Manage this lesson",
+  "@lessonManageTitle": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonManageCancel": "Cancel the lesson",
+  "@lessonManageCancel": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonManageMove": "Change the time",
+  "@lessonManageMove": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonManageMakeup": "Book a makeup lesson",
+  "@lessonManageMakeup": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonManageNone": "Nothing can be changed on this lesson.",
+  "@lessonManageNone": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonManageFailed": "We couldn't load the options for this lesson.",
+  "@lessonManageFailed": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonRequestPending": "Waiting for the teacher to answer your request for {time}.",
+  "@lessonRequestPending": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonRequestApproved": "The teacher approved the new time.",
+  "@lessonRequestApproved": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonRequestDeclined": "The teacher couldn't make that time. Your lesson stays as it is.",
+  "@lessonRequestDeclined": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonRequestExpired": "The request expired. Your lesson stays as it is.",
+  "@lessonRequestExpired": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonRequestSuggested": "Times the teacher suggests",
+  "@lessonRequestSuggested": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonCancelTitle": "Cancel this lesson?",
+  "@lessonCancelTitle": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonCancelReturned": "Your credit comes back",
+  "@lessonCancelReturned": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonCancelUsed": "The lesson credit is used",
+  "@lessonCancelUsed": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonCancelKeep": "Keep the lesson",
+  "@lessonCancelKeep": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonCancelNoUndo": "This can't be undone.",
+  "@lessonCancelNoUndo": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonCancelChanged": "The outcome changed since you opened this. Please read it again.",
+  "@lessonCancelChanged": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonCancelDoneReturned": "Lesson cancelled. Your credit was returned.",
+  "@lessonCancelDoneReturned": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonCancelDoneUsed": "Lesson cancelled. The lesson credit was used.",
+  "@lessonCancelDoneUsed": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonCancelBookAgain": "Book again",
+  "@lessonCancelBookAgain": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonCancelFailed": "We couldn't cancel the lesson. Nothing changed.",
+  "@lessonCancelFailed": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonMoveTitle": "Change the time",
+  "@lessonMoveTitle": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonMoveYourZone": "Times in your time zone ({zone})",
+  "@lessonMoveYourZone": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.",
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonMoveTeacherTime": "Teacher's time: {time}",
+  "@lessonMoveTeacherTime": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonMoveNoRoom": "The teacher has no free times right now.",
+  "@lessonMoveNoRoom": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonMoveTaken": "That time was just taken. Choose another.",
+  "@lessonMoveTaken": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonMoveConfirm": "Confirm the new time",
+  "@lessonMoveConfirm": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonMoveSend": "Send the request to the teacher",
+  "@lessonMoveSend": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonMoveDone": "Your lesson moved to {time}.",
+  "@lessonMoveDone": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonMoveRequested": "Request sent. Your lesson stays as it is until the teacher answers.",
+  "@lessonMoveRequested": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "lessonMoveFailed": "We couldn't change the time. Your lesson is unchanged.",
+  "@lessonMoveFailed": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "makeupTitle": "Book a makeup lesson",
+  "@makeupTitle": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "makeupBody": "Your credit was returned. Choose a time for a makeup lesson, or keep the credit.",
+  "@makeupBody": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "makeupEnds": "This offer ends {time}",
+  "@makeupEnds": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "makeupBook": "Book this time",
+  "@makeupBook": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "makeupKeep": "Keep the credit",
+  "@makeupKeep": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "makeupBooked": "Makeup lesson booked for {time}.",
+  "@makeupBooked": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "makeupKept": "The credit stays in your wallet.",
+  "@makeupKept": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "makeupExpired": "This offer has ended. Your credit stays in your wallet.",
+  "@makeupExpired": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "makeupFailed": "We couldn't complete that. Nothing changed.",
+  "@makeupFailed": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "creditsLeftTitle": "Lesson credits",
+  "@creditsLeftTitle": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "creditsLeftCount": "{count} left",
+  "@creditsLeftCount": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "creditsLeftBook": "Book another lesson",
+  "@creditsLeftBook": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "creditsLeftNone": "No credits left",
+  "@creditsLeftNone": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "creditsLeftRenews": "Your plan renews on {date}.",
+  "@creditsLeftRenews": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "creditsLeftChange": "Change plan",
+  "@creditsLeftChange": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
+  },
+  "creditsLeftTopUp": "Top up",
+  "@creditsLeftTopUp": {
+    "description": "COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server."
   }
 }
