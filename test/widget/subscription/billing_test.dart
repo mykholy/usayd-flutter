@@ -139,19 +139,6 @@ void main() {
         findsOne,
       );
     });
-
-    testWidgets(
-      'finishing a pending payment says it comes in the next update',
-      (tester) async {
-        await _open(tester, status: BillingStatus.pendingPayment);
-        await tester.tap(find.byKey(const ValueKey('billing-status-action')));
-        await tester.pump();
-        expect(
-          find.text('This step opens in the next update.'),
-          findsOneWidget,
-        );
-      },
-    );
   });
 
   testWidgets('the wallet shows every balance and every reason', (

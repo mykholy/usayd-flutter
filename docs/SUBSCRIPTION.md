@@ -60,11 +60,12 @@ steps (USYD-775).
   written to disk, so nothing can leak across accounts; USYD-74's
   account-scoped storage is still a draft). A failed refresh keeps it and
   shows “as of …”, with every action off.
-* **Placeholders, on purpose:** pending payment → confirm (USYD-777) shows
-  “This step opens in the next update” until that screen exists. Pay now and
-  Manage renewal were built in USYD-780, and Request a refund in USYD-782. Change or cancel
-  goes to support until the owner decides D5 and D6, so no G8 operation is
-  called.
+* **Placeholders, on purpose:** “Check payment” on a pending payment opens
+  the welcome (USYD-778), which says “Setting up your lessons…” until the
+  server confirms; the pay screen itself is USYD-777 (parked). Pay now and
+  Manage renewal were built in USYD-780, and Request a refund in USYD-782.
+  Change or cancel goes to support until the owner decides D5 and D6, so no
+  G8 operation is called.
 * **Ports (PROPOSED, USYD-771 G6, G7):** `BillingRepository.getSummary`,
   `getWallet`, `getPayments`, `getInvoices`, `getInvoiceLink`. The operation
   ids are proposals: this repository holds no OpenAPI file to check which of
@@ -130,3 +131,37 @@ steps (USYD-775).
 * **Ports (PROPOSED, USYD-771 G9, G13):** `RefundRepository.getRefunds`,
   `getRefundForm`, `previewRefund`, `requestRefund` (USYD-495). Production
   binding: `PendingRefundRemoteDataSource` (NOT_INTEGRATED).
+
+## Activation (USYD-778)
+
+* **When:** once the server confirms the payment. Only the server's confirmed
+  status activates anything; there is no unlock while a payment is pending.
+  Until the pay step (USYD-777) exists, “Check payment” on a pending payment
+  is the way in (`/subscribe/welcome`). Adult learners only: Kids and teachers
+  are sent home by the route guard.
+* **What it shows:** plan and term, the renewal date (or the end date when
+  auto-renew is off), the credits added, the booked lessons, and a countdown
+  to the first one (in days, from the server's start time).
+* **Outcomes:**
+  * all booked: the full list;
+  * partial (a hold expired during a slow webhook): the booked ones, “N lessons
+    still to book; your credits are safe”, and **Book them**, which fills the
+    plan and teacher and opens the schedule on a free week (USYD-771 G5). The
+    schedule is not limited to “just those N” yet;
+  * credits first (D2): no dates, **Book your first lesson**;
+  * still processing: “Setting up your lessons…” with Retry, never blank.
+* **Calendar:** “Add all to calendar” and one tap per lesson, through a
+  `LessonCalendar` port. No calendar plugin is a dependency yet and the
+  permission screens (USYD-760) are not built, so production binds an
+  *unavailable* calendar that says so and never pretends to add anything.
+  Denied shows a note and **Open settings**. Needs an owner/tech decision on
+  the plugin and its Android/iOS permission text before it can be switched on.
+* **Receipt:** opens My subscription (the payment detail needs a payment
+  deep-link, not built).
+* **Not built:** Today and Schedule picking up the new lessons, the teacher
+  chat “booked” message (USYD-765) and the inbox entry (USYD-760): they come
+  from the server's bookings (`get_bookings`) and its events, so the app adds
+  nothing locally. The celebration is one check that settles in and stays
+  still when animations are off.
+* **Ports (PROPOSED, USYD-771 G5):** `ActivationRepository.getActivation`.
+  Production binding: `PendingActivationRemoteDataSource` (NOT_INTEGRATED).

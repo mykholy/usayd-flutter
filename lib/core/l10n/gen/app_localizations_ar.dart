@@ -2909,4 +2909,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get activationFailed => 'تعذّر تحميل اشتراكك. لم يتغيّر شيء.';
+
+  @override
+  String activationWhen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بعد $count أيام',
+      two: 'بعد يومين',
+      one: 'غدًا',
+      zero: 'اليوم',
+    );
+    return '$_temp0';
+  }
 }

@@ -116,10 +116,11 @@ class _StatusCard extends StatelessWidget {
         l10n.billingSeePlans,
         plans,
       ),
+      // The server confirms the payment on its own; this opens what it made.
       BillingStatus.pendingPayment => (
         l10n.billingPendingTitle,
         l10n.billingPendingAction,
-        later,
+        () => unawaited(context.push(AppRoute.subscribeWelcome)),
       ),
       BillingStatus.active => (
         l10n.billingPlanTitle,
