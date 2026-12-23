@@ -17,7 +17,6 @@ class _LessonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.tokens;
     final booking = entry.booking;
     final upcoming = tone != _LeafTone.past;
     final joinable = upcoming && booking.status != BookingStatus.cancelled;
@@ -38,25 +37,13 @@ class _LessonCard extends StatelessWidget {
               ),
             ),
           ),
-          if (joinable) ...[
-            Container(height: UsaydSize.hairline, color: c.line),
-            Padding(
-              padding: const EdgeInsets.all(UsaydSpace.s12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: UsaydSpace.s6,
-                children: [
-                  _JoinFooter(entry: entry, open: open, viewModel: viewModel),
-                  if (_ManageLink.shows(context))
-                    _ManageLink(
-                      entry: entry,
-                      zoneId: zoneId,
-                      viewModel: viewModel,
-                    ),
-                ],
-              ),
-            ),
-          ],
+          _CardFooter(
+            entry: entry,
+            zoneId: zoneId,
+            joinable: joinable,
+            open: open,
+            viewModel: viewModel,
+          ),
         ],
       ),
     );

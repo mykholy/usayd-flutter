@@ -88,6 +88,8 @@ class CancelLessonViewModel {
       final p = await _repository.previewCancel(bookingId);
       if (_isDisposed) return;
       preview.onUpdateData(p);
+      // A new outcome is a new decision, whatever id the server gives it.
+      _keyPreviewId = null;
       phase.onUpdateData(CancelPhase.outcomeChanged);
     } on Failure catch (f) {
       _fail(f);

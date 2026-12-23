@@ -16,17 +16,21 @@ Future<FixtureLessonChangeDataSource> openSchedule(
   WidgetTester tester, {
   AppLocale locale = AppLocale.en,
   bool flag = true,
+  void Function(FixtureLessonChangeDataSource data)? configure,
 }) async {
   await TestHarness.pumpApp(tester, locale: locale);
   if (!flag) {
     await sl.unregister<FeatureFlags>();
     sl.registerSingleton<FeatureFlags>(const FeatureFlags());
   }
+  final data =
+      sl<LessonChangeRemoteDataSource>() as FixtureLessonChangeDataSource;
+  configure?.call(data);
   GoRouter.of(
     tester.element(find.byType(UsaydMobileScaffold).first),
   ).go(AppRoute.schedule);
   await tester.pumpAndSettle();
-  return sl<LessonChangeRemoteDataSource>() as FixtureLessonChangeDataSource;
+  return data;
 }
 
 Future<void> openManage(
