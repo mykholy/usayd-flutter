@@ -55,6 +55,9 @@ abstract final class AppRoute {
 
   /// Hold, quote and agreement before paying (USYD-776).
   static const subscribeReview = '/subscribe/review';
+
+  /// “You're subscribed”: what the confirmed payment turned into (USYD-778).
+  static const subscribeWelcome = '/subscribe/welcome';
   static String web(WebDestination d) => '/web/${d.name}';
 
   /// Learner–teacher chat (USYD-756), behind `chatV1`.

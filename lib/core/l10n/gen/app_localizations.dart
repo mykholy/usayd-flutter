@@ -4946,6 +4946,12 @@ abstract class AppLocalizations {
   /// **'We couldn\'t load your subscription. Nothing changed.'**
   String get activationFailed;
 
+  /// COPY-PENDING (USYD-778): activation copy, not in the design exports; needs copy review. Plan, dates, credits and the list of lessons come from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{today} =1{tomorrow} other{in {count} days}}'**
+  String activationWhen(int count);
+
   /// COPY-PENDING (USYD-781): lesson-change copy, not in the design exports; needs copy review. Outcomes, windows and approvals come from the server.
   ///
   /// In en, this message translates to:

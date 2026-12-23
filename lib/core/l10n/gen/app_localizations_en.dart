@@ -2917,6 +2917,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'We couldn\'t load your subscription. Nothing changed.';
 
   @override
+  String activationWhen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count days',
+      one: 'tomorrow',
+      zero: 'today',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get lessonManageAction => 'Manage lesson';
 
   @override
