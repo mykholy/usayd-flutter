@@ -808,6 +808,7 @@
   "activationReceipt": "الإيصال",
   "activationDone": "الذهاب إلى اليوم",
   "activationFailed": "تعذّر تحميل اشتراكك. لم يتغيّر شيء.",
+  "activationWhen": "{count, plural, =0{اليوم} =1{غدًا} =2{بعد يومين} other{بعد {count} أيام}}",
   "lessonManageAction": "إدارة الحصة",
   "lessonManageTitle": "إدارة هذه الحصة",
   "lessonManageCancel": "إلغاء الحصة",

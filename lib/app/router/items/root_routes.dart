@@ -108,6 +108,12 @@ List<RouteBase> _rootRoutes(
     parent: root,
   ),
   _screen(
+    AppRoute.subscribeWelcome,
+    'UX-MOBILE-018-WELCOME',
+    (_) => const ActivationScreen(),
+    parent: root,
+  ),
+  _screen(
     AppRoute.teachers,
     'UX-MOBILE-016',
     (_) => const TeachersScreen(),
