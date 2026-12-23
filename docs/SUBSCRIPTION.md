@@ -60,9 +60,9 @@ steps (USYD-775).
   written to disk, so nothing can leak across accounts; USYD-74's
   account-scoped storage is still a draft). A failed refresh keeps it and
   shows “as of …”, with every action off.
-* **Placeholders, on purpose:** pending payment → confirm (USYD-777), Pay now
-  and Manage renewal (USYD-780) and Request a refund (USYD-782) show “This
-  step opens in the next update” until those screens exist. Change or cancel
+* **Placeholders, on purpose:** pending payment → confirm (USYD-777) and
+  Request a refund (USYD-782) show “This step opens in the next update” until
+  those screens exist. Pay now and Manage renewal were built in USYD-780. Change or cancel
   goes to support until the owner decides D5 and D6, so no G8 operation is
   called.
 * **Ports (PROPOSED, USYD-771 G6, G7):** `BillingRepository.getSummary`,
@@ -70,3 +70,35 @@ steps (USYD-775).
   ids are proposals: this repository holds no OpenAPI file to check which of
   the payment and checkout reads already exist (USYD-366, 368, 480). Production
   binding: `PendingBillingRemoteDataSource` (NOT_INTEGRATED).
+
+## Renewal (USYD-780)
+
+* **Auto-renew:** the switch lives on My subscription and moves only after the
+  server confirms. Turning it on or off first asks the server for a preview
+  (what happens, at what price) and the learner consents to that preview. A
+  changed preview needs consent again.
+* **Price change blocks the app:** a learner with a pending price change sees
+  the notice before anything else on every launch until they accept or turn
+  renewal off. It is not shown to teachers, Kids or a limited child, and only
+  with `checkout_v1`. If the server cannot be reached the app stays usable
+  (fail open) and asks again next launch. “Change plan” is offered only when
+  the server says so (D5); it leaves the notice for this launch and does not
+  answer it.
+* **Renew now / Pay now:** from Past due, and from Renewal due soon when the
+  learner completes the renewal, shows the server's new quote (total and how long it
+  holds). The pay button is off until the pay step (USYD-777, parked) exists.
+  The app never works out a price.
+* **Resubscribe:** from Expired or Cancelled, only when the server allows it
+  (`canResubscribe`). The server's offer fills the plan, the teacher and the
+  zone; the weekly times are kept only when the server says they are still
+  free, otherwise the schedule builder opens on an empty week.
+* **Idempotency:** one key per decision, reused on retry, replaced when the
+  preview or price the learner agreed to changes. `PREVIEW_CHANGED` and
+  `PRICE_CHANGED` conflicts show the new terms for a fresh decision.
+* **Not built:** push reminders before renewal and on a failed charge
+  (USYD-257, 760, gap G13), the Today past-due banner, next-term lessons
+  (G12) and the pay step (USYD-777).
+* **Ports (PROPOSED, USYD-771):** `RenewalRepository.getRenewal`,
+  `previewAutoRenew`, `setAutoRenew` (USYD-480 `setRenewalConsent`),
+  `answerPriceChange`, `getRenewalQuote` (USYD-411). Production binding:
+  `PendingRenewalRemoteDataSource` (NOT_INTEGRATED).
