@@ -18,12 +18,16 @@ import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../domain/entities/billing_entities.dart';
+import '../domain/entities/renewal_entities.dart';
+import 'auto_renew_sheet.dart';
 import 'plan_money.dart';
 import 'view_models/billing_view_model.dart';
+import 'view_models/renewal_view_model.dart';
 
 part 'items/billing_change.dart';
 part 'items/billing_invoices.dart';
 part 'items/billing_payments.dart';
+part 'items/billing_renewal.dart';
 part 'items/billing_status_card.dart';
 part 'items/billing_wallet.dart';
 
@@ -39,16 +43,20 @@ class BillingScreen extends StatefulWidget {
 
 class _BillingScreenState extends State<BillingScreen> {
   final viewModel = sl<BillingViewModel>();
+  final renewal = sl<RenewalViewModel>();
+
+  Future<void> _load() => Future.wait([viewModel.load(), renewal.load()]);
 
   @override
   void initState() {
     super.initState();
-    unawaited(viewModel.load());
+    unawaited(_load());
   }
 
   @override
   void dispose() {
     viewModel.dispose();
+    renewal.dispose();
     super.dispose();
   }
 
@@ -59,7 +67,7 @@ class _BillingScreenState extends State<BillingScreen> {
     final deviceOffline = context.watch<ConnectionCubit>().state.data.isOffline;
     return UsaydMobileScaffold(
       screenId: 'UX-LEARNER-029',
-      onRefresh: blocked ? null : viewModel.load,
+      onRefresh: blocked ? null : _load,
       header: NightHeader(
         title: l10n.billingTitle,
         onBack: () =>
@@ -94,9 +102,11 @@ class _BillingScreenState extends State<BillingScreen> {
                 return CubitStateView<BillingSnapshot>(
                   cubit: viewModel.snapshot,
                   skeleton: SkeletonLayout.cards,
-                  onRetry: viewModel.load,
+                  onRetry: _load,
                   data: (s) => _Body(
                     viewModel: viewModel,
+                    renewal: renewal,
+                    onChanged: _load,
                     snapshot: s,
                     readOnly: deviceOffline || failedOffline,
                   ),
@@ -110,11 +120,15 @@ class _BillingScreenState extends State<BillingScreen> {
 class _Body extends StatelessWidget {
   const _Body({
     required this.viewModel,
+    required this.renewal,
+    required this.onChanged,
     required this.snapshot,
     required this.readOnly,
   });
 
   final BillingViewModel viewModel;
+  final RenewalViewModel renewal;
+  final Future<void> Function() onChanged;
   final BillingSnapshot snapshot;
 
   /// Offline: the view is the last good one and nothing can be started.
@@ -138,7 +152,32 @@ class _Body extends StatelessWidget {
             ),
             tone: AlertTone.offline,
           ),
-        _StatusCard(summary: snapshot.summary, zone: zone, readOnly: readOnly),
+        BlocBuilder<
+          GenericCubit<RenewalState?>,
+          GenericCubitState<RenewalState?>
+        >(
+          bloc: renewal.renewal,
+          builder: (context, r) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: UsaydSpace.s16,
+            children: [
+              _StatusCard(
+                summary: snapshot.summary,
+                zone: zone,
+                readOnly: readOnly,
+                renewal: r.data,
+                onChanged: onChanged,
+              ),
+              if (r.data case final state?)
+                _RenewalCard(
+                  renewal: state,
+                  zone: zone,
+                  readOnly: readOnly,
+                  onChanged: onChanged,
+                ),
+            ],
+          ),
+        ),
         _Wallet(wallet: snapshot.wallet, zone: zone),
         _Payments(payments: snapshot.payments, zone: zone, readOnly: readOnly),
         _Invoices(

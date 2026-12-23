@@ -77,6 +77,7 @@ import '../../features/subscription/domain/repositories/subscription_repository.
 import '../../features/subscription/presentation/view_models/billing_view_model.dart';
 import '../../features/subscription/presentation/view_models/checkout_review_view_model.dart';
 import '../../features/subscription/presentation/view_models/plan_sheet_view_model.dart';
+import '../../features/subscription/presentation/view_models/renewal_view_model.dart';
 import '../../features/subscription/presentation/view_models/schedule_builder_view_model.dart';
 import '../../features/teacher/data/repositories/teacher_repository_impl.dart';
 import '../../features/teacher/domain/repositories/teacher_repository.dart';
