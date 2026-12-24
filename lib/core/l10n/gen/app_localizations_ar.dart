@@ -3331,7 +3331,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get switcherNone => 'اختر طفلًا أولًا.';
+  String get switcherSelf => 'لنفسي';
+
+  @override
+  String switcherNeedsApproval(String child) {
+    return '$child يحتاج موافقتك على الدروس أولًا.';
+  }
 
   @override
   String get guardianInvDone => 'تم';

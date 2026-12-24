@@ -3348,7 +3348,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get switcherNone => 'Choose a child first.';
+  String get switcherSelf => 'Myself';
+
+  @override
+  String switcherNeedsApproval(String child) {
+    return '$child needs your approval for lessons first.';
+  }
 
   @override
   String get guardianInvDone => 'Done';
