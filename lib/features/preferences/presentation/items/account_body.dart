@@ -50,6 +50,10 @@ class _AccountBody extends StatelessWidget {
             !context.read<SessionCubit>().state.data.isTeacher &&
             !context.isChildAccount)
           const _SubscriptionRow(),
+        if (sl<FeatureFlags>().guardianConsentV1 &&
+            !context.read<SessionCubit>().state.data.isTeacher &&
+            !context.isChildAccount)
+          const _FamilyRow(),
         const _AccountRows(),
         const _LogoutButton(),
       ],
