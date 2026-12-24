@@ -3340,6 +3340,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get withdrawFailed => 'We could not withdraw it. Try again.';
 
   @override
+  String get switcherOwn => 'Mine';
+
+  @override
+  String get switcherViewing => 'Showing billing for';
+
+  @override
   String get switcherTitle => 'Buying for';
 
   @override

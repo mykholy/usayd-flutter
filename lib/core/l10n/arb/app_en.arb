@@ -3667,6 +3667,14 @@
   "@withdrawFailed": {
     "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
   },
+  "switcherOwn": "Mine",
+  "@switcherOwn": {
+    "description": "COPY-PENDING (USYD-783): guardian billing copy, not in the design exports; needs copy review."
+  },
+  "switcherViewing": "Showing billing for",
+  "@switcherViewing": {
+    "description": "COPY-PENDING (USYD-783): guardian billing copy, not in the design exports; needs copy review."
+  },
   "switcherTitle": "Buying for",
   "@switcherTitle": {
     "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
