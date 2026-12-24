@@ -30,6 +30,12 @@ class FixtureGuardianDataSource implements GuardianRemoteDataSource {
   /// The code the sample guardian receives.
   String otpCode = '123456';
 
+  /// Tests: the server refuses the contact it was given (422).
+  bool rejectContact = false;
+
+  /// Tests: the code cannot be sent again so soon (429).
+  bool otpTooMany = false;
+
   /// Tests: the next decision finds the invitation already decided (409).
   bool decisionConflicts = false;
 
@@ -69,6 +75,14 @@ class FixtureGuardianDataSource implements GuardianRemoteDataSource {
     required List<ConsentPurpose> purposes,
     required String idempotencyKey,
   }) => scenario.run(() {
+    if (rejectContact) {
+      throw const Failure(
+        'VALIDATION_FAILED',
+        code: 422,
+        kind: FailureKind.validation,
+        fields: {'contact': 'INVALID'},
+      );
+    }
     final first = _byKey[idempotencyKey];
     if (first != null) return first;
     sentContacts.add(contact);
@@ -111,12 +125,23 @@ class FixtureGuardianDataSource implements GuardianRemoteDataSource {
     if (invitationState == InvitationState.expired) {
       throw const Failure('INVITATION_EXPIRED', code: 410);
     }
-    return _invitation(invitationState);
+    return sampleInvitation(time, invitationState);
   });
 
   @override
   Future<GuardianOtpChallenge> requestOtp(String token) => scenario.run(() {
     otpRequests++;
+    if (invitationState == InvitationState.expired) {
+      throw const Failure('INVITATION_EXPIRED', code: 410);
+    }
+    if (otpTooMany) {
+      throw const Failure(
+        'TOO_MANY_CODES',
+        code: 429,
+        kind: FailureKind.rateLimited,
+        retryAfter: Duration(minutes: 1),
+      );
+    }
     return const GuardianOtpChallenge(destinationHint: 'g***@mail.com');
   });
 
@@ -125,6 +150,9 @@ class FixtureGuardianDataSource implements GuardianRemoteDataSource {
     required String token,
     required String code,
   }) => scenario.run(() {
+    if (invitationState == InvitationState.expired) {
+      throw const Failure('INVITATION_EXPIRED', code: 410);
+    }
     if (code != otpCode) {
       throw const Failure(
         'OTP_INVALID',
@@ -167,7 +195,7 @@ class FixtureGuardianDataSource implements GuardianRemoteDataSource {
       contactHint: now.contactHint,
       sentUtc: now.sentUtc,
     );
-    return _invitation(InvitationState.decided);
+    return sampleInvitation(time, InvitationState.decided);
   });
 
   @override
@@ -205,23 +233,4 @@ class FixtureGuardianDataSource implements GuardianRemoteDataSource {
     }
     throw const Failure.forbidden();
   });
-
-  GuardianInvitation _invitation(InvitationState state) => GuardianInvitation(
-    id: 'inv-1',
-    state: state,
-    expiresUtc: time.dayUtc(5, 9),
-    childName: 'Omar',
-    purposes: const [
-      ConsentPurpose.lessons,
-      ConsentPurpose.recording,
-      ConsentPurpose.competitions,
-      ConsentPurpose.aiProcessing,
-    ],
-    policyVersions: const {
-      ConsentPurpose.lessons: '2026-11',
-      ConsentPurpose.recording: '2026-11',
-      ConsentPurpose.competitions: '2026-11',
-      ConsentPurpose.aiProcessing: '2026-11',
-    },
-  );
 }

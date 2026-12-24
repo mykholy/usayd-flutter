@@ -1,4 +1,5 @@
 import '../../features/guardian/domain/entities/guardian_entities.dart';
+import 'fixture_time.dart';
 
 /// The sample guardian's children: Omar has two consents on record, Mariam
 /// none yet.
@@ -31,3 +32,14 @@ String maskContact(String contact) {
   if (contact.length <= 6) return '***';
   return '${contact.substring(0, 3)}***${contact.substring(contact.length - 4)}';
 }
+
+/// The invitation the sample guardian's link opens, in [state].
+GuardianInvitation sampleInvitation(FixtureTime time, InvitationState state) =>
+    GuardianInvitation(
+      id: 'inv-1',
+      state: state,
+      expiresUtc: time.dayUtc(5, 9),
+      childName: 'Omar',
+      purposes: ConsentPurpose.values,
+      policyVersions: {for (final p in ConsentPurpose.values) p: '2026-11'},
+    );
