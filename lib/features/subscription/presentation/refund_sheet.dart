@@ -10,6 +10,7 @@ import '../../../core/contracts/api_contract.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/widgets/context_format.dart';
+import '../domain/entities/learner_ref.dart';
 import '../domain/entities/refund_entities.dart';
 import 'plan_money.dart';
 import 'refund_tracking.dart';
@@ -25,13 +26,18 @@ Future<void> showRefundSheet(
   required String paymentId,
   required String zone,
   required Future<void> Function() onChanged,
+  required LearnerRef? learner,
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
   backgroundColor: Colors.transparent,
-  builder: (_) =>
-      RefundSheet(paymentId: paymentId, zone: zone, onChanged: onChanged),
+  builder: (_) => RefundSheet(
+    paymentId: paymentId,
+    zone: zone,
+    onChanged: onChanged,
+    learner: learner,
+  ),
 );
 
 class RefundSheet extends StatefulWidget {
@@ -40,18 +46,23 @@ class RefundSheet extends StatefulWidget {
     required this.paymentId,
     required this.zone,
     required this.onChanged,
+    required this.learner,
   });
 
   final String paymentId;
   final String zone;
   final Future<void> Function() onChanged;
+  final LearnerRef? learner;
 
   @override
   State<RefundSheet> createState() => _RefundSheetState();
 }
 
 class _RefundSheetState extends State<RefundSheet> {
-  late final viewModel = sl<RefundViewModel>(param1: widget.paymentId);
+  late final viewModel = sl<RefundViewModel>(
+    param1: widget.paymentId,
+    param2: widget.learner?.id,
+  );
   final _note = TextEditingController();
 
   @override

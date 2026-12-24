@@ -9,6 +9,7 @@ class _Payments extends StatelessWidget {
     required this.zone,
     required this.readOnly,
     required this.onChanged,
+    required this.learner,
   });
 
   final List<PaymentRecord> payments;
@@ -18,6 +19,7 @@ class _Payments extends StatelessWidget {
   final String zone;
   final bool readOnly;
   final Future<void> Function() onChanged;
+  final LearnerRef? learner;
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +66,7 @@ class _Payments extends StatelessWidget {
                                 paymentId: p.id,
                                 zone: zone,
                                 onChanged: onChanged,
+                                learner: learner,
                               ),
                             );
                           },

@@ -7,6 +7,7 @@ import '../../../core/base/dependency_injection.dart';
 import '../../../core/blocs/generic_cubit/generic_cubit.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../shared/widgets/context_format.dart';
+import '../domain/entities/learner_ref.dart';
 import '../domain/entities/renewal_entities.dart';
 import '../domain/repositories/renewal_repository.dart';
 import 'plan_money.dart';
@@ -23,11 +24,17 @@ class PriceChangeView extends StatefulWidget {
     required this.zone,
     required this.blocking,
     required this.onFinished,
+    required this.learner,
+    required this.canAccept,
     this.onChangePlan,
   });
 
   final PriceChange notice;
   final String zone;
+  final LearnerRef? learner;
+
+  /// Accepting is agreeing to pay: not offered for a child without consent.
+  final bool canAccept;
   final bool blocking;
 
   /// Called once the notice is over: [answered] says whether the server
@@ -43,6 +50,7 @@ class _PriceChangeViewState extends State<PriceChangeView> {
   late final viewModel = PriceChangeViewModel(
     repository: sl<RenewalRepository>(),
     notice: widget.notice,
+    learnerId: widget.learner?.id,
   );
 
   @override
@@ -140,15 +148,16 @@ class _PriceChangeViewState extends State<PriceChangeView> {
                       onPressed: viewModel.retry,
                     )
                   else ...[
-                    UsaydButton(
-                      key: const ValueKey('price-accept'),
-                      label: l10n.priceChangeAccept,
-                      expand: true,
-                      loading: busy,
-                      onPressed: busy
-                          ? null
-                          : () => unawaited(_answer(PriceAnswer.accept)),
-                    ),
+                    if (widget.canAccept)
+                      UsaydButton(
+                        key: const ValueKey('price-accept'),
+                        label: l10n.priceChangeAccept,
+                        expand: true,
+                        loading: busy,
+                        onPressed: busy
+                            ? null
+                            : () => unawaited(_answer(PriceAnswer.accept)),
+                      ),
                     UsaydButton(
                       key: const ValueKey('price-turn-off'),
                       label: l10n.priceChangeTurnOff,
@@ -190,6 +199,8 @@ Future<void> showPriceChangeSheet(
   required PriceChange notice,
   required String zone,
   required Future<void> Function() onChanged,
+  required LearnerRef? learner,
+  required bool canAccept,
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
@@ -202,6 +213,8 @@ Future<void> showPriceChangeSheet(
           notice: notice,
           zone: zone,
           blocking: false,
+          learner: learner,
+          canAccept: canAccept,
           onFinished: ({required answered}) {
             Navigator.of(sheet).pop();
             if (answered) unawaited(onChanged());

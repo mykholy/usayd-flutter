@@ -9,6 +9,8 @@ class _StatusCard extends StatelessWidget {
     required this.zone,
     required this.readOnly,
     required this.onChanged,
+    required this.learner,
+    required this.canBuy,
     this.renewal,
   });
 
@@ -17,6 +19,8 @@ class _StatusCard extends StatelessWidget {
   final bool readOnly;
   final RenewalState? renewal;
   final Future<void> Function() onChanged;
+  final LearnerRef? learner;
+  final bool canBuy;
 
   @override
   Widget build(BuildContext context) {
@@ -100,12 +104,18 @@ class _StatusCard extends StatelessWidget {
   (String, String?, VoidCallback?) _copy(BuildContext context) {
     final l10n = context.l10n;
     void later() => context.toast.info(l10n.billingNextStep);
-    void plans() => unawaited(context.push(AppRoute.plans));
+    // The plans screen buys for whoever the draft says: say who.
+    void plans() {
+      sl<SubscribeDraft>().pickLearner(learner);
+      unawaited(context.push(AppRoute.plans));
+    }
+
     // The server's offer fills the plan, the teacher and, when those times are
     // still free, the weekly pattern; without an offer the learner picks again.
     void resubscribe() {
       final offer = renewal?.resubscribe;
-      if (offer == null) return plans();
+      // An offer for someone else is never prefilled.
+      if (offer == null || offer.learner?.id != learner?.id) return plans();
       prefillResubscribe(sl<SubscribeDraft>(), offer);
       unawaited(context.push(AppRoute.subscribeSchedule));
     }
@@ -113,18 +123,23 @@ class _StatusCard extends StatelessWidget {
     return switch (summary.status) {
       BillingStatus.none => (
         l10n.billingNoneTitle,
-        l10n.billingSeePlans,
+        canBuy ? l10n.billingSeePlans : null,
         plans,
       ),
       // The server confirms the payment on its own; this opens what it made.
       BillingStatus.pendingPayment => (
         l10n.billingPendingTitle,
-        l10n.billingPendingAction,
+        // The activation screen reads one's own plan only (no operation
+        // for a child's yet).
+        learner == null ? l10n.billingPendingAction : null,
         () => unawaited(context.push(AppRoute.subscribeWelcome)),
       ),
       BillingStatus.active => (
         l10n.billingPlanTitle,
-        l10n.billingManageRenewal,
+        // Turning renewal off is always allowed; turning it on buys.
+        renewal?.canToggle == true && !renewal!.autoRenew && !canBuy
+            ? null
+            : l10n.billingManageRenewal,
         renewal?.canToggle == true
             ? () => unawaited(
                 showAutoRenewSheet(
@@ -132,13 +147,18 @@ class _StatusCard extends StatelessWidget {
                   subscriptionId: renewal!.subscriptionId,
                   enable: !renewal!.autoRenew,
                   onChanged: onChanged,
+                  learner: learner,
                 ),
               )
             : later,
       ),
       BillingStatus.renewalDueSoon => (
         l10n.billingDueSoonTitle,
-        l10n.billingReviewRenewal,
+        renewal?.priceChange == null &&
+                renewal?.charge == RenewalCharge.learner &&
+                !canBuy
+            ? null
+            : l10n.billingReviewRenewal,
         renewal?.priceChange != null
             ? () => unawaited(
                 showPriceChangeSheet(
@@ -146,26 +166,31 @@ class _StatusCard extends StatelessWidget {
                   notice: renewal!.priceChange!,
                   zone: zone,
                   onChanged: onChanged,
+                  learner: learner,
+                  canAccept: canBuy,
                 ),
               )
             // The learner completes this renewal: the server's quote (G6).
             : renewal?.charge == RenewalCharge.learner
-            ? () => unawaited(showRenewNowSheet(context, zone: zone))
+            ? () => unawaited(
+                showRenewNowSheet(context, zone: zone, learner: learner),
+              )
             : later,
       ),
       BillingStatus.pastDue => (
         l10n.billingPastDueTitle,
-        l10n.billingPayNow,
-        () => unawaited(showRenewNowSheet(context, zone: zone)),
+        canBuy ? l10n.billingPayNow : null,
+        () =>
+            unawaited(showRenewNowSheet(context, zone: zone, learner: learner)),
       ),
       BillingStatus.cancelled => (
         l10n.billingCancelledTitle,
-        summary.canResubscribe ? l10n.billingResubscribe : null,
+        summary.canResubscribe && canBuy ? l10n.billingResubscribe : null,
         resubscribe,
       ),
       BillingStatus.expired => (
         l10n.billingExpiredTitle,
-        summary.canResubscribe ? l10n.billingResubscribe : null,
+        summary.canResubscribe && canBuy ? l10n.billingResubscribe : null,
         resubscribe,
       ),
     };

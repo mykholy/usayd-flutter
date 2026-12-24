@@ -9,12 +9,16 @@ class _RenewalCard extends StatelessWidget {
     required this.zone,
     required this.readOnly,
     required this.onChanged,
+    required this.learner,
+    required this.canBuy,
   });
 
   final RenewalState renewal;
   final String zone;
   final bool readOnly;
   final Future<void> Function() onChanged;
+  final LearnerRef? learner;
+  final bool canBuy;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +60,7 @@ class _RenewalCard extends StatelessWidget {
               l10n.renewalCreditsExpire(fmt.longDate(expires, zone)),
               style: context.type.body,
             ),
-          if (renewal.canToggle)
+          if (renewal.canToggle && (renewal.autoRenew || canBuy))
             UsaydButton(
               key: const ValueKey('renewal-toggle'),
               label: renewal.autoRenew
@@ -78,6 +82,7 @@ class _RenewalCard extends StatelessWidget {
       subscriptionId: renewal.subscriptionId,
       enable: !renewal.autoRenew,
       onChanged: onChanged,
+      learner: learner,
     ),
   );
 }
