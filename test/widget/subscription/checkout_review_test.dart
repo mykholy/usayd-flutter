@@ -146,11 +146,18 @@ void main() {
     expect(find.textContaining('Pay'), findsNothing);
   });
 
-  testWidgets('kids never see a price or Pay', (tester) async {
+  testWidgets('kids are sent home and never see a price or Pay', (
+    tester,
+  ) async {
     await _open(tester, mode: InterfaceMode.kids);
-    expect(find.text('Ask your guardian'), findsOneWidget);
     expect(find.byKey(const ValueKey('review-total')), findsNothing);
     expect(find.textContaining('Pay'), findsNothing);
+    expect(
+      GoRouter.of(
+        tester.element(find.byType(UsaydMobileScaffold).first),
+      ).routerDelegate.currentConfiguration.uri.path,
+      AppRoute.kidsToday,
+    );
   });
 
   for (final locale in [AppLocale.en, AppLocale.ar]) {

@@ -17,6 +17,7 @@ import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
+import '../../auth/presentation/child_account.dart';
 import '../../auth/presentation/cubits/session_cubit.dart';
 import 'view_models/account_view_model.dart';
 

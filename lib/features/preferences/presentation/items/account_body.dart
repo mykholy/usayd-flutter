@@ -47,7 +47,8 @@ class _AccountBody extends StatelessWidget {
           ),
         const _AppearanceCard(),
         if (sl<FeatureFlags>().checkoutV1 &&
-            !context.read<SessionCubit>().state.data.isTeacher)
+            !context.read<SessionCubit>().state.data.isTeacher &&
+            !context.isChildAccount)
           const _SubscriptionRow(),
         const _AccountRows(),
         const _LogoutButton(),

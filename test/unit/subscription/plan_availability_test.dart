@@ -19,14 +19,14 @@ void main() {
 
   test('kids never see a price, even with checkout on', () {
     expect(
-      _vm().availability(served, isKids: true, signedIn: true),
+      _vm().availability(served, isChild: true, signedIn: true),
       PlanAvailability.guardian,
     );
   });
 
   test('checkout off hides prices', () {
     expect(
-      _vm(checkout: false).availability(served, isKids: false, signedIn: true),
+      _vm(checkout: false).availability(served, isChild: false, signedIn: true),
       PlanAvailability.soon,
     );
   });
@@ -34,15 +34,15 @@ void main() {
   test('signed out, country not served, ready', () {
     final vm = _vm();
     expect(
-      vm.availability(served, isKids: false, signedIn: false),
+      vm.availability(served, isChild: false, signedIn: false),
       PlanAvailability.signedOut,
     );
     expect(
-      vm.availability(notServed, isKids: false, signedIn: true),
+      vm.availability(notServed, isChild: false, signedIn: true),
       PlanAvailability.countryNotServed,
     );
     expect(
-      vm.availability(served, isKids: false, signedIn: true),
+      vm.availability(served, isChild: false, signedIn: true),
       PlanAvailability.ready,
     );
   });

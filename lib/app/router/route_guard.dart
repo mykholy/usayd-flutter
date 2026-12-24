@@ -1,6 +1,7 @@
 import '../../core/config/interface_mode.dart';
 import '../../core/routing/app_route.dart';
 import '../../features/app_status/presentation/cubits/app_gate_value.dart';
+import '../../features/auth/presentation/child_account.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
 
 /// Redirect logic (§7.3). Client guards are UX only; the server authorizes
@@ -46,6 +47,10 @@ abstract final class RouteGuard {
       location == AppRoute.appStyle ||
       location == AppRoute.region ||
       location.startsWith('/web/');
+
+  /// Billing and every step of the subscribe journey that shows money.
+  static bool _isMoney(String location) =>
+      location == AppRoute.billing || location.startsWith('/subscribe/');
 
   static bool _isChat(String location) =>
       location == AppRoute.messages ||
@@ -112,9 +117,10 @@ abstract final class RouteGuard {
         location == AppRoute.register) {
       return home;
     }
-    if (location == AppRoute.billing || location == AppRoute.subscribeWelcome) {
-      // Money screens are for adult learners only (USYD-779).
-      return session.isTeacher || mode == InterfaceMode.kids ? home : null;
+    if (_isMoney(location)) {
+      // Money screens are for adult learners only (USYD-779, USYD-783): never
+      // for teachers, Kids or a minor in limited mode.
+      return session.isTeacher || isChildAccount(session, mode) ? home : null;
     }
     if (_isShared(location)) return null;
     if (_isChat(location)) {

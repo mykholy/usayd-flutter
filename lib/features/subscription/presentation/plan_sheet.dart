@@ -10,6 +10,7 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/context_format.dart';
+import '../../auth/presentation/child_account.dart';
 import '../../auth/presentation/cubits/session_cubit.dart';
 import '../domain/entities/subscription_entities.dart';
 import 'plan_money.dart';
@@ -74,7 +75,7 @@ class _PlanSheetState extends State<PlanSheet> {
               catalog: catalog,
               availability: viewModel.availability(
                 catalog,
-                isKids: context.mode.isKids,
+                isChild: context.isChildAccount,
                 signedIn: signedIn,
               ),
             ),

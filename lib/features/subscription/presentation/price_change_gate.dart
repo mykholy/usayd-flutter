@@ -7,20 +7,21 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/base/dependency_injection.dart';
 import '../../../core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../../../core/blocs/generic_cubit/generic_cubit.dart';
+import '../../../core/config/interface_mode.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
+import '../../auth/presentation/child_account.dart';
 import '../../auth/presentation/cubits/session_cubit.dart';
 import '../domain/entities/renewal_entities.dart';
 import 'price_change_view.dart';
 import 'view_models/price_gate_view_model.dart';
 
-/// Who the notice is for: a signed-in learner who is not a teacher, not a
-/// child in limited mode and not in Kids mode.
+/// Who the notice is for: a signed-in learner who is not a teacher and not a
+/// child (Kids mode, or a minor in limited mode).
 bool priceNoticeApplies(SessionValue session, {required bool kids}) =>
     session.status == SessionStatus.signedIn &&
     !session.isTeacher &&
-    !session.limited &&
-    !kids;
+    !isChildAccount(session, kids ? InterfaceMode.kids : InterfaceMode.pro);
 
 /// Wraps the learner tabs. When the app opens it asks the server whether a
 /// renewal price change is waiting for an answer, and if so shows the notice

@@ -74,7 +74,7 @@ class _BillingScreenState extends State<BillingScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final blocked = !sl<FeatureFlags>().checkoutV1 || context.mode.isKids;
+    final blocked = !sl<FeatureFlags>().checkoutV1;
     final deviceOffline = context.watch<ConnectionCubit>().state.data.isOffline;
     return UsaydMobileScaffold(
       screenId: 'UX-LEARNER-029',
@@ -93,12 +93,8 @@ class _BillingScreenState extends State<BillingScreen> {
       ),
       body: blocked
           ? InlineAlert(
-              title: context.mode.isKids
-                  ? l10n.planGuardianTitle
-                  : l10n.planSoonTitle,
-              body: context.mode.isKids
-                  ? l10n.planGuardianBody
-                  : l10n.planSoonBody,
+              title: l10n.planSoonTitle,
+              body: l10n.planSoonBody,
               tone: AlertTone.lock,
             )
           : BlocBuilder<
