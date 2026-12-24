@@ -24,6 +24,7 @@ import 'view_models/account_view_model.dart';
 part 'items/account_body.dart';
 part 'items/account_rows.dart';
 part 'items/appearance_card.dart';
+part 'items/family_row.dart';
 part 'items/logout_button.dart';
 part 'items/profile_hero.dart';
 part 'items/subscription_row.dart';

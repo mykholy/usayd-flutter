@@ -139,6 +139,13 @@ List<RouteBase> _rootRoutes(
   ),
   if (flags.guardianConsentV1)
     _screen(
+      AppRoute.guardianChildren,
+      'UX-JR-02-FAMILY',
+      (s) => const GuardianFamilyScreen(),
+      parent: root,
+    ),
+  if (flags.guardianConsentV1)
+    _screen(
       AppRoute.guardianInvitationPath,
       // The route name is the screen id only: the token never reaches
       // analytics or crash breadcrumbs.

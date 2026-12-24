@@ -23,6 +23,7 @@ import '../../features/consultation/presentation/consultation_mine_screen.dart';
 import '../../features/consultation/presentation/consultation_pay_screen.dart';
 import '../../features/consultation/presentation/consultation_teachers_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
+import '../../features/guardian/presentation/guardian_family_screen.dart';
 import '../../features/guardian/presentation/guardian_invitation_screen.dart';
 import '../../features/kids/presentation/kids_me_screen.dart';
 import '../../features/kids/presentation/kids_mission_screen.dart';
