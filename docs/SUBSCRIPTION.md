@@ -184,3 +184,23 @@ never sits behind a feature flag: hiding money from a child fails safe.
   alone, for a Kids profile and for a limited minor.
 * **Not covered here:** the fiqh consultation pay screens (USYD-795) are a
   separate journey; see USYD-795 for the same rule there.
+
+### A guardian and a child
+
+Fixtures only (dev flavor), behind `guardianConsentV1`.
+
+* **Buying for a child (`/plans`):** “Buying for” picks the learner. A child
+  without an approved `lessons` consent cannot be picked, and the hold carries
+  `learnerId`. The journey ends at the server's quote (paying is USYD-777).
+* **A child's billing (My subscription):** “Showing billing for” changes whose
+  status, credits, payments, invoices, renewal and refunds are read. Looking
+  does not change whom a purchase is for; “See plans” and “Resubscribe” set it
+  to the viewed learner first. An offer naming anyone else is not prefilled.
+* **After a withdrawal (PROPOSED, O-04):** the child's records stay readable.
+  Refunds, invoices and turning auto-renew **off** stay available; buying,
+  paying, resubscribing, accepting a new price and turning auto-renew **on** are
+  hidden. The server
+  has the last word.
+* **Gaps (USYD-771):** reading a child's billing, renewal and refunds needs a
+  `learnerId` on those reads; there is no child activation read, so a child's
+  pending payment has no action; no guardian grant-consent operation.
