@@ -35,6 +35,11 @@ abstract final class RouteGuard {
       location == AppRoute.verify ||
       location.startsWith('/web/');
 
+  /// The guardian screens: an invitation by link, and the guardian's
+  /// children.
+  static bool isGuardianRoute(String location) =>
+      location.startsWith('/guardian/');
+
   static bool _isShared(String location) =>
       location.startsWith('/lesson/') ||
       location.startsWith('/exam/') ||
@@ -89,6 +94,9 @@ abstract final class RouteGuard {
     SessionValue session, {
     required InterfaceMode mode,
     bool? onboarded = true,
+
+    /// A guardian link opened while signed out; signing in goes back to it.
+    String? pendingLink,
   }) {
     switch (session.status) {
       case SessionStatus.bootstrapping:
@@ -115,7 +123,12 @@ abstract final class RouteGuard {
         location == AppRoute.onboarding ||
         location == AppRoute.auth ||
         location == AppRoute.register) {
-      return home;
+      return pendingLink ?? home;
+    }
+    if (isGuardianRoute(location)) {
+      // A guardian is an adult learner. A child's own tap is never a
+      // guardian's consent (UX-AUTH-002).
+      return session.isTeacher || isChildAccount(session, mode) ? home : null;
     }
     if (_isMoney(location)) {
       // Money screens are for adult learners only (USYD-779, USYD-783): never

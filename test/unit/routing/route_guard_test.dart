@@ -186,4 +186,51 @@ void main() {
       );
     });
   });
+
+  group('guardian link (USYD-783)', () {
+    final link = AppRoute.guardianInvitation('t0k3n');
+
+    test('signed out is sent to sign-in, never to the link', () {
+      const out = SessionValue(status: SessionStatus.signedOut);
+      expect(_eval(link, out), AppRoute.auth);
+    });
+
+    test('after sign-in the pending link wins over home, once delivered', () {
+      for (final from in [AppRoute.auth, AppRoute.register, AppRoute.splash]) {
+        expect(
+          RouteGuard.evaluate(
+            from,
+            _in(),
+            mode: InterfaceMode.pro,
+            pendingLink: link,
+          ),
+          link,
+        );
+        expect(_eval(from, _in()), AppRoute.home);
+      }
+    });
+
+    test('an adult learner may open it', () {
+      expect(_eval(link, _in()), isNull);
+    });
+
+    test('a teacher, a Kids profile and a limited minor go home', () {
+      expect(_eval(link, _in(_user(role: 'teacher'))), AppRoute.teacher);
+      expect(_eval(link, _in(), InterfaceMode.kids), AppRoute.kidsToday);
+      expect(_eval(link, _in(_user(minor: true))), AppRoute.home);
+    });
+
+    test('a child who is sent the pending link is still turned away', () {
+      expect(
+        RouteGuard.evaluate(
+          AppRoute.auth,
+          _in(),
+          mode: InterfaceMode.kids,
+          pendingLink: link,
+        ),
+        link,
+      );
+      expect(_eval(link, _in(), InterfaceMode.kids), AppRoute.kidsToday);
+    });
+  });
 }
