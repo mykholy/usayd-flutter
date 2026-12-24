@@ -38,6 +38,7 @@ class SubscriptionRepositoryImpl implements SubscriptionRepository {
     required String teacherId,
     required List<DateTime> startsUtc,
     required String idempotencyKey,
+    String? learnerId,
   }) => guardFailure(
     () => _remote.holdSeries(
       planId: planId,
@@ -45,6 +46,7 @@ class SubscriptionRepositoryImpl implements SubscriptionRepository {
       teacherId: teacherId,
       startsUtc: startsUtc,
       idempotencyKey: idempotencyKey,
+      learnerId: learnerId,
     ),
   );
 

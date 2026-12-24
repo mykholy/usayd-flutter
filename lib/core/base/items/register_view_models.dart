@@ -8,6 +8,10 @@ void _registerViewModels() {
     ..registerFactory(() => ConsultationTeachersViewModel(repository: sl()))
     ..registerLazySingleton(SubscribeDraft.new)
     ..registerFactory(
+      () =>
+          LearnerSwitcherViewModel(repository: sl(), flags: sl(), draft: sl()),
+    )
+    ..registerFactory(
       () => PlanSheetViewModel(repository: sl(), flags: sl(), draft: sl()),
     )
     ..registerFactory(

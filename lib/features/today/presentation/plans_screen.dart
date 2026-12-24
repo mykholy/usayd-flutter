@@ -1,16 +1,23 @@
 import 'dart:async';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/base/dependency_injection.dart';
+import '../../../core/blocs/generic_cubit/generic_cubit.dart';
+import '../../../core/config/feature_flags.dart';
 import '../../../core/constants/asset_paths.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../../auth/presentation/child_account.dart';
+import '../../auth/presentation/cubits/session_cubit.dart';
+import '../../subscription/domain/entities/learner_ref.dart';
+import '../../subscription/presentation/learner_switcher.dart';
 import '../../subscription/presentation/plan_sheet.dart';
+import '../../subscription/presentation/view_models/plan_sheet_view_model.dart';
 import '../domain/entities/today_entities.dart';
 import 'view_models/today_view_model.dart';
 import 'widgets/home_showcase.dart';
@@ -93,25 +100,43 @@ class _PlansScreenState extends State<PlansScreen> {
             if (p.isCurrent) current = p;
           }
           final used = current?.lessonsUsed;
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: UsaydSpace.s16,
-            children: [
-              PlansStack(
-                plans: view.plans,
-                onOpen: (p) => unawaited(showPlanSheet(context, p.id)),
-              ),
-              if (current != null && used != null)
-                PlanUsageMeter(used: used, total: current.lessonsPerMonth),
-              if (!context.isChildAccount)
-                UsaydButton(
-                  label: l10n.homePlanChange,
-                  trailingIcon: UsaydIcons.arrowRight,
-                  expand: true,
-                  onPressed: change,
-                ),
-              const PlanIncludesCard(),
-            ],
+          final session = context.watch<SessionCubit>().state.data;
+          final guardian =
+              sl<FeatureFlags>().guardianConsentV1 &&
+              sl<FeatureFlags>().checkoutV1 &&
+              !session.isTeacher &&
+              !context.isChildAccount;
+          return BlocBuilder<
+            GenericCubit<LearnerRef?>,
+            GenericCubitState<LearnerRef?>
+          >(
+            bloc: sl<SubscribeDraft>().forChild,
+            builder: (context, chosen) {
+              // Usage and “Change plan” are the signed-in learner's own.
+              final own = chosen.data == null;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: UsaydSpace.s16,
+                children: [
+                  if (guardian) const LearnerSwitcher(),
+                  PlansStack(
+                    plans: view.plans,
+                    showCurrent: own,
+                    onOpen: (p) => unawaited(showPlanSheet(context, p.id)),
+                  ),
+                  if (own && current != null && used != null)
+                    PlanUsageMeter(used: used, total: current.lessonsPerMonth),
+                  if (own && !context.isChildAccount)
+                    UsaydButton(
+                      label: l10n.homePlanChange,
+                      trailingIcon: UsaydIcons.arrowRight,
+                      expand: true,
+                      onPressed: change,
+                    ),
+                  const PlanIncludesCard(),
+                ],
+              );
+            },
           );
         },
       ),

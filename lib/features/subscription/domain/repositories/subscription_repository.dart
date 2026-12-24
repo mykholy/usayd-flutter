@@ -29,6 +29,10 @@ abstract interface class SubscriptionRepository {
   /// `taken` (partial hold). Fails with `SLOT_TAKEN` (409) when none is
   /// free, `PLAN_NOT_SOLD` (422) or `TOO_MANY_ATTEMPTS` (429). The same
   /// [idempotencyKey] on a retry never holds twice.
+  /// [learnerId] is the guardian's child the lessons are for (G10); null
+  /// means the signed-in learner. The server refuses a child without an
+  /// approved consent (403 `CONSENT_REQUIRED`). The quote is bound to the
+  /// hold, so it needs no learner of its own.
   @ProposedApi('USYD-771', 'post__v1_subscription_holds')
   Future<SeriesHold> holdSeries({
     required String planId,
@@ -36,6 +40,7 @@ abstract interface class SubscriptionRepository {
     required String teacherId,
     required List<DateTime> startsUtc,
     required String idempotencyKey,
+    String? learnerId,
   });
 
   /// Gives the times back (leaving checkout). Best effort: the hold also

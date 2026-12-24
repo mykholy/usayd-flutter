@@ -35,6 +35,7 @@ class _Repo implements SubscriptionRepository {
     required String teacherId,
     required List<DateTime> startsUtc,
     required String idempotencyKey,
+    String? learnerId,
   }) => throw UnimplementedError();
 
   @override

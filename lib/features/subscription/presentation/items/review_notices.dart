@@ -48,6 +48,14 @@ class _Notice extends StatelessWidget {
         l10n.reviewTryAgain,
         () => unawaited(viewModel.start()),
       ),
+      CheckoutPhase.needsConsent => (
+        l10n.switcherNeedsApproval(
+          sl<SubscribeDraft>().forChild.state.data?.name ?? '',
+        ),
+        '',
+        l10n.familyTitle,
+        () => unawaited(context.push(AppRoute.guardianChildren)),
+      ),
       _ => (
         l10n.stateErrorTitle,
         l10n.stateErrorBody(viewModel.lastFailure?.errorMessage ?? ''),
@@ -62,7 +70,7 @@ class _Notice extends StatelessWidget {
         InlineAlert(
           key: ValueKey('review-${phase.name}'),
           title: title,
-          body: body,
+          body: body.isEmpty ? null : body,
           tone: AlertTone.warn,
         ),
         UsaydButton(label: label, expand: true, onPressed: onTap),

@@ -105,7 +105,11 @@ DataSourceRegistrarFn registerFixtureDataSources({
         FixtureConsultationDataSource(s, time),
       )
       ..registerSingleton<SubscriptionRemoteDataSource>(
-        FixtureSubscriptionDataSource(s, time),
+        FixtureSubscriptionDataSource(s, time)
+          ..canEnrol = (id) =>
+              (sl<GuardianRemoteDataSource>() as FixtureGuardianDataSource)
+                  .children
+                  .any((c) => c.id == id && c.canEnrol),
       )
       ..registerSingleton<BillingRemoteDataSource>(billing)
       ..registerSingleton<RenewalRemoteDataSource>(

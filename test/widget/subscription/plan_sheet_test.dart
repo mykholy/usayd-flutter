@@ -56,6 +56,7 @@ class _Source implements SubscriptionRemoteDataSource {
     required String teacherId,
     required List<DateTime> startsUtc,
     required String idempotencyKey,
+    String? learnerId,
   }) => throw UnimplementedError();
 
   @override

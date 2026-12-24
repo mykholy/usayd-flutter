@@ -8,6 +8,7 @@ import 'package:usayd_flutter/features/subscription/presentation/view_models/pla
 bool prefillResubscribe(SubscribeDraft draft, ResubscribeOffer offer) {
   final keep = offer.patternFree && offer.pattern != null;
   draft
+    ..pickLearner(offer.learner)
     ..selection = offer.selection
     ..teacherId = offer.teacherId
     ..teacherName = offer.teacherName
