@@ -18,7 +18,7 @@ class FeatureFlags {
   /// Dev builds: show every designed experience; integrations stay off.
   const FeatureFlags.designPreview()
     : kidsMode = true,
-      guardianConsentV1 = false,
+      guardianConsentV1 = true,
       quranSourceV1 = false,
       competitionRewardsV1 = false,
       aiAudioAnalysis = false,
