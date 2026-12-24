@@ -3098,4 +3098,193 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creditsLeftTopUp => 'Top up';
+
+  @override
+  String get askIntro =>
+      'Your guardian chooses the plan and pays. We will send them a request.';
+
+  @override
+  String get askNotice =>
+      'Your guardian answers on their own device, not in your account.';
+
+  @override
+  String get askChannelEmail => 'E-mail';
+
+  @override
+  String get askChannelSms => 'Text message';
+
+  @override
+  String get askContactEmail => 'Your guardian\'s e-mail';
+
+  @override
+  String get askContactSms => 'Your guardian\'s phone number';
+
+  @override
+  String get askContactEmpty => 'Enter your guardian\'s contact.';
+
+  @override
+  String get askContactInvalid => 'Check the contact and try again.';
+
+  @override
+  String get askSend => 'Send the request';
+
+  @override
+  String get askPendingTitle => 'Request sent';
+
+  @override
+  String askPendingBody(String contact) {
+    return 'We sent it to $contact. Your guardian has to open it.';
+  }
+
+  @override
+  String get askRemind => 'Remind my guardian';
+
+  @override
+  String get askRemindSent => 'Reminder sent.';
+
+  @override
+  String get askRemindTooSoon => 'You can remind again a little later.';
+
+  @override
+  String get askRemindFailed => 'We could not send it. Try again.';
+
+  @override
+  String get askApprovedTitle => 'Your guardian said yes';
+
+  @override
+  String get askApprovedBody => 'They will choose the plan for you.';
+
+  @override
+  String get askDeclinedTitle => 'Not for now';
+
+  @override
+  String get askDeclinedBody =>
+      'Your guardian decided not to go ahead for now. You can keep learning with what you have.';
+
+  @override
+  String get askExpiredTitle => 'The request expired';
+
+  @override
+  String get askExpiredBody => 'Send it again so your guardian can open it.';
+
+  @override
+  String get askSendAgain => 'Send it again';
+
+  @override
+  String get guardianInvTitle => 'Approval for your child';
+
+  @override
+  String guardianInvIntro(String child) {
+    return '$child asked you to approve their lessons on Usayd Academy.';
+  }
+
+  @override
+  String get guardianInvWhat => 'What you would agree to';
+
+  @override
+  String guardianInvPolicy(String version) {
+    return 'Policy version $version';
+  }
+
+  @override
+  String guardianInvExpires(String date) {
+    return 'Open until $date';
+  }
+
+  @override
+  String get guardianInvVerify => 'Verify it is you';
+
+  @override
+  String get purposeLessons => 'Live lessons';
+
+  @override
+  String get purposeRecording => 'Recording lessons';
+
+  @override
+  String get purposeCompetitions => 'Competitions';
+
+  @override
+  String get purposeAiProcessing => 'AI feedback on recitation audio';
+
+  @override
+  String get guardianOtpTitle => 'Enter the code';
+
+  @override
+  String guardianOtpBody(String contact) {
+    return 'We sent a code to $contact.';
+  }
+
+  @override
+  String get guardianOtpField => 'Code';
+
+  @override
+  String get guardianOtpVerify => 'Verify';
+
+  @override
+  String get guardianOtpResend => 'Send the code again';
+
+  @override
+  String get guardianOtpWrong => 'That code is not right.';
+
+  @override
+  String get guardianOtpTooMany => 'Too many codes. Try again in a moment.';
+
+  @override
+  String get guardianOtpFailed => 'We could not send the code. Try again.';
+
+  @override
+  String get guardianDecideTitle => 'Your decision';
+
+  @override
+  String get guardianDecideHint =>
+      'Choose for each item. Nothing is chosen for you.';
+
+  @override
+  String get guardianAllow => 'Allow';
+
+  @override
+  String get guardianDeny => 'Do not allow';
+
+  @override
+  String get guardianDeclTitle => 'Declaration';
+
+  @override
+  String get guardianDeclPending =>
+      'The declaration text is being prepared by the academy.';
+
+  @override
+  String get guardianNameLabel => 'Your full name';
+
+  @override
+  String get guardianAgree =>
+      'I confirm I am this child\'s guardian and these choices are mine.';
+
+  @override
+  String get guardianSubmit => 'Send my decision';
+
+  @override
+  String get guardianDoneTitle => 'Thank you';
+
+  @override
+  String get guardianDoneGranted =>
+      'Your decision was recorded. You can change it later from your account.';
+
+  @override
+  String get guardianDoneDenied =>
+      'Your decision was recorded. Nothing was allowed.';
+
+  @override
+  String get guardianAlreadyTitle => 'Already answered';
+
+  @override
+  String get guardianAlreadyBody => 'This request already has an answer.';
+
+  @override
+  String get guardianExpiredTitle => 'This link has expired';
+
+  @override
+  String get guardianExpiredBody => 'Ask your child to send the request again.';
+
+  @override
+  String get guardianInvFailed => 'We could not open this request. Try again.';
 }
