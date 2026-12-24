@@ -170,6 +170,10 @@ class FixtureBillingDataSource implements BillingRemoteDataSource {
                 PaymentStatus.succeeded,
                 19900,
                 eligible: true,
+                planLine: const LocalizedText(
+                  ar: 'باقة أساسي — شهر',
+                  en: 'Essential plan, one month',
+                ),
               ),
           ]
         : _none

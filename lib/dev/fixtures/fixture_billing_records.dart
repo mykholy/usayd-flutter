@@ -50,6 +50,10 @@ PaymentRecord samplePayment(
   PaymentStatus s,
   int total, {
   bool eligible = false,
+  LocalizedText planLine = const LocalizedText(
+    ar: 'باقة منتظم — شهر',
+    en: 'Steady plan, one month',
+  ),
 }) => PaymentRecord(
   id: id,
   atUtc: time.dayUtc(daysAgo, 9),
@@ -59,13 +63,7 @@ PaymentRecord samplePayment(
   providerReference: 'PRV-${id.toUpperCase()}-2041',
   refundEligible: eligible,
   lines: [
-    PaymentLine(
-      label: const LocalizedText(
-        ar: 'باقة منتظم — شهر',
-        en: 'Steady plan, one month',
-      ),
-      amount: _sar(total == 34900 ? 30348 : 17304),
-    ),
+    PaymentLine(label: planLine, amount: _sar(total == 34900 ? 30348 : 17304)),
     PaymentLine(
       label: const LocalizedText(ar: 'ضريبة القيمة المضافة ١٥٪', en: 'VAT 15%'),
       amount: _sar(total == 34900 ? 4552 : 2596),

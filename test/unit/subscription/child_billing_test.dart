@@ -58,6 +58,7 @@ void main() {
     expect(s.summary.planName?.en, 'Essential');
     expect(s.wallet.balance.available, 1);
     expect(s.payments.map((p) => p.id), ['c1-p1']);
+    expect(s.payments.single.lines.first.label.en, startsWith('Essential'));
     expect(s.invoices.map((i) => i.id), ['c1-i1']);
 
     final own = (await billingFor(null)).snapshot.state.data!;
