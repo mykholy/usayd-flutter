@@ -10,7 +10,8 @@ class RefundRepositoryImpl implements RefundRepository {
   final RefundRemoteDataSource _remote;
 
   @override
-  Future<List<RefundRequest>> getRefunds() => guardFailure(_remote.getRefunds);
+  Future<List<RefundRequest>> getRefunds({String? learnerId}) =>
+      guardFailure(() => _remote.getRefunds(learnerId: learnerId));
 
   @override
   Future<RefundForm> getRefundForm(String paymentId) =>

@@ -3,15 +3,11 @@ import '../../core/contracts/api_contract.dart';
 import '../../features/subscription/data/datasources/billing_remote_data_source.dart';
 import '../../features/subscription/domain/entities/billing_entities.dart';
 import '../../features/subscription/domain/entities/subscription_entities.dart';
+import 'fixture_billing_records.dart';
 import 'fixture_scenario.dart';
 import 'fixture_time.dart';
 
 const _plan = LocalizedText(ar: 'منتظم', en: 'Steady');
-const _method = LocalizedText(
-  ar: 'بطاقة مدفوعة عبر المزوّد',
-  en: 'Card, paid at the provider',
-);
-
 Money _sar(int minor) => Money(minor, 'SAR');
 
 /// SAMPLE billing backend (dev flavor only). Not approved data (O-02): the
@@ -36,13 +32,32 @@ class FixtureBillingDataSource implements BillingRemoteDataSource {
 
   bool get _none => status == BillingStatus.none;
 
+  /// The sample child with a subscription of their own, and their state.
+  static const child = 'c1';
+  BillingStatus childStatus = BillingStatus.active;
+
+  /// The sample guardian has two children; `c2` never subscribed, and any
+  /// other id is refused.
+  BillingStatus statusOf(String? learnerId) => switch (learnerId) {
+    null => status,
+    child => childStatus,
+    'c2' => BillingStatus.none,
+    _ => throw const Failure.forbidden(),
+  };
+
   @override
-  Future<SubscriptionSummary> getSummary() => scenario.run(
-    _summary,
+  Future<SubscriptionSummary> getSummary({String? learnerId}) => scenario.run(
+    () => learnerId == null
+        ? _summary(status)
+        : childSummary(
+            time,
+            statusOf(learnerId),
+            canResubscribe: canResubscribe,
+          ),
     empty: () => const SubscriptionSummary(status: BillingStatus.none),
   );
 
-  SubscriptionSummary _summary() => switch (status) {
+  SubscriptionSummary _summary(BillingStatus status) => switch (status) {
     BillingStatus.none => const SubscriptionSummary(status: BillingStatus.none),
     BillingStatus.pendingPayment => const SubscriptionSummary(
       status: BillingStatus.pendingPayment,
@@ -107,8 +122,12 @@ class FixtureBillingDataSource implements BillingRemoteDataSource {
 
   /// SAMPLE wallet: every balance type and every reason once.
   @override
-  Future<CreditWallet> getWallet() => scenario.run(
-    () => _none
+  Future<CreditWallet> getWallet({String? learnerId}) => scenario.run(
+    () => learnerId != null
+        ? statusOf(learnerId) == BillingStatus.none
+              ? const CreditWallet()
+              : const CreditWallet(balance: CreditBalance(available: 1))
+        : _none
         ? const CreditWallet()
         : CreditWallet(
             balance: CreditBalance(
@@ -140,58 +159,48 @@ class FixtureBillingDataSource implements BillingRemoteDataSource {
   );
 
   @override
-  Future<List<PaymentRecord>> getPayments() => scenario.run(
-    () => _none
+  Future<List<PaymentRecord>> getPayments({String? learnerId}) => scenario.run(
+    () => learnerId != null
+        ? [
+            if (statusOf(learnerId) != BillingStatus.none)
+              samplePayment(
+                time,
+                '$learnerId-p1',
+                -16,
+                PaymentStatus.succeeded,
+                19900,
+                eligible: true,
+              ),
+          ]
+        : _none
         ? const []
         : [
             if (status == BillingStatus.pendingPayment)
-              _payment('p4', 0, PaymentStatus.pending, 34900),
+              samplePayment(time, 'p4', 0, PaymentStatus.pending, 34900),
             if (status == BillingStatus.pastDue)
-              _payment('p5', -1, PaymentStatus.failed, 34900),
-            _payment('p1', -30, PaymentStatus.succeeded, 34900, eligible: true),
-            _payment('p2', -60, PaymentStatus.succeeded, 34900),
-            _payment('p3', -90, PaymentStatus.refunded, 19900),
+              samplePayment(time, 'p5', -1, PaymentStatus.failed, 34900),
+            samplePayment(
+              time,
+              'p1',
+              -30,
+              PaymentStatus.succeeded,
+              34900,
+              eligible: true,
+            ),
+            samplePayment(time, 'p2', -60, PaymentStatus.succeeded, 34900),
+            samplePayment(time, 'p3', -90, PaymentStatus.refunded, 19900),
           ],
     empty: () => const [],
   );
 
-  /// SAMPLE: 15% VAT is inside the total, as the sample quote shows it. The
-  /// numbers are written here, not computed by the app.
-  PaymentRecord _payment(
-    String id,
-    int daysAgo,
-    PaymentStatus s,
-    int total, {
-    bool eligible = false,
-  }) => PaymentRecord(
-    id: id,
-    atUtc: time.dayUtc(daysAgo, 9),
-    amount: _sar(total),
-    status: s,
-    methodLabel: _method,
-    providerReference: 'PRV-${id.toUpperCase()}-2041',
-    refundEligible: eligible,
-    lines: [
-      PaymentLine(
-        label: const LocalizedText(
-          ar: 'باقة منتظم — شهر',
-          en: 'Steady plan, one month',
-        ),
-        amount: _sar(total == 34900 ? 30348 : 17304),
-      ),
-      PaymentLine(
-        label: const LocalizedText(
-          ar: 'ضريبة القيمة المضافة ١٥٪',
-          en: 'VAT 15%',
-        ),
-        amount: _sar(total == 34900 ? 4552 : 2596),
-      ),
-    ],
-  );
-
   @override
-  Future<List<InvoiceRecord>> getInvoices() => scenario.run(
-    () => _none
+  Future<List<InvoiceRecord>> getInvoices({String? learnerId}) => scenario.run(
+    () => learnerId != null
+        ? [
+            if (statusOf(learnerId) != BillingStatus.none)
+              childInvoice(time, learnerId),
+          ]
+        : _none
         ? const []
         : [
             InvoiceRecord(

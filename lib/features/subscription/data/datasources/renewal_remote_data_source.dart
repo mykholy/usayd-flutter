@@ -3,9 +3,12 @@ import '../../domain/entities/renewal_entities.dart';
 
 /// Remote data source for RenewalRepository (PROPOSED API, USYD-771).
 abstract interface class RenewalRemoteDataSource {
-  Future<RenewalState> getRenewal();
+  Future<RenewalState> getRenewal({String? learnerId});
 
-  Future<AutoRenewPreview> previewAutoRenew({required bool enable});
+  Future<AutoRenewPreview> previewAutoRenew({
+    required bool enable,
+    String? learnerId,
+  });
 
   Future<void> setAutoRenew({
     required String subscriptionId,
@@ -20,7 +23,7 @@ abstract interface class RenewalRemoteDataSource {
     required String idempotencyKey,
   });
 
-  Future<RenewalQuote> getRenewalQuote();
+  Future<RenewalQuote> getRenewalQuote({String? learnerId});
 }
 
 /// Production binding until the endpoints are approved: every call fails with
@@ -29,12 +32,14 @@ class PendingRenewalRemoteDataSource implements RenewalRemoteDataSource {
   const PendingRenewalRemoteDataSource();
 
   @override
-  Future<RenewalState> getRenewal() =>
+  Future<RenewalState> getRenewal({String? learnerId}) =>
       Future.error(const Failure.notIntegrated());
 
   @override
-  Future<AutoRenewPreview> previewAutoRenew({required bool enable}) =>
-      Future.error(const Failure.notIntegrated());
+  Future<AutoRenewPreview> previewAutoRenew({
+    required bool enable,
+    String? learnerId,
+  }) => Future.error(const Failure.notIntegrated());
 
   @override
   Future<void> setAutoRenew({
@@ -52,6 +57,6 @@ class PendingRenewalRemoteDataSource implements RenewalRemoteDataSource {
   }) => Future.error(const Failure.notIntegrated());
 
   @override
-  Future<RenewalQuote> getRenewalQuote() =>
+  Future<RenewalQuote> getRenewalQuote({String? learnerId}) =>
       Future.error(const Failure.notIntegrated());
 }

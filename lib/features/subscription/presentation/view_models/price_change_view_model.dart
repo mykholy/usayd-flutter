@@ -21,10 +21,14 @@ class PriceChangeViewModel {
   PriceChangeViewModel({
     required RenewalRepository repository,
     required PriceChange notice,
+    this.learnerId,
   }) : _repository = repository,
        notice = GenericCubit(notice);
 
   final RenewalRepository _repository;
+
+  /// Whose subscription this is: a guardian's child, or null for one's own.
+  final String? learnerId;
   bool _isDisposed = false;
 
   String _key = newIdempotencyKey();
@@ -68,7 +72,7 @@ class PriceChangeViewModel {
 
   Future<void> _reread() async {
     try {
-      final state = await _repository.getRenewal();
+      final state = await _repository.getRenewal(learnerId: learnerId);
       if (_isDisposed) return;
       final fresh = state.priceChange;
       if (fresh == null) {
