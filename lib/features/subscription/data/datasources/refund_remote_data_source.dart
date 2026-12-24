@@ -3,7 +3,7 @@ import '../../domain/entities/refund_entities.dart';
 
 /// Remote data source for RefundRepository (PROPOSED API, USYD-771).
 abstract interface class RefundRemoteDataSource {
-  Future<List<RefundRequest>> getRefunds();
+  Future<List<RefundRequest>> getRefunds({String? learnerId});
 
   Future<RefundForm> getRefundForm(String paymentId);
 
@@ -28,7 +28,7 @@ class PendingRefundRemoteDataSource implements RefundRemoteDataSource {
   const PendingRefundRemoteDataSource();
 
   @override
-  Future<List<RefundRequest>> getRefunds() =>
+  Future<List<RefundRequest>> getRefunds({String? learnerId}) =>
       Future.error(const Failure.notIntegrated());
 
   @override

@@ -27,10 +27,14 @@ class RefundViewModel {
   RefundViewModel({
     required RefundRepository repository,
     required this.paymentId,
+    this.learnerId,
   }) : _repository = repository;
 
   final RefundRepository _repository;
   final String paymentId;
+
+  /// Whose subscription this is: a guardian's child, or null for one's own.
+  final String? learnerId;
   bool _isDisposed = false;
 
   String _key = newIdempotencyKey();
@@ -48,7 +52,7 @@ class RefundViewModel {
   Future<void> start() async {
     phase.onUpdateData(RefundPhase.loading);
     try {
-      final refunds = await _repository.getRefunds();
+      final refunds = await _repository.getRefunds(learnerId: learnerId);
       final f = await _repository.getRefundForm(paymentId);
       if (_isDisposed) return;
       form.onUpdateData(f);
@@ -146,7 +150,7 @@ class RefundViewModel {
 
   Future<void> _showExisting() async {
     try {
-      final refunds = await _repository.getRefunds();
+      final refunds = await _repository.getRefunds(learnerId: learnerId);
       if (_isDisposed) return;
       final existing = refunds.where((r) => r.paymentId == paymentId);
       if (existing.isEmpty) {

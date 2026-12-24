@@ -3,13 +3,13 @@ import '../../domain/entities/billing_entities.dart';
 
 /// Remote data source for BillingRepository (PROPOSED API, USYD-771).
 abstract interface class BillingRemoteDataSource {
-  Future<SubscriptionSummary> getSummary();
+  Future<SubscriptionSummary> getSummary({String? learnerId});
 
-  Future<CreditWallet> getWallet();
+  Future<CreditWallet> getWallet({String? learnerId});
 
-  Future<List<PaymentRecord>> getPayments();
+  Future<List<PaymentRecord>> getPayments({String? learnerId});
 
-  Future<List<InvoiceRecord>> getInvoices();
+  Future<List<InvoiceRecord>> getInvoices({String? learnerId});
 
   Future<Uri> getInvoiceLink(String invoiceId);
 }
@@ -20,19 +20,19 @@ class PendingBillingRemoteDataSource implements BillingRemoteDataSource {
   const PendingBillingRemoteDataSource();
 
   @override
-  Future<SubscriptionSummary> getSummary() =>
+  Future<SubscriptionSummary> getSummary({String? learnerId}) =>
       Future.error(const Failure.notIntegrated());
 
   @override
-  Future<CreditWallet> getWallet() =>
+  Future<CreditWallet> getWallet({String? learnerId}) =>
       Future.error(const Failure.notIntegrated());
 
   @override
-  Future<List<PaymentRecord>> getPayments() =>
+  Future<List<PaymentRecord>> getPayments({String? learnerId}) =>
       Future.error(const Failure.notIntegrated());
 
   @override
-  Future<List<InvoiceRecord>> getInvoices() =>
+  Future<List<InvoiceRecord>> getInvoices({String? learnerId}) =>
       Future.error(const Failure.notIntegrated());
 
   @override

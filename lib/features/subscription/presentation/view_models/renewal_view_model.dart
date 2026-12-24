@@ -8,17 +8,20 @@ import 'package:usayd_flutter/features/subscription/domain/repositories/renewal_
 /// the renewal actions are simply not shown, and the status card falls back
 /// to what the billing read says.
 class RenewalViewModel {
-  RenewalViewModel({required RenewalRepository repository})
+  RenewalViewModel({required RenewalRepository repository, this.learnerId})
     : _repository = repository;
 
   final RenewalRepository _repository;
+
+  /// Whose subscription this is: a guardian's child, or null for one's own.
+  final String? learnerId;
   bool _isDisposed = false;
 
   final GenericCubit<RenewalState?> renewal = GenericCubit(null);
 
   Future<void> load() async {
     try {
-      final state = await _repository.getRenewal();
+      final state = await _repository.getRenewal(learnerId: learnerId);
       if (_isDisposed) return;
       renewal.onUpdateData(state);
     } on Failure {

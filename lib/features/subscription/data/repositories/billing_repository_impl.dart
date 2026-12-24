@@ -10,18 +10,20 @@ class BillingRepositoryImpl implements BillingRepository {
   final BillingRemoteDataSource _remote;
 
   @override
-  Future<SubscriptionSummary> getSummary() => guardFailure(_remote.getSummary);
+  Future<SubscriptionSummary> getSummary({String? learnerId}) =>
+      guardFailure(() => _remote.getSummary(learnerId: learnerId));
 
   @override
-  Future<CreditWallet> getWallet() => guardFailure(_remote.getWallet);
+  Future<CreditWallet> getWallet({String? learnerId}) =>
+      guardFailure(() => _remote.getWallet(learnerId: learnerId));
 
   @override
-  Future<List<PaymentRecord>> getPayments() =>
-      guardFailure(_remote.getPayments);
+  Future<List<PaymentRecord>> getPayments({String? learnerId}) =>
+      guardFailure(() => _remote.getPayments(learnerId: learnerId));
 
   @override
-  Future<List<InvoiceRecord>> getInvoices() =>
-      guardFailure(_remote.getInvoices);
+  Future<List<InvoiceRecord>> getInvoices({String? learnerId}) =>
+      guardFailure(() => _remote.getInvoices(learnerId: learnerId));
 
   @override
   Future<Uri> getInvoiceLink(String invoiceId) =>
