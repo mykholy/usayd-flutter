@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../../core/config/feature_flags.dart';
 import '../../core/routing/app_route.dart';
+import '../../core/routing/pending_link.dart';
 import '../../features/ai_coach/presentation/coach_screen.dart';
 import '../../features/app_status/presentation/app_gate_screen.dart';
 import '../../features/app_status/presentation/cubits/app_gate_cubit.dart';
@@ -22,6 +23,7 @@ import '../../features/consultation/presentation/consultation_mine_screen.dart';
 import '../../features/consultation/presentation/consultation_pay_screen.dart';
 import '../../features/consultation/presentation/consultation_teachers_screen.dart';
 import '../../features/exam/presentation/exam_screen.dart';
+import '../../features/guardian/presentation/guardian_invitation_screen.dart';
 import '../../features/kids/presentation/kids_me_screen.dart';
 import '../../features/kids/presentation/kids_mission_screen.dart';
 import '../../features/kids/presentation/kids_path_screen.dart';
@@ -65,8 +67,11 @@ GoRouter buildAppRouter({
   required OnboardingCubit onboarding,
   required FeatureFlags flags,
   String initialLocation = AppRoute.splash,
+  PendingLink? pendingLink,
 }) {
+  final pending = pendingLink ?? PendingLink();
   final rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+  var wasSignedIn = false;
   return GoRouter(
     navigatorKey: rootKey,
     initialLocation: initialLocation,
@@ -76,19 +81,36 @@ GoRouter buildAppRouter({
       gate,
       onboarding,
     ]),
-    redirect: (context, state) => RouteGuard.gate(
-      state.matchedLocation,
-      gate.state.data,
-      next: () => RouteGuard.evaluate(
-        state.matchedLocation,
-        session.state.data,
-        mode: RouteGuard.effectiveMode(
-          preferences.state.data.interfaceMode,
-          flags.kidsMode,
+    redirect: (context, state) {
+      final location = state.matchedLocation;
+      final value = session.state.data;
+      // A guardian link opened while signed out: sign in, then come back.
+      // Signing out drops it, even from the link's own screen: whoever signs
+      // in next on this device must not land on someone's invitation.
+      final signedIn = value.status == SessionStatus.signedIn;
+      if (wasSignedIn && !signedIn) {
+        pending.location = null;
+      } else if (!signedIn && RouteGuard.isGuardianRoute(location)) {
+        pending.location = location;
+      }
+      wasSignedIn = signedIn;
+      final target = RouteGuard.gate(
+        location,
+        gate.state.data,
+        next: () => RouteGuard.evaluate(
+          location,
+          value,
+          mode: RouteGuard.effectiveMode(
+            preferences.state.data.interfaceMode,
+            flags.kidsMode,
+          ),
+          onboarded: onboarding.state.data,
+          pendingLink: pending.location,
         ),
-        onboarded: onboarding.state.data,
-      ),
-    ),
+      );
+      if (target != null && target == pending.location) pending.location = null;
+      return target;
+    },
     routes: [
       ..._rootRoutes(rootKey, flags),
       _learnerShell(),

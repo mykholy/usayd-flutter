@@ -60,6 +60,15 @@ abstract final class AppRoute {
   static const subscribeWelcome = '/subscribe/welcome';
   static String web(WebDestination d) => '/web/${d.name}';
 
+  /// The guardian opens an invitation by link (USYD-488). The token is a
+  /// secret: it is never a route name, and never sent to telemetry.
+  static const guardianInvitationPath = '/guardian/invitation/:token';
+  static String guardianInvitation(String token) =>
+      '/guardian/invitation/$token';
+
+  /// The guardian's children and what they agreed to (USYD-783).
+  static const guardianChildren = '/guardian/children';
+
   /// Learner–teacher chat (USYD-756), behind `chatV1`.
   static const messages = '/messages';
   static String chatThread(String conversationId) =>

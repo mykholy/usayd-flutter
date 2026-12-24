@@ -171,32 +171,37 @@ class FixtureGuardianDataSource implements GuardianRemoteDataSource {
     required GuardianProof proof,
     required GuardianDeclaration declaration,
     required String idempotencyKey,
-  }) => scenario.run(() {
+  }) {
+    // Recorded before the scenario runs so a failed send still shows its key.
     decideKeys.add(idempotencyKey);
-    if (invitationState == InvitationState.expired) {
-      throw const Failure('INVITATION_EXPIRED', code: 410);
-    }
-    if (decisionConflicts || invitationState == InvitationState.decided) {
-      throw const Failure(
-        'STATE_CONFLICT',
-        code: 409,
-        kind: FailureKind.conflict,
+    return scenario.run(() {
+      if (invitationState == InvitationState.expired) {
+        throw const Failure('INVITATION_EXPIRED', code: 410);
+      }
+      if (decisionConflicts || invitationState == InvitationState.decided) {
+        throw const Failure(
+          'STATE_CONFLICT',
+          code: 409,
+          kind: FailureKind.conflict,
+        );
+      }
+      lastDecisions = Map.of(decisions);
+      lastDeclaration = declaration;
+      invitationState = InvitationState.decided;
+      final granted = decisions.values.any((g) => g);
+      final now = _current;
+      _ask = GuardianAsk(
+        status: granted
+            ? GuardianAskStatus.approved
+            : GuardianAskStatus.declined,
+        invitationId: now.invitationId,
+        channel: now.channel,
+        contactHint: now.contactHint,
+        sentUtc: now.sentUtc,
       );
-    }
-    lastDecisions = Map.of(decisions);
-    lastDeclaration = declaration;
-    invitationState = InvitationState.decided;
-    final granted = decisions.values.any((g) => g);
-    final now = _current;
-    _ask = GuardianAsk(
-      status: granted ? GuardianAskStatus.approved : GuardianAskStatus.declined,
-      invitationId: now.invitationId,
-      channel: now.channel,
-      contactHint: now.contactHint,
-      sentUtc: now.sentUtc,
-    );
-    return sampleInvitation(time, InvitationState.decided);
-  });
+      return sampleInvitation(time, InvitationState.decided);
+    });
+  }
 
   @override
   Future<List<GuardianChild>> getChildren() =>

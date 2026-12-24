@@ -137,6 +137,15 @@ List<RouteBase> _rootRoutes(
     (_) => const RegionScreen(),
     parent: root,
   ),
+  if (flags.guardianConsentV1)
+    _screen(
+      AppRoute.guardianInvitationPath,
+      // The route name is the screen id only: the token never reaches
+      // analytics or crash breadcrumbs.
+      'UX-JR-02',
+      (s) => GuardianInvitationScreen(token: s.pathParameters['token']!),
+      parent: root,
+    ),
   if (flags.chatV1) ...[
     _screen(
       AppRoute.messages,
