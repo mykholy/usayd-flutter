@@ -3270,4 +3270,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guardianInvFailed => 'تعذّر فتح هذا الطلب. أعد المحاولة.';
+
+  @override
+  String get familyTitle => 'أبنائي';
+
+  @override
+  String get familyEmpty => 'لا يوجد أبناء مرتبطون بحسابك بعد.';
+
+  @override
+  String get familyConsents => 'ما وافقت عليه';
+
+  @override
+  String get familyNoConsents => 'لم توافق على شيء بعد.';
+
+  @override
+  String get consentApproved => 'مسموح';
+
+  @override
+  String get consentPending => 'بالانتظار';
+
+  @override
+  String get consentRevoked => 'مسحوب';
+
+  @override
+  String get consentExpired => 'منتهٍ';
+
+  @override
+  String get consentWithdraw => 'سحب';
+
+  @override
+  String get withdrawTitle => 'سحب هذه الموافقة؟';
+
+  @override
+  String withdrawBody(String child, String purpose) {
+    return 'لن يكون $child مشمولًا بـ«$purpose» بعد الآن.';
+  }
+
+  @override
+  String get withdrawImpact =>
+      'قد يؤثر السحب على دروس ابنك. سترى ما يتغيّر بعد التأكيد.';
+
+  @override
+  String get withdrawConfirm => 'سحب الموافقة';
+
+  @override
+  String get withdrawKeep => 'إبقاؤها';
+
+  @override
+  String get withdrawDone => 'تم سحب الموافقة.';
+
+  @override
+  String get withdrawFailed => 'تعذّر سحب الموافقة. أعد المحاولة.';
+
+  @override
+  String get switcherTitle => 'الشراء لـ';
+
+  @override
+  String switcherFor(String child) {
+    return 'لـ $child';
+  }
+
+  @override
+  String get switcherNone => 'اختر طفلًا أولًا.';
+
+  @override
+  String get guardianInvDone => 'تم';
 }

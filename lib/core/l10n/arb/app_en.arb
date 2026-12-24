@@ -3594,5 +3594,98 @@
   "guardianInvFailed": "We could not open this request. Try again.",
   "@guardianInvFailed": {
     "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "familyTitle": "My children",
+  "@familyTitle": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "familyEmpty": "No children are linked to your account yet.",
+  "@familyEmpty": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "familyConsents": "What you agreed to",
+  "@familyConsents": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "familyNoConsents": "Nothing agreed yet.",
+  "@familyNoConsents": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "consentApproved": "Allowed",
+  "@consentApproved": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "consentPending": "Waiting",
+  "@consentPending": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "consentRevoked": "Withdrawn",
+  "@consentRevoked": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "consentExpired": "Expired",
+  "@consentExpired": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "consentWithdraw": "Withdraw",
+  "@consentWithdraw": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "withdrawTitle": "Withdraw this consent?",
+  "@withdrawTitle": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "withdrawBody": "{child} will no longer be covered by “{purpose}”.",
+  "@withdrawBody": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.",
+    "placeholders": {
+      "child": {
+        "type": "String"
+      },
+      "purpose": {
+        "type": "String"
+      }
+    }
+  },
+  "withdrawImpact": "Withdrawing may affect your child's lessons. You will see what changes after you confirm.",
+  "@withdrawImpact": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "withdrawConfirm": "Withdraw",
+  "@withdrawConfirm": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "withdrawKeep": "Keep it",
+  "@withdrawKeep": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "withdrawDone": "The consent was withdrawn.",
+  "@withdrawDone": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "withdrawFailed": "We could not withdraw it. Try again.",
+  "@withdrawFailed": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "switcherTitle": "Buying for",
+  "@switcherTitle": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "switcherFor": "For {child}",
+  "@switcherFor": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.",
+    "placeholders": {
+      "child": {
+        "type": "String"
+      }
+    }
+  },
+  "switcherNone": "Choose a child first.",
+  "@switcherNone": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "guardianInvDone": "Done",
+  "@guardianInvDone": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
   }
 }
