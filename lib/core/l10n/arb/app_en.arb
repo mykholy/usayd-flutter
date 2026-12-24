@@ -3680,9 +3680,18 @@
       }
     }
   },
-  "switcherNone": "Choose a child first.",
-  "@switcherNone": {
+  "switcherSelf": "Myself",
+  "@switcherSelf": {
     "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "switcherNeedsApproval": "{child} needs your approval for lessons first.",
+  "@switcherNeedsApproval": {
+    "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.",
+    "placeholders": {
+      "child": {
+        "type": "String"
+      }
+    }
   },
   "guardianInvDone": "Done",
   "@guardianInvDone": {

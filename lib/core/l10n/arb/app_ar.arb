@@ -932,6 +932,7 @@
   "withdrawFailed": "تعذّر سحب الموافقة. أعد المحاولة.",
   "switcherTitle": "الشراء لـ",
   "switcherFor": "لـ {child}",
-  "switcherNone": "اختر طفلًا أولًا.",
+  "switcherSelf": "لنفسي",
+  "switcherNeedsApproval": "{child} يحتاج موافقتك على الدروس أولًا.",
   "guardianInvDone": "تم"
 }

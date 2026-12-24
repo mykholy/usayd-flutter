@@ -5693,8 +5693,14 @@ abstract class AppLocalizations {
   /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
   ///
   /// In en, this message translates to:
-  /// **'Choose a child first.'**
-  String get switcherNone;
+  /// **'Myself'**
+  String get switcherSelf;
+
+  /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
+  ///
+  /// In en, this message translates to:
+  /// **'{child} needs your approval for lessons first.'**
+  String switcherNeedsApproval(String child);
 
   /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
   ///
