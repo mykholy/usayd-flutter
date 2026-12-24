@@ -930,6 +930,8 @@
   "withdrawKeep": "إبقاؤها",
   "withdrawDone": "تم سحب الموافقة.",
   "withdrawFailed": "تعذّر سحب الموافقة. أعد المحاولة.",
+  "switcherOwn": "اشتراكي",
+  "switcherViewing": "عرض اشتراك",
   "switcherTitle": "الشراء لـ",
   "switcherFor": "لـ {child}",
   "switcherSelf": "لنفسي",

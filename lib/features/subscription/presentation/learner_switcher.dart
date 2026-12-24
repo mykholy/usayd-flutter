@@ -8,6 +8,7 @@ import '../../../core/blocs/generic_cubit/generic_cubit.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../guardian/domain/entities/guardian_entities.dart';
 import '../domain/entities/learner_ref.dart';
+import 'learner_chips.dart';
 import 'view_models/learner_switcher_view_model.dart';
 
 /// USYD-783 · “Buying for”: myself or one of the guardian's children. Shows
@@ -54,78 +55,41 @@ class _LearnerSwitcherState extends State<LearnerSwitcher> {
                     builder: (context, chosen) =>
                         children.data.isEmpty && !failed.data
                         ? const SizedBox.shrink()
-                        : _Chips(
-                            viewModel: viewModel,
-                            children: children.data,
-                            chosen: chosen.data,
-                            failed: failed.data,
+                        : _choices(
+                            context,
+                            children.data,
+                            chosen.data,
+                            failed.data,
                           ),
                   ),
             ),
       );
-}
 
-class _Chips extends StatelessWidget {
-  const _Chips({
-    required this.viewModel,
-    required this.children,
-    required this.chosen,
-    required this.failed,
-  });
-
-  final LearnerSwitcherViewModel viewModel;
-  final List<GuardianChild> children;
-  final LearnerRef? chosen;
-  final bool failed;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: UsaydSpace.s8,
-      children: [
-        Text(l10n.switcherTitle, style: context.type.label),
-        Wrap(
-          spacing: UsaydSpace.s8,
-          runSpacing: UsaydSpace.s8,
-          children: [
-            ChoiceChip(
-              key: const ValueKey('switcher-self'),
-              label: Text(l10n.switcherSelf),
-              selected: chosen == null,
-              onSelected: (_) => viewModel.pickSelf(),
-            ),
-            if (failed && chosen != null)
-              ChoiceChip(
-                key: ValueKey('switcher-${chosen!.id}'),
-                label: Text(chosen!.name),
-                selected: true,
-                onSelected: (_) {},
-              ),
-            for (final c in children)
-              ChoiceChip(
-                key: ValueKey('switcher-${c.id}'),
-                label: Text(c.name),
-                selected: chosen?.id == c.id,
-                onSelected: c.canEnrol ? (_) => viewModel.pick(c) : null,
-              ),
-          ],
-        ),
-        if (failed)
-          UsaydButton(
-            key: const ValueKey('switcher-retry'),
-            label: l10n.stateRetry,
-            variant: UsaydButtonVariant.secondary,
-            onPressed: () => unawaited(viewModel.load()),
+  Widget _choices(
+    BuildContext context,
+    List<GuardianChild> children,
+    LearnerRef? chosen,
+    bool failed,
+  ) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    spacing: UsaydSpace.s8,
+    children: [
+      LearnerChips(
+        title: context.l10n.switcherTitle,
+        children: children,
+        chosen: chosen,
+        failed: failed,
+        onSelf: viewModel.pickSelf,
+        onPick: viewModel.pick,
+        canPick: (c) => c.canEnrol,
+        onRetry: () => unawaited(viewModel.load()),
+      ),
+      for (final c in children)
+        if (!c.canEnrol)
+          Text(
+            context.l10n.switcherNeedsApproval(c.name),
+            style: context.type.caption.copyWith(color: context.tokens.tx2),
           ),
-        for (final c in children)
-          if (!c.canEnrol)
-            Text(
-              l10n.switcherNeedsApproval(c.name),
-              style: context.type.caption.copyWith(color: context.tokens.tx2),
-            ),
-      ],
-    );
-  }
+    ],
+  );
 }
