@@ -5,7 +5,15 @@ part of '../home_showcase.dart';
 /// month the plan gives next to the biggest one. The learner's plan is
 /// yellow and tagged. Every card is one button that opens the plans page.
 class PlansStack extends StatelessWidget {
-  const PlansStack({super.key, required this.plans, required this.onOpen});
+  const PlansStack({
+    super.key,
+    required this.plans,
+    required this.onOpen,
+    this.showCurrent = true,
+  });
+
+  /// False while a guardian is buying for a child: “Your plan” is theirs.
+  final bool showCurrent;
 
   final List<PlanOffer> plans;
   final ValueChanged<PlanOffer> onOpen;
@@ -22,6 +30,7 @@ class PlansStack extends StatelessWidget {
             index: i,
             builder: (context, t) => _PlanCard(
               plan: plans[i],
+              showCurrent: showCurrent,
               index: i,
               share: most == 0 ? 0 : plans[i].lessonsPerMonth / most,
               progress: t,
@@ -41,6 +50,7 @@ class PlansStack extends StatelessWidget {
 class _PlanCard extends StatelessWidget {
   const _PlanCard({
     required this.plan,
+    required this.showCurrent,
     required this.index,
     required this.share,
     required this.progress,
@@ -48,6 +58,7 @@ class _PlanCard extends StatelessWidget {
   });
 
   final PlanOffer plan;
+  final bool showCurrent;
   final int index;
 
   /// Lessons a month as a share of the biggest plan, 0 → 1.
@@ -62,7 +73,7 @@ class _PlanCard extends StatelessWidget {
     final c = context.tokens;
     final l10n = context.l10n;
     final fmt = context.fmt;
-    final current = plan.isCurrent;
+    final current = showCurrent && plan.isCurrent;
     final (icon, tone) = planBadge(index);
     final (blob, _) = tone.colors(c);
     final name = context.loc(plan.name);

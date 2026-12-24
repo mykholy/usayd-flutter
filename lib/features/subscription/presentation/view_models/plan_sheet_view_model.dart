@@ -2,6 +2,7 @@ import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit.dart';
 import 'package:usayd_flutter/core/blocs/generic_cubit/generic_cubit_load.dart';
 import 'package:usayd_flutter/core/common/models/failure.dart';
 import 'package:usayd_flutter/core/config/feature_flags.dart';
+import 'package:usayd_flutter/features/subscription/domain/entities/learner_ref.dart';
 import 'package:usayd_flutter/features/subscription/domain/entities/schedule_entities.dart';
 import 'package:usayd_flutter/features/subscription/domain/entities/subscription_entities.dart';
 import 'package:usayd_flutter/features/subscription/domain/repositories/subscription_repository.dart';
@@ -23,6 +24,34 @@ class SubscribeDraft {
   WeeklyPattern? pattern;
   List<PlannedLesson> lessons = const [];
   String? learnerZoneId;
+
+  /// The child this purchase is for; null when the learner buys for
+  /// themselves. The one place the choice is kept (USYD-783).
+  final GenericCubit<LearnerRef?> forChild = GenericCubit(null);
+
+  /// Another learner is another purchase: nothing chosen for one carries
+  /// over to the other.
+  void pickLearner(LearnerRef? child) {
+    if (child?.id == forChild.state.data?.id) return;
+    _clear();
+    forChild.onUpdateData(child);
+  }
+
+  /// Signing out: the next account starts with nothing.
+  void reset() {
+    _clear();
+    forChild.onUpdateData(null);
+  }
+
+  void _clear() {
+    selection = null;
+    teacherId = null;
+    teacherName = null;
+    takenStarts = {};
+    pattern = null;
+    lessons = const [];
+    learnerZoneId = null;
+  }
 }
 
 /// USYD-773 · plan sheet. Decides what the learner sees instead of prices
@@ -46,6 +75,11 @@ class PlanSheetViewModel {
 
   /// True once “Notify me” went through, so the button says so.
   final GenericCubit<bool> notified = GenericCubit(false);
+
+  /// The child the plan would be for; null for the learner themselves.
+  LearnerRef? get forChild => _draft.forChild.state.data;
+
+  GenericCubit<LearnerRef?> get chosenChild => _draft.forChild;
 
   Future<void> load() => catalog.load(_repository.getCatalog);
 

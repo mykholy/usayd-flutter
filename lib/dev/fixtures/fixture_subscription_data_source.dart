@@ -145,6 +145,10 @@ class FixtureSubscriptionDataSource implements SubscriptionRemoteDataSource {
     ),
   );
 
+  /// The sample server's consent check, and what it was asked (tests).
+  bool Function(String learnerId)? canEnrol;
+  final holdLearnerIds = <String?>[];
+
   @override
   Future<SeriesHold> holdSeries({
     required String planId,
@@ -152,7 +156,12 @@ class FixtureSubscriptionDataSource implements SubscriptionRemoteDataSource {
     required String teacherId,
     required List<DateTime> startsUtc,
     required String idempotencyKey,
+    String? learnerId,
   }) => scenario.run(() {
+    holdLearnerIds.add(learnerId);
+    if (learnerId != null && !(canEnrol?.call(learnerId) ?? false)) {
+      throw const Failure('CONSENT_REQUIRED', code: 403);
+    }
     final again = _holdsByKey[idempotencyKey];
     if (again != null) return again;
     final taken = [

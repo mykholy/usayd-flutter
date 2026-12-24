@@ -21,6 +21,7 @@ abstract interface class SubscriptionRemoteDataSource {
     required String teacherId,
     required List<DateTime> startsUtc,
     required String idempotencyKey,
+    String? learnerId,
   });
 
   Future<void> releaseHold(String holdId);
@@ -59,6 +60,7 @@ class PendingSubscriptionRemoteDataSource
     required String teacherId,
     required List<DateTime> startsUtc,
     required String idempotencyKey,
+    String? learnerId,
   }) => Future.error(const Failure.notIntegrated());
 
   @override

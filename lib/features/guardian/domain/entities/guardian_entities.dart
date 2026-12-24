@@ -117,4 +117,11 @@ class GuardianChild {
   final String id;
   final String name;
   final List<ConsentReceipt> consents;
+
+  /// Lessons may be bought for this child only with an approved `lessons`
+  /// consent (proposed rule under O-04; the server has the last word).
+  bool get canEnrol => consents.any(
+    (c) =>
+        c.purpose == ConsentPurpose.lessons && c.state == ConsentState.approved,
+  );
 }

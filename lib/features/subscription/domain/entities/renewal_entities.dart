@@ -1,5 +1,6 @@
 import '../../../../core/contracts/api_contract.dart';
 import 'billing_entities.dart';
+import 'learner_ref.dart';
 import 'schedule_entities.dart';
 import 'subscription_entities.dart';
 
@@ -49,7 +50,11 @@ class ResubscribeOffer {
     this.pattern,
     this.learnerZoneId,
     this.patternFree = false,
+    this.learner,
   });
+
+  /// The guardian's child the offer is for (G10); null for the learner.
+  final LearnerRef? learner;
 
   final SubscribeSelection selection;
   final String teacherId;

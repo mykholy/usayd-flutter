@@ -39,6 +39,9 @@ class FixtureGuardianDataSource implements GuardianRemoteDataSource {
   /// Tests: the next decision finds the invitation already decided (409).
   bool decisionConflicts = false;
 
+  /// Tests: the children cannot be read (other samples still can).
+  bool failChildren = false;
+
   /// What the sample server holds for each child.
   final List<GuardianChild> children = sampleGuardianChildren();
 
@@ -204,8 +207,10 @@ class FixtureGuardianDataSource implements GuardianRemoteDataSource {
   }
 
   @override
-  Future<List<GuardianChild>> getChildren() =>
-      scenario.run(() => List.of(children), empty: () => const []);
+  Future<List<GuardianChild>> getChildren() => scenario.run(() {
+    if (failChildren) throw const Failure('UNAVAILABLE', code: 503);
+    return List.of(children);
+  }, empty: () => const []);
 
   @override
   Future<ConsentReceipt> withdrawConsent(String consentId) => scenario.run(() {

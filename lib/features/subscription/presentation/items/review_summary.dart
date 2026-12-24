@@ -60,6 +60,11 @@ class _Held extends StatelessWidget {
                   '${selection.planId} · ${selection.term.label(context)}',
                   style: context.type.label,
                 ),
+              if (draft.forChild.state.data case final child?)
+                Text(
+                  l10n.switcherFor(child.name),
+                  key: const ValueKey('review-for-child'),
+                ),
               if (draft.teacherName case final name?)
                 Text(l10n.reviewTeacher(name)),
               if (lessons.isNotEmpty)

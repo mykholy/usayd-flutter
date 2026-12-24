@@ -69,6 +69,7 @@ GoRouter buildAppRouter({
   required FeatureFlags flags,
   String initialLocation = AppRoute.splash,
   PendingLink? pendingLink,
+  VoidCallback? onSignedOut,
 }) {
   final pending = pendingLink ?? PendingLink();
   final rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -91,6 +92,7 @@ GoRouter buildAppRouter({
       final signedIn = value.status == SessionStatus.signedIn;
       if (wasSignedIn && !signedIn) {
         pending.location = null;
+        onSignedOut?.call();
       } else if (!signedIn && RouteGuard.isGuardianRoute(location)) {
         pending.location = location;
       }

@@ -14,6 +14,7 @@ import '../../../shared/widgets/context_format.dart';
 import '../../auth/presentation/child_account.dart';
 import '../../auth/presentation/cubits/session_cubit.dart';
 import '../../guardian/presentation/ask_guardian_card.dart';
+import '../domain/entities/learner_ref.dart';
 import '../domain/entities/subscription_entities.dart';
 import 'plan_money.dart';
 import 'view_models/plan_sheet_view_model.dart';
@@ -67,21 +68,29 @@ class _PlanSheetState extends State<PlanSheet> {
     return ContentSheet(
       child: Flexible(
         child: SingleChildScrollView(
-          child: CubitStateView<PlanCatalog>(
-            cubit: viewModel.catalog,
-            onRetry: viewModel.load,
-            isEmpty: (c) => c.byId(widget.planId) == null,
-            data: (catalog) => _Body(
-              viewModel: viewModel,
-              plan: catalog.byId(widget.planId)!,
-              catalog: catalog,
-              availability: viewModel.availability(
-                catalog,
-                isChild: context.isChildAccount,
-                signedIn: signedIn,
+          // The choice can fall back to “myself” while the sheet is open.
+          child:
+              BlocBuilder<
+                GenericCubit<LearnerRef?>,
+                GenericCubitState<LearnerRef?>
+              >(
+                bloc: viewModel.chosenChild,
+                builder: (context, _) => CubitStateView<PlanCatalog>(
+                  cubit: viewModel.catalog,
+                  onRetry: viewModel.load,
+                  isEmpty: (c) => c.byId(widget.planId) == null,
+                  data: (catalog) => _Body(
+                    viewModel: viewModel,
+                    plan: catalog.byId(widget.planId)!,
+                    catalog: catalog,
+                    availability: viewModel.availability(
+                      catalog,
+                      isChild: context.isChildAccount,
+                      signedIn: signedIn,
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ),
         ),
       ),
     );
@@ -109,11 +118,17 @@ class _Body extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: UsaydSpace.s14,
       children: [
+        if (viewModel.forChild case final child?)
+          Text(
+            l10n.switcherFor(child.name),
+            key: const ValueKey('plan-for-child'),
+            style: context.type.label,
+          ),
         Row(
           spacing: UsaydSpace.s8,
           children: [
             Expanded(child: Text(plan.name.of(lang), style: context.type.h2)),
-            if (plan.isCurrent)
+            if (plan.isCurrent && viewModel.forChild == null)
               StatusChip(label: l10n.planYourPlan, tone: ChipTone.ok),
           ],
         ),
@@ -128,7 +143,9 @@ class _Body extends StatelessWidget {
           PlanAvailability.ready => _Prices(
             viewModel: viewModel,
             plan: plan,
-            hasOtherPlan: catalog.plans.any((p) => p.isCurrent),
+            hasOtherPlan:
+                viewModel.forChild == null &&
+                catalog.plans.any((p) => p.isCurrent),
           ),
           _ => _Notice(
             viewModel: viewModel,

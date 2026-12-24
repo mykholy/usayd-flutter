@@ -4,19 +4,10 @@ import 'package:usayd_flutter/core/common/idempotency_key.dart';
 import 'package:usayd_flutter/core/common/models/failure.dart';
 import 'package:usayd_flutter/features/subscription/domain/entities/checkout_entities.dart';
 import 'package:usayd_flutter/features/subscription/domain/repositories/subscription_repository.dart';
+import 'package:usayd_flutter/features/subscription/presentation/view_models/checkout_phase.dart';
 import 'package:usayd_flutter/features/subscription/presentation/view_models/plan_sheet_view_model.dart';
 
-/// Where the review step is.
-enum CheckoutPhase {
-  holding, // asking the server to keep the times
-  held, // kept; the quote may be showing
-  partial, // some were taken: back to the schedule with them marked
-  taken, // all were taken (409)
-  expired, // the hold ran out: “Your times were released”
-  notSold, // 422: the plan is not sold in this market
-  tooMany, // 429
-  failed, // anything else (retry)
-}
+export 'package:usayd_flutter/features/subscription/presentation/view_models/checkout_phase.dart';
 
 /// USYD-776 · hold the chosen times, show the server's quote and gate Pay on
 /// the learner's agreement. The app never assumes a hold length or a total:
@@ -91,6 +82,7 @@ class CheckoutReviewViewModel {
         teacherId: teacher,
         startsUtc: _starts,
         idempotencyKey: _holdKey,
+        learnerId: _draft.forChild.state.data?.id,
       );
       hold.onUpdateData(held);
       oneMinuteLeft.onUpdateData(false);
@@ -115,6 +107,7 @@ class CheckoutReviewViewModel {
     'SLOT_TAKEN' => CheckoutPhase.taken,
     'PLAN_NOT_SOLD' => CheckoutPhase.notSold,
     'TOO_MANY_ATTEMPTS' => CheckoutPhase.tooMany,
+    'CONSENT_REQUIRED' => CheckoutPhase.needsConsent,
     _ => CheckoutPhase.failed,
   };
 
