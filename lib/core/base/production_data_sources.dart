@@ -16,6 +16,7 @@ import '../../features/classroom/data/datasources/classroom_remote_data_source.d
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
 import '../../features/consultation/data/datasources/consultation_remote_data_source.dart';
 import '../../features/exam/data/datasources/exam_remote_data_source.dart';
+import '../../features/guardian/data/datasources/guardian_remote_data_source.dart';
 import '../../features/kids/data/datasources/kids_remote_data_source.dart';
 import '../../features/kids/domain/repositories/kids_repository.dart';
 import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
@@ -104,6 +105,9 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<LessonCalendar>(
       () => const UnavailableLessonCalendar(),
+    )
+    ..registerLazySingleton<GuardianRemoteDataSource>(
+      () => const PendingGuardianRemoteDataSource(),
     )
     ..registerLazySingleton<RefundRemoteDataSource>(
       () => const PendingRefundRemoteDataSource(),
