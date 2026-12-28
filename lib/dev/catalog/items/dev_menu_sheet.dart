@@ -7,6 +7,8 @@ class _DevMenuSheet extends StatelessWidget {
     required this.onLessonNow,
     required this.onServerDown,
     required this.onAppStatus,
+    required this.onAccount,
+    required this.onClockMoved,
   });
 
   final ValueChanged<FixtureState> onState;
@@ -19,6 +21,10 @@ class _DevMenuSheet extends StatelessWidget {
 
   /// Sample app status: normal, optional/force update, maintenance.
   final ValueChanged<AppStatusScenario> onAppStatus;
+
+  final ValueChanged<SampleAccount> onAccount;
+
+  final VoidCallback onClockMoved;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +60,7 @@ class _DevMenuSheet extends StatelessWidget {
               selected: scenario.lessonNow,
               onSelected: onLessonNow,
             ),
+            _DevMenuJourney(onAccount: onAccount, onClockMoved: onClockMoved),
             Text('Connection strip', style: context.type.title),
             Text(
               'The offline state above simulates “no network”. Airplane '

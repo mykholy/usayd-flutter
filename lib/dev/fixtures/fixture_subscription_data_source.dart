@@ -4,72 +4,9 @@ import '../../features/subscription/data/datasources/subscription_remote_data_so
 import '../../features/subscription/domain/entities/checkout_entities.dart';
 import '../../features/subscription/domain/entities/schedule_entities.dart';
 import '../../features/subscription/domain/entities/subscription_entities.dart';
+import 'fixture_sample_plans.dart';
 import 'fixture_scenario.dart';
 import 'fixture_time.dart';
-
-const _renewal = LocalizedText(
-  ar: 'تتجدد الباقة تلقائيًا في نهاية كل مدة، وتُخبَر قبل التجديد، ويمكنك الإلغاء قبله.',
-  en: 'The plan renews at the end of each term. You are told before it does, and you can cancel before then.',
-);
-const _policy = LocalizedText(
-  ar: 'يمكنك إلغاء التجديد في أي وقت. أحكام الاسترداد حسب السياسة المعتمدة.',
-  en: 'You can stop renewal at any time. Refunds follow the approved policy.',
-);
-
-PlanTermPrice _t(PlanTerm term, int amount, int perLesson, {int? saving}) =>
-    PlanTermPrice(
-      term: term,
-      amountMinor: amount,
-      currency: 'SAR',
-      perLessonMinor: perLesson,
-      savingMinor: saving,
-      vatIncluded: true,
-    );
-
-/// SAMPLE plans (dev flavor only). These are NOT approved prices (O-02):
-/// the sample server computes them so the app never has to.
-final _samplePlans = [
-  SubscriptionPlan(
-    id: 'plan-essential',
-    name: const LocalizedText(ar: 'أساسي', en: 'Essential'),
-    lessonsPerMonth: 4,
-    minutesPerLesson: 30,
-    terms: [
-      _t(PlanTerm.monthly, 19900, 4975),
-      _t(PlanTerm.quarterly, 56700, 4725, saving: 3000),
-      _t(PlanTerm.annual, 214800, 4475, saving: 24000),
-    ],
-    renewalNote: _renewal,
-    policy: _policy,
-  ),
-  SubscriptionPlan(
-    id: 'plan-steady',
-    name: const LocalizedText(ar: 'منتظم', en: 'Steady'),
-    lessonsPerMonth: 8,
-    minutesPerLesson: 30,
-    terms: [
-      _t(PlanTerm.monthly, 34900, 4363),
-      _t(PlanTerm.quarterly, 99500, 4146, saving: 5200),
-      _t(PlanTerm.annual, 376900, 3926, saving: 41900),
-    ],
-    isCurrent: true,
-    renewalNote: _renewal,
-    policy: _policy,
-  ),
-  SubscriptionPlan(
-    id: 'plan-intensive',
-    name: const LocalizedText(ar: 'مكثّف', en: 'Intensive'),
-    lessonsPerMonth: 12,
-    minutesPerLesson: 30,
-    terms: [
-      _t(PlanTerm.monthly, 47900, 3992),
-      _t(PlanTerm.quarterly, 136500, 3792, saving: 7200),
-      _t(PlanTerm.annual, 515000, 3576, saving: 59800),
-    ],
-    renewalNote: _renewal,
-    policy: _policy,
-  ),
-];
 
 /// SAMPLE subscription backend. The dev menu's “empty” state plays a country
 /// with no price book, so the waitlist screen can be seen.
@@ -82,6 +19,13 @@ class FixtureSubscriptionDataSource implements SubscriptionRemoteDataSource {
   /// Dev menu and tests: times somebody else took meanwhile, so the hold
   /// is partial (or fails when every time is taken).
   final takenStarts = <DateTime>{};
+
+  /// Dev menu and tests: whether the learner already has a plan. Without one
+  /// no plan is marked as theirs, so any of them can be bought.
+  bool hasPlan = true;
+
+  List<SubscriptionPlan> get _plans =>
+      hasPlan ? samplePlans : [for (final p in samplePlans) asNotMine(p)];
 
   /// Dev menu and tests: the next quote costs more than the last one.
   bool nextQuoteChanges = false;
@@ -102,8 +46,8 @@ class FixtureSubscriptionDataSource implements SubscriptionRemoteDataSource {
 
   @override
   Future<PlanCatalog> getCatalog() => scenario.run(
-    () => PlanCatalog(plans: _samplePlans),
-    empty: () => PlanCatalog(plans: _samplePlans, countryServed: false),
+    () => PlanCatalog(plans: _plans),
+    empty: () => PlanCatalog(plans: _plans, countryServed: false),
   );
 
   @override
@@ -203,7 +147,7 @@ class FixtureSubscriptionDataSource implements SubscriptionRemoteDataSource {
     if (again != null) return again;
     final chosen = _plansByHold[holdId];
     if (chosen == null) throw const Failure('HOLD_EXPIRED', code: 410);
-    final plan = _samplePlans.firstWhere((p) => p.id == chosen.$1);
+    final plan = samplePlans.firstWhere((p) => p.id == chosen.$1);
     final price = plan.termPrice(chosen.$2)!;
     final raise = nextQuoteChanges ? 1000 : 0;
     nextQuoteChanges = false;

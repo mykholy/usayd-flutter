@@ -220,3 +220,31 @@ Fixtures only (dev flavor), behind `guardianConsentV1`.
 * **Gaps (USYD-771):** reading a child's billing, renewal and refunds needs a
   `learnerId` on those reads; there is no child activation read, so a child's
   pending payment has no action; no guardian grant-consent operation.
+
+## Trying the journey on sample data (USYD-784)
+
+The dev menu has, under “Sample account”: a new learner, an active
+subscriber, past due, expired, a guardian with two children and a Kids child.
+An account sets the sample subscription; the lessons on Today and Schedule and
+the plan marks on Today are the same samples for all of them. The clock can be
+moved forward 11 or 16 minutes, so a hold or a quote runs out without waiting.
+The dev sample server does not link its parts: what you pick on the schedule
+is not what the welcome or Schedule list.
+
+| Case | Test |
+| --- | --- |
+| New learner: plan → teacher → times → hold → quote → agreements | `journey_test.dart` |
+| Welcome → cancel in time → credit back → refund request | `journey_test.dart` |
+| Hold expiry; partial booking after a slow confirm; credits first | `journey_test.dart` |
+| Quote expiry with a new price | `checkout_review_test.dart` |
+| Price change → accept; past due → pay now | `price_change_gate_test.dart`, `renewal_test.dart` |
+| A child never sees money; a guardian buys for a child | `child_lockdown_test.dart`, `child_purchase_test.dart` |
+| A guardian refuses consent | `guardian_invitation_test.dart`, `ask_guardian_test.dart` |
+
+After the payment, the tests start from a test-only “the server confirmed”
+state: no screen can reach it, and the app never claims a payment itself.
+
+Not covered, because the app has nothing to test yet: paying, decline and
+retry, pending then success or failure, restart during payment (USYD-777);
+a reassigned teacher losing access, and chat staying closed until a teacher is
+assigned (the server's rules, USYD-771).

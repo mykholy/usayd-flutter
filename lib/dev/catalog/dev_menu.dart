@@ -7,6 +7,7 @@ import '../../core/base/dependency_injection.dart';
 import '../../core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../../core/blocs/generic_cubit/generic_cubit.dart';
 import '../../core/blocs/status_banner_cubit/status_banner_cubit.dart';
+import '../../core/common/clock.dart';
 import '../../core/common/error_reporter.dart';
 import '../../core/config/interface_mode.dart';
 import '../../core/config/user_preferences.dart';
@@ -16,8 +17,11 @@ import '../../core/localization/app_locale.dart';
 import '../../core/telemetry/telemetry.dart';
 import '../../features/app_status/data/datasources/app_status_local_store.dart';
 import '../../features/app_status/presentation/cubits/app_gate_cubit.dart';
+import '../fixtures/dev_clock.dart';
 import '../fixtures/fixture_scenario.dart';
+import '../fixtures/sample_accounts.dart';
 
+part 'items/dev_menu_journey.dart';
 part 'items/dev_menu_sheet.dart';
 
 /// Dev-only overlay: a small button that opens the state/locale/theme/mode
@@ -61,6 +65,12 @@ class _DevMenuState extends State<DevMenu> {
     unawaited(sl<ConnectionCubit>().check(manual: true));
   }
 
+  void _account(SampleAccount account) {
+    setState(() => _open = false);
+    useSampleAccount(account);
+    widget.reload.value++;
+  }
+
   void _lessonNow(bool value) {
     sl<FixtureScenario>().lessonNow = value;
     setState(() => _open = false);
@@ -102,6 +112,8 @@ class _DevMenuState extends State<DevMenu> {
               onLessonNow: _lessonNow,
               onServerDown: _serverDown,
               onAppStatus: _appStatus,
+              onAccount: _account,
+              onClockMoved: () => setState(() => _open = false),
             ),
           ),
         ),
