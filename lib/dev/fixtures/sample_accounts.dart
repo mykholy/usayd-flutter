@@ -28,8 +28,10 @@ enum SampleAccount {
   kidsChild,
 }
 
-/// Switches the sample server to [account]. Sets every switch it depends on,
-/// so nothing is left over from the account before.
+/// Switches the sample server to [account]: the subscription, renewal,
+/// activation and the choices made so far. It does not undo what was done on
+/// the sample server (refund requests, cancelled lessons, consent changes);
+/// restart the app for that.
 void useSampleAccount(SampleAccount account) {
   sl<FixtureScenario>().value = FixtureState.data;
   (sl<BillingRemoteDataSource>() as FixtureBillingDataSource)
@@ -42,15 +44,19 @@ void useSampleAccount(SampleAccount account) {
     }
     ..childStatus = BillingStatus.active
     ..canResubscribe = true;
-  (sl<SubscriptionRemoteDataSource>() as FixtureSubscriptionDataSource)
-      .hasPlan = switch (account) {
-    SampleAccount.active ||
-    SampleAccount.pastDue ||
-    SampleAccount.kidsChild => true,
-    SampleAccount.newLearner ||
-    SampleAccount.expired ||
-    SampleAccount.guardianTwoChildren => false,
-  };
+  final sales =
+      sl<SubscriptionRemoteDataSource>() as FixtureSubscriptionDataSource;
+  sales
+    ..takenStarts.clear()
+    ..nextQuoteChanges = false
+    ..hasPlan = switch (account) {
+      SampleAccount.active ||
+      SampleAccount.pastDue ||
+      SampleAccount.kidsChild => true,
+      SampleAccount.newLearner ||
+      SampleAccount.expired ||
+      SampleAccount.guardianTwoChildren => false,
+    };
   (sl<RenewalRemoteDataSource>() as FixtureRenewalDataSource)
     ..autoRenew = true
     ..childAutoRenew = true

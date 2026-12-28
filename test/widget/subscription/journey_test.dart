@@ -95,6 +95,7 @@ void main() {
     await _chooseUpToQuote(t);
     expect(_key('review-countdown'), findsOneWidget);
     expect(_key('review-total'), findsOneWidget);
+    expect(find.text('Essential · Monthly'), findsOneWidget);
     final pay = find.widgetWithText(UsaydButton, 'Pay 199 SAR');
     expect(t.widget<UsaydButton>(pay).onPressed, isNull);
     await _tap(t, _key('review-agree-terms'));
@@ -114,6 +115,8 @@ void main() {
     expect(find.text('You\'re subscribed'), findsWidgets);
     expect(_key('activation-lessons'), findsOneWidget);
     await _tap(t, _key('activation-done'));
+    // Today opens with the next (sample) lesson on it.
+    expect(find.byType(SlideToConfirm), findsOneWidget);
 
     await _go(t, AppRoute.schedule);
     await _tap(t, find.text('Manage lesson').last);

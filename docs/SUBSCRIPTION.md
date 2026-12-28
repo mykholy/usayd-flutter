@@ -239,6 +239,7 @@ is not what the welcome or Schedule list.
 | Quote expiry with a new price | `checkout_review_test.dart` |
 | Price change → accept; past due → pay now | `price_change_gate_test.dart`, `renewal_test.dart` |
 | A child never sees money; a guardian buys for a child | `child_lockdown_test.dart`, `child_purchase_test.dart` |
+| A guardian refuses consent | `guardian_invitation_test.dart`, `ask_guardian_test.dart` |
 
 After the payment, the tests start from a test-only “the server confirmed”
 state: no screen can reach it, and the app never claims a payment itself.
