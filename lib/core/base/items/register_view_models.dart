@@ -6,6 +6,7 @@ void _registerViewModels() {
     ..registerFactory(() => RegisterViewModel(register: sl()))
     ..registerFactory(() => OtpViewModel(verify: sl(), resend: sl()))
     ..registerFactory(() => ConsultationTeachersViewModel(repository: sl()))
+    ..registerFactory(() => TeacherConsultationsViewModel(repository: sl()))
     ..registerLazySingleton(SubscribeDraft.new)
     ..registerFactory(
       () =>

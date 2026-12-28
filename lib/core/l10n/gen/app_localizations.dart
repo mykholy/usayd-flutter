@@ -2978,6 +2978,48 @@ abstract class AppLocalizations {
   /// **'We couldn\'t cancel it. Check the list and try again.'**
   String get consultationCancelFailed;
 
+  /// COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation requests'**
+  String get consultationRequestsTitle;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} booked a consultation'**
+  String consultationRequestFrom(String name);
+
+  /// COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get consultationAccept;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get consultationDecline;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline this request?'**
+  String get consultationDeclineTitle;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'The learner will see that you declined. This cannot be undone.'**
+  String get consultationDeclineBody;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t record your answer. Check the list and try again.'**
+  String get consultationDecisionFailed;
+
   /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:

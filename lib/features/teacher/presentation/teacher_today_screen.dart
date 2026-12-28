@@ -12,6 +12,8 @@ import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../../chat/presentation/widgets/messages_button.dart';
+import '../../consultation/presentation/view_models/teacher_consultations_view_model.dart';
+import '../../consultation/presentation/widgets/teacher_requests_section.dart';
 import '../domain/entities/teacher_entities.dart';
 import 'view_models/teacher_today_view_model.dart';
 
@@ -30,16 +32,22 @@ class TeacherTodayScreen extends StatefulWidget {
 
 class _TeacherTodayScreenState extends State<TeacherTodayScreen> {
   final viewModel = sl<TeacherTodayViewModel>();
+  final requests = sl<TeacherConsultationsViewModel>();
+  final _consultations = sl<FeatureFlags>().fiqhConsultationV1;
+
+  Future<void> _load() =>
+      Future.wait([viewModel.load(), if (_consultations) requests.load()]);
 
   @override
   void initState() {
     super.initState();
-    unawaited(viewModel.load());
+    unawaited(_load());
   }
 
   @override
   void dispose() {
     viewModel.dispose();
+    requests.dispose();
     super.dispose();
   }
 
@@ -48,7 +56,7 @@ class _TeacherTodayScreenState extends State<TeacherTodayScreen> {
     final l10n = context.l10n;
     return UsaydMobileScaffold(
       screenId: 'UX-MOBILE-009',
-      onRefresh: viewModel.load,
+      onRefresh: _load,
       header: NightHeader(
         title: l10n.teacherTitle,
         titleIsScreenHeading: false,
@@ -61,13 +69,19 @@ class _TeacherTodayScreenState extends State<TeacherTodayScreen> {
           ),
         ],
       ),
-      body: CubitStateView<TeacherDayView>(
-        cubit: viewModel.day,
-        skeleton: SkeletonLayout.rows,
-        onRetry: viewModel.load,
-        isHome: true,
-        isEmpty: (v) => v.lessons.isEmpty && v.pendingReports.isEmpty,
-        data: (view) => _TeacherDayBody(view: view, viewModel: viewModel),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_consultations) TeacherRequestsSection(viewModel: requests),
+          CubitStateView<TeacherDayView>(
+            cubit: viewModel.day,
+            skeleton: SkeletonLayout.rows,
+            onRetry: viewModel.load,
+            isHome: true,
+            isEmpty: (v) => v.lessons.isEmpty && v.pendingReports.isEmpty,
+            data: (view) => _TeacherDayBody(view: view, viewModel: viewModel),
+          ),
+        ],
       ),
     );
   }
