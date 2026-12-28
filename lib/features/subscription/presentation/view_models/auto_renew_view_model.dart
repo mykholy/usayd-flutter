@@ -23,11 +23,15 @@ class AutoRenewViewModel {
     required RenewalRepository repository,
     required this.subscriptionId,
     required this.enable,
+    this.learnerId,
   }) : _repository = repository;
 
   final RenewalRepository _repository;
   final String subscriptionId;
   final bool enable;
+
+  /// Whose subscription this is: a guardian's child, or null for one's own.
+  final String? learnerId;
   bool _isDisposed = false;
 
   String _key = newIdempotencyKey();
@@ -43,7 +47,10 @@ class AutoRenewViewModel {
   Future<void> start() async {
     phase.onUpdateData(AutoRenewPhase.loading);
     try {
-      final p = await _repository.previewAutoRenew(enable: enable);
+      final p = await _repository.previewAutoRenew(
+        enable: enable,
+        learnerId: learnerId,
+      );
       if (_isDisposed) return;
       preview.onUpdateData(p);
       phase.onUpdateData(AutoRenewPhase.ready);
@@ -84,7 +91,10 @@ class AutoRenewViewModel {
 
   Future<void> _reshow() async {
     try {
-      final p = await _repository.previewAutoRenew(enable: enable);
+      final p = await _repository.previewAutoRenew(
+        enable: enable,
+        learnerId: learnerId,
+      );
       if (_isDisposed) return;
       preview.onUpdateData(p);
       // A new preview is a new decision, whatever id the server gives it.

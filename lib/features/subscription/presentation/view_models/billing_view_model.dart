@@ -21,6 +21,7 @@ class BillingViewModel {
     required BillingRepository repository,
     required Clock clock,
     required InvoiceOpener opener,
+    this.learnerId,
   }) : _repository = repository,
        _clock = clock,
        _opener = opener;
@@ -28,6 +29,9 @@ class BillingViewModel {
   final BillingRepository _repository;
   final Clock _clock;
   final InvoiceOpener _opener;
+
+  /// Whose subscription this is: a guardian's child, or null for one's own.
+  final String? learnerId;
   bool _isDisposed = false;
 
   final GenericCubit<BillingSnapshot?> snapshot = GenericCubit(null);
@@ -41,10 +45,10 @@ class BillingViewModel {
   Future<void> load() async {
     snapshot.onLoadingState();
     try {
-      final summary = await _repository.getSummary();
-      final wallet = await _repository.getWallet();
-      final payments = await _repository.getPayments();
-      final invoices = await _repository.getInvoices();
+      final summary = await _repository.getSummary(learnerId: learnerId);
+      final wallet = await _repository.getWallet(learnerId: learnerId);
+      final payments = await _repository.getPayments(learnerId: learnerId);
+      final invoices = await _repository.getInvoices(learnerId: learnerId);
       if (_isDisposed) return;
       snapshot.onUpdateData(
         BillingSnapshot(

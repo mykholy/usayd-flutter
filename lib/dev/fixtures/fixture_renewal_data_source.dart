@@ -2,6 +2,7 @@ import '../../core/common/models/failure.dart';
 import '../../core/contracts/api_contract.dart';
 import '../../features/subscription/data/datasources/renewal_remote_data_source.dart';
 import '../../features/subscription/domain/entities/billing_entities.dart';
+import '../../features/subscription/domain/entities/learner_ref.dart';
 import '../../features/subscription/domain/entities/renewal_entities.dart';
 import '../../features/subscription/domain/entities/schedule_entities.dart';
 import '../../features/subscription/domain/entities/subscription_entities.dart';
@@ -24,6 +25,9 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
 
   /// Auto-renew as the server holds it.
   bool autoRenew = true;
+
+  /// The sample child's own switch.
+  bool childAutoRenew = true;
 
   /// Who completes a renewal payment.
   RenewalCharge charge = RenewalCharge.server;
@@ -52,7 +56,33 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
       billing.status != BillingStatus.pendingPayment;
 
   @override
-  Future<RenewalState> getRenewal() => scenario.run(_state);
+  Future<RenewalState> getRenewal({String? learnerId}) =>
+      scenario.run(() => learnerId == null ? _state() : _childState(learnerId));
+
+  RenewalState _childState(String learnerId) {
+    final s = billing.statusOf(learnerId);
+    if (s == BillingStatus.none) {
+      return const RenewalState(subscriptionId: '', autoRenew: false);
+    }
+    final ended = s == BillingStatus.cancelled || s == BillingStatus.expired;
+    return RenewalState(
+      subscriptionId: 'sub-$learnerId',
+      autoRenew: !ended && childAutoRenew,
+      canToggle: !ended,
+      charge: ended ? null : charge,
+      resubscribe: ended && billing.canResubscribe
+          ? const ResubscribeOffer(
+              selection: SubscribeSelection(
+                planId: 'plan-essential',
+                term: PlanTerm.monthly,
+              ),
+              teacherId: 'teacher-1',
+              teacherName: 'Ustadh Khalid',
+              learner: LearnerRef(id: 'c1', name: 'Omar'),
+            )
+          : null,
+    );
+  }
 
   RenewalState _state() {
     final s = billing.status;
@@ -109,6 +139,7 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
   @override
   Future<AutoRenewPreview> previewAutoRenew({
     required bool enable,
+    String? learnerId,
   }) => scenario.run(
     () => AutoRenewPreview(
       id: 'rp-${enable ? 'on' : 'off'}',
@@ -142,7 +173,11 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
   }) => scenario.run<void>(() {
     if (_toggles.contains(idempotencyKey)) return;
     _maybeChange('PREVIEW_CHANGED');
-    autoRenew = enable;
+    if (subscriptionId == 'sub-${FixtureBillingDataSource.child}') {
+      childAutoRenew = enable;
+    } else {
+      autoRenew = enable;
+    }
     _toggles.add(idempotencyKey);
   });
 
@@ -160,10 +195,16 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
   });
 
   @override
-  Future<RenewalQuote> getRenewalQuote() => scenario.run(
+  Future<RenewalQuote> getRenewalQuote({String? learnerId}) => scenario.run(
     () => RenewalQuote(
       id: 'rq-${++_n}',
-      total: _sar(billing.status == BillingStatus.pastDue ? 34900 : 37900),
+      total: _sar(
+        learnerId != null
+            ? 19900
+            : billing.status == BillingStatus.pastDue
+            ? 34900
+            : 37900,
+      ),
       validUntilUtc: time.clock.nowUtc().add(const Duration(minutes: 15)),
     ),
   );

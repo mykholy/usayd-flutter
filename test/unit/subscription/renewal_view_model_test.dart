@@ -26,14 +26,16 @@ class Recording implements RenewalRepository {
   final answerKeys = <String>[];
 
   @override
-  Future<RenewalState> getRenewal() {
+  Future<RenewalState> getRenewal({String? learnerId}) {
     reads++;
     return _inner.getRenewal();
   }
 
   @override
-  Future<AutoRenewPreview> previewAutoRenew({required bool enable}) =>
-      _inner.previewAutoRenew(enable: enable);
+  Future<AutoRenewPreview> previewAutoRenew({
+    required bool enable,
+    String? learnerId,
+  }) => _inner.previewAutoRenew(enable: enable);
 
   @override
   Future<void> setAutoRenew({
@@ -66,7 +68,8 @@ class Recording implements RenewalRepository {
   }
 
   @override
-  Future<RenewalQuote> getRenewalQuote() => _inner.getRenewalQuote();
+  Future<RenewalQuote> getRenewalQuote({String? learnerId}) =>
+      _inner.getRenewalQuote();
 }
 
 final _now = DateTime.utc(2026, 12, 9, 10);

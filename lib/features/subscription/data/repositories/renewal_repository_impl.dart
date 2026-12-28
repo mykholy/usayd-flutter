@@ -10,11 +10,16 @@ class RenewalRepositoryImpl implements RenewalRepository {
   final RenewalRemoteDataSource _remote;
 
   @override
-  Future<RenewalState> getRenewal() => guardFailure(_remote.getRenewal);
+  Future<RenewalState> getRenewal({String? learnerId}) =>
+      guardFailure(() => _remote.getRenewal(learnerId: learnerId));
 
   @override
-  Future<AutoRenewPreview> previewAutoRenew({required bool enable}) =>
-      guardFailure(() => _remote.previewAutoRenew(enable: enable));
+  Future<AutoRenewPreview> previewAutoRenew({
+    required bool enable,
+    String? learnerId,
+  }) => guardFailure(
+    () => _remote.previewAutoRenew(enable: enable, learnerId: learnerId),
+  );
 
   @override
   Future<void> setAutoRenew({
@@ -45,6 +50,6 @@ class RenewalRepositoryImpl implements RenewalRepository {
   );
 
   @override
-  Future<RenewalQuote> getRenewalQuote() =>
-      guardFailure(_remote.getRenewalQuote);
+  Future<RenewalQuote> getRenewalQuote({String? learnerId}) =>
+      guardFailure(() => _remote.getRenewalQuote(learnerId: learnerId));
 }

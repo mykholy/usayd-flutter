@@ -21,23 +21,41 @@ void _registerViewModels() {
     ..registerFactory(
       () => CheckoutReviewViewModel(repository: sl(), clock: sl(), draft: sl()),
     )
-    ..registerFactory(
-      () => BillingViewModel(repository: sl(), clock: sl(), opener: sl()),
+    ..registerFactoryParam<BillingViewModel, String?, void>(
+      (learnerId, _) => BillingViewModel(
+        repository: sl(),
+        clock: sl(),
+        opener: sl(),
+        learnerId: learnerId,
+      ),
     )
-    ..registerFactory(() => RenewalViewModel(repository: sl()))
+    ..registerFactoryParam<RenewalViewModel, String?, void>(
+      (learnerId, _) =>
+          RenewalViewModel(repository: sl(), learnerId: learnerId),
+    )
     ..registerFactory(() => PriceGateViewModel(repository: sl(), flags: sl()))
-    ..registerFactory(() => RenewNowViewModel(repository: sl()))
+    ..registerFactoryParam<RenewNowViewModel, String?, void>(
+      (learnerId, _) =>
+          RenewNowViewModel(repository: sl(), learnerId: learnerId),
+    )
     ..registerFactory(() => AskGuardianViewModel(repository: sl()))
     ..registerFactory(() => GuardianFamilyViewModel(repository: sl()))
     ..registerFactoryParam<GuardianInvitationViewModel, String, void>(
       (token, _) => GuardianInvitationViewModel(repository: sl(), token: token),
     )
-    ..registerFactory(() => RefundsViewModel(repository: sl()))
+    ..registerFactoryParam<RefundsViewModel, String?, void>(
+      (learnerId, _) =>
+          RefundsViewModel(repository: sl(), learnerId: learnerId),
+    )
     ..registerFactory(
       () => ActivationViewModel(repository: sl(), calendar: sl()),
     )
-    ..registerFactoryParam<RefundViewModel, String, void>(
-      (paymentId, _) => RefundViewModel(repository: sl(), paymentId: paymentId),
+    ..registerFactoryParam<RefundViewModel, String, String?>(
+      (paymentId, learnerId) => RefundViewModel(
+        repository: sl(),
+        paymentId: paymentId,
+        learnerId: learnerId,
+      ),
     )
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl(), clock: sl()))

@@ -18,7 +18,8 @@ class Recording implements RefundRepository {
   final previews = <String>[];
 
   @override
-  Future<List<RefundRequest>> getRefunds() => _inner.getRefunds();
+  Future<List<RefundRequest>> getRefunds({String? learnerId}) =>
+      _inner.getRefunds();
 
   @override
   Future<RefundForm> getRefundForm(String paymentId) =>
