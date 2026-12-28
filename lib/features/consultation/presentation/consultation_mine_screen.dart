@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/base/dependency_injection.dart';
+import '../../../core/blocs/generic_cubit/generic_cubit.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
@@ -43,7 +45,7 @@ class _ConsultationMineScreenState extends State<ConsultationMineScreen> {
     final yes = await showCancelConsultationSheet(context);
     if (yes != true || !mounted) return;
     final done = await viewModel.cancel(id);
-    if (!done && mounted) {
+    if (done == false && mounted) {
       context.toast.error(context.l10n.consultationCancelFailed);
     }
   }
@@ -83,9 +85,13 @@ class _ConsultationMineScreenState extends State<ConsultationMineScreen> {
                   child: Text(title, style: context.type.label),
                 ),
                 for (final c in group)
-                  _ConsultationTile(
-                    consultation: c,
-                    onCancel: c.canCancel ? () => _confirmCancel(c.id) : null,
+                  BlocBuilder<GenericCubit<bool>, GenericCubitState<bool>>(
+                    bloc: viewModel.cancelling,
+                    builder: (context, busy) => _ConsultationTile(
+                      consultation: c,
+                      busy: busy.data,
+                      onCancel: c.canCancel ? () => _confirmCancel(c.id) : null,
+                    ),
                   ),
               ],
           ],

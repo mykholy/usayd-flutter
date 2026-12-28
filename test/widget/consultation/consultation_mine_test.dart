@@ -1,17 +1,47 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:usayd_flutter/core/base/dependency_injection.dart';
+import 'package:usayd_flutter/core/common/clock.dart';
+import 'package:usayd_flutter/core/common/models/failure.dart';
 import 'package:usayd_flutter/core/design_system/design_system.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
 import 'package:usayd_flutter/core/routing/app_route.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_consultation_data_source.dart';
+import 'package:usayd_flutter/dev/fixtures/fixture_scenario.dart';
+import 'package:usayd_flutter/dev/fixtures/fixture_time.dart';
 import 'package:usayd_flutter/features/consultation/data/datasources/consultation_remote_data_source.dart';
 import 'package:usayd_flutter/features/consultation/domain/entities/consultation_entities.dart';
+import 'package:usayd_flutter/features/consultation/domain/repositories/consultation_repository.dart';
+import 'package:usayd_flutter/features/consultation/presentation/view_models/consultation_mine_view_model.dart';
 
 import '../../helpers/test_harness.dart';
 
 /// USYD-801 · “My consultations”: upcoming and past, and cancelling.
+
+class _Gated implements ConsultationRepository {
+  _Gated(this.gate);
+
+  final Future<void> gate;
+  var cancels = 0;
+
+  @override
+  Future<void> cancel({
+    required String consultationId,
+    required String idempotencyKey,
+  }) {
+    cancels++;
+    return gate;
+  }
+
+  @override
+  Future<List<Consultation>> mine() async => const [];
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
 
 late FixtureConsultationDataSource _data;
 final _ids = <String>[];
@@ -104,6 +134,40 @@ void main() {
     expect(find.textContaining("couldn't cancel"), findsOneWidget);
     await t.pump(const Duration(seconds: 10));
     await t.pumpAndSettle();
+  });
+
+  test('a second cancel while one is running says nothing', () async {
+    final gate = Completer<void>();
+    final repo = _Gated(gate.future);
+    final vm = ConsultationMineViewModel(repository: repo);
+    final first = vm.cancel('a');
+    expect(await vm.cancel('a'), isNull);
+    gate.complete();
+    expect(await first, isTrue);
+    expect(repo.cancels, 1);
+  });
+
+  test('a retry after a refusal is refused again, not reported done', () async {
+    final data = FixtureConsultationDataSource(
+      FixtureScenario(),
+      const FixtureTime(SystemClock()),
+    );
+    _data = data;
+    await _book([ConsultationStatus.completed]);
+    for (var i = 0; i < 2; i++) {
+      await expectLater(
+        data.cancel(consultationId: _ids[0], idempotencyKey: 'k'),
+        throwsA(isA<Failure>()),
+      );
+    }
+  });
+
+  testWidgets('large text fits', (t) async {
+    t.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await _open(t, [ConsultationStatus.confirmed]);
+    expect(_cancel(0), findsOneWidget);
+    expect(t.takeException(), isNull);
   });
 
   testWidgets('Arabic on a compact phone', (t) async {

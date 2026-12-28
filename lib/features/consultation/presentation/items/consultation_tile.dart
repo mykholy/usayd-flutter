@@ -1,12 +1,19 @@
 part of '../consultation_mine_screen.dart';
 
 class _ConsultationTile extends StatelessWidget {
-  const _ConsultationTile({required this.consultation, required this.onCancel});
+  const _ConsultationTile({
+    required this.consultation,
+    required this.onCancel,
+    required this.busy,
+  });
 
   final Consultation consultation;
 
   /// Null when the server does not allow cancelling.
   final VoidCallback? onCancel;
+
+  /// A cancel is in flight.
+  final bool busy;
 
   @override
   Widget build(BuildContext context) {
@@ -64,17 +71,12 @@ class _ConsultationTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: context.type.bodyS.copyWith(color: c.tx2),
             ),
-          if (consultation.status == ConsultationStatus.confirmed)
-            Text(
-              l10n.consultationStartsIn,
-              style: context.type.caption.copyWith(color: c.tx2),
-            ),
           if (onCancel != null)
             UsaydButton(
               key: ValueKey('consultation-cancel-${consultation.id}'),
               label: l10n.consultationCancel,
               variant: UsaydButtonVariant.ghost,
-              onPressed: onCancel,
+              onPressed: busy ? null : onCancel,
             ),
         ],
       ),

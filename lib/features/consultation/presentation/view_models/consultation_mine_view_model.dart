@@ -22,9 +22,10 @@ class ConsultationMineViewModel {
   Future<void> load() => items.load(_repository.mine);
 
   /// False when the server did not cancel; the list is read again when the
-  /// booking moved on in the meantime.
-  Future<bool> cancel(String consultationId) async {
-    if (cancelling.state.data) return false;
+  /// booking moved on in the meantime. Null when another cancel is still in
+  /// flight, so there is nothing to report.
+  Future<bool?> cancel(String consultationId) async {
+    if (cancelling.state.data) return null;
     cancelling.onUpdateData(true);
     try {
       await _repository.cancel(

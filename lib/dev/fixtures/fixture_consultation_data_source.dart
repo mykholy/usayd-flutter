@@ -199,7 +199,7 @@ class FixtureConsultationDataSource implements ConsultationRemoteDataSource {
     required String consultationId,
     required String idempotencyKey,
   }) => scenario.run<void>(() {
-    if (!_cancelKeys.add(idempotencyKey)) return;
+    if (_cancelKeys.contains(idempotencyKey)) return;
     final i = _booked.indexWhere((c) => c.id == consultationId);
     if (i < 0) throw const Failure.forbidden();
     if (!_booked[i].canCancel) {
@@ -210,6 +210,7 @@ class FixtureConsultationDataSource implements ConsultationRemoteDataSource {
       );
     }
     move(consultationId, ConsultationStatus.cancelled);
+    _cancelKeys.add(idempotencyKey);
   });
 
   /// Sample server and tests: what happens to a booking later on. Only a
