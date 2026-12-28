@@ -1490,6 +1490,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Lesson times in your local time zone, and a report after every lesson.';
 
   @override
+  String get consultationClosedTitle => 'Consultations are not available here';
+
+  @override
+  String get consultationClosedBody =>
+      'This account cannot book a fiqh consultation.';
+
+  @override
   String get consultationKicker => 'Ask with confidence';
 
   @override

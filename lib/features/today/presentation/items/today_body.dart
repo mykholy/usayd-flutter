@@ -45,7 +45,7 @@ class _TodayBody extends StatelessWidget {
             index: i++,
             child: _PlansSection(plans: view.plans),
           ),
-        if (sl<FeatureFlags>().fiqhConsultationV1)
+        if (sl<FeatureFlags>().fiqhConsultationV1 && !context.isChildAccount)
           RiseIn(index: i++, child: const _ConsultationSection()),
         if (view.featuredTeachers.isNotEmpty)
           RiseIn(

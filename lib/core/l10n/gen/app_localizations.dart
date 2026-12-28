@@ -2678,6 +2678,18 @@ abstract class AppLocalizations {
   /// **'Lesson times in your local time zone, and a report after every lesson.'**
   String get onboarding3Body;
 
+  /// COPY-PENDING (USYD-795): shown to a child account; whether a child may book is an owner decision (USYD-808 F7).
+  ///
+  /// In en, this message translates to:
+  /// **'Consultations are not available here'**
+  String get consultationClosedTitle;
+
+  /// COPY-PENDING (USYD-795): shown to a child account; whether a child may book is an owner decision (USYD-808 F7).
+  ///
+  /// In en, this message translates to:
+  /// **'This account cannot book a fiqh consultation.'**
+  String get consultationClosedBody;
+
   /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:

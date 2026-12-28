@@ -1142,6 +1142,14 @@
   "@onboarding3Body": {
     "description": "COPY-PENDING (onboarding): new welcome-page copy, not in the design exports; needs copy review."
   },
+  "consultationClosedTitle": "Consultations are not available here",
+  "@consultationClosedTitle": {
+    "description": "COPY-PENDING (USYD-795): shown to a child account; whether a child may book is an owner decision (USYD-808 F7)."
+  },
+  "consultationClosedBody": "This account cannot book a fiqh consultation.",
+  "@consultationClosedBody": {
+    "description": "COPY-PENDING (USYD-795): shown to a child account; whether a child may book is an owner decision (USYD-808 F7)."
+  },
   "consultationKicker": "Ask with confidence",
   "@consultationKicker": {
     "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."

@@ -1498,6 +1498,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'مواعيد بتوقيتك المحلي، وتقرير بعد كل حصة يوصلك أول بأول.';
 
   @override
+  String get consultationClosedTitle => 'الاستشارة غير متاحة هنا';
+
+  @override
+  String get consultationClosedBody =>
+      'لا يمكن حجز استشارة فقهية من هذا الحساب.';
+
+  @override
   String get consultationKicker => 'اسأل باطمئنان';
 
   @override
