@@ -49,6 +49,7 @@ class FixtureConsultationDataSource implements ConsultationRemoteDataSource {
 
   final _holds = <String, ConsultationHold>{};
   final _booked = <Consultation>[];
+  final _cancelKeys = <String>{};
   final _takenByLearner = <String>{};
   var _counter = 0;
 
@@ -181,6 +182,7 @@ class FixtureConsultationDataSource implements ConsultationRemoteDataSource {
       status: ConsultationStatus.awaitingTeacher,
       learnerZoneId: hold.learnerZoneId,
       question: hold.question,
+      canCancel: true,
     );
     _booked.add(booking);
     return booking;
@@ -191,4 +193,41 @@ class FixtureConsultationDataSource implements ConsultationRemoteDataSource {
     () => List.unmodifiable(_booked.reversed),
     empty: () => const [],
   );
+
+  @override
+  Future<void> cancel({
+    required String consultationId,
+    required String idempotencyKey,
+  }) => scenario.run<void>(() {
+    if (_cancelKeys.contains(idempotencyKey)) return;
+    final i = _booked.indexWhere((c) => c.id == consultationId);
+    if (i < 0) throw const Failure.forbidden();
+    if (!_booked[i].canCancel) {
+      throw const Failure(
+        'NOT_CANCELLABLE',
+        code: 409,
+        kind: FailureKind.conflict,
+      );
+    }
+    move(consultationId, ConsultationStatus.cancelled);
+    _cancelKeys.add(idempotencyKey);
+  });
+
+  /// Sample server and tests: what happens to a booking later on. Only a
+  /// booking still ahead can be cancelled.
+  void move(String consultationId, ConsultationStatus status) {
+    final i = _booked.indexWhere((c) => c.id == consultationId);
+    final c = _booked[i];
+    _booked[i] = Consultation(
+      id: c.id,
+      teacherName: c.teacherName,
+      startUtc: c.startUtc,
+      minutes: c.minutes,
+      price: c.price,
+      status: status,
+      learnerZoneId: c.learnerZoneId,
+      question: c.question,
+      canCancel: status.isUpcoming,
+    );
+  }
 }

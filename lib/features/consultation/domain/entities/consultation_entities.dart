@@ -100,7 +100,19 @@ class ConsultationHold {
 }
 
 /// Lifecycle of a booked consultation.
-enum ConsultationStatus { awaitingTeacher, confirmed, completed, cancelled }
+/// The server's state. The app never derives it from the clock.
+enum ConsultationStatus {
+  awaitingTeacher,
+  confirmed,
+  completed,
+  cancelled,
+
+  /// The teacher said no.
+  declined;
+
+  /// Still ahead: waiting for the teacher or confirmed.
+  bool get isUpcoming => this == awaitingTeacher || this == confirmed;
+}
 
 /// A paid consultation.
 class Consultation {
@@ -113,6 +125,7 @@ class Consultation {
     required this.status,
     required this.learnerZoneId,
     this.question,
+    this.canCancel = false,
   });
 
   final String id;
@@ -123,4 +136,7 @@ class Consultation {
   final ConsultationStatus status;
   final String learnerZoneId;
   final String? question;
+
+  /// The server's call, per its cancellation rule (USYD-808 F6).
+  final bool canCancel;
 }

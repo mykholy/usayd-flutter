@@ -1635,6 +1635,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can join 10 minutes before the start.';
 
   @override
+  String get consultationUpcoming => 'Upcoming';
+
+  @override
+  String get consultationPast => 'Past';
+
+  @override
+  String get consultationStatusDeclined => 'Declined by the teacher';
+
+  @override
+  String get consultationCancel => 'Cancel consultation';
+
+  @override
+  String get consultationCancelTitle => 'Cancel this consultation?';
+
+  @override
+  String get consultationCancelBody =>
+      'The booked time is given up. This cannot be undone.';
+
+  @override
+  String get consultationCancelKeep => 'Keep it';
+
+  @override
+  String get consultationCancelFailed =>
+      'We couldn\'t cancel it. Check the list and try again.';
+
+  @override
   String get consultationMineTitle => 'My consultations';
 
   @override

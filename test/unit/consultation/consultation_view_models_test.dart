@@ -80,6 +80,12 @@ class _Repo implements ConsultationRepository {
 
   @override
   Future<List<Consultation>> mine() async => const [];
+
+  @override
+  Future<void> cancel({
+    required String consultationId,
+    required String idempotencyKey,
+  }) async {}
 }
 
 ConsultationBookingViewModel _booking(_Repo repo) =>

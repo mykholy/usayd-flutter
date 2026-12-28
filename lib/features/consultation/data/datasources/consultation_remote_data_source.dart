@@ -22,6 +22,11 @@ abstract interface class ConsultationRemoteDataSource {
   Future<Consultation> pay(String holdId);
 
   Future<List<Consultation>> mine();
+
+  Future<void> cancel({
+    required String consultationId,
+    required String idempotencyKey,
+  });
 }
 
 /// Production binding until the approved endpoints exist: every call fails
@@ -56,4 +61,10 @@ class PendingConsultationRemoteDataSource
 
   @override
   Future<List<Consultation>> mine() => _no();
+
+  @override
+  Future<void> cancel({
+    required String consultationId,
+    required String idempotencyKey,
+  }) => _no();
 }
