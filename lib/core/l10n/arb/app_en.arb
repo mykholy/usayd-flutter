@@ -1380,6 +1380,20 @@
   "@consultationCancelFailed": {
     "description": "COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review."
   },
+  "consultationRequestsTitle": "Consultation requests",
+  "@consultationRequestsTitle": {"description": "COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review."},
+  "consultationRequestFrom": "{name} booked a consultation",
+  "@consultationRequestFrom": {"description": "COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review.", "placeholders": {"name": {"type": "String"}}},
+  "consultationAccept": "Accept",
+  "@consultationAccept": {"description": "COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review."},
+  "consultationDecline": "Decline",
+  "@consultationDecline": {"description": "COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review."},
+  "consultationDeclineTitle": "Decline this request?",
+  "@consultationDeclineTitle": {"description": "COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review."},
+  "consultationDeclineBody": "The learner will see that you declined. This cannot be undone.",
+  "@consultationDeclineBody": {"description": "COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review."},
+  "consultationDecisionFailed": "We couldn't record your answer. Check the list and try again.",
+  "@consultationDecisionFailed": {"description": "COPY-PENDING (USYD-801): fiqh consultation, teacher side; needs copy review."},
   "consultationMineTitle": "My consultations",
   "@consultationMineTitle": {
     "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."

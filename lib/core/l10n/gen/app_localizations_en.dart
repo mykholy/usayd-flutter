@@ -1661,6 +1661,31 @@ class AppLocalizationsEn extends AppLocalizations {
       'We couldn\'t cancel it. Check the list and try again.';
 
   @override
+  String get consultationRequestsTitle => 'Consultation requests';
+
+  @override
+  String consultationRequestFrom(String name) {
+    return '$name booked a consultation';
+  }
+
+  @override
+  String get consultationAccept => 'Accept';
+
+  @override
+  String get consultationDecline => 'Decline';
+
+  @override
+  String get consultationDeclineTitle => 'Decline this request?';
+
+  @override
+  String get consultationDeclineBody =>
+      'The learner will see that you declined. This cannot be undone.';
+
+  @override
+  String get consultationDecisionFailed =>
+      'We couldn\'t record your answer. Check the list and try again.';
+
+  @override
   String get consultationMineTitle => 'My consultations';
 
   @override

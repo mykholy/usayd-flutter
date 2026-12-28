@@ -213,6 +213,9 @@ class FixtureConsultationDataSource implements ConsultationRemoteDataSource {
     _cancelKeys.add(idempotencyKey);
   });
 
+  /// Paid bookings only: the teacher's side reads the same store.
+  List<Consultation> get bookings => List.unmodifiable(_booked);
+
   /// Sample server and tests: what happens to a booking later on. Only a
   /// booking still ahead can be cancelled.
   void move(String consultationId, ConsultationStatus status) {

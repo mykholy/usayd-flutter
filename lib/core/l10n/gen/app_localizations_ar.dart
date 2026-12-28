@@ -1665,6 +1665,31 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر الإلغاء. راجع القائمة وحاول مرة أخرى.';
 
   @override
+  String get consultationRequestsTitle => 'طلبات الاستشارة';
+
+  @override
+  String consultationRequestFrom(String name) {
+    return 'حجز $name استشارة';
+  }
+
+  @override
+  String get consultationAccept => 'قبول';
+
+  @override
+  String get consultationDecline => 'اعتذار';
+
+  @override
+  String get consultationDeclineTitle => 'الاعتذار عن هذا الطلب؟';
+
+  @override
+  String get consultationDeclineBody =>
+      'سيظهر للمتعلم أنك اعتذرت، ولا يمكن التراجع.';
+
+  @override
+  String get consultationDecisionFailed =>
+      'تعذّر تسجيل ردك. راجع القائمة وحاول مرة أخرى.';
+
+  @override
   String get consultationMineTitle => 'استشاراتي';
 
   @override

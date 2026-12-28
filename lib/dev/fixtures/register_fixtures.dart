@@ -16,6 +16,7 @@ import '../../features/chat/domain/chat_recorder.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
 import '../../features/consultation/data/datasources/consultation_remote_data_source.dart';
+import '../../features/consultation/data/datasources/teacher_consultation_remote_data_source.dart';
 import '../../features/exam/data/datasources/exam_remote_data_source.dart';
 import '../../features/guardian/data/datasources/guardian_remote_data_source.dart';
 import '../../features/kids/data/datasources/kids_remote_data_source.dart';
@@ -55,6 +56,7 @@ import 'fixture_renewal_data_source.dart';
 import 'fixture_scenario.dart';
 import 'fixture_session_data_sources.dart';
 import 'fixture_subscription_data_source.dart';
+import 'fixture_teacher_consultation_data_source.dart';
 import 'fixture_time.dart';
 
 /// Binds SAMPLE data sources (dev flavor, tests, goldens). [device] is the
@@ -76,6 +78,7 @@ DataSourceRegistrarFn registerFixtureDataSources({
     final network = FixtureNetwork(s, device: device);
     final signIn = auth ?? FixtureAuthDataSource();
     final billing = FixtureBillingDataSource(s, time);
+    final consultations = FixtureConsultationDataSource(s, time);
     final lessonChanges = FixtureLessonChangeDataSource(s, time);
     // The sample socket drops with the app connection (dev menu “server
     // down”, airplane mode), so queued messages can be tried.
@@ -101,8 +104,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<StoreLauncher>(store)
       ..registerSingleton<Clock>(clock)
       ..registerSingleton<FeatureFlags>(flags)
-      ..registerSingleton<ConsultationRemoteDataSource>(
-        FixtureConsultationDataSource(s, time),
+      ..registerSingleton<ConsultationRemoteDataSource>(consultations)
+      ..registerSingleton<TeacherConsultationRemoteDataSource>(
+        FixtureTeacherConsultationDataSource(s, time, consultations),
       )
       ..registerSingleton<SubscriptionRemoteDataSource>(
         FixtureSubscriptionDataSource(s, time)
