@@ -3323,6 +3323,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get withdrawFailed => 'تعذّر سحب الموافقة. أعد المحاولة.';
 
   @override
+  String get switcherOwn => 'اشتراكي';
+
+  @override
+  String get switcherViewing => 'عرض اشتراك';
+
+  @override
   String get switcherTitle => 'الشراء لـ';
 
   @override

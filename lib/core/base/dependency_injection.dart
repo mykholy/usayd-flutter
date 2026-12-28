@@ -84,6 +84,7 @@ import '../../features/subscription/domain/repositories/refund_repository.dart';
 import '../../features/subscription/domain/repositories/renewal_repository.dart';
 import '../../features/subscription/domain/repositories/subscription_repository.dart';
 import '../../features/subscription/presentation/view_models/activation_view_model.dart';
+import '../../features/subscription/presentation/view_models/billing_learner_view_model.dart';
 import '../../features/subscription/presentation/view_models/billing_view_model.dart';
 import '../../features/subscription/presentation/view_models/checkout_review_view_model.dart';
 import '../../features/subscription/presentation/view_models/learner_switcher_view_model.dart';

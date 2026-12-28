@@ -5678,6 +5678,18 @@ abstract class AppLocalizations {
   /// **'We could not withdraw it. Try again.'**
   String get withdrawFailed;
 
+  /// COPY-PENDING (USYD-783): guardian billing copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get switcherOwn;
+
+  /// COPY-PENDING (USYD-783): guardian billing copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing billing for'**
+  String get switcherViewing;
+
   /// COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11.
   ///
   /// In en, this message translates to:

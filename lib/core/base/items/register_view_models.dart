@@ -33,6 +33,9 @@ void _registerViewModels() {
       (learnerId, _) =>
           RenewalViewModel(repository: sl(), learnerId: learnerId),
     )
+    ..registerFactory(
+      () => BillingLearnerViewModel(repository: sl(), flags: sl()),
+    )
     ..registerFactory(() => PriceGateViewModel(repository: sl(), flags: sl()))
     ..registerFactoryParam<RenewNowViewModel, String?, void>(
       (learnerId, _) =>
