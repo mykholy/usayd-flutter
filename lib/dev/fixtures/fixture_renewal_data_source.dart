@@ -29,6 +29,12 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
   /// The sample child's own switch.
   bool childAutoRenew = true;
 
+  /// Tests: whom the child's resubscribe offer names.
+  String offerLearnerId = FixtureBillingDataSource.child;
+
+  /// Tests: whose auto-renew was previewed.
+  final previewLearners = <String?>[];
+
   /// Who completes a renewal payment.
   RenewalCharge charge = RenewalCharge.server;
 
@@ -40,6 +46,9 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
 
   /// Whether the price change was answered.
   bool priceChangeAnswered = false;
+
+  /// Whether the child's own price change was answered.
+  bool childPriceAnswered = false;
 
   /// Tests: the next write finds the price (or the text) has changed.
   bool changesOnConfirm = false;
@@ -70,15 +79,24 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
       autoRenew: !ended && childAutoRenew,
       canToggle: !ended,
       charge: ended ? null : charge,
+      priceChange: s == BillingStatus.renewalDueSoon && !childPriceAnswered
+          ? PriceChange(
+              id: 'pc-$learnerId',
+              oldPrice: _sar(19900),
+              newPrice: _sar(21900 + 1000 * _version),
+              effectiveUtc: time.dayUtc(3, 9),
+              canChangePlan: false,
+            )
+          : null,
       resubscribe: ended && billing.canResubscribe
-          ? const ResubscribeOffer(
-              selection: SubscribeSelection(
+          ? ResubscribeOffer(
+              selection: const SubscribeSelection(
                 planId: 'plan-essential',
                 term: PlanTerm.monthly,
               ),
               teacherId: 'teacher-1',
               teacherName: 'Ustadh Khalid',
-              learner: LearnerRef(id: 'c1', name: 'Omar'),
+              learner: LearnerRef(id: offerLearnerId, name: 'Omar'),
             )
           : null,
     );
@@ -140,8 +158,9 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
   Future<AutoRenewPreview> previewAutoRenew({
     required bool enable,
     String? learnerId,
-  }) => scenario.run(
-    () => AutoRenewPreview(
+  }) => scenario.run(() {
+    previewLearners.add(learnerId);
+    return AutoRenewPreview(
       id: 'rp-${enable ? 'on' : 'off'}',
       enable: enable,
       price: enable ? _sar(_currentMinor) : null,
@@ -154,8 +173,8 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
               ar: 'يستمر اشتراكك حتى نهاية المدة ثم يتوقف. تبقى الحصص المحجوزة بعد ذلك والرصيد غير المستخدم وفق السياسة.',
               en: 'Your plan runs to the end of the term, then stops. Lessons after that date and unused credits follow the policy.',
             ),
-    ),
-  );
+    );
+  });
 
   void _maybeChange(String code) {
     if (!changesOnConfirm) return;
@@ -189,8 +208,14 @@ class FixtureRenewalDataSource implements RenewalRemoteDataSource {
   }) => scenario.run<void>(() {
     if (_answers.containsKey(idempotencyKey)) return;
     if (answer == PriceAnswer.accept) _maybeChange('PRICE_CHANGED');
-    if (answer == PriceAnswer.turnOff) autoRenew = false;
-    priceChangeAnswered = true;
+    final off = answer == PriceAnswer.turnOff;
+    if (noticeId == 'pc-${FixtureBillingDataSource.child}') {
+      if (off) childAutoRenew = false;
+      childPriceAnswered = true;
+    } else {
+      if (off) autoRenew = false;
+      priceChangeAnswered = true;
+    }
     _answers[idempotencyKey] = answer;
   });
 

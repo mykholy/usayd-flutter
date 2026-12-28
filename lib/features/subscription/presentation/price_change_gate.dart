@@ -77,6 +77,8 @@ class _PriceChangeGateState extends State<PriceChangeGate> {
               notice: notice,
               zone: zone,
               blocking: true,
+              learner: null,
+              canAccept: true,
               onFinished: ({required answered}) {
                 Navigator.of(dialog).pop();
                 viewModel.answered();

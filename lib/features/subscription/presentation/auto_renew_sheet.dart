@@ -7,6 +7,7 @@ import '../../../core/base/dependency_injection.dart';
 import '../../../core/blocs/generic_cubit/generic_cubit.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../shared/widgets/context_format.dart';
+import '../domain/entities/learner_ref.dart';
 import '../domain/entities/renewal_entities.dart';
 import '../domain/repositories/renewal_repository.dart';
 import 'plan_money.dart';
@@ -20,6 +21,7 @@ Future<void> showAutoRenewSheet(
   required String subscriptionId,
   required bool enable,
   required Future<void> Function() onChanged,
+  required LearnerRef? learner,
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
@@ -29,6 +31,7 @@ Future<void> showAutoRenewSheet(
     subscriptionId: subscriptionId,
     enable: enable,
     onChanged: onChanged,
+    learner: learner,
   ),
 );
 
@@ -38,11 +41,13 @@ class AutoRenewSheet extends StatefulWidget {
     required this.subscriptionId,
     required this.enable,
     required this.onChanged,
+    required this.learner,
   });
 
   final String subscriptionId;
   final bool enable;
   final Future<void> Function() onChanged;
+  final LearnerRef? learner;
 
   @override
   State<AutoRenewSheet> createState() => _AutoRenewSheetState();
@@ -53,6 +58,7 @@ class _AutoRenewSheetState extends State<AutoRenewSheet> {
     repository: sl<RenewalRepository>(),
     subscriptionId: widget.subscriptionId,
     enable: widget.enable,
+    learnerId: widget.learner?.id,
   );
 
   /// Consent is given for one preview: a changed one needs it again.

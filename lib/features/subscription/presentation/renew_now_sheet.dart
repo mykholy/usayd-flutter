@@ -6,6 +6,7 @@ import '../../../core/base/dependency_injection.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/context_format.dart';
+import '../domain/entities/learner_ref.dart';
 import '../domain/entities/renewal_entities.dart';
 import 'plan_money.dart';
 import 'view_models/renew_now_view_model.dart';
@@ -13,17 +14,22 @@ import 'view_models/renew_now_view_model.dart';
 /// Opens “Renew now” / “Pay now” (USYD-780): the server's new quote for a
 /// renewal the learner has to complete. Paying is the pay step (USYD-777),
 /// which is not built yet, so the pay button stays off and says so.
-Future<void> showRenewNowSheet(BuildContext context, {required String zone}) =>
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => RenewNowSheet(zone: zone),
-    );
+Future<void> showRenewNowSheet(
+  BuildContext context, {
+  required String zone,
+  required LearnerRef? learner,
+}) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  backgroundColor: Colors.transparent,
+  builder: (_) => RenewNowSheet(zone: zone, learner: learner),
+);
 
 class RenewNowSheet extends StatefulWidget {
-  const RenewNowSheet({super.key, required this.zone});
+  const RenewNowSheet({super.key, required this.zone, required this.learner});
+
+  final LearnerRef? learner;
 
   final String zone;
 
@@ -32,7 +38,7 @@ class RenewNowSheet extends StatefulWidget {
 }
 
 class _RenewNowSheetState extends State<RenewNowSheet> {
-  final viewModel = sl<RenewNowViewModel>();
+  late final viewModel = sl<RenewNowViewModel>(param1: widget.learner?.id);
 
   @override
   void initState() {

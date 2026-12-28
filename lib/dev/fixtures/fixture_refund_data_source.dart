@@ -58,15 +58,19 @@ class FixtureRefundDataSource implements RefundRemoteDataSource {
     );
   }
 
+  /// Tests: whose refunds were read.
+  final readLearners = <String?>[];
+
   @override
-  Future<List<RefundRequest>> getRefunds({String? learnerId}) => scenario.run(
-    () => [
-      for (final id
-          in learnerId == null ? const ['p1', 'p2'] : ['$learnerId-p1'])
-        ?_requestFor(id),
-    ],
-    empty: () => const [],
-  );
+  Future<List<RefundRequest>> getRefunds({String? learnerId}) =>
+      scenario.run(() {
+        readLearners.add(learnerId);
+        return [
+          for (final id
+              in learnerId == null ? const ['p1', 'p2'] : ['$learnerId-p1'])
+            ?_requestFor(id),
+        ];
+      }, empty: () => const []);
 
   @override
   Future<RefundForm> getRefundForm(String paymentId) => scenario.run(
