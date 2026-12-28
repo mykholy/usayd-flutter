@@ -15,7 +15,8 @@ With the flag off (USYD-784), even if a server sent everything:
 * plan cards on Today and `/plans` show the price's empty slot, not a price;
 * My subscription, the review step and the welcome step show “Available soon”;
 * the review step holds no times and asks for no quote;
-* the welcome never says “subscribed” unless the server's answer is on screen.
+* the welcome never says “subscribed” before the server has settled (not
+  while loading, after a failure or while it is still processing).
 
 “Change your plan” on the plan lists still opens the web page placeholder.
 Tests: `checkout_off_test.dart` (screens) and `production_bindings_test.dart`

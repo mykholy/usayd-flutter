@@ -24,7 +24,8 @@ part 'items/activation_lessons.dart';
 /// confirms the payment. Plan, dates, credits and the lessons are the
 /// server's; this screen decides nothing. While the server is still setting
 /// up the lessons it says so and can ask again: never a blank screen. It
-/// says “subscribed” only when the server's answer is on screen.
+/// says “subscribed” only once the server has settled: not while loading,
+/// after a failure or while it is still processing.
 class ActivationScreen extends StatefulWidget {
   const ActivationScreen({super.key});
 
@@ -62,7 +63,11 @@ class _ActivationScreenState extends State<ActivationScreen> {
   Widget build(BuildContext context) =>
       BlocBuilder<GenericCubit<Activation?>, GenericCubitState<Activation?>>(
         bloc: viewModel.activation,
-        builder: (context, state) => _scaffold(context, state.data != null),
+        builder: (context, state) => _scaffold(
+          context,
+          state.data != null &&
+              state.data!.outcome != ActivationOutcome.processing,
+        ),
       );
 
   Widget _scaffold(BuildContext context, bool confirmed) {

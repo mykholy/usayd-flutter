@@ -57,7 +57,13 @@ class _Held extends StatelessWidget {
             children: [
               if (selection != null)
                 Text(
-                  '${selection.planId} · ${selection.term.label(context)}',
+                  [
+                    ?selection.planName?.of(
+                      Localizations.localeOf(context).languageCode,
+                    ),
+                    selection.term.label(context),
+                  ].join(' · '),
+                  key: const ValueKey('review-plan'),
                   style: context.type.label,
                 ),
               if (draft.forChild.state.data case final child?)

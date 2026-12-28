@@ -107,8 +107,16 @@ enum PlanAvailability {
 /// The plan and term the learner chose; the next steps (teacher, schedule,
 /// hold, pay) read it.
 class SubscribeSelection {
-  const SubscribeSelection({required this.planId, required this.term});
+  const SubscribeSelection({
+    required this.planId,
+    required this.term,
+    this.planName,
+  });
 
   final String planId;
+
+  /// The name the learner saw when choosing. Null for an offer that carries
+  /// none: screens then show the term alone, never the id.
+  final LocalizedText? planName;
   final PlanTerm term;
 }
