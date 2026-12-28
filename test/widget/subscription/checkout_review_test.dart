@@ -139,8 +139,9 @@ void main() {
     expect(find.text('Your times were released'), findsNothing);
   });
 
-  testWidgets('checkout off: no price, no Pay', (tester) async {
-    await _open(tester, checkout: false);
+  testWidgets('checkout off: no price, no Pay, nothing held', (tester) async {
+    final source = await _open(tester, checkout: false);
+    expect(source.holdsMade, 0);
     expect(find.text('Available soon'), findsOneWidget);
     expect(find.byKey(const ValueKey('review-total')), findsNothing);
     expect(find.textContaining('Pay'), findsNothing);

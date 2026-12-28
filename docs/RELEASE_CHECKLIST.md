@@ -4,6 +4,9 @@ How the prod app gets from `main` to Google Play: who sets it up, what each
 release needs, and what stops a bad or unapproved build. For where keys and
 secrets live, see [SECRETS.md](SECRETS.md).
 
+Turning on paid subscriptions is a separate list:
+[SUBSCRIPTION_RELEASE_CHECKLIST.md](SUBSCRIPTION_RELEASE_CHECKLIST.md).
+
 ## How a release flows
 
 1. Changes reach `main` through the promotion PRs (`dev` → `staging` → `main`;

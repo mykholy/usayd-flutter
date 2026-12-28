@@ -8,6 +8,7 @@ import '../../../core/base/dependency_injection.dart';
 import '../../../core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../../../core/blocs/generic_cubit/generic_cubit.dart';
 import '../../../core/common/clock.dart';
+import '../../../core/config/feature_flags.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
@@ -22,7 +23,8 @@ part 'items/activation_lessons.dart';
 /// UX-MOBILE-018-WELCOME · “You're subscribed”. Shown once the server
 /// confirms the payment. Plan, dates, credits and the lessons are the
 /// server's; this screen decides nothing. While the server is still setting
-/// up the lessons it says so and can ask again: never a blank screen.
+/// up the lessons it says so and can ask again: never a blank screen. It
+/// says “subscribed” only when the server's answer is on screen.
 class ActivationScreen extends StatefulWidget {
   const ActivationScreen({super.key});
 
@@ -32,11 +34,12 @@ class ActivationScreen extends StatefulWidget {
 
 class _ActivationScreenState extends State<ActivationScreen> {
   final viewModel = sl<ActivationViewModel>();
+  final blocked = !sl<FeatureFlags>().checkoutV1;
 
   @override
   void initState() {
     super.initState();
-    unawaited(viewModel.load());
+    if (!blocked) unawaited(viewModel.load());
   }
 
   @override
@@ -56,22 +59,38 @@ class _ActivationScreenState extends State<ActivationScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      BlocBuilder<GenericCubit<Activation?>, GenericCubitState<Activation?>>(
+        bloc: viewModel.activation,
+        builder: (context, state) => _scaffold(context, state.data != null),
+      );
+
+  Widget _scaffold(BuildContext context, bool confirmed) {
     final l10n = context.l10n;
     return UsaydMobileScaffold(
       screenId: 'UX-MOBILE-018-WELCOME',
-      onRefresh: viewModel.load,
+      onRefresh: blocked ? null : viewModel.load,
       header: NightHeader(
-        title: l10n.activationTitle,
+        title: confirmed ? l10n.activationTitle : l10n.billingTitle,
         onBack: () => context.go(AppRoute.home),
       ),
-      body: CubitStateView<Activation>(
-        cubit: viewModel.activation,
-        onRetry: () => unawaited(viewModel.load()),
-        data: (a) => a.outcome == ActivationOutcome.processing
-            ? _Processing(onRetry: () => unawaited(viewModel.load()))
-            : _Welcome(activation: a, viewModel: viewModel, onBook: _book),
-      ),
+      body: blocked
+          ? InlineAlert(
+              title: l10n.planSoonTitle,
+              body: l10n.planSoonBody,
+              tone: AlertTone.lock,
+            )
+          : CubitStateView<Activation>(
+              cubit: viewModel.activation,
+              onRetry: () => unawaited(viewModel.load()),
+              data: (a) => a.outcome == ActivationOutcome.processing
+                  ? _Processing(onRetry: () => unawaited(viewModel.load()))
+                  : _Welcome(
+                      activation: a,
+                      viewModel: viewModel,
+                      onBook: _book,
+                    ),
+            ),
       stickyCta: UsaydButton(
         key: const ValueKey('activation-done'),
         label: l10n.activationDone,

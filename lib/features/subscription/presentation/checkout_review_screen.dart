@@ -35,11 +35,14 @@ class CheckoutReviewScreen extends StatefulWidget {
 class _CheckoutReviewScreenState extends State<CheckoutReviewScreen> {
   final viewModel = sl<CheckoutReviewViewModel>();
   final draft = sl<SubscribeDraft>();
+  final blocked = !sl<FeatureFlags>().checkoutV1;
   Timer? _ticker;
 
   @override
   void initState() {
     super.initState();
+    // Checkout off: nothing is held or quoted behind “Available soon”.
+    if (blocked) return;
     unawaited(viewModel.start());
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       viewModel.tick();
@@ -66,7 +69,6 @@ class _CheckoutReviewScreenState extends State<CheckoutReviewScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final blocked = !sl<FeatureFlags>().checkoutV1;
     return BlocListener<GenericCubit<bool>, GenericCubitState<bool>>(
       bloc: viewModel.oneMinuteLeft,
       listener: (context, state) {
