@@ -88,6 +88,9 @@ class FixtureSubscriptionDataSource implements SubscriptionRemoteDataSource {
 
   /// Idempotent retries: the same key gives back the same hold or quote.
   final _holdsByKey = <String, SeriesHold>{};
+
+  /// How many different holds were asked for (tests).
+  int get holdsMade => _holdsByKey.length;
   final _quotesByKey = <String, CheckoutQuote>{};
   final _plansByHold = <String, (String, PlanTerm)>{};
   var _counter = 0;

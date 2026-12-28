@@ -160,6 +160,7 @@ class TestHarness {
     AppStatusScenario appStatus = AppStatusScenario.normal,
     StoreLauncher? store,
     bool onboarded = true,
+    FeatureFlags flags = const FeatureFlags.designPreview(),
 
     /// Runs after the fixtures exist and before the app starts, so a test
     /// can set the sample server up for what the first screen asks.
@@ -178,6 +179,7 @@ class TestHarness {
       lessonNow: lessonNow,
       appStatus: appStatus,
       store: store,
+      flags: flags,
     );
     // Signed-out runs start at sign-in unless a test asks for the welcome
     // pages (first launch).

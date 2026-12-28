@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/base/dependency_injection.dart';
+import '../../../../core/config/feature_flags.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/l10n/gen/app_localizations.dart';
 import '../../../../shared/widgets/context_format.dart';

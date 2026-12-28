@@ -104,6 +104,7 @@ class PlanSheetViewModel {
     _draft.selection = SubscribeSelection(
       planId: plan.id,
       term: term.state.data,
+      planName: plan.name,
     );
   }
 

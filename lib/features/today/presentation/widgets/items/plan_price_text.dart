@@ -2,7 +2,8 @@ part of '../home_showcase.dart';
 
 /// “349 SAR / month” · “٣٤٩ ر.س / شهريًا”. Formats integer minor units
 /// (no floating point, no client maths); whole amounts drop “.00”. Without
-/// an approved price it shows the owner slot (“Prices coming soon”).
+/// an approved price, or with `checkout_v1` off (USYD-784), it shows the
+/// owner slot (“Prices coming soon”).
 class PlanPriceText extends StatelessWidget {
   const PlanPriceText({super.key, required this.price, this.compact = false});
 
@@ -19,7 +20,7 @@ class PlanPriceText extends StatelessWidget {
     if (context.isChildAccount) return const SizedBox.shrink();
     final c = context.tokens;
     final l10n = context.l10n;
-    final p = price;
+    final p = _shownPrice(price);
     if (p == null) {
       return ContentSlot.owner(
         slotKey: 'pricing.plan_price',
@@ -55,6 +56,11 @@ class PlanPriceText extends StatelessWidget {
   }
 }
 
+/// No price reaches the screen while `checkout_v1` is off, whatever the
+/// server sent.
+PlanPrice? _shownPrice(PlanPrice? price) =>
+    sl<FeatureFlags>().checkoutV1 ? price : null;
+
 /// Integer minor units → display amount; whole amounts drop “.00”.
 String _planAmount(PlanPrice p) {
   final unit = math.pow(10, p.exponent).toInt();
@@ -67,9 +73,10 @@ String _planAmount(PlanPrice p) {
 String planPriceLabel(BuildContext context, PlanPrice? price) {
   final l10n = context.l10n;
   if (context.isChildAccount) return '';
-  if (price == null) return l10n.homePlanPriceSoon;
-  final amount = context.fmt.digits(_planAmount(price));
-  return '$amount ${currencyLabel(l10n, price.currency)} '
+  final shown = _shownPrice(price);
+  if (shown == null) return l10n.homePlanPriceSoon;
+  final amount = context.fmt.digits(_planAmount(shown));
+  return '$amount ${currencyLabel(l10n, shown.currency)} '
       '${l10n.homePlanPerMonth}';
 }
 

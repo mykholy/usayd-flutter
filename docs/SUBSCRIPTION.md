@@ -10,6 +10,20 @@ Tied to the owner decisions O-01 (waitlist only), O-02 (prices hidden) and
 USYD-770 D1 (how the learner pays). Off means: no price, no Subscribe, no
 Pay; the plan sheet says “Available soon” and offers “Notify me”.
 
+With the flag off (USYD-784), even if a server sent everything:
+
+* plan cards on Today and `/plans` show the price's empty slot, not a price;
+* My subscription, the review step and the welcome step show “Available soon”;
+* the review step holds no times and asks for no quote;
+* the welcome never says “subscribed” before the server has settled (not
+  while loading, after a failure or while it is still processing).
+
+“Change your plan” on the plan lists still opens the web page placeholder.
+Tests: `checkout_off_test.dart` (screens) and `production_bindings_test.dart`
+(every journey call fails with `NOT_INTEGRATED` in a production build). What
+must happen before the flag goes on:
+[SUBSCRIPTION_RELEASE_CHECKLIST.md](SUBSCRIPTION_RELEASE_CHECKLIST.md).
+
 ## Money rules
 
 The app never computes a price, tax, saving or refund. It formats the

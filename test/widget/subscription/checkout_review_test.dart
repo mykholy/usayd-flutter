@@ -98,6 +98,9 @@ void main() {
     expect(find.textContaining('Your times are kept for'), findsOneWidget);
     expect(find.text('All 4 dates'), findsOneWidget);
     expect(find.text('Teacher: Sample teacher'), findsOneWidget);
+    // A selection without a name shows the term, never the plan's id.
+    expect(find.textContaining('plan-steady'), findsNothing);
+    expect(find.byKey(const ValueKey('review-plan')), findsOneWidget);
     expect(find.text('Sold by Usayd Academy (sample)'), findsOneWidget);
     expect(find.byKey(const ValueKey('review-total')), findsOneWidget);
     expect(find.text('VAT (included)'), findsOneWidget);
@@ -139,8 +142,9 @@ void main() {
     expect(find.text('Your times were released'), findsNothing);
   });
 
-  testWidgets('checkout off: no price, no Pay', (tester) async {
-    await _open(tester, checkout: false);
+  testWidgets('checkout off: no price, no Pay, nothing held', (tester) async {
+    final source = await _open(tester, checkout: false);
+    expect(source.holdsMade, 0);
     expect(find.text('Available soon'), findsOneWidget);
     expect(find.byKey(const ValueKey('review-total')), findsNothing);
     expect(find.textContaining('Pay'), findsNothing);
