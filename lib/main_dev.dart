@@ -4,6 +4,7 @@ import 'bootstrap.dart';
 import 'core/config/flavor_config.dart';
 import 'core/connection/platform_network.dart';
 import 'dev/catalog/dev_menu.dart';
+import 'dev/fixtures/dev_clock.dart';
 import 'dev/fixtures/fixture_scenario.dart';
 import 'dev/fixtures/register_fixtures.dart';
 
@@ -15,6 +16,7 @@ void main() {
     requested: AppFlavor.dev,
     dataSources: registerFixtureDataSources(
       scenario: FixtureScenario(latency: const Duration(milliseconds: 350)),
+      clock: DevClock(),
       device: PlatformNetworkInterfaces(),
     ),
     showSampleMarkers: true,
