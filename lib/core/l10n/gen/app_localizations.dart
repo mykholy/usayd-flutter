@@ -2930,6 +2930,54 @@ abstract class AppLocalizations {
   /// **'You can join 10 minutes before the start.'**
   String get consultationStartsIn;
 
+  /// COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get consultationUpcoming;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get consultationPast;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined by the teacher'**
+  String get consultationStatusDeclined;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel consultation'**
+  String get consultationCancel;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this consultation?'**
+  String get consultationCancelTitle;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'The booked time is given up. This cannot be undone.'**
+  String get consultationCancelBody;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get consultationCancelKeep;
+
+  /// COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t cancel it. Check the list and try again.'**
+  String get consultationCancelFailed;
+
   /// COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:

@@ -31,4 +31,11 @@ abstract interface class ConsultationRepository {
 
   @ProposedApi('USYD-796', 'get__v1_consultations_mine')
   Future<List<Consultation>> mine();
+
+  /// Cancels the learner's own booking. 409 when it can no longer be.
+  @ProposedApi('USYD-796', 'post__v1_consultations_id_cancel')
+  Future<void> cancel({
+    required String consultationId,
+    required String idempotencyKey,
+  });
 }

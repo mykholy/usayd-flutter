@@ -49,4 +49,15 @@ class ConsultationRepositoryImpl implements ConsultationRepository {
 
   @override
   Future<List<Consultation>> mine() => guardFailure(_remote.mine);
+
+  @override
+  Future<void> cancel({
+    required String consultationId,
+    required String idempotencyKey,
+  }) => guardFailure(
+    () => _remote.cancel(
+      consultationId: consultationId,
+      idempotencyKey: idempotencyKey,
+    ),
+  );
 }

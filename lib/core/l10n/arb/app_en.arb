@@ -1348,6 +1348,38 @@
   "@consultationStartsIn": {
     "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."
   },
+  "consultationUpcoming": "Upcoming",
+  "@consultationUpcoming": {
+    "description": "COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review."
+  },
+  "consultationPast": "Past",
+  "@consultationPast": {
+    "description": "COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review."
+  },
+  "consultationStatusDeclined": "Declined by the teacher",
+  "@consultationStatusDeclined": {
+    "description": "COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review."
+  },
+  "consultationCancel": "Cancel consultation",
+  "@consultationCancel": {
+    "description": "COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review."
+  },
+  "consultationCancelTitle": "Cancel this consultation?",
+  "@consultationCancelTitle": {
+    "description": "COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review."
+  },
+  "consultationCancelBody": "The booked time is given up. This cannot be undone.",
+  "@consultationCancelBody": {
+    "description": "COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review."
+  },
+  "consultationCancelKeep": "Keep it",
+  "@consultationCancelKeep": {
+    "description": "COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review."
+  },
+  "consultationCancelFailed": "We couldn't cancel it. Check the list and try again.",
+  "@consultationCancelFailed": {
+    "description": "COPY-PENDING (USYD-801): fiqh consultation copy; needs copy review."
+  },
   "consultationMineTitle": "My consultations",
   "@consultationMineTitle": {
     "description": "COPY-PENDING (fiqh-consultation): new copy, not in the design exports; needs copy review."

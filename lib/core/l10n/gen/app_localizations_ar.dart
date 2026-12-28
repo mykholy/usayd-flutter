@@ -1639,6 +1639,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String get consultationStartsIn => 'يمكنك الدخول قبل الموعد بعشر دقائق.';
 
   @override
+  String get consultationUpcoming => 'القادمة';
+
+  @override
+  String get consultationPast => 'السابقة';
+
+  @override
+  String get consultationStatusDeclined => 'اعتذر المعلم';
+
+  @override
+  String get consultationCancel => 'إلغاء الاستشارة';
+
+  @override
+  String get consultationCancelTitle => 'إلغاء هذه الاستشارة؟';
+
+  @override
+  String get consultationCancelBody =>
+      'سيُلغى الموعد المحجوز، ولا يمكن التراجع.';
+
+  @override
+  String get consultationCancelKeep => 'الاحتفاظ بالموعد';
+
+  @override
+  String get consultationCancelFailed =>
+      'تعذّر الإلغاء. راجع القائمة وحاول مرة أخرى.';
+
+  @override
   String get consultationMineTitle => 'استشاراتي';
 
   @override
