@@ -50,6 +50,7 @@ class FixtureConsultationDataSource implements ConsultationRemoteDataSource {
   final _holds = <String, ConsultationHold>{};
   final _booked = <Consultation>[];
   final _cancelKeys = <String>{};
+  final _teacherOf = <String, String>{};
   final _takenByLearner = <String>{};
   var _counter = 0;
 
@@ -185,6 +186,7 @@ class FixtureConsultationDataSource implements ConsultationRemoteDataSource {
       canCancel: true,
     );
     _booked.add(booking);
+    _teacherOf[booking.id] = hold.teacher.id;
     return booking;
   });
 
@@ -213,8 +215,11 @@ class FixtureConsultationDataSource implements ConsultationRemoteDataSource {
     _cancelKeys.add(idempotencyKey);
   });
 
-  /// Paid bookings only: the teacher's side reads the same store.
-  List<Consultation> get bookings => List.unmodifiable(_booked);
+  /// One teacher's paid bookings: the teacher's side reads the same store.
+  List<Consultation> bookingsFor(String teacherId) => [
+    for (final c in _booked)
+      if (_teacherOf[c.id] == teacherId) c,
+  ];
 
   /// Sample server and tests: what happens to a booking later on. Only a
   /// booking still ahead can be cancelled.

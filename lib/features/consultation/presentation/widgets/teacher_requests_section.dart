@@ -50,7 +50,14 @@ class TeacherRequestsSection extends StatelessWidget {
                     onPressed: viewModel.load,
                   ),
                 for (final r in items)
-                  _RequestCard(request: r, viewModel: viewModel),
+                  BlocBuilder<GenericCubit<bool>, GenericCubitState<bool>>(
+                    bloc: viewModel.deciding,
+                    builder: (context, busy) => _RequestCard(
+                      request: r,
+                      viewModel: viewModel,
+                      busy: busy.data,
+                    ),
+                  ),
               ],
             ),
           );
@@ -59,15 +66,22 @@ class TeacherRequestsSection extends StatelessWidget {
 }
 
 class _RequestCard extends StatelessWidget {
-  const _RequestCard({required this.request, required this.viewModel});
+  const _RequestCard({
+    required this.request,
+    required this.viewModel,
+    required this.busy,
+  });
 
   final ConsultationRequest request;
   final TeacherConsultationsViewModel viewModel;
 
+  /// An answer is in flight.
+  final bool busy;
+
   Future<void> _decide(BuildContext context, {required bool accept}) async {
     if (!accept && await showDeclineConsultationSheet(context) != true) return;
     final done = await viewModel.decide(request.id, accept: accept);
-    if (!done && context.mounted) {
+    if (done == false && context.mounted) {
       context.toast.error(context.l10n.consultationDecisionFailed);
     }
   }
@@ -79,6 +93,11 @@ class _RequestCard extends StatelessWidget {
     final zone = request.teacherZoneId;
     final muted = context.type.bodyS.copyWith(color: context.tokens.tx2);
     final question = request.question;
+    final when =
+        '${fmt.longDate(request.startUtc, zone)} · '
+        '${fmt.time(request.startUtc, zone)}';
+    // Two requests must not both read “Accept”.
+    final who = '${request.learnerFirstName}, $when';
     return UsaydCard(
       padding: const EdgeInsets.all(UsaydSpace.s16),
       child: Column(
@@ -90,9 +109,7 @@ class _RequestCard extends StatelessWidget {
             style: context.type.label,
           ),
           Text(
-            '${fmt.longDate(request.startUtc, zone)} · '
-            '${fmt.time(request.startUtc, zone)} · '
-            '${consultationLength(context, request.minutes)}',
+            '$when · ${consultationLength(context, request.minutes)}',
             style: context.type.body,
           ),
           if (question != null) Text(question, style: muted),
@@ -108,15 +125,17 @@ class _RequestCard extends StatelessWidget {
             UsaydButton(
               key: ValueKey('consultation-accept-${request.id}'),
               label: l10n.consultationAccept,
+              semanticLabel: '${l10n.consultationAccept}: $who',
               expand: true,
-              onPressed: () => _decide(context, accept: true),
+              onPressed: busy ? null : () => _decide(context, accept: true),
             ),
             UsaydButton(
               key: ValueKey('consultation-decline-${request.id}'),
               label: l10n.consultationDecline,
+              semanticLabel: '${l10n.consultationDecline}: $who',
               variant: UsaydButtonVariant.secondary,
               expand: true,
-              onPressed: () => _decide(context, accept: false),
+              onPressed: busy ? null : () => _decide(context, accept: false),
             ),
           ],
         ],

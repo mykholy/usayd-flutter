@@ -23,6 +23,9 @@ class FixtureTeacherConsultationDataSource
   static const sampleId = 'consultation-sample';
   static const _zone = 'Africa/Cairo';
 
+  /// The signed-in sample teacher: bookings with others are not theirs.
+  static const teacherId = 'teacher-1';
+
   /// The seeded request's state.
   ConsultationStatus sample = ConsultationStatus.awaitingTeacher;
 
@@ -30,6 +33,9 @@ class FixtureTeacherConsultationDataSource
   bool asksTeacher = true;
 
   final _keys = <String>{};
+
+  /// Tests: how often the requests were read.
+  var reads = 0;
 
   ConsultationRequest _request(
     String id,
@@ -49,22 +55,25 @@ class FixtureTeacherConsultationDataSource
   );
 
   @override
-  Future<List<ConsultationRequest>> requests() => scenario.run(
-    () => [
-      for (final c in learnerSide.bookings.reversed)
-        if (c.status.isUpcoming)
-          _request(c.id, c.startUtc, c.minutes, c.status, c.question),
-      if (sample.isUpcoming)
-        _request(
-          sampleId,
-          time.dayUtc(2, 15),
-          30,
-          sample,
-          'سؤال تجريبي عن صلاة المسافر.',
-        ),
-    ],
-    empty: () => const [],
-  );
+  Future<List<ConsultationRequest>> requests() {
+    reads++;
+    return scenario.run(
+      () => [
+        for (final c in learnerSide.bookingsFor(teacherId).reversed)
+          if (c.status.isUpcoming)
+            _request(c.id, c.startUtc, c.minutes, c.status, c.question),
+        if (sample.isUpcoming)
+          _request(
+            sampleId,
+            time.dayUtc(2, 15),
+            30,
+            sample,
+            'سؤال تجريبي عن صلاة المسافر.',
+          ),
+      ],
+      empty: () => const [],
+    );
+  }
 
   @override
   Future<void> accept({required String id, required String idempotencyKey}) =>
@@ -79,7 +88,8 @@ class FixtureTeacherConsultationDataSource
         if (_keys.contains(key)) return;
         final current = id == sampleId
             ? sample
-            : learnerSide.bookings
+            : learnerSide
+                  .bookingsFor(teacherId)
                   .where((c) => c.id == id)
                   .map((c) => c.status)
                   .firstOrNull;

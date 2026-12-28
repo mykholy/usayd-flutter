@@ -23,9 +23,10 @@ class TeacherConsultationsViewModel {
   Future<void> load() => items.load(_repository.requests);
 
   /// False when the server did not record the answer; the list is read again
-  /// when the request moved on in the meantime.
-  Future<bool> decide(String id, {required bool accept}) async {
-    if (deciding.state.data) return false;
+  /// when the request moved on in the meantime. Null when another answer is
+  /// still in flight, so there is nothing to report.
+  Future<bool?> decide(String id, {required bool accept}) async {
+    if (deciding.state.data) return null;
     deciding.onUpdateData(true);
     try {
       final key = _keys.putIfAbsent('$id/$accept', newIdempotencyKey);

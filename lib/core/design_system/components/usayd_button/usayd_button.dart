@@ -33,6 +33,7 @@ enum UsaydButtonSize { sm, md, lg }
 class UsaydButton extends StatefulWidget {
   const UsaydButton({
     super.key,
+    this.semanticLabel,
     required this.label,
     required this.onPressed,
     this.variant = UsaydButtonVariant.primary,
@@ -45,6 +46,10 @@ class UsaydButton extends StatefulWidget {
   });
 
   final String label;
+
+  /// What a screen reader says when [label] alone is not enough to tell two
+  /// buttons apart.
+  final String? semanticLabel;
   final VoidCallback? onPressed;
   final UsaydButtonVariant variant;
   final UsaydButtonSize size;
@@ -105,7 +110,7 @@ class _UsaydButtonState extends State<UsaydButton> {
       button: true,
       enabled: _enabled,
       liveRegion: widget.loading,
-      label: widget.label,
+      label: widget.semanticLabel ?? widget.label,
       hint: widget.disabledReason,
       onTap: onTap,
       excludeSemantics: true,
