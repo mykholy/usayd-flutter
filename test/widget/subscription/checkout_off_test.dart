@@ -6,6 +6,7 @@ import 'package:usayd_flutter/core/config/feature_flags.dart';
 import 'package:usayd_flutter/core/design_system/design_system.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
 import 'package:usayd_flutter/core/routing/app_route.dart';
+import 'package:usayd_flutter/dev/fixtures/fixture_activation_data_source.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_billing_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/activation_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/billing_remote_data_source.dart';
@@ -51,6 +52,11 @@ List<String> _texts(WidgetTester t) => [
     find.byType(RichText, skipOffstage: false),
   ))
     w.text.toPlainText(),
+  // What a screen reader says: plan cards put the price in their label.
+  for (final s in t.widgetList<Semantics>(
+    find.byType(Semantics, skipOffstage: false),
+  ))
+    ?s.properties.label,
 ];
 
 void _expectNoMoney(WidgetTester t, String where) {
@@ -124,6 +130,24 @@ void main() {
     await _go(t, AppRoute.subscribeWelcome);
     expect(find.textContaining('NOT_INTEGRATED'), findsOneWidget);
     expect(find.text('You\'re subscribed'), findsNothing);
+  });
+
+  testWidgets('a welcome still processing never says subscribed', (t) async {
+    await TestHarness.pumpApp(
+      t,
+      locale: AppLocale.en,
+      beforeLaunch: () {
+        (sl<ActivationRemoteDataSource>() as FixtureActivationDataSource)
+                .processingReads =
+            1;
+      },
+    );
+    await _go(t, AppRoute.subscribeWelcome);
+    expect(find.text('Setting up your lessons…'), findsOneWidget);
+    expect(find.text('You\'re subscribed'), findsNothing);
+    await t.tap(find.byKey(const ValueKey('activation-retry')));
+    await t.pumpAndSettle();
+    expect(find.text('You\'re subscribed'), findsWidgets);
   });
 
   testWidgets('control: with checkout on the same scan finds money', (t) async {
