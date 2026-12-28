@@ -19,6 +19,7 @@ import '../../features/competition/presentation/competition_screen.dart';
 import '../../features/consultation/domain/entities/consultation_entities.dart';
 import '../../features/consultation/presentation/consultation_booking_screen.dart';
 import '../../features/consultation/presentation/consultation_done_screen.dart';
+import '../../features/consultation/presentation/consultation_gate.dart';
 import '../../features/consultation/presentation/consultation_mine_screen.dart';
 import '../../features/consultation/presentation/consultation_pay_screen.dart';
 import '../../features/consultation/presentation/consultation_teachers_screen.dart';

@@ -16,6 +16,7 @@ import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/display_name.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../../../shared/widgets/next_lesson_summary.dart';
+import '../../auth/presentation/child_account.dart';
 import '../../chat/presentation/widgets/messages_button.dart';
 import '../domain/entities/today_entities.dart';
 import 'view_models/today_view_model.dart';

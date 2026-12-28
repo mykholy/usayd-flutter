@@ -43,46 +43,57 @@ List<RouteBase> _rootRoutes(
     ),
     parent: root,
   ),
-  _screen(
-    AppRoute.consultation,
-    'UX-MOBILE-019',
-    (_) => const ConsultationTeachersScreen(),
-    parent: root,
-  ),
-  _screen(
-    AppRoute.consultationMine,
-    'UX-MOBILE-019-MINE',
-    (_) => const ConsultationMineScreen(),
-    parent: root,
-  ),
-  _screen(
-    AppRoute.consultationPay,
-    'UX-MOBILE-019-PAY',
-    (s) => ConsultationPayScreen(
-      hold: switch (s.extra) {
-        final ConsultationHold h => h,
-        _ => null,
-      },
+  // Only with the flag: a deep link cannot open the journey without it.
+  if (flags.fiqhConsultationV1) ...[
+    _screen(
+      AppRoute.consultation,
+      'UX-MOBILE-019',
+      (_) => const ConsultationGate(child: ConsultationTeachersScreen()),
+      parent: root,
     ),
-    parent: root,
-  ),
-  _screen(
-    AppRoute.consultationDone,
-    'UX-MOBILE-019-DONE',
-    (s) => ConsultationDoneScreen(
-      consultation: switch (s.extra) {
-        final Consultation c => c,
-        _ => null,
-      },
+    _screen(
+      AppRoute.consultationMine,
+      'UX-MOBILE-019-MINE',
+      (_) => const ConsultationGate(child: ConsultationMineScreen()),
+      parent: root,
     ),
-    parent: root,
-  ),
-  _screen(
-    '/consultation/:teacherId',
-    'UX-MOBILE-019-BOOK',
-    (s) => ConsultationBookingScreen(teacherId: s.pathParameters['teacherId']!),
-    parent: root,
-  ),
+    _screen(
+      AppRoute.consultationPay,
+      'UX-MOBILE-019-PAY',
+      (s) => ConsultationGate(
+        child: ConsultationPayScreen(
+          hold: switch (s.extra) {
+            final ConsultationHold h => h,
+            _ => null,
+          },
+        ),
+      ),
+      parent: root,
+    ),
+    _screen(
+      AppRoute.consultationDone,
+      'UX-MOBILE-019-DONE',
+      (s) => ConsultationGate(
+        child: ConsultationDoneScreen(
+          consultation: switch (s.extra) {
+            final Consultation c => c,
+            _ => null,
+          },
+        ),
+      ),
+      parent: root,
+    ),
+    _screen(
+      '/consultation/:teacherId',
+      'UX-MOBILE-019-BOOK',
+      (s) => ConsultationGate(
+        child: ConsultationBookingScreen(
+          teacherId: s.pathParameters['teacherId']!,
+        ),
+      ),
+      parent: root,
+    ),
+  ],
   _screen(
     AppRoute.plans,
     'UX-MOBILE-018',

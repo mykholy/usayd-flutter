@@ -182,8 +182,10 @@ never sits behind a feature flag: hiding money from a child fails safe.
 * **Settings:** the Subscription row is not shown.
 * **Test:** `child_lockdown_test.dart` runs every money route and both locks
   alone, for a Kids profile and for a limited minor.
-* **Not covered here:** the fiqh consultation pay screens (USYD-795) are a
-  separate journey; see USYD-795 for the same rule there.
+* **Fiqh consultation (USYD-795):** the same rule. `/consultation/*` sends a
+  child (and a teacher) home, `ConsultationGate` is the second lock, the Home
+  section is not shown, and without `fiqh_consultation_v1` the routes do not
+  exist. Test: `consultation_lockdown_test.dart`.
 
 ### A guardian and a child
 

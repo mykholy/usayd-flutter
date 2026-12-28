@@ -430,6 +430,8 @@
   "onboarding3Kicker": "حصة مباشرة؟",
   "onboarding3Title": "احجز بتوقيتك وتابع تقدّمك",
   "onboarding3Body": "مواعيد بتوقيتك المحلي، وتقرير بعد كل حصة يوصلك أول بأول.",
+  "consultationClosedTitle": "الاستشارة غير متاحة هنا",
+  "consultationClosedBody": "لا يمكن حجز استشارة فقهية من هذا الحساب.",
   "consultationKicker": "اسأل باطمئنان",
   "consultationTitle": "استشارة فقهية",
   "consultationNote": "مع معلم تختاره، في وقت يناسبك.",

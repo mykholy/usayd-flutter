@@ -46,7 +46,6 @@ abstract final class RouteGuard {
       location.startsWith('/profiles/') ||
       location == AppRoute.plans ||
       location.startsWith('${AppRoute.plans}/') ||
-      location.startsWith(AppRoute.consultation) ||
       location == AppRoute.teachers ||
       location.startsWith('/subscribe/') ||
       location == AppRoute.appStyle ||
@@ -56,6 +55,12 @@ abstract final class RouteGuard {
   /// Billing and every step of the subscribe journey that shows money.
   static bool _isMoney(String location) =>
       location == AppRoute.billing || location.startsWith('/subscribe/');
+
+  /// The fiqh consultation journey (USYD-795): it shows prices and ends in a
+  /// payment.
+  static bool _isConsultation(String location) =>
+      location == AppRoute.consultation ||
+      location.startsWith('${AppRoute.consultation}/');
 
   static bool _isChat(String location) =>
       location == AppRoute.messages ||
@@ -133,6 +138,11 @@ abstract final class RouteGuard {
     if (_isMoney(location)) {
       // Money screens are for adult learners only (USYD-779, USYD-783): never
       // for teachers, Kids or a minor in limited mode.
+      return session.isTeacher || isChildAccount(session, mode) ? home : null;
+    }
+    if (_isConsultation(location)) {
+      // Adult learners only: a child's consultation waits on the guardian
+      // rule (O-04, USYD-808 F7).
       return session.isTeacher || isChildAccount(session, mode) ? home : null;
     }
     if (_isShared(location)) return null;
