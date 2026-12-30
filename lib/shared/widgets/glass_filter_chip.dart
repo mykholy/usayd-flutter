@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/design_system/design_system.dart';
 import 'context_format.dart';
 
-/// Glass pill in a night header; the selected one is lit with the lamp
-/// colour.
+/// Filter pill in a header: glass on night, a white pill with a sand ring on
+/// paper. The selected one is lit with the lamp colour.
 class GlassFilterChip extends StatelessWidget {
   const GlassFilterChip({
     super.key,
@@ -24,7 +24,14 @@ class GlassFilterChip extends StatelessWidget {
     final c = context.tokens;
     final t = context.type;
     final motion = context.motion;
-    final fg = selected ? c.onLamp : UsaydPalette.nightText;
+    final night = context.onNight;
+    final fg = selected
+        ? c.onLamp
+        : night
+        ? UsaydPalette.nightText
+        : c.tx;
+    final fill = night ? UsaydPalette.glassFill : c.bgRaised;
+    final ring = night ? UsaydPalette.glassBorder : c.bgSunken;
     return Semantics(
       container: true,
       button: true,
@@ -52,11 +59,9 @@ class GlassFilterChip extends StatelessWidget {
                 vertical: UsaydSpace.s6,
               ),
               decoration: BoxDecoration(
-                color: selected ? c.lamp : UsaydPalette.glassFill,
+                color: selected ? c.lamp : fill,
                 borderRadius: BorderRadius.circular(UsaydRadius.full),
-                border: Border.all(
-                  color: selected ? c.lamp : UsaydPalette.glassBorder,
-                ),
+                border: Border.all(color: selected ? c.lamp : ring),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,

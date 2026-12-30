@@ -88,6 +88,16 @@ void main() {
     expect(_centre, findsNothing);
   });
 
+  for (final theme in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('filters are readable on the ${theme.name} header', (
+      tester,
+    ) async {
+      await _open(tester, theme: theme);
+      final ink = tester.widget<Text>(find.text('Homework')).style!.color!;
+      expect(ink.computeLuminance() < 0.5, theme == ThemeMode.light);
+    });
+  }
+
   testWidgets('a filter narrows the list', (tester) async {
     await _open(tester);
     await tester.tap(find.text('Homework'));
