@@ -3406,6 +3406,417 @@ class AppLocalizationsAr extends AppLocalizations {
   String get guardianInvDone => 'تم';
 
   @override
+  String get tcTitle => 'الحصة';
+
+  @override
+  String get tcLearnerVideo => 'فيديو المتعلم';
+
+  @override
+  String get tcQuality => 'الاتصال: جيد';
+
+  @override
+  String tcElapsed(String time) {
+    return 'مدة الحصة $time';
+  }
+
+  @override
+  String get tcEnd => 'إنهاء الحصة';
+
+  @override
+  String get tcEndConfirm => 'هل تريد إنهاء الحصة وكتابة التقرير؟';
+
+  @override
+  String get tcLeaveConfirm =>
+      'هل تريد المغادرة الآن؟ ستفقد علاماتك وملاحظاتك.';
+
+  @override
+  String get tcPlan => 'خطة الحصة';
+
+  @override
+  String get tcToday => 'مقطع اليوم';
+
+  @override
+  String get tcPrevious => 'المقطع السابق';
+
+  @override
+  String get tcNext => 'المقطع التالي';
+
+  @override
+  String get tcChooseAyah => 'اختر الآية ثم نوع الخطأ';
+
+  @override
+  String tcAyah(String number) {
+    return 'الآية $number';
+  }
+
+  @override
+  String tcMistake(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'tajweed': 'تجويد',
+      'other': 'حفظ',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tcMarks => 'الأخطاء المسجلة';
+
+  @override
+  String get tcNoMarks => 'لا يوجد بعد';
+
+  @override
+  String tcPlace(String surah, String number) {
+    return '$surah، الآية $number';
+  }
+
+  @override
+  String get tcRemove => 'حذف';
+
+  @override
+  String get tcNotes => 'ملاحظات سريعة';
+
+  @override
+  String get tcHomework => 'مسودة الواجب';
+
+  @override
+  String tcHomeworkLine(String text) {
+    return 'الواجب: $text';
+  }
+
+  @override
+  String get tcRecord => 'تسجيل';
+
+  @override
+  String get tcStopRecording => 'إيقاف التسجيل';
+
+  @override
+  String get tcNotSaved => 'لم يتم تجهيز التقرير. حاول مرة أخرى.';
+
+  @override
+  String get notifTitle => 'الإشعارات';
+
+  @override
+  String notifFilter(String filter) {
+    String _temp0 = intl.Intl.selectLogic(filter, {
+      'lessons': 'الحصص',
+      'homework': 'الواجبات',
+      'messages': 'الرسائل',
+      'competitions': 'المسابقات',
+      'account': 'الحساب',
+      'other': 'الكل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notifEarlier => 'سابقًا';
+
+  @override
+  String get notifMarkAll => 'تحديد الكل كمقروء';
+
+  @override
+  String get notifDismiss => 'إزالة';
+
+  @override
+  String get notifEmpty => 'لا توجد إشعارات هنا';
+
+  @override
+  String get notifMore => 'عرض المزيد';
+
+  @override
+  String get notifNew => 'جديد';
+
+  @override
+  String get notifFailed => 'لم يتم ذلك. حاول مرة أخرى.';
+
+  @override
+  String notifUnread(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown إشعارًا غير مقروء',
+      few: '$shown إشعارات غير مقروءة',
+      two: 'إشعاران غير مقروءين',
+      one: 'إشعار غير مقروء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifToday => 'اليوم';
+
+  @override
+  String notifTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'lessonReminders': 'تذكير الحصص',
+      'homework': 'الواجبات',
+      'teacherMessages': 'رسائل المعلم',
+      'reports': 'التقارير',
+      'competitions': 'المسابقات',
+      'other': 'جديد المنصة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notifLead => 'ذكّرني قبل الحصة';
+
+  @override
+  String notifLeadMinutes(String minutes) {
+    return 'قبلها بـ $minutes دقيقة';
+  }
+
+  @override
+  String get notifPush => 'الإشعارات على الجهاز';
+
+  @override
+  String get notifQuiet => 'ساعات الهدوء';
+
+  @override
+  String notifQuietZone(String city) {
+    return 'بتوقيت $city';
+  }
+
+  @override
+  String get notifQuietFrom => 'من';
+
+  @override
+  String get notifQuietTo => 'إلى';
+
+  @override
+  String get notifQuietNextDay => 'تنتهي في اليوم التالي';
+
+  @override
+  String get notifQuietSame => 'اختر وقتين مختلفين';
+
+  @override
+  String get notifSettingsLink => 'إعدادات الإشعارات';
+
+  @override
+  String permissionName(String permission) {
+    String _temp0 = intl.Intl.selectLogic(permission, {
+      'microphone': 'الميكروفون',
+      'camera': 'الكاميرا',
+      'other': 'الإشعارات',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String permissionState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'granted': 'مسموح',
+      'denied': 'غير مسموح',
+      'notAsked': 'لم يُطلب بعد',
+      'other': 'لا يمكن معرفته في هذه النسخة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String permissionWhy(String permission) {
+    String _temp0 = intl.Intl.selectLogic(permission, {
+      'microphone': 'ليسمعك معلمك.',
+      'camera': 'ليراك معلمك.',
+      'other': 'لتذكيرك بالحصص.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get permissionsOpenSettings => 'فتح إعدادات الجهاز';
+
+  @override
+  String get permissionsOpenFailed => 'غيّر ذلك من إعدادات جهازك.';
+
+  @override
+  String privacyAsk(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'export': 'طلب نسخة من بياناتي',
+      'other': 'طلب حذف حسابي',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyReceived(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'export': 'استلمنا طلب بياناتك.',
+      'other': 'استلمنا طلب الحذف.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyAskBody => 'سيُرسل طلب فقط. لن يتغير شيء في حسابك الآن.';
+
+  @override
+  String get privacySend => 'إرسال الطلب';
+
+  @override
+  String get privacyChild => 'اطلب من ولي أمرك تقديم طلبات البيانات.';
+
+  @override
+  String get privacyPolicySoon => 'سيظهر رابط سياسة الخصوصية هنا.';
+
+  @override
+  String get privacyConsentTitle => 'موافقة ولي الأمر';
+
+  @override
+  String privacyConsent(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'pending': 'في انتظار رد ولي أمرك.',
+      'approved': 'ولي أمرك وافق.',
+      'declined': 'ولي أمرك لم يوافق حاليًا.',
+      'expired': 'انتهت صلاحية الطلب المرسل لولي أمرك.',
+      'other': 'لم يُرسل طلب لولي أمرك بعد.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bookLesson => 'الحصة';
+
+  @override
+  String bookLength(int minutes, int credits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      credits,
+      locale: localeName,
+      other: '$credits من رصيدك',
+      two: 'حصتان من رصيدك',
+      one: 'حصة من رصيدك',
+    );
+    return '$minutes دقيقة · $_temp0';
+  }
+
+  @override
+  String bookCreditsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'رصيدك $count حصص',
+      two: 'رصيدك حصتان',
+      one: 'رصيدك حصة واحدة',
+      zero: 'لا يوجد رصيد حصص',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookDay => 'اليوم';
+
+  @override
+  String get bookTime => 'الوقت';
+
+  @override
+  String bookTeacherTime(String time) {
+    return 'المعلم: $time';
+  }
+
+  @override
+  String get bookNoSlot => 'لا توجد مواعيد متاحة في الأيام القادمة.';
+
+  @override
+  String get bookSlotTaken => 'هذا الموعد حُجز للتو. اختر موعدًا آخر.';
+
+  @override
+  String get bookNoCredits => 'رصيدك لا يكفي لهذه الحصة.';
+
+  @override
+  String get bookAskGuardian => 'اطلب من ولي أمرك إضافة حصص.';
+
+  @override
+  String get bookSeePlans => 'عرض الباقات';
+
+  @override
+  String get bookReview => 'مراجعة';
+
+  @override
+  String get bookReviewTitle => 'راجع حجزك';
+
+  @override
+  String get bookConfirm => 'تأكيد الحجز';
+
+  @override
+  String get bookChange => 'تغيير الموعد';
+
+  @override
+  String get bookFailed => 'تعذّر الحجز. حاول مرة أخرى.';
+
+  @override
+  String get bookDone => 'تم حجز حصتك';
+
+  @override
+  String get bookAddCalendar => 'إضافة إلى التقويم';
+
+  @override
+  String bookCalendar(String outcome) {
+    String _temp0 = intl.Intl.selectLogic(outcome, {
+      'added': 'أُضيفت إلى تقويمك.',
+      'denied': 'لم يُسمح بالوصول إلى التقويم.',
+      'unavailable': 'لا يمكن الوصول إلى التقويم من التطبيق بعد.',
+      'other': 'تعذّرت الإضافة إلى التقويم.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bookToSchedule => 'الذهاب إلى جدولي';
+
+  @override
+  String get bookTitle => 'احجز حصة';
+
+  @override
+  String get teachersSearch => 'ابحث عن معلم';
+
+  @override
+  String get teachersNoMatch => 'لا يوجد معلم مطابق. قلّل الفلاتر.';
+
+  @override
+  String teachersNextSlot(String time) {
+    return 'أقرب موعد: $time';
+  }
+
+  @override
+  String get teachersTajweed => 'تجويد';
+
+  @override
+  String get teachersHifz => 'حفظ';
+
+  @override
+  String get teachersIjazah => 'إجازة';
+
+  @override
+  String get teachersFemale => 'معلمة';
+
+  @override
+  String get teachersMale => 'معلم';
+
+  @override
+  String get teachersArabic => 'العربية';
+
+  @override
+  String get teachersEnglish => 'الإنجليزية';
+
+  @override
+  String get teachersThisWeek => 'متاح هذا الأسبوع';
+
+  @override
+  String get plansCompare => 'قارن الباقات';
+
+  @override
+  String get plansLessonsPerMonth => 'الحصص في الشهر';
+
+  @override
+  String get plansMinutes => 'دقائق كل حصة';
+
+  @override
+  String get plansPrice => 'السعر';
+
+  @override
+  String get plansFaq => 'أسئلة شائعة';
+
+  @override
   String get recoverTitle => 'استعادة كلمة المرور';
 
   @override

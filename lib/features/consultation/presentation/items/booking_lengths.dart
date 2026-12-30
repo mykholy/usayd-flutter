@@ -30,7 +30,7 @@ class _BookingLengths extends StatelessWidget {
               runSpacing: UsaydSpace.s8,
               children: [
                 for (final o in setup.teacher.options)
-                  _BookingPill(
+                  ChoicePill(
                     label: consultationLength(context, o.minutes),
                     sub: consultationMoney(context, o.price),
                     selected: sel.data.minutes == o.minutes,

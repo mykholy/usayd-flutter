@@ -31,6 +31,9 @@ class VideoStage extends StatelessWidget {
     this.providerLabel,
     this.connection = VideoConnection.connected,
     this.compact = false,
+    this.mainLabel,
+    this.leaveLabel,
+    this.qualityLabel,
   });
 
   final bool micOn;
@@ -39,13 +42,24 @@ class VideoStage extends StatelessWidget {
   final VoidCallback onToggleMic;
   final VoidCallback onToggleCamera;
   final VoidCallback onOpenReader;
-  final VoidCallback onToggleHand;
+
+  /// Null hides the control (the teacher has no hand to raise).
+  final VoidCallback? onToggleHand;
   final VoidCallback onLeave;
   final String? providerLabel;
   final VideoConnection connection;
 
   /// Landscape split: smaller stage.
   final bool compact;
+
+  /// Who the large tile shows; the teacher when null.
+  final String? mainLabel;
+
+  /// The red button; “Leave lesson” when null.
+  final String? leaveLabel;
+
+  /// Shown while connected, when the provider reports a quality.
+  final String? qualityLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +70,7 @@ class VideoStage extends StatelessWidget {
       VideoConnection.interrupted => l10n.classroomConnectionLost,
       VideoConnection.connected => null,
     };
+    final quality = qualityLabel;
     final provider = providerLabel;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -76,7 +91,9 @@ class VideoStage extends StatelessWidget {
               child: Stack(
                 children: [
                   Positioned.fill(
-                    child: _VideoTile(label: l10n.classroomTeacherVideo),
+                    child: _VideoTile(
+                      label: mainLabel ?? l10n.classroomTeacherVideo,
+                    ),
                   ),
                   PositionedDirectional(
                     end: UsaydSpace.s8,
@@ -93,6 +110,8 @@ class VideoStage extends StatelessWidget {
                       children: [
                         if (provider != null)
                           StatusChip(label: provider, onNight: true),
+                        if (status == null && quality != null)
+                          StatusChip(label: quality, onNight: true),
                         if (status != null)
                           StatusChip(
                             label: status,

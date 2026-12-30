@@ -76,8 +76,21 @@ class PlanOffer {
   final DateTime? renewsOn;
 }
 
+/// A common question about the plans (USYD-761). The text is the server's.
+class PlanQuestion {
+  const PlanQuestion({required this.question, required this.answer});
+
+  final LocalizedText question;
+  final LocalizedText answer;
+}
+
 /// Who a teacher teaches (UX-MOBILE-016 “Teaches: …”).
 enum TeacherAudience { children, adults, all }
+
+enum TeacherGender { female, male }
+
+/// Specialties the list can be filtered by (USYD-761).
+enum TeacherSpecialty { tajweed, hifz, ijazah }
 
 /// A teacher chosen by academic supervision (UX-MOBILE-016). No ratings or
 /// learner counts by design. Without an approved [photoUrl] the UI shows a
@@ -100,7 +113,15 @@ class FeaturedTeacher {
     this.specialtyTags = const [],
     this.ijazahDetail,
     this.safeguardingDone = true,
+    this.gender,
+    this.specialtyKeys = const {},
+    this.languageCodes = const [],
   });
+
+  @ApiGap('Teacher filters are not in an approved operation yet (USYD-346).')
+  final TeacherGender? gender;
+  final Set<TeacherSpecialty> specialtyKeys;
+  final List<String> languageCodes;
 
   /// Profile headline (“Quran teacher · Tajweed and memorization”).
   @ApiGap('Teacher profile projection is not in an approved operation yet.')
@@ -151,7 +172,10 @@ class TodayView {
     this.wird = const [],
     this.suggestion,
     this.plans = const [],
+    this.planQuestions = const [],
     this.featuredTeachers = const [],
+    this.nextSlots = const {},
+    this.zoneId,
   });
 
   /// From the signed-in profile.
@@ -171,6 +195,16 @@ class TodayView {
 
   @ApiGap('No approved operation returns supervision-featured teachers.')
   final List<FeaturedTeacher> featuredTeachers;
+
+  @ApiGap('Plan questions are not in an approved operation yet.')
+  final List<PlanQuestion> planQuestions;
+
+  /// Each teacher's next free time, by teacher id.
+  @ApiGap('Availability is not in an approved operation yet (USYD-347).')
+  final Map<String, DateTime> nextSlots;
+
+  /// The learner's IANA zone, for [nextSlots].
+  final String? zoneId;
 
   /// The learner's active plan, if the catalogue marks one.
   PlanOffer? get currentPlan {
