@@ -15,6 +15,26 @@ List<RouteBase> _rootRoutes(
   ),
   _screen(AppRoute.auth, 'UX-MOBILE-001', (_) => const LoginScreen()),
   _screen(AppRoute.register, 'UX-AUTH-001', (_) => const RegisterScreen()),
+  if (flags.supportV1) ...[
+    _screen(
+      AppRoute.support,
+      'UX-PUBLIC-011',
+      (_) => const SupportScreen(),
+      parent: root,
+    ),
+    _screen(
+      AppRoute.supportNew,
+      'UX-PUBLIC-011-NEW',
+      (_) => const NewTicketScreen(),
+      parent: root,
+    ),
+    _screen(
+      '/support/tickets/:ticketId',
+      'UX-PUBLIC-011-TICKET',
+      (s) => TicketScreen(ticketId: s.pathParameters['ticketId']!),
+      parent: root,
+    ),
+  ],
   if (flags.accountRecoveryV1)
     _screen(AppRoute.recover, 'UX-AUTH-004', (_) => const RecoveryScreen()),
   _screen(

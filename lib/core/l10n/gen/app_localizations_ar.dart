@@ -3454,4 +3454,77 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get recoverFailed => 'حدث خطأ. حاول مرة أخرى.';
+
+  @override
+  String get supportReplyTime => 'سنرد عليك في أقرب وقت ممكن.';
+
+  @override
+  String get supportFaq => 'أسئلة شائعة';
+
+  @override
+  String get supportSearch => 'ابحث في الأسئلة';
+
+  @override
+  String get supportNoMatch => 'لا يوجد سؤال مطابق.';
+
+  @override
+  String supportCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'lessons': 'الحصص',
+      'payments': 'المدفوعات',
+      'technical': 'مشكلة تقنية',
+      'account': 'الحساب',
+      'other': 'الأطفال',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String supportStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'open': 'مفتوحة',
+      'waitingForYou': 'في انتظار ردك',
+      'other': 'محلولة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get supportContact => 'تواصل معنا';
+
+  @override
+  String get supportTickets => 'طلباتي';
+
+  @override
+  String get supportNoTickets => 'لا توجد طلبات بعد.';
+
+  @override
+  String get supportSignIn => 'سجّل الدخول للتواصل معنا ومتابعة طلباتك.';
+
+  @override
+  String get supportAskGuardian => 'اطلب من ولي أمرك التواصل معنا.';
+
+  @override
+  String get supportSubject => 'الموضوع';
+
+  @override
+  String get supportMessage => 'رسالتك';
+
+  @override
+  String get supportSend => 'إرسال';
+
+  @override
+  String get supportFillBoth => 'اكتب الموضوع والرسالة.';
+
+  @override
+  String get supportNotSent => 'لم يتم الإرسال. حاول مرة أخرى.';
+
+  @override
+  String get supportReply => 'ردك';
+
+  @override
+  String get supportTeam => 'فريق الدعم';
+
+  @override
+  String get supportYou => 'أنت';
 }

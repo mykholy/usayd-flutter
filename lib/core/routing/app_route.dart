@@ -12,6 +12,11 @@ abstract final class AppRoute {
 
   /// Password recovery (UX-AUTH-004), behind `account_recovery_v1`.
   static const recover = '/auth/recover';
+
+  /// Help centre (UX-PUBLIC-011), behind `support_v1`.
+  static const support = '/support';
+  static const supportNew = '/support/new';
+  static String supportTicket(String id) => '/support/tickets/$id';
   static String verifyContact(String contact) =>
       Uri(path: verify, queryParameters: {'contact': contact}).toString();
 
