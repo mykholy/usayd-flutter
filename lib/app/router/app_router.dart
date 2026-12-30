@@ -64,6 +64,7 @@ import 'cubit_listenable.dart';
 import 'route_guard.dart';
 import 'tab_shell.dart';
 
+part 'items/account_routes.dart';
 part 'items/kids_shell.dart';
 part 'items/learner_shell.dart';
 part 'items/root_routes.dart';
