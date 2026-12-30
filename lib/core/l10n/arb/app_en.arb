@@ -4522,5 +4522,59 @@
   "compNotRegistered": "You were not registered. Try again.",
   "@compNotRegistered": {
     "description": "COPY-PENDING (USYD-762): competition copy, not in the design exports."
+  },
+  "appealReasonTitle": "What should be looked at again?",
+  "@appealReasonTitle": {
+    "description": "COPY-PENDING (USYD-762): appeal copy, not in the design exports."
+  },
+  "appealReason": "{reason, select, scoring{The score} technical{A technical problem} rules{How a rule was applied} other{Something else}}",
+  "@appealReason": {
+    "description": "COPY-PENDING (USYD-762): appeal copy, not in the design exports.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "appealDetails": "Tell us what happened",
+  "@appealDetails": {
+    "description": "COPY-PENDING (USYD-762): appeal copy, not in the design exports."
+  },
+  "appealSend": "Send the request",
+  "@appealSend": {
+    "description": "COPY-PENDING (USYD-762): appeal copy, not in the design exports."
+  },
+  "appealConfirm": "Send this review request?",
+  "@appealConfirm": {
+    "description": "COPY-PENDING (USYD-762): appeal copy, not in the design exports."
+  },
+  "appealFill": "Choose a reason and write the details.",
+  "@appealFill": {
+    "description": "COPY-PENDING (USYD-762): appeal copy, not in the design exports."
+  },
+  "appealNotSent": "It was not sent. Try again.",
+  "@appealNotSent": {
+    "description": "COPY-PENDING (USYD-762): appeal copy, not in the design exports."
+  },
+  "appealStage": "{stage, select, received{Received} inReview{In review} other{Decided}}",
+  "@appealStage": {
+    "description": "COPY-PENDING (USYD-762): appeal copy, not in the design exports.",
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "appealReached": "Done",
+  "@appealReached": {
+    "description": "COPY-PENDING (USYD-762): appeal copy, not in the design exports."
+  },
+  "appealWaiting": "Not yet",
+  "@appealWaiting": {
+    "description": "COPY-PENDING (USYD-762): appeal copy, not in the design exports."
+  },
+  "appealAskGuardian": "Ask your guardian to request a review for you.",
+  "@appealAskGuardian": {
+    "description": "COPY-PENDING (USYD-762): appeal copy, not in the design exports."
   }
 }

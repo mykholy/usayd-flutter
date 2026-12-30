@@ -1104,5 +1104,16 @@
   "compRegistered": "تم تسجيلك",
   "compClosed": "التسجيل مغلق",
   "compAskGuardian": "اطلب من ولي أمرك تسجيلك.",
-  "compNotRegistered": "لم يتم تسجيلك. حاول مرة أخرى."
+  "compNotRegistered": "لم يتم تسجيلك. حاول مرة أخرى.",
+  "appealReasonTitle": "ما الذي تريد مراجعته؟",
+  "appealReason": "{reason, select, scoring{الدرجة} technical{مشكلة تقنية} rules{تطبيق إحدى القواعد} other{سبب آخر}}",
+  "appealDetails": "اشرح لنا ما حدث",
+  "appealSend": "إرسال الطلب",
+  "appealConfirm": "هل تريد إرسال طلب المراجعة؟",
+  "appealFill": "اختر السبب واكتب التفاصيل.",
+  "appealNotSent": "لم يتم الإرسال. حاول مرة أخرى.",
+  "appealStage": "{stage, select, received{تم الاستلام} inReview{قيد المراجعة} other{صدر القرار}}",
+  "appealReached": "تم",
+  "appealWaiting": "لم يحن بعد",
+  "appealAskGuardian": "اطلب من ولي أمرك طلب المراجعة نيابة عنك."
 }

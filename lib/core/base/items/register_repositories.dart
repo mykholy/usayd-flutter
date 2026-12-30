@@ -34,6 +34,7 @@ void _registerRepositories() {
     ..registerLazySingleton<CompetitionDetailRepository>(
       () => CompetitionDetailRepositoryImpl(sl()),
     )
+    ..registerLazySingleton<AppealRepository>(() => AppealRepositoryImpl(sl()))
     ..registerLazySingleton<RecoveryRepository>(
       () => RecoveryRepositoryImpl(sl()),
     )

@@ -4034,4 +4034,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get compNotRegistered => 'You were not registered. Try again.';
+
+  @override
+  String get appealReasonTitle => 'What should be looked at again?';
+
+  @override
+  String appealReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'scoring': 'The score',
+      'technical': 'A technical problem',
+      'rules': 'How a rule was applied',
+      'other': 'Something else',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get appealDetails => 'Tell us what happened';
+
+  @override
+  String get appealSend => 'Send the request';
+
+  @override
+  String get appealConfirm => 'Send this review request?';
+
+  @override
+  String get appealFill => 'Choose a reason and write the details.';
+
+  @override
+  String get appealNotSent => 'It was not sent. Try again.';
+
+  @override
+  String appealStage(String stage) {
+    String _temp0 = intl.Intl.selectLogic(stage, {
+      'received': 'Received',
+      'inReview': 'In review',
+      'other': 'Decided',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get appealReached => 'Done';
+
+  @override
+  String get appealWaiting => 'Not yet';
+
+  @override
+  String get appealAskGuardian =>
+      'Ask your guardian to request a review for you.';
 }
