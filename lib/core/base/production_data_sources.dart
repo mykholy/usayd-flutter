@@ -5,6 +5,7 @@ import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/app_status/data/datasources/app_status_local_store.dart';
 import '../../features/app_status/data/datasources/app_status_remote_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../../features/booking/data/datasources/booking_remote_data_source.dart';
 import '../../features/chat/data/datasources/chat_media_picker_unavailable.dart';
 import '../../features/chat/data/datasources/chat_playback_unavailable.dart';
 import '../../features/chat/data/datasources/chat_recorder_unavailable.dart';
@@ -119,6 +120,9 @@ void registerProductionDataSources(GetIt sl) {
     ..registerLazySingleton<InvoiceOpener>(UrlInvoiceOpener.new)
     ..registerLazySingleton<LessonChangeRemoteDataSource>(
       () => const PendingLessonChangeRemoteDataSource(),
+    )
+    ..registerLazySingleton<BookingRemoteDataSource>(
+      () => const PendingBookingRemoteDataSource(),
     )
     ..registerLazySingleton<TodayRemoteDataSource>(
       () => const PendingTodayRemoteDataSource(),

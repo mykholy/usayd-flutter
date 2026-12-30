@@ -9,6 +9,7 @@ import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/app_status/data/datasources/app_status_local_store.dart';
 import '../../features/app_status/data/datasources/app_status_remote_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../../features/booking/data/datasources/booking_remote_data_source.dart';
 import '../../features/chat/data/datasources/chat_remote_data_source.dart';
 import '../../features/chat/domain/chat_media_picker.dart';
 import '../../features/chat/domain/chat_playback.dart';
@@ -41,6 +42,7 @@ import 'fixture_activation_data_source.dart';
 import 'fixture_app_status_data_source.dart';
 import 'fixture_auth_data_source.dart';
 import 'fixture_billing_data_source.dart';
+import 'fixture_booking_data_source.dart';
 import 'fixture_chat_data_source.dart';
 import 'fixture_chat_media_picker.dart';
 import 'fixture_chat_playback.dart';
@@ -135,6 +137,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
         FixtureTodayDataSource(s, time),
       )
       ..registerSingleton<LessonChangeRemoteDataSource>(lessonChanges)
+      ..registerSingleton<BookingRemoteDataSource>(
+        FixtureBookingDataSource(s, time),
+      )
       ..registerSingleton<ScheduleRemoteDataSource>(
         FixtureScheduleDataSource(s, time, lessonChanges.changes),
       )
