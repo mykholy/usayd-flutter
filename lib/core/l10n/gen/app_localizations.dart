@@ -5822,6 +5822,582 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get guardianInvDone;
 
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get tcTitle;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Learner’s video'**
+  String get tcLearnerVideo;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection: good'**
+  String get tcQuality;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson time {time}'**
+  String tcElapsed(String time);
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'End lesson'**
+  String get tcEnd;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'End the lesson and write the report?'**
+  String get tcEndConfirm;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave now? Your marks and notes will be lost.'**
+  String get tcLeaveConfirm;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson plan'**
+  String get tcPlan;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s range'**
+  String get tcToday;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous range'**
+  String get tcPrevious;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Next range'**
+  String get tcNext;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an ayah, then the kind of mistake'**
+  String get tcChooseAyah;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {number}'**
+  String tcAyah(String number);
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, tajweed{Tajweed} other{Memorization}}'**
+  String tcMistake(String kind);
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes marked'**
+  String get tcMarks;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get tcNoMarks;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{surah}, ayah {number}'**
+  String tcPlace(String surah, String number);
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get tcRemove;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick notes'**
+  String get tcNotes;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework draft'**
+  String get tcHomework;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework: {text}'**
+  String tcHomeworkLine(String text);
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get tcRecord;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get tcStopRecording;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'The report was not prepared. Try again.'**
+  String get tcNotSaved;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifTitle;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{filter, select, lessons{Lessons} homework{Homework} messages{Messages} competitions{Competitions} account{Account} other{All}}'**
+  String notifFilter(String filter);
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get notifEarlier;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notifMarkAll;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get notifDismiss;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications here'**
+  String get notifEmpty;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get notifMore;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get notifNew;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not go through. Try again.'**
+  String get notifFailed;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread} other{{shown} unread}}'**
+  String notifUnread(int count, String shown);
+
+  /// COPY-PENDING (USYD-760): notification centre group heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get notifToday;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, lessonReminders{Lesson reminders} homework{Homework} teacherMessages{Teacher messages} reports{Reports} competitions{Competitions} other{Product news}}'**
+  String notifTopic(String topic);
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me before the lesson'**
+  String get notifLead;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes before'**
+  String notifLeadMinutes(String minutes);
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get notifPush;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get notifQuiet;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} time'**
+  String notifQuietZone(String city);
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get notifQuietFrom;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get notifQuietTo;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends the next day'**
+  String get notifQuietNextDay;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different times'**
+  String get notifQuietSame;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notifSettingsLink;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{permission, select, microphone{Microphone} camera{Camera} other{Notifications}}'**
+  String permissionName(String permission);
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, granted{Allowed} denied{Not allowed} notAsked{Not asked yet} other{Cannot be checked in this version}}'**
+  String permissionState(String state);
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{permission, select, microphone{So your teacher can hear you.} camera{So your teacher can see you.} other{To remind you of lessons.}}'**
+  String permissionWhy(String permission);
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'Open system settings'**
+  String get permissionsOpenSettings;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your device settings to change this.'**
+  String get permissionsOpenFailed;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, export{Request my data} other{Request account deletion}}'**
+  String privacyAsk(String kind);
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, export{Your data request was received.} other{Your deletion request was received.}}'**
+  String privacyReceived(String kind);
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'This sends a request. Nothing changes in your account now.'**
+  String get privacyAskBody;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get privacySend;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your guardian to make data requests for you.'**
+  String get privacyChild;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'The privacy policy will be linked here.'**
+  String get privacyPolicySoon;
+
+  /// COPY-PENDING (USYD-760): consent status a minor sees; wording is the owner’s. No reason is shown for a no.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian consent'**
+  String get privacyConsentTitle;
+
+  /// COPY-PENDING (USYD-760): consent status a minor sees; wording is the owner’s. No reason is shown for a no.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, pending{Waiting for your guardian to answer.} approved{Your guardian agreed.} declined{Your guardian has not agreed for now.} expired{The request to your guardian expired.} other{No request has been sent to your guardian yet.}}'**
+  String privacyConsent(String status);
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get bookLesson;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min · {credits, plural, =1{1 credit} other{{credits} credits}}'**
+  String bookLength(int minutes, int credits);
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No lesson credits left} =1{1 lesson credit left} other{{count} lesson credits left}}'**
+  String bookCreditsLeft(int count);
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get bookDay;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get bookTime;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher: {time}'**
+  String bookTeacherTime(String time);
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'No free times in the coming days.'**
+  String get bookNoSlot;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'That time was just taken. Choose another.'**
+  String get bookSlotTaken;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough lesson credits for this lesson.'**
+  String get bookNoCredits;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your guardian to add lessons.'**
+  String get bookAskGuardian;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get bookSeePlans;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get bookReview;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your booking'**
+  String get bookReviewTitle;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm booking'**
+  String get bookConfirm;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the time'**
+  String get bookChange;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not book it. Try again.'**
+  String get bookFailed;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lesson is booked'**
+  String get bookDone;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get bookAddCalendar;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{outcome, select, added{Added to your calendar.} denied{Calendar access was not allowed.} unavailable{The calendar cannot be reached from this app yet.} other{We could not add it to your calendar.}}'**
+  String bookCalendar(String outcome);
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to my schedule'**
+  String get bookToSchedule;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a lesson'**
+  String get bookTitle;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Search teachers'**
+  String get teachersSearch;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'No teacher matches. Try fewer filters.'**
+  String get teachersNoMatch;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Next free time: {time}'**
+  String teachersNextSlot(String time);
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed'**
+  String get teachersTajweed;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorization'**
+  String get teachersHifz;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Ijazah'**
+  String get teachersIjazah;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Female teacher'**
+  String get teachersFemale;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Male teacher'**
+  String get teachersMale;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get teachersArabic;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get teachersEnglish;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Free this week'**
+  String get teachersThisWeek;
+
+  /// COPY-PENDING (USYD-761): plan comparison copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare plans'**
+  String get plansCompare;
+
+  /// COPY-PENDING (USYD-761): plan comparison copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons a month'**
+  String get plansLessonsPerMonth;
+
+  /// COPY-PENDING (USYD-761): plan comparison copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes per lesson'**
+  String get plansMinutes;
+
+  /// COPY-PENDING (USYD-761): plan comparison copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get plansPrice;
+
+  /// COPY-PENDING (USYD-761): plan comparison copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Common questions'**
+  String get plansFaq;
+
   /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
   ///
   /// In en, this message translates to:

@@ -31,6 +31,12 @@ void _registerRepositories() {
     ..registerLazySingleton<RecoveryRepository>(
       () => RecoveryRepositoryImpl(sl()),
     )
+    ..registerLazySingleton<BookingRepository>(
+      () => BookingRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<TeacherSessionRepository>(
+      () => TeacherSessionRepositoryImpl(sl()),
+    )
     ..registerLazySingleton<TodayRepository>(() => TodayRepositoryImpl(sl()))
     ..registerLazySingleton<ScheduleRepository>(
       () => ScheduleRepositoryImpl(sl()),
@@ -58,5 +64,14 @@ void _registerRepositories() {
     )
     ..registerLazySingleton<ChatRepository>(
       () => ChatRepositoryImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<NotificationsRepository>(
+      () => NotificationsRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<NotificationSettingsRepository>(
+      () => NotificationSettingsRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<PrivacyRepository>(
+      () => PrivacyRepositoryImpl(sl()),
     );
 }

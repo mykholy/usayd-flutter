@@ -5,6 +5,7 @@ import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/app_status/data/datasources/app_status_local_store.dart';
 import '../../features/app_status/data/datasources/app_status_remote_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../../features/booking/data/datasources/booking_remote_data_source.dart';
 import '../../features/chat/data/datasources/chat_media_picker_unavailable.dart';
 import '../../features/chat/data/datasources/chat_playback_unavailable.dart';
 import '../../features/chat/data/datasources/chat_recorder_unavailable.dart';
@@ -21,9 +22,14 @@ import '../../features/guardian/data/datasources/guardian_remote_data_source.dar
 import '../../features/kids/data/datasources/kids_remote_data_source.dart';
 import '../../features/kids/domain/repositories/kids_repository.dart';
 import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
+import '../../features/notifications/data/datasources/notification_settings_remote_data_source.dart';
+import '../../features/notifications/data/datasources/notifications_remote_data_source.dart';
 import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
 import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
+import '../../features/privacy/data/datasources/privacy_remote_data_source.dart';
+import '../../features/privacy/data/unavailable_device_permissions.dart';
+import '../../features/privacy/domain/device_permissions.dart';
 import '../../features/recovery/data/datasources/recovery_remote_data_source.dart';
 import '../../features/schedule/data/datasources/lesson_change_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
@@ -36,6 +42,7 @@ import '../../features/subscription/data/url_invoice_opener.dart';
 import '../../features/subscription/domain/invoice_opener.dart';
 import '../../features/subscription/domain/repositories/lesson_calendar.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
+import '../../features/teacher_classroom/data/datasources/teacher_session_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import '../app_info/app_gate_http_client.dart';
 import '../app_info/store_launcher.dart';
@@ -124,6 +131,12 @@ void registerProductionDataSources(GetIt sl) {
     ..registerLazySingleton<RecoveryRemoteDataSource>(
       () => const PendingRecoveryRemoteDataSource(),
     )
+    ..registerLazySingleton<BookingRemoteDataSource>(
+      () => const PendingBookingRemoteDataSource(),
+    )
+    ..registerLazySingleton<TeacherSessionRemoteDataSource>(
+      () => const PendingTeacherSessionRemoteDataSource(),
+    )
     ..registerLazySingleton<TodayRemoteDataSource>(
       () => const PendingTodayRemoteDataSource(),
     )
@@ -153,6 +166,18 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<KidsRemoteDataSource>(
       () => const PendingKidsRemoteDataSource(),
+    )
+    ..registerLazySingleton<NotificationsRemoteDataSource>(
+      () => const PendingNotificationsRemoteDataSource(),
+    )
+    ..registerLazySingleton<NotificationSettingsRemoteDataSource>(
+      () => const PendingNotificationSettingsRemoteDataSource(),
+    )
+    ..registerLazySingleton<PrivacyRemoteDataSource>(
+      () => const PendingPrivacyRemoteDataSource(),
+    )
+    ..registerLazySingleton<DevicePermissions>(
+      () => const UnavailableDevicePermissions(),
     )
     ..registerLazySingleton<ChatRemoteDataSource>(
       () => const PendingChatRemoteDataSource(),
