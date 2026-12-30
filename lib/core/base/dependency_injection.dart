@@ -19,6 +19,8 @@ import '../../features/auth/presentation/cubits/session_cubit.dart';
 import '../../features/auth/presentation/view_models/login_view_model.dart';
 import '../../features/auth/presentation/view_models/otp_view_model.dart';
 import '../../features/auth/presentation/view_models/register_view_model.dart';
+import '../../features/booking/data/repositories/booking_repository_impl.dart';
+import '../../features/booking/domain/repositories/booking_repository.dart';
 import '../../features/chat/data/repositories/chat_repository_impl.dart';
 import '../../features/chat/domain/chat_outbox.dart';
 import '../../features/chat/domain/repositories/chat_repository.dart';
