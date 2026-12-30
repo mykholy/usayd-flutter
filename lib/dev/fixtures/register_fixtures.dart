@@ -38,6 +38,7 @@ import '../../features/subscription/data/url_invoice_opener.dart';
 import '../../features/subscription/domain/invoice_opener.dart';
 import '../../features/subscription/domain/repositories/lesson_calendar.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
+import '../../features/teacher_classroom/data/datasources/teacher_session_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import 'fixture_activation_data_source.dart';
 import 'fixture_app_status_data_source.dart';
@@ -61,6 +62,7 @@ import 'fixture_scenario.dart';
 import 'fixture_session_data_sources.dart';
 import 'fixture_subscription_data_source.dart';
 import 'fixture_teacher_consultation_data_source.dart';
+import 'fixture_teacher_session_data_source.dart';
 import 'fixture_time.dart';
 
 /// Binds SAMPLE data sources (dev flavor, tests, goldens). [device] is the
@@ -139,6 +141,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
         FixtureTodayDataSource(s, time),
       )
       ..registerSingleton<LessonChangeRemoteDataSource>(lessonChanges)
+      ..registerSingleton<TeacherSessionRemoteDataSource>(
+        FixtureTeacherSessionDataSource(s),
+      )
       ..registerSingleton<ScheduleRemoteDataSource>(
         FixtureScheduleDataSource(s, time, lessonChanges.changes),
       )

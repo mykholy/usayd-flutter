@@ -113,6 +113,8 @@ import '../../features/teacher/domain/usecases/publish_report_usecase.dart';
 import '../../features/teacher/domain/usecases/save_local_report_draft_usecase.dart';
 import '../../features/teacher/presentation/view_models/teacher_report_view_model.dart';
 import '../../features/teacher/presentation/view_models/teacher_today_view_model.dart';
+import '../../features/teacher_classroom/data/repositories/teacher_session_repository_impl.dart';
+import '../../features/teacher_classroom/domain/repositories/teacher_session_repository.dart';
 import '../../features/today/data/repositories/today_repository_impl.dart';
 import '../../features/today/domain/repositories/today_repository.dart';
 import '../../features/today/domain/usecases/get_today_usecase.dart';

@@ -83,6 +83,11 @@ abstract final class AppRoute {
   // Teacher shell.
   static const teacher = '/teacher';
   static String teacherReport(String lessonId) => '/teacher/report/$lessonId';
+
+  /// The teacher's live lesson (UX-TEACHER-006), behind
+  /// `teacher_classroom_v1`.
+  static String teacherLive(String lessonId) =>
+      '/teacher/lesson/$lessonId/classroom';
   static const teacherReportDue = '/teacher/report/due';
   static const teacherSettings = '/teacher/settings';
 
