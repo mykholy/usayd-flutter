@@ -3815,4 +3815,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get plansFaq => 'أسئلة شائعة';
+
+  @override
+  String get recoverTitle => 'استعادة كلمة المرور';
+
+  @override
+  String get recoverIntro =>
+      'أدخل البريد الإلكتروني أو رقم الجوال الذي سجّلت به.';
+
+  @override
+  String get recoverContact => 'البريد الإلكتروني أو رقم الجوال';
+
+  @override
+  String get recoverSend => 'إرسال الرمز';
+
+  @override
+  String recoverSent(String contact) {
+    return 'إذا كان هناك حساب يستخدم $contact فقد أرسلنا له رمزًا.';
+  }
+
+  @override
+  String get recoverResend => 'إرسال الرمز مرة أخرى';
+
+  @override
+  String get recoverNewPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get recoverSave => 'حفظ كلمة المرور';
+
+  @override
+  String get recoverDone =>
+      'تم تغيير كلمة المرور. سجّل الدخول بالكلمة الجديدة.';
+
+  @override
+  String get recoverToSignIn => 'العودة لتسجيل الدخول';
+
+  @override
+  String get recoverContactInvalid =>
+      'تحقق من البريد الإلكتروني أو رقم الجوال.';
+
+  @override
+  String get recoverCodeWrong => 'الرمز غير صحيح.';
+
+  @override
+  String get recoverCodeExpired => 'انتهت صلاحية الرمز. اطلب رمزًا جديدًا.';
+
+  @override
+  String get recoverTooMany => 'محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.';
+
+  @override
+  String get recoverFailed => 'حدث خطأ. حاول مرة أخرى.';
 }

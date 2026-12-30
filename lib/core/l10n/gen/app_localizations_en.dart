@@ -3829,4 +3829,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plansFaq => 'Common questions';
+
+  @override
+  String get recoverTitle => 'Reset your password';
+
+  @override
+  String get recoverIntro =>
+      'Enter the e-mail or phone number you signed up with.';
+
+  @override
+  String get recoverContact => 'E-mail or phone number';
+
+  @override
+  String get recoverSend => 'Send the code';
+
+  @override
+  String recoverSent(String contact) {
+    return 'If an account uses $contact, we sent it a code.';
+  }
+
+  @override
+  String get recoverResend => 'Send the code again';
+
+  @override
+  String get recoverNewPassword => 'New password';
+
+  @override
+  String get recoverSave => 'Save the password';
+
+  @override
+  String get recoverDone =>
+      'Your password was changed. Sign in with the new one.';
+
+  @override
+  String get recoverToSignIn => 'Back to sign in';
+
+  @override
+  String get recoverContactInvalid => 'Check the e-mail or phone number.';
+
+  @override
+  String get recoverCodeWrong => 'That code is not right.';
+
+  @override
+  String get recoverCodeExpired => 'The code expired. Ask for a new one.';
+
+  @override
+  String get recoverTooMany => 'Too many tries. Wait a little and try again.';
+
+  @override
+  String get recoverFailed => 'Something went wrong. Try again.';
 }

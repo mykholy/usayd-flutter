@@ -1049,5 +1049,20 @@
   "plansLessonsPerMonth": "الحصص في الشهر",
   "plansMinutes": "دقائق كل حصة",
   "plansPrice": "السعر",
-  "plansFaq": "أسئلة شائعة"
+  "plansFaq": "أسئلة شائعة",
+  "recoverTitle": "استعادة كلمة المرور",
+  "recoverIntro": "أدخل البريد الإلكتروني أو رقم الجوال الذي سجّلت به.",
+  "recoverContact": "البريد الإلكتروني أو رقم الجوال",
+  "recoverSend": "إرسال الرمز",
+  "recoverSent": "إذا كان هناك حساب يستخدم {contact} فقد أرسلنا له رمزًا.",
+  "recoverResend": "إرسال الرمز مرة أخرى",
+  "recoverNewPassword": "كلمة المرور الجديدة",
+  "recoverSave": "حفظ كلمة المرور",
+  "recoverDone": "تم تغيير كلمة المرور. سجّل الدخول بالكلمة الجديدة.",
+  "recoverToSignIn": "العودة لتسجيل الدخول",
+  "recoverContactInvalid": "تحقق من البريد الإلكتروني أو رقم الجوال.",
+  "recoverCodeWrong": "الرمز غير صحيح.",
+  "recoverCodeExpired": "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.",
+  "recoverTooMany": "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.",
+  "recoverFailed": "حدث خطأ. حاول مرة أخرى."
 }

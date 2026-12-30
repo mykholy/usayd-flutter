@@ -28,6 +28,9 @@ void _registerRepositories() {
     ..registerLazySingleton<LessonChangeRepository>(
       () => LessonChangeRepositoryImpl(sl()),
     )
+    ..registerLazySingleton<RecoveryRepository>(
+      () => RecoveryRepositoryImpl(sl()),
+    )
     ..registerLazySingleton<BookingRepository>(
       () => BookingRepositoryImpl(sl()),
     )

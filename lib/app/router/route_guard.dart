@@ -33,6 +33,7 @@ abstract final class RouteGuard {
       location == AppRoute.auth ||
       location == AppRoute.register ||
       location == AppRoute.verify ||
+      location == AppRoute.recover ||
       location.startsWith('/web/');
 
   /// The guardian screens: an invitation by link, and the guardian's
@@ -50,6 +51,7 @@ abstract final class RouteGuard {
       location.startsWith('/subscribe/') ||
       location == AppRoute.appStyle ||
       location == AppRoute.region ||
+      location == AppRoute.recover ||
       location == AppRoute.notifications ||
       location == AppRoute.notificationSettings ||
       location == AppRoute.permissions ||

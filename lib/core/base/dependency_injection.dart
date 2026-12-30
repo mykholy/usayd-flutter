@@ -82,6 +82,8 @@ import '../../features/preferences/presentation/view_models/region_view_model.da
 import '../../features/privacy/data/repositories/privacy_repository_impl.dart';
 import '../../features/privacy/domain/repositories/privacy_repository.dart';
 import '../../features/privacy/presentation/view_models/privacy_view_model.dart';
+import '../../features/recovery/data/repositories/recovery_repository_impl.dart';
+import '../../features/recovery/domain/repositories/recovery_repository.dart';
 import '../../features/schedule/data/repositories/lesson_change_repository_impl.dart';
 import '../../features/schedule/data/repositories/schedule_repository_impl.dart';
 import '../../features/schedule/domain/repositories/lesson_change_repository.dart';

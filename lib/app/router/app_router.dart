@@ -41,6 +41,7 @@ import '../../features/preferences/presentation/app_style_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';
 import '../../features/privacy/presentation/permissions_screen.dart';
 import '../../features/privacy/presentation/privacy_screen.dart';
+import '../../features/recovery/presentation/recovery_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/subscription/presentation/activation_screen.dart';

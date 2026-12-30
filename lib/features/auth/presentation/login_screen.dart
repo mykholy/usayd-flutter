@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/base/dependency_injection.dart';
 import '../../../core/blocs/generic_cubit/generic_cubit.dart';
 import '../../../core/common/models/failure.dart';
+import '../../../core/config/feature_flags.dart';
 import '../../../core/constants/asset_paths.dart';
 import '../../../core/contracts/user_profile.dart';
 import '../../../core/design_system/design_system.dart';
