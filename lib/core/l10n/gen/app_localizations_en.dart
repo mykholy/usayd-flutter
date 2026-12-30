@@ -3423,6 +3423,274 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianInvDone => 'Done';
 
   @override
+  String get tcTitle => 'Lesson';
+
+  @override
+  String get tcLearnerVideo => 'Learner’s video';
+
+  @override
+  String get tcQuality => 'Connection: good';
+
+  @override
+  String tcElapsed(String time) {
+    return 'Lesson time $time';
+  }
+
+  @override
+  String get tcEnd => 'End lesson';
+
+  @override
+  String get tcEndConfirm => 'End the lesson and write the report?';
+
+  @override
+  String get tcLeaveConfirm => 'Leave now? Your marks and notes will be lost.';
+
+  @override
+  String get tcPlan => 'Lesson plan';
+
+  @override
+  String get tcToday => 'Today’s range';
+
+  @override
+  String get tcPrevious => 'Previous range';
+
+  @override
+  String get tcNext => 'Next range';
+
+  @override
+  String get tcChooseAyah => 'Choose an ayah, then the kind of mistake';
+
+  @override
+  String tcAyah(String number) {
+    return 'Ayah $number';
+  }
+
+  @override
+  String tcMistake(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'tajweed': 'Tajweed',
+      'other': 'Memorization',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tcMarks => 'Mistakes marked';
+
+  @override
+  String get tcNoMarks => 'None yet';
+
+  @override
+  String tcPlace(String surah, String number) {
+    return '$surah, ayah $number';
+  }
+
+  @override
+  String get tcRemove => 'Remove';
+
+  @override
+  String get tcNotes => 'Quick notes';
+
+  @override
+  String get tcHomework => 'Homework draft';
+
+  @override
+  String tcHomeworkLine(String text) {
+    return 'Homework: $text';
+  }
+
+  @override
+  String get tcRecord => 'Record';
+
+  @override
+  String get tcStopRecording => 'Stop recording';
+
+  @override
+  String get tcNotSaved => 'The report was not prepared. Try again.';
+
+  @override
+  String get notifTitle => 'Notifications';
+
+  @override
+  String notifFilter(String filter) {
+    String _temp0 = intl.Intl.selectLogic(filter, {
+      'lessons': 'Lessons',
+      'homework': 'Homework',
+      'messages': 'Messages',
+      'competitions': 'Competitions',
+      'account': 'Account',
+      'other': 'All',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notifEarlier => 'Earlier';
+
+  @override
+  String get notifMarkAll => 'Mark all read';
+
+  @override
+  String get notifDismiss => 'Dismiss';
+
+  @override
+  String get notifEmpty => 'No notifications here';
+
+  @override
+  String get notifMore => 'Show more';
+
+  @override
+  String get notifNew => 'New';
+
+  @override
+  String get notifFailed => 'That did not go through. Try again.';
+
+  @override
+  String notifUnread(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown unread',
+      one: '1 unread',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifToday => 'Today';
+
+  @override
+  String notifTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'lessonReminders': 'Lesson reminders',
+      'homework': 'Homework',
+      'teacherMessages': 'Teacher messages',
+      'reports': 'Reports',
+      'competitions': 'Competitions',
+      'other': 'Product news',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notifLead => 'Remind me before the lesson';
+
+  @override
+  String notifLeadMinutes(String minutes) {
+    return '$minutes minutes before';
+  }
+
+  @override
+  String get notifPush => 'Push notifications';
+
+  @override
+  String get notifQuiet => 'Quiet hours';
+
+  @override
+  String notifQuietZone(String city) {
+    return '$city time';
+  }
+
+  @override
+  String get notifQuietFrom => 'From';
+
+  @override
+  String get notifQuietTo => 'To';
+
+  @override
+  String get notifQuietNextDay => 'Ends the next day';
+
+  @override
+  String get notifQuietSame => 'Choose two different times';
+
+  @override
+  String get notifSettingsLink => 'Notification settings';
+
+  @override
+  String permissionName(String permission) {
+    String _temp0 = intl.Intl.selectLogic(permission, {
+      'microphone': 'Microphone',
+      'camera': 'Camera',
+      'other': 'Notifications',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String permissionState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'granted': 'Allowed',
+      'denied': 'Not allowed',
+      'notAsked': 'Not asked yet',
+      'other': 'Cannot be checked in this version',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String permissionWhy(String permission) {
+    String _temp0 = intl.Intl.selectLogic(permission, {
+      'microphone': 'So your teacher can hear you.',
+      'camera': 'So your teacher can see you.',
+      'other': 'To remind you of lessons.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get permissionsOpenSettings => 'Open system settings';
+
+  @override
+  String get permissionsOpenFailed =>
+      'Open your device settings to change this.';
+
+  @override
+  String privacyAsk(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'export': 'Request my data',
+      'other': 'Request account deletion',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyReceived(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'export': 'Your data request was received.',
+      'other': 'Your deletion request was received.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyAskBody =>
+      'This sends a request. Nothing changes in your account now.';
+
+  @override
+  String get privacySend => 'Send request';
+
+  @override
+  String get privacyChild => 'Ask your guardian to make data requests for you.';
+
+  @override
+  String get privacyPolicySoon => 'The privacy policy will be linked here.';
+
+  @override
+  String get privacyConsentTitle => 'Guardian consent';
+
+  @override
+  String privacyConsent(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'pending': 'Waiting for your guardian to answer.',
+      'approved': 'Your guardian agreed.',
+      'declined': 'Your guardian has not agreed for now.',
+      'expired': 'The request to your guardian expired.',
+      'other': 'No request has been sent to your guardian yet.',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get bookLesson => 'Lesson';
 
   @override
