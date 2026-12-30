@@ -4,8 +4,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/base/dependency_injection.dart';
 import '../../../../core/blocs/app_preferences_cubit/app_preferences_cubit.dart';
 import '../../../../core/common/join_window.dart';
+import '../../../../core/config/feature_flags.dart';
 import '../../../../core/contracts/learning_models.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/routing/app_route.dart';
@@ -69,9 +71,11 @@ class _NextLessonChipState extends State<NextLessonChip> {
     final teacher = context.read<SessionCubit>().state.data.isTeacher;
     unawaited(
       context.push(
-        teacher
-            ? AppRoute.web(WebDestination.teacherClassroom)
-            : AppRoute.classroom(b.lessonId ?? b.id),
+        !teacher
+            ? AppRoute.classroom(b.lessonId ?? b.id)
+            : sl<FeatureFlags>().teacherClassroomV1
+            ? AppRoute.teacherLive(b.lessonId ?? b.id)
+            : AppRoute.web(WebDestination.teacherClassroom),
       ),
     );
   }

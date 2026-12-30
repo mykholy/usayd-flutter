@@ -24,6 +24,13 @@ abstract final class AppRoute {
   static const appStyle = '/settings/app-style';
   static const region = '/settings/region';
 
+  /// Notification preferences (USYD-760), behind `notificationsV1`.
+  static const notificationSettings = '/settings/notifications';
+
+  /// Device permissions and privacy (USYD-760), behind `privacySettingsV1`.
+  static const permissions = '/settings/permissions';
+  static const privacy = '/settings/privacy';
+
   /// My subscription and billing (USYD-779). Learners only, behind
   /// `checkoutV1`; Kids and teachers are sent home by the route guard.
   static const billing = '/settings/subscription';
@@ -72,6 +79,9 @@ abstract final class AppRoute {
   /// The guardian's children and what they agreed to (USYD-783).
   static const guardianChildren = '/guardian/children';
 
+  /// The inbox behind the bell (USYD-760), behind `notificationsV1`.
+  static const notifications = '/notifications';
+
   /// Learner–teacher chat (USYD-756), behind `chatV1`.
   static const messages = '/messages';
   static String chatThread(String conversationId) =>
@@ -80,6 +90,11 @@ abstract final class AppRoute {
   // Teacher shell.
   static const teacher = '/teacher';
   static String teacherReport(String lessonId) => '/teacher/report/$lessonId';
+
+  /// The teacher's live lesson (UX-TEACHER-006), behind
+  /// `teacher_classroom_v1`.
+  static String teacherLive(String lessonId) =>
+      '/teacher/lesson/$lessonId/classroom';
   static const teacherReportDue = '/teacher/report/due';
   static const teacherSettings = '/teacher/settings';
 

@@ -38,13 +38,17 @@ class _ControlsRow extends StatelessWidget {
             label: l10n.classroomReader,
             onPressed: stage.onOpenReader,
           ),
-          _ControlButton(
-            icon: UsaydIcons.hand,
-            label: l10n.classroomRaiseHand,
-            toggled: stage.handRaised,
-            onPressed: stage.onToggleHand,
+          if (stage.onToggleHand case final toggleHand?)
+            _ControlButton(
+              icon: UsaydIcons.hand,
+              label: l10n.classroomRaiseHand,
+              toggled: stage.handRaised,
+              onPressed: toggleHand,
+            ),
+          _LeaveButton(
+            label: stage.leaveLabel ?? l10n.classroomLeave,
+            onPressed: stage.onLeave,
           ),
-          _LeaveButton(label: l10n.classroomLeave, onPressed: stage.onLeave),
         ],
       ),
     );
