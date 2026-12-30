@@ -21,6 +21,7 @@ import '../../subscription/presentation/view_models/plan_sheet_view_model.dart';
 import '../domain/entities/today_entities.dart';
 import 'view_models/today_view_model.dart';
 import 'widgets/home_showcase.dart';
+import 'widgets/plan_compare.dart';
 
 /// UX-MOBILE-018 · all plans: the same night header as Today, then every plan
 /// as an animated card, the learner's usage and what every plan includes.
@@ -134,6 +135,11 @@ class _PlansScreenState extends State<PlansScreen> {
                       onPressed: change,
                     ),
                   const PlanIncludesCard(),
+                  if (sl<FeatureFlags>().checkoutV1)
+                    PlanCompare(
+                      plans: view.plans,
+                      questions: view.planQuestions,
+                    ),
                 ],
               );
             },

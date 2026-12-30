@@ -28,6 +28,13 @@ List<RouteBase> _rootRoutes(
     (s) => ClassroomScreen(lessonId: s.pathParameters['id']!),
     parent: root,
   ),
+  if (flags.teacherClassroomV1)
+    _screen(
+      '/teacher/lesson/:lessonId/classroom',
+      'UX-TEACHER-006',
+      (s) => TeacherClassroomScreen(lessonId: s.pathParameters['lessonId']!),
+      parent: root,
+    ),
   _screen(
     '/exam/:attemptId',
     'UX-MOBILE-007',
@@ -126,6 +133,13 @@ List<RouteBase> _rootRoutes(
     (_) => const ChildMoneyGate(child: ActivationScreen()),
     parent: root,
   ),
+  if (flags.bookingV1)
+    _screen(
+      '/book/:teacherId',
+      'UX-LEARNER-008',
+      (s) => BookingScreen(teacherId: s.pathParameters['teacherId']!),
+      parent: root,
+    ),
   _screen(
     AppRoute.teachers,
     'UX-MOBILE-016',
@@ -166,6 +180,36 @@ List<RouteBase> _rootRoutes(
       (s) => GuardianInvitationScreen(token: s.pathParameters['token']!),
       parent: root,
     ),
+  if (flags.notificationsV1) ...[
+    _screen(
+      AppRoute.notifications,
+      'UX-LEARNER-030',
+      (_) => const NotificationsScreen(),
+      parent: root,
+    ),
+    _screen(
+      AppRoute.notificationSettings,
+      // No approved screen id yet, and route names must be unique.
+      'NOTIFICATION-PREFERENCES',
+      (_) => const NotificationSettingsScreen(),
+      parent: root,
+    ),
+  ],
+  if (flags.privacySettingsV1) ...[
+    // No approved screen ids yet.
+    _screen(
+      AppRoute.permissions,
+      'DEVICE-PERMISSIONS',
+      (_) => const PermissionsScreen(),
+      parent: root,
+    ),
+    _screen(
+      AppRoute.privacy,
+      'PRIVACY-DATA',
+      (_) => const PrivacyScreen(),
+      parent: root,
+    ),
+  ],
   if (flags.chatV1) ...[
     _screen(
       AppRoute.messages,
