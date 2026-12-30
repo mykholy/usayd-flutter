@@ -3421,4 +3421,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianInvDone => 'Done';
+
+  @override
+  String get tcTitle => 'Lesson';
+
+  @override
+  String get tcLearnerVideo => 'Learner’s video';
+
+  @override
+  String get tcQuality => 'Connection: good';
+
+  @override
+  String tcElapsed(String time) {
+    return 'Lesson time $time';
+  }
+
+  @override
+  String get tcEnd => 'End lesson';
+
+  @override
+  String get tcEndConfirm => 'End the lesson and write the report?';
+
+  @override
+  String get tcLeaveConfirm => 'Leave now? Your marks and notes will be lost.';
+
+  @override
+  String get tcPlan => 'Lesson plan';
+
+  @override
+  String get tcToday => 'Today’s range';
+
+  @override
+  String get tcPrevious => 'Previous range';
+
+  @override
+  String get tcNext => 'Next range';
+
+  @override
+  String get tcChooseAyah => 'Choose an ayah, then the kind of mistake';
+
+  @override
+  String tcAyah(String number) {
+    return 'Ayah $number';
+  }
+
+  @override
+  String tcMistake(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'tajweed': 'Tajweed',
+      'other': 'Memorization',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tcMarks => 'Mistakes marked';
+
+  @override
+  String get tcNoMarks => 'None yet';
+
+  @override
+  String tcPlace(String surah, String number) {
+    return '$surah, ayah $number';
+  }
+
+  @override
+  String get tcRemove => 'Remove';
+
+  @override
+  String get tcNotes => 'Quick notes';
+
+  @override
+  String get tcHomework => 'Homework draft';
+
+  @override
+  String tcHomeworkLine(String text) {
+    return 'Homework: $text';
+  }
+
+  @override
+  String get tcRecord => 'Record';
+
+  @override
+  String get tcStopRecording => 'Stop recording';
+
+  @override
+  String get tcNotSaved => 'The report was not prepared. Try again.';
 }
