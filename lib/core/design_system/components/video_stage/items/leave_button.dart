@@ -38,9 +38,11 @@ class _LeaveButton extends StatelessWidget {
                     size: UsaydSize.iconM,
                     color: c.onErr,
                   ),
-                  Text(
-                    label,
-                    style: context.type.labelS.copyWith(color: c.onErr),
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: context.type.labelS.copyWith(color: c.onErr),
+                    ),
                   ),
                 ],
               ),

@@ -40,6 +40,7 @@ import '../../features/subscription/data/url_invoice_opener.dart';
 import '../../features/subscription/domain/invoice_opener.dart';
 import '../../features/subscription/domain/repositories/lesson_calendar.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
+import '../../features/teacher_classroom/data/datasources/teacher_session_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import '../app_info/app_gate_http_client.dart';
 import '../app_info/store_launcher.dart';
@@ -124,6 +125,9 @@ void registerProductionDataSources(GetIt sl) {
     ..registerLazySingleton<InvoiceOpener>(UrlInvoiceOpener.new)
     ..registerLazySingleton<LessonChangeRemoteDataSource>(
       () => const PendingLessonChangeRemoteDataSource(),
+    )
+    ..registerLazySingleton<TeacherSessionRemoteDataSource>(
+      () => const PendingTeacherSessionRemoteDataSource(),
     )
     ..registerLazySingleton<TodayRemoteDataSource>(
       () => const PendingTodayRemoteDataSource(),

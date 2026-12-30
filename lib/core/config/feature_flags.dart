@@ -15,6 +15,7 @@ class FeatureFlags {
     this.lessonChangesV1 = false,
     this.notificationsV1 = false,
     this.privacySettingsV1 = false,
+    this.teacherClassroomV1 = false,
   });
 
   /// Dev builds: show every designed experience; integrations stay off.
@@ -31,7 +32,8 @@ class FeatureFlags {
       checkoutV1 = true,
       lessonChangesV1 = true,
       notificationsV1 = true,
-      privacySettingsV1 = true;
+      privacySettingsV1 = true,
+      teacherClassroomV1 = true;
 
   /// `kids_mode` — Kids app style (D-35, D-36, D-37).
   /// Off → Professional mode for everyone.
@@ -84,6 +86,11 @@ class FeatureFlags {
   /// Device permissions and privacy screens (USYD-760). Off in production:
   /// the two Account rows do nothing, as before.
   final bool privacySettingsV1;
+
+  /// `teacher_classroom_v1` (USYD-764). The design is web-only, so the
+  /// native screen waits for the owner's sign-off. Off in production: the
+  /// web page stays.
+  final bool teacherClassroomV1;
 }
 
 /// Age bands for the default app style (D-35 proposal, remote config).

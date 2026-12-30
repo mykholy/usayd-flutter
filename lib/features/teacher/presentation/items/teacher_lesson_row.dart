@@ -41,8 +41,13 @@ class _TeacherLessonRow extends StatelessWidget {
               label: l10n.teacherStart,
               size: UsaydButtonSize.sm,
               variant: UsaydButtonVariant.accent,
-              onPressed: () =>
-                  context.push(AppRoute.web(WebDestination.teacherClassroom)),
+              onPressed: () => context.push(
+                sl<FeatureFlags>().teacherClassroomV1
+                    ? AppRoute.teacherLive(
+                        entry.booking.lessonId ?? entry.booking.id,
+                      )
+                    : AppRoute.web(WebDestination.teacherClassroom),
+              ),
             )
           : null,
     );
