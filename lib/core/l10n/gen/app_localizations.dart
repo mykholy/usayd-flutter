@@ -5821,6 +5821,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get guardianInvDone;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get tcTitle;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Learner’s video'**
+  String get tcLearnerVideo;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection: good'**
+  String get tcQuality;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson time {time}'**
+  String tcElapsed(String time);
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'End lesson'**
+  String get tcEnd;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'End the lesson and write the report?'**
+  String get tcEndConfirm;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave now? Your marks and notes will be lost.'**
+  String get tcLeaveConfirm;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson plan'**
+  String get tcPlan;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s range'**
+  String get tcToday;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous range'**
+  String get tcPrevious;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Next range'**
+  String get tcNext;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an ayah, then the kind of mistake'**
+  String get tcChooseAyah;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {number}'**
+  String tcAyah(String number);
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, tajweed{Tajweed} other{Memorization}}'**
+  String tcMistake(String kind);
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes marked'**
+  String get tcMarks;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get tcNoMarks;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{surah}, ayah {number}'**
+  String tcPlace(String surah, String number);
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get tcRemove;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick notes'**
+  String get tcNotes;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework draft'**
+  String get tcHomework;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Homework: {text}'**
+  String tcHomeworkLine(String text);
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get tcRecord;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get tcStopRecording;
+
+  /// COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'The report was not prepared. Try again.'**
+  String get tcNotSaved;
 }
 
 class _AppLocalizationsDelegate

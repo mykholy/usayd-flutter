@@ -26,6 +26,13 @@ List<RouteBase> _rootRoutes(
     (s) => ClassroomScreen(lessonId: s.pathParameters['id']!),
     parent: root,
   ),
+  if (flags.teacherClassroomV1)
+    _screen(
+      '/teacher/lesson/:lessonId/classroom',
+      'UX-TEACHER-006',
+      (s) => TeacherClassroomScreen(lessonId: s.pathParameters['lessonId']!),
+      parent: root,
+    ),
   _screen(
     '/exam/:attemptId',
     'UX-MOBILE-007',
