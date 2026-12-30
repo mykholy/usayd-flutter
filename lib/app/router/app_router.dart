@@ -49,6 +49,8 @@ import '../../features/subscription/presentation/billing_screen.dart';
 import '../../features/subscription/presentation/checkout_review_screen.dart';
 import '../../features/subscription/presentation/child_money_gate.dart';
 import '../../features/subscription/presentation/schedule_builder_screen.dart';
+import '../../features/support/presentation/support_screen.dart';
+import '../../features/support/presentation/ticket_screens.dart';
 import '../../features/teacher/presentation/teacher_report_screen.dart';
 import '../../features/teacher/presentation/teacher_today_screen.dart';
 import '../../features/teacher_classroom/presentation/teacher_classroom_screen.dart';
@@ -62,6 +64,7 @@ import 'cubit_listenable.dart';
 import 'route_guard.dart';
 import 'tab_shell.dart';
 
+part 'items/account_routes.dart';
 part 'items/kids_shell.dart';
 part 'items/learner_shell.dart';
 part 'items/root_routes.dart';
@@ -94,6 +97,11 @@ GoRouter buildAppRouter({
     redirect: (context, state) {
       final location = state.matchedLocation;
       final value = session.state.data;
+      // Every “Help & support” link asks for the web page; with `support_v1`
+      // the native help centre answers it (USYD-763).
+      if (flags.supportV1 && location == AppRoute.web(WebDestination.support)) {
+        return AppRoute.support;
+      }
       // A guardian link opened while signed out: sign in, then come back.
       // Signing out drops it, even from the link's own screen: whoever signs
       // in next on this device must not land on someone's invitation.

@@ -3878,4 +3878,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recoverFailed => 'Something went wrong. Try again.';
+
+  @override
+  String get supportReplyTime => 'We reply as soon as we can.';
+
+  @override
+  String get supportFaq => 'Common questions';
+
+  @override
+  String get supportSearch => 'Search the questions';
+
+  @override
+  String get supportNoMatch => 'No question matches.';
+
+  @override
+  String supportCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'lessons': 'Lessons',
+      'payments': 'Payments',
+      'technical': 'Technical',
+      'account': 'Account',
+      'other': 'Kids',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String supportStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'open': 'Open',
+      'waitingForYou': 'Waiting for you',
+      'other': 'Solved',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get supportContact => 'Contact us';
+
+  @override
+  String get supportTickets => 'My requests';
+
+  @override
+  String get supportNoTickets => 'You have no requests yet.';
+
+  @override
+  String get supportSignIn => 'Sign in to contact us and follow your requests.';
+
+  @override
+  String get supportAskGuardian => 'Ask your guardian to contact us for you.';
+
+  @override
+  String get supportSubject => 'Subject';
+
+  @override
+  String get supportMessage => 'Your message';
+
+  @override
+  String get supportSend => 'Send';
+
+  @override
+  String get supportFillBoth => 'Write a subject and a message.';
+
+  @override
+  String get supportNotSent => 'It was not sent. Try again.';
+
+  @override
+  String get supportReply => 'Reply';
+
+  @override
+  String get supportTeam => 'Support team';
+
+  @override
+  String get supportYou => 'You';
 }

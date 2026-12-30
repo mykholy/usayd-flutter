@@ -4321,5 +4321,91 @@
   "recoverFailed": "Something went wrong. Try again.",
   "@recoverFailed": {
     "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "supportReplyTime": "We reply as soon as we can.",
+  "@supportReplyTime": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportFaq": "Common questions",
+  "@supportFaq": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportSearch": "Search the questions",
+  "@supportSearch": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportNoMatch": "No question matches.",
+  "@supportNoMatch": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportCategory": "{category, select, lessons{Lessons} payments{Payments} technical{Technical} account{Account} other{Kids}}",
+  "@supportCategory": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "supportStatus": "{status, select, open{Open} waitingForYou{Waiting for you} other{Solved}}",
+  "@supportStatus": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "supportContact": "Contact us",
+  "@supportContact": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportTickets": "My requests",
+  "@supportTickets": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportNoTickets": "You have no requests yet.",
+  "@supportNoTickets": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportSignIn": "Sign in to contact us and follow your requests.",
+  "@supportSignIn": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportAskGuardian": "Ask your guardian to contact us for you.",
+  "@supportAskGuardian": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportSubject": "Subject",
+  "@supportSubject": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportMessage": "Your message",
+  "@supportMessage": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportSend": "Send",
+  "@supportSend": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportFillBoth": "Write a subject and a message.",
+  "@supportFillBoth": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportNotSent": "It was not sent. Try again.",
+  "@supportNotSent": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportReply": "Reply",
+  "@supportReply": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportTeam": "Support team",
+  "@supportTeam": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
+  },
+  "supportYou": "You",
+  "@supportYou": {
+    "description": "COPY-PENDING (USYD-763): help and support copy, not in the design exports."
   }
 }

@@ -6487,6 +6487,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get recoverFailed;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'We reply as soon as we can.'**
+  String get supportReplyTime;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Common questions'**
+  String get supportFaq;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the questions'**
+  String get supportSearch;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'No question matches.'**
+  String get supportNoMatch;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{category, select, lessons{Lessons} payments{Payments} technical{Technical} account{Account} other{Kids}}'**
+  String supportCategory(String category);
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, open{Open} waitingForYou{Waiting for you} other{Solved}}'**
+  String supportStatus(String status);
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact us'**
+  String get supportContact;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get supportTickets;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no requests yet.'**
+  String get supportNoTickets;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to contact us and follow your requests.'**
+  String get supportSignIn;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your guardian to contact us for you.'**
+  String get supportAskGuardian;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get supportSubject;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get supportMessage;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get supportSend;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a subject and a message.'**
+  String get supportFillBoth;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not sent. Try again.'**
+  String get supportNotSent;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get supportReply;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Support team'**
+  String get supportTeam;
+
+  /// COPY-PENDING (USYD-763): help and support copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get supportYou;
 }
 
 class _AppLocalizationsDelegate

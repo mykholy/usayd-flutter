@@ -15,6 +15,7 @@ List<RouteBase> _rootRoutes(
   ),
   _screen(AppRoute.auth, 'UX-MOBILE-001', (_) => const LoginScreen()),
   _screen(AppRoute.register, 'UX-AUTH-001', (_) => const RegisterScreen()),
+  ..._helpAndAccountRoutes(root, flags),
   if (flags.accountRecoveryV1)
     _screen(AppRoute.recover, 'UX-AUTH-004', (_) => const RecoveryScreen()),
   _screen(
@@ -180,36 +181,6 @@ List<RouteBase> _rootRoutes(
       (s) => GuardianInvitationScreen(token: s.pathParameters['token']!),
       parent: root,
     ),
-  if (flags.notificationsV1) ...[
-    _screen(
-      AppRoute.notifications,
-      'UX-LEARNER-030',
-      (_) => const NotificationsScreen(),
-      parent: root,
-    ),
-    _screen(
-      AppRoute.notificationSettings,
-      // No approved screen id yet, and route names must be unique.
-      'NOTIFICATION-PREFERENCES',
-      (_) => const NotificationSettingsScreen(),
-      parent: root,
-    ),
-  ],
-  if (flags.privacySettingsV1) ...[
-    // No approved screen ids yet.
-    _screen(
-      AppRoute.permissions,
-      'DEVICE-PERMISSIONS',
-      (_) => const PermissionsScreen(),
-      parent: root,
-    ),
-    _screen(
-      AppRoute.privacy,
-      'PRIVACY-DATA',
-      (_) => const PrivacyScreen(),
-      parent: root,
-    ),
-  ],
   if (flags.chatV1) ...[
     _screen(
       AppRoute.messages,
