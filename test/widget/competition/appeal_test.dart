@@ -7,6 +7,7 @@ import 'package:usayd_flutter/core/design_system/design_system.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
 import 'package:usayd_flutter/core/routing/app_route.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_appeal_data_source.dart';
+import 'package:usayd_flutter/dev/fixtures/fixture_scenario.dart';
 import 'package:usayd_flutter/features/competition/data/datasources/appeal_remote_data_source.dart';
 import 'package:usayd_flutter/features/competition/presentation/appeal_screen.dart';
 
@@ -53,6 +54,28 @@ void main() {
     expect(_server.keys, hasLength(1));
     expect(find.text('Received'), findsOneWidget);
     expect(find.text('Not yet'), findsNWidgets(2));
+  });
+
+  testWidgets('a retry after being offline reuses the key', (tester) async {
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    await _open(tester);
+    await _tap(tester, find.byKey(const ValueKey('reason-technical')));
+    await tester.enterText(find.byType(EditableText), 'No sound');
+    sl<FixtureScenario>().value = FixtureState.offline;
+    for (var i = 0; i < 2; i++) {
+      await _tap(tester, find.text('Send the request'));
+      await _tap(
+        tester,
+        find.descendant(
+          of: find.byType(ConfirmDialog),
+          matching: find.text('Send the request'),
+        ),
+      );
+      sl<FixtureScenario>().value = FixtureState.data;
+    }
+    expect(_server.keys, hasLength(2));
+    expect(_server.keys.toSet(), hasLength(1));
+    expect(find.text('Received'), findsOneWidget);
   });
 
   testWidgets('a minor is asked to go through the guardian', (tester) async {
