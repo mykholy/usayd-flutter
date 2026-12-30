@@ -20,7 +20,11 @@ StatefulShellRoute _teacherShell() => StatefulShellRoute.indexedStack(
         _screen(
           '/teacher/report/:lessonId',
           'UX-MOBILE-010',
-          (s) => TeacherReportScreen(lessonId: s.pathParameters['lessonId']!),
+          (s) => TeacherReportScreen(
+            // A new address after a lesson reads the draft again.
+            key: ValueKey(s.uri.toString()),
+            lessonId: s.pathParameters['lessonId']!,
+          ),
         ),
       ],
     ),
