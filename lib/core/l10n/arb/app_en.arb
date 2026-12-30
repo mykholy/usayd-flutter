@@ -4486,5 +4486,41 @@
   "revisionToMap": "See my memory map",
   "@revisionToMap": {
     "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports."
+  },
+  "compWhoCanJoin": "Who can join",
+  "@compWhoCanJoin": {
+    "description": "COPY-PENDING (USYD-762): competition copy, not in the design exports."
+  },
+  "compRules": "Rules",
+  "@compRules": {
+    "description": "COPY-PENDING (USYD-762): competition copy, not in the design exports."
+  },
+  "compSchedule": "Schedule",
+  "@compSchedule": {
+    "description": "COPY-PENDING (USYD-762): competition copy, not in the design exports."
+  },
+  "compJudging": "Judging",
+  "@compJudging": {
+    "description": "COPY-PENDING (USYD-762): competition copy, not in the design exports."
+  },
+  "compRegister": "Register",
+  "@compRegister": {
+    "description": "COPY-PENDING (USYD-762): competition copy, not in the design exports."
+  },
+  "compRegistered": "You are registered",
+  "@compRegistered": {
+    "description": "COPY-PENDING (USYD-762): competition copy, not in the design exports."
+  },
+  "compClosed": "Registration is closed",
+  "@compClosed": {
+    "description": "COPY-PENDING (USYD-762): competition copy, not in the design exports."
+  },
+  "compAskGuardian": "Ask your guardian to register you.",
+  "@compAskGuardian": {
+    "description": "COPY-PENDING (USYD-762): competition copy, not in the design exports."
+  },
+  "compNotRegistered": "You were not registered. Try again.",
+  "@compNotRegistered": {
+    "description": "COPY-PENDING (USYD-762): competition copy, not in the design exports."
   }
 }

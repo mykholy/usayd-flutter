@@ -3994,4 +3994,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get revisionToMap => 'عرض خريطة حفظي';
+
+  @override
+  String get compWhoCanJoin => 'من يمكنه المشاركة';
+
+  @override
+  String get compRules => 'القواعد';
+
+  @override
+  String get compSchedule => 'المواعيد';
+
+  @override
+  String get compJudging => 'التحكيم';
+
+  @override
+  String get compRegister => 'سجّل في المسابقة';
+
+  @override
+  String get compRegistered => 'تم تسجيلك';
+
+  @override
+  String get compClosed => 'التسجيل مغلق';
+
+  @override
+  String get compAskGuardian => 'اطلب من ولي أمرك تسجيلك.';
+
+  @override
+  String get compNotRegistered => 'لم يتم تسجيلك. حاول مرة أخرى.';
 }

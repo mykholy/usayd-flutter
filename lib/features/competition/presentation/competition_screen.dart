@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/base/dependency_injection.dart';
+import '../../../core/config/feature_flags.dart';
 import '../../../core/constants/asset_paths.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';

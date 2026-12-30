@@ -14,6 +14,7 @@ class FeatureFlags {
     this.checkoutV1 = false,
     this.lessonChangesV1 = false,
     this.revisionV1 = false,
+    this.competitionNativeV1 = false,
     this.accountRecoveryV1 = false,
     this.supportV1 = false,
     this.bookingV1 = false,
@@ -35,6 +36,7 @@ class FeatureFlags {
       chatV1 = true,
       checkoutV1 = true,
       revisionV1 = true,
+      competitionNativeV1 = true,
       lessonChangesV1 = true,
       accountRecoveryV1 = true,
       supportV1 = true,
@@ -89,6 +91,10 @@ class FeatureFlags {
   /// `revision_v1` (USYD-762; the session was web-only in the design). Off:
   /// “Review now” opens the web.
   final bool revisionV1;
+
+  /// `competition_native_v1` (USYD-762; details and appeal were web-only in
+  /// the design). Off: both open the web.
+  final bool competitionNativeV1;
 
   /// `account_recovery_v1` (USYD-763; recovery was web-only in the design
   /// and needs the owner's sign-off). Off: “Forgot password?” opens the web.

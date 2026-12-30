@@ -1095,5 +1095,14 @@
   "revisionNotSaved": "لم يتم الحفظ. حاول مرة أخرى.",
   "revisionAllDone": "أنهيت مراجعة اليوم",
   "revisionMapNote": "تتحدّث خريطة حفظك بناءً على ذلك، وتقييم المعلم هو المعتمد.",
-  "revisionToMap": "عرض خريطة حفظي"
+  "revisionToMap": "عرض خريطة حفظي",
+  "compWhoCanJoin": "من يمكنه المشاركة",
+  "compRules": "القواعد",
+  "compSchedule": "المواعيد",
+  "compJudging": "التحكيم",
+  "compRegister": "سجّل في المسابقة",
+  "compRegistered": "تم تسجيلك",
+  "compClosed": "التسجيل مغلق",
+  "compAskGuardian": "اطلب من ولي أمرك تسجيلك.",
+  "compNotRegistered": "لم يتم تسجيلك. حاول مرة أخرى."
 }
