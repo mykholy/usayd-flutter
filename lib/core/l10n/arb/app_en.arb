@@ -3758,5 +3758,62 @@
   "guardianInvDone": "Done",
   "@guardianInvDone": {
     "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "notifTitle": "Notifications",
+  "@notifTitle": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifFilter": "{filter, select, lessons{Lessons} homework{Homework} messages{Messages} competitions{Competitions} account{Account} other{All}}",
+  "@notifFilter": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEarlier": "Earlier",
+  "@notifEarlier": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifMarkAll": "Mark all read",
+  "@notifMarkAll": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifDismiss": "Dismiss",
+  "@notifDismiss": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifEmpty": "No notifications here",
+  "@notifEmpty": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifMore": "Show more",
+  "@notifMore": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifNew": "New",
+  "@notifNew": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifFailed": "That did not go through. Try again.",
+  "@notifFailed": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifUnread": "{count, plural, =1{1 unread} other{{shown} unread}}",
+  "@notifUnread": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "notifToday": "Today",
+  "@notifToday": {
+    "description": "COPY-PENDING (USYD-760): notification centre group heading."
   }
 }

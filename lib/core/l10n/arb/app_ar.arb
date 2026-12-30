@@ -953,5 +953,16 @@
   "switcherFor": "لـ {child}",
   "switcherSelf": "لنفسي",
   "switcherNeedsApproval": "{child} يحتاج موافقتك على الدروس أولًا.",
-  "guardianInvDone": "تم"
+  "guardianInvDone": "تم",
+  "notifTitle": "الإشعارات",
+  "notifFilter": "{filter, select, lessons{الحصص} homework{الواجبات} messages{الرسائل} competitions{المسابقات} account{الحساب} other{الكل}}",
+  "notifEarlier": "سابقًا",
+  "notifMarkAll": "تحديد الكل كمقروء",
+  "notifDismiss": "إزالة",
+  "notifEmpty": "لا توجد إشعارات هنا",
+  "notifMore": "عرض المزيد",
+  "notifNew": "جديد",
+  "notifFailed": "لم يتم ذلك. حاول مرة أخرى.",
+  "notifUnread": "{count, plural, =1{إشعار غير مقروء} =2{إشعاران غير مقروءين} few{{shown} إشعارات غير مقروءة} other{{shown} إشعارًا غير مقروء}}",
+  "notifToday": "اليوم"
 }

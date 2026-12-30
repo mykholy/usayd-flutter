@@ -41,13 +41,13 @@ class AppNotification {
   /// About a payment, renewal or refund. A child never sees it (USYD-783).
   final bool money;
 
-  AppNotification asRead() => AppNotification(
+  AppNotification withRead(bool value) => AppNotification(
     id: id,
     category: category,
     title: title,
     body: body,
     createdUtc: createdUtc,
-    read: true,
+    read: value,
     target: target,
     money: money,
   );

@@ -164,6 +164,13 @@ List<RouteBase> _rootRoutes(
       (s) => GuardianInvitationScreen(token: s.pathParameters['token']!),
       parent: root,
     ),
+  if (flags.notificationsV1)
+    _screen(
+      AppRoute.notifications,
+      'UX-LEARNER-030',
+      (_) => const NotificationsScreen(),
+      parent: root,
+    ),
   if (flags.chatV1) ...[
     _screen(
       AppRoute.messages,

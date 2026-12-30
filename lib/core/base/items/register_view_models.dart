@@ -64,6 +64,10 @@ void _registerViewModels() {
     ..registerFactory(() => TodayViewModel(getToday: sl(), clock: sl()))
     ..registerFactory(() => ScheduleViewModel(getSchedule: sl(), clock: sl()))
     ..registerLazySingleton(() => ChatUnreadBadge(sl()))
+    ..registerLazySingleton(() => NotificationsBadge(sl()))
+    ..registerFactory(
+      () => NotificationsViewModel(repository: sl(), badge: sl()),
+    )
     ..registerFactory(() => InboxViewModel(repository: sl(), badge: sl()))
     ..registerLazySingleton(() => ChatOutbox(sl()), dispose: (o) => o.close())
     ..registerFactory(
