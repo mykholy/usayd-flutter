@@ -1,11 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:usayd_flutter/core/base/dependency_injection.dart';
 import 'package:usayd_flutter/core/config/feature_flags.dart';
+import 'package:usayd_flutter/core/config/interface_mode.dart';
 import 'package:usayd_flutter/core/design_system/design_system.dart';
 import 'package:usayd_flutter/core/localization/app_locale.dart';
+import 'package:usayd_flutter/dev/fixtures/fixture_guardian_data_source.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_privacy.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_scenario.dart';
+import 'package:usayd_flutter/features/guardian/data/datasources/guardian_remote_data_source.dart';
+import 'package:usayd_flutter/features/guardian/domain/entities/guardian_entities.dart';
 import 'package:usayd_flutter/features/privacy/data/datasources/privacy_remote_data_source.dart';
 import 'package:usayd_flutter/features/privacy/domain/device_permissions.dart';
 import 'package:usayd_flutter/features/privacy/presentation/permissions_screen.dart';
@@ -96,6 +101,54 @@ void main() {
       findsOneWidget,
     );
   });
+
+  for (final (status, text) in [
+    (GuardianAskStatus.none, 'No request has been sent to your guardian yet.'),
+    (GuardianAskStatus.pending, 'Waiting for your guardian to answer.'),
+    (GuardianAskStatus.approved, 'Your guardian agreed.'),
+    (GuardianAskStatus.declined, 'Your guardian has not agreed for now.'),
+    (GuardianAskStatus.expired, 'The request to your guardian expired.'),
+  ]) {
+    testWidgets('a minor sees consent ${status.name}', (tester) async {
+      await TestHarness.pumpApp(
+        tester,
+        locale: AppLocale.en,
+        minor: true,
+        beforeLaunch: () =>
+            (sl<GuardianRemoteDataSource>() as FixtureGuardianDataSource)
+                    .askStatus =
+                status,
+      );
+      await _go(tester, '/settings/privacy');
+      expect(find.text(text), findsOneWidget);
+    });
+  }
+
+  testWidgets('an adult sees no guardian consent', (tester) async {
+    await TestHarness.pumpApp(tester, locale: AppLocale.en);
+    await _go(tester, '/settings/privacy');
+    expect(find.text('Guardian consent'), findsNothing);
+  });
+
+  for (final theme in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('Kids, ${theme.name}: permissions and privacy fit', (
+      tester,
+    ) async {
+      await TestHarness.pumpApp(
+        tester,
+        minor: true,
+        mode: InterfaceMode.kids,
+        themeMode: theme,
+        breakpoint: ScreenBreakpoint.compactPhone,
+      );
+      await _go(tester, '/settings/permissions');
+      expect(find.byType(PermissionsScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await _go(tester, '/settings/privacy');
+      expect(find.byType(PrivacyScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('Arabic with large text on a small phone does not overflow', (
     tester,

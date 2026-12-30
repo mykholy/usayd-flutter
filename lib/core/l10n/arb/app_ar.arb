@@ -1010,5 +1010,7 @@
   "privacyAskBody": "سيُرسل طلب فقط. لن يتغير شيء في حسابك الآن.",
   "privacySend": "إرسال الطلب",
   "privacyChild": "اطلب من ولي أمرك تقديم طلبات البيانات.",
-  "privacyPolicySoon": "سيظهر رابط سياسة الخصوصية هنا."
+  "privacyPolicySoon": "سيظهر رابط سياسة الخصوصية هنا.",
+  "privacyConsentTitle": "موافقة ولي الأمر",
+  "privacyConsent": "{status, select, pending{في انتظار رد ولي أمرك.} approved{ولي أمرك وافق.} declined{ولي أمرك لم يوافق حاليًا.} expired{انتهت صلاحية الطلب المرسل لولي أمرك.} other{لم يُرسل طلب لولي أمرك بعد.}}"
 }

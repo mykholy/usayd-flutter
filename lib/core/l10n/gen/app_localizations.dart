@@ -6163,6 +6163,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The privacy policy will be linked here.'**
   String get privacyPolicySoon;
+
+  /// COPY-PENDING (USYD-760): consent status a minor sees; wording is the owner’s. No reason is shown for a no.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian consent'**
+  String get privacyConsentTitle;
+
+  /// COPY-PENDING (USYD-760): consent status a minor sees; wording is the owner’s. No reason is shown for a no.
+  ///
+  /// In en, this message translates to:
+  /// **'{status, select, pending{Waiting for your guardian to answer.} approved{Your guardian agreed.} declined{Your guardian has not agreed for now.} expired{The request to your guardian expired.} other{No request has been sent to your guardian yet.}}'**
+  String privacyConsent(String status);
 }
 
 class _AppLocalizationsDelegate

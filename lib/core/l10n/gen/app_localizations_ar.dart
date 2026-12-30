@@ -3658,4 +3658,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyPolicySoon => 'سيظهر رابط سياسة الخصوصية هنا.';
+
+  @override
+  String get privacyConsentTitle => 'موافقة ولي الأمر';
+
+  @override
+  String privacyConsent(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'pending': 'في انتظار رد ولي أمرك.',
+      'approved': 'ولي أمرك وافق.',
+      'declined': 'ولي أمرك لم يوافق حاليًا.',
+      'expired': 'انتهت صلاحية الطلب المرسل لولي أمرك.',
+      'other': 'لم يُرسل طلب لولي أمرك بعد.',
+    });
+    return '$_temp0';
+  }
 }

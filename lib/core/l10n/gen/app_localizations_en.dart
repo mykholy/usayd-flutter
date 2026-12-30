@@ -3674,4 +3674,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicySoon => 'The privacy policy will be linked here.';
+
+  @override
+  String get privacyConsentTitle => 'Guardian consent';
+
+  @override
+  String privacyConsent(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'pending': 'Waiting for your guardian to answer.',
+      'approved': 'Your guardian agreed.',
+      'declined': 'Your guardian has not agreed for now.',
+      'expired': 'The request to your guardian expired.',
+      'other': 'No request has been sent to your guardian yet.',
+    });
+    return '$_temp0';
+  }
 }

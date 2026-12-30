@@ -44,3 +44,7 @@ Behind `privacy_settings_v1` (off in production).
 * A child cannot send a request; the guardian rule is an owner decision (O-04).
 * The privacy policy link is an owner content slot (`legal.privacy_policy`,
   not yet in the content register).
+
+A minor also sees where the guardian's consent stands on /settings/privacy, read
+from the proposed invitation read (G15) and only while `guardian_consent_v1` is
+on. A decline shows no reason.

@@ -4,10 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/base/dependency_injection.dart';
+import '../../../core/config/feature_flags.dart';
 import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../auth/presentation/child_account.dart';
+import '../../guardian/domain/entities/guardian_entities.dart';
 import '../domain/repositories/privacy_repository.dart';
 import 'view_models/privacy_view_model.dart';
 
@@ -27,6 +29,11 @@ class _PrivacyScreenState extends State<PrivacyScreen> {
   void initState() {
     super.initState();
     unawaited(viewModel.load());
+    // The context is not readable yet in initState; the card below is only
+    // built for a child, and only then is the answer shown.
+    if (sl<FeatureFlags>().guardianConsentV1) {
+      unawaited(viewModel.loadConsent());
+    }
   }
 
   @override
@@ -64,9 +71,22 @@ class _PrivacyScreenState extends State<PrivacyScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: UsaydSpace.s16,
         children: [
-          if (child)
-            InlineAlert(title: l10n.privacyChild)
-          else
+          if (child) ...[
+            if (sl<FeatureFlags>().guardianConsentV1)
+              CubitStateView<GuardianAskStatus>(
+                cubit: viewModel.consent,
+                skeleton: SkeletonLayout.rows,
+                onRetry: () => unawaited(viewModel.loadConsent()),
+                data: (status) => InlineAlert(
+                  title: l10n.privacyConsentTitle,
+                  body: l10n.privacyConsent(status.name),
+                  tone: status == GuardianAskStatus.approved
+                      ? AlertTone.ok
+                      : AlertTone.info,
+                ),
+              ),
+            InlineAlert(title: l10n.privacyChild),
+          ] else
             CubitStateView<Set<DataRequestKind>>(
               cubit: viewModel.pending,
               skeleton: SkeletonLayout.rows,
