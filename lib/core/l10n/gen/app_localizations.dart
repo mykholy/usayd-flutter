@@ -6175,6 +6175,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{status, select, pending{Waiting for your guardian to answer.} approved{Your guardian agreed.} declined{Your guardian has not agreed for now.} expired{The request to your guardian expired.} other{No request has been sent to your guardian yet.}}'**
   String privacyConsent(String status);
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson'**
+  String get bookLesson;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min · {credits, plural, =1{1 credit} other{{credits} credits}}'**
+  String bookLength(int minutes, int credits);
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No lesson credits left} =1{1 lesson credit left} other{{count} lesson credits left}}'**
+  String bookCreditsLeft(int count);
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get bookDay;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get bookTime;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher: {time}'**
+  String bookTeacherTime(String time);
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'No free times in the coming days.'**
+  String get bookNoSlot;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'That time was just taken. Choose another.'**
+  String get bookSlotTaken;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough lesson credits for this lesson.'**
+  String get bookNoCredits;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your guardian to add lessons.'**
+  String get bookAskGuardian;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'See plans'**
+  String get bookSeePlans;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get bookReview;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your booking'**
+  String get bookReviewTitle;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm booking'**
+  String get bookConfirm;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the time'**
+  String get bookChange;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not book it. Try again.'**
+  String get bookFailed;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lesson is booked'**
+  String get bookDone;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to calendar'**
+  String get bookAddCalendar;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{outcome, select, added{Added to your calendar.} denied{Calendar access was not allowed.} unavailable{The calendar cannot be reached from this app yet.} other{We could not add it to your calendar.}}'**
+  String bookCalendar(String outcome);
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to my schedule'**
+  String get bookToSchedule;
+
+  /// COPY-PENDING (USYD-761): booking copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a lesson'**
+  String get bookTitle;
 }
 
 class _AppLocalizationsDelegate

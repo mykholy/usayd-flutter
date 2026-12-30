@@ -3673,4 +3673,96 @@ class AppLocalizationsAr extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get bookLesson => 'الحصة';
+
+  @override
+  String bookLength(int minutes, int credits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      credits,
+      locale: localeName,
+      other: '$credits من رصيدك',
+      two: 'حصتان من رصيدك',
+      one: 'حصة من رصيدك',
+    );
+    return '$minutes دقيقة · $_temp0';
+  }
+
+  @override
+  String bookCreditsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'رصيدك $count حصص',
+      two: 'رصيدك حصتان',
+      one: 'رصيدك حصة واحدة',
+      zero: 'لا يوجد رصيد حصص',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookDay => 'اليوم';
+
+  @override
+  String get bookTime => 'الوقت';
+
+  @override
+  String bookTeacherTime(String time) {
+    return 'المعلم: $time';
+  }
+
+  @override
+  String get bookNoSlot => 'لا توجد مواعيد متاحة في الأيام القادمة.';
+
+  @override
+  String get bookSlotTaken => 'هذا الموعد حُجز للتو. اختر موعدًا آخر.';
+
+  @override
+  String get bookNoCredits => 'رصيدك لا يكفي لهذه الحصة.';
+
+  @override
+  String get bookAskGuardian => 'اطلب من ولي أمرك إضافة حصص.';
+
+  @override
+  String get bookSeePlans => 'عرض الباقات';
+
+  @override
+  String get bookReview => 'مراجعة';
+
+  @override
+  String get bookReviewTitle => 'راجع حجزك';
+
+  @override
+  String get bookConfirm => 'تأكيد الحجز';
+
+  @override
+  String get bookChange => 'تغيير الموعد';
+
+  @override
+  String get bookFailed => 'تعذّر الحجز. حاول مرة أخرى.';
+
+  @override
+  String get bookDone => 'تم حجز حصتك';
+
+  @override
+  String get bookAddCalendar => 'إضافة إلى التقويم';
+
+  @override
+  String bookCalendar(String outcome) {
+    String _temp0 = intl.Intl.selectLogic(outcome, {
+      'added': 'أُضيفت إلى تقويمك.',
+      'denied': 'لم يُسمح بالوصول إلى التقويم.',
+      'unavailable': 'لا يمكن الوصول إلى التقويم من التطبيق بعد.',
+      'other': 'تعذّرت الإضافة إلى التقويم.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bookToSchedule => 'الذهاب إلى جدولي';
+
+  @override
+  String get bookTitle => 'احجز حصة';
 }

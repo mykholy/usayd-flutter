@@ -11,3 +11,6 @@ lesson costs in credits or what the cancellation rules are.
 
 No prices and no payment UI: without credits the app sends the learner
 elsewhere.
+
+Screen: `/book/:teacherId` — type and time, review, done. Book on the teacher
+profile opens it; Book on the schedule opens the teachers list first.

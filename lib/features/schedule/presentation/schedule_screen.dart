@@ -56,7 +56,12 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    void book() => context.push(AppRoute.web(WebDestination.booking));
+    // A booking starts from a teacher (USYD-761).
+    void book() => context.push(
+      sl<FeatureFlags>().bookingV1
+          ? AppRoute.teachers
+          : AppRoute.web(WebDestination.booking),
+    );
     return UsaydMobileScaffold(
       screenId: 'UX-MOBILE-004',
       onRefresh: viewModel.load,

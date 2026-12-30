@@ -4080,5 +4080,112 @@
         "type": "String"
       }
     }
+  },
+  "bookLesson": "Lesson",
+  "@bookLesson": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookLength": "{minutes} min · {credits, plural, =1{1 credit} other{{credits} credits}}",
+  "@bookLength": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "credits": {
+        "type": "int"
+      }
+    }
+  },
+  "bookCreditsLeft": "{count, plural, =0{No lesson credits left} =1{1 lesson credit left} other{{count} lesson credits left}}",
+  "@bookCreditsLeft": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bookDay": "Day",
+  "@bookDay": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookTime": "Time",
+  "@bookTime": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookTeacherTime": "Teacher: {time}",
+  "@bookTeacherTime": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "bookNoSlot": "No free times in the coming days.",
+  "@bookNoSlot": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookSlotTaken": "That time was just taken. Choose another.",
+  "@bookSlotTaken": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookNoCredits": "Not enough lesson credits for this lesson.",
+  "@bookNoCredits": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookAskGuardian": "Ask your guardian to add lessons.",
+  "@bookAskGuardian": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookSeePlans": "See plans",
+  "@bookSeePlans": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookReview": "Review",
+  "@bookReview": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookReviewTitle": "Check your booking",
+  "@bookReviewTitle": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookConfirm": "Confirm booking",
+  "@bookConfirm": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookChange": "Change the time",
+  "@bookChange": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookFailed": "We could not book it. Try again.",
+  "@bookFailed": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookDone": "Your lesson is booked",
+  "@bookDone": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookAddCalendar": "Add to calendar",
+  "@bookAddCalendar": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookCalendar": "{outcome, select, added{Added to your calendar.} denied{Calendar access was not allowed.} unavailable{The calendar cannot be reached from this app yet.} other{We could not add it to your calendar.}}",
+  "@bookCalendar": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports.",
+    "placeholders": {
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "bookToSchedule": "Go to my schedule",
+  "@bookToSchedule": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "bookTitle": "Book a lesson",
+  "@bookTitle": {
+    "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
   }
 }

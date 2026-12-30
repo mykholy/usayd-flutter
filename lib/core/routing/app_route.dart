@@ -57,6 +57,9 @@ abstract final class AppRoute {
   static const consultationDone = '/consultation/done';
   static const teachers = '/teachers';
 
+  /// Book a lesson with a teacher (UX-LEARNER-008), behind `booking_v1`.
+  static String book(String teacherId) => '/book/$teacherId';
+
   /// Subscription journey (USYD-772): the weekly schedule of the plan.
   static const subscribeSchedule = '/subscribe/schedule';
 

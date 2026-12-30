@@ -131,6 +131,13 @@ List<RouteBase> _rootRoutes(
     (_) => const ChildMoneyGate(child: ActivationScreen()),
     parent: root,
   ),
+  if (flags.bookingV1)
+    _screen(
+      '/book/:teacherId',
+      'UX-LEARNER-008',
+      (s) => BookingScreen(teacherId: s.pathParameters['teacherId']!),
+      parent: root,
+    ),
   _screen(
     AppRoute.teachers,
     'UX-MOBILE-016',
