@@ -10,6 +10,7 @@ is off in production and on in the dev design preview, on sample data.
 | `GET /api/v1/me/notifications` | USYD-481 | cursor pages |
 | `POST /api/v1/me/notifications/read` | USYD-482 | the request body is not specified; the app sends ids, or "all" |
 | `DELETE /api/v1/me/notifications/{id}` | none | swipe to dismiss needs it |
+| `GET` / `PUT /api/v1/me/notification-preferences` | none | topics, reminder lead, push, quiet hours |
 
 The item fields (category, title, body, time, read, target kind and id, money)
 are the app's proposal. A target is a kind and an id, never a route or URL.
@@ -20,3 +21,12 @@ Production binds `PendingNotificationsRemoteDataSource` (NOT_INTEGRATED).
 * A child (Kids profile or limited mode) sees nothing about money. Kids mode
   has no message notifications (USYD-31). The server must enforce both.
 * "Today" is the calendar day in the user's time zone.
+* Preferences are saved only on Save; a retry reuses the idempotency key and
+  a changed choice gets a new one.
+* Kids mode offers no teacher-message topic, and a child no product news.
+
+## Open owner decisions
+
+* Default topics and the reminder times offered (the app's are samples).
+* Whether a lesson reminder may break quiet hours.
+* Channels besides push.
