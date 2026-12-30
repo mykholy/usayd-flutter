@@ -56,6 +56,10 @@ class _AccountRows extends StatelessWidget {
                   ),
                   title: l10n.accountNotifications,
                   subtitle: l10n.accountNotificationsSub,
+                  showChevron: sl<FeatureFlags>().notificationsV1,
+                  onTap: sl<FeatureFlags>().notificationsV1
+                      ? () => context.push(AppRoute.notificationSettings)
+                      : null,
                 ),
                 ListRow(
                   leading: DoodleBadge(

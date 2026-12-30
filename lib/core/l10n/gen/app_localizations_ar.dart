@@ -3457,4 +3457,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifToday => 'اليوم';
+
+  @override
+  String notifTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'lessonReminders': 'تذكير الحصص',
+      'homework': 'الواجبات',
+      'teacherMessages': 'رسائل المعلم',
+      'reports': 'التقارير',
+      'competitions': 'المسابقات',
+      'other': 'جديد المنصة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notifLead => 'ذكّرني قبل الحصة';
+
+  @override
+  String notifLeadMinutes(String minutes) {
+    return 'قبلها بـ $minutes دقيقة';
+  }
+
+  @override
+  String get notifPush => 'الإشعارات على الجهاز';
+
+  @override
+  String get notifQuiet => 'ساعات الهدوء';
+
+  @override
+  String notifQuietZone(String city) {
+    return 'بتوقيت $city';
+  }
+
+  @override
+  String get notifQuietFrom => 'من';
+
+  @override
+  String get notifQuietTo => 'إلى';
+
+  @override
+  String get notifQuietNextDay => 'تنتهي في اليوم التالي';
+
+  @override
+  String get notifQuietSame => 'اختر وقتين مختلفين';
+
+  @override
+  String get notifSettingsLink => 'إعدادات الإشعارات';
 }

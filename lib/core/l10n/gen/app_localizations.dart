@@ -5887,6 +5887,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get notifToday;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{topic, select, lessonReminders{Lesson reminders} homework{Homework} teacherMessages{Teacher messages} reports{Reports} competitions{Competitions} other{Product news}}'**
+  String notifTopic(String topic);
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me before the lesson'**
+  String get notifLead;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes before'**
+  String notifLeadMinutes(String minutes);
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Push notifications'**
+  String get notifPush;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get notifQuiet;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} time'**
+  String notifQuietZone(String city);
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get notifQuietFrom;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get notifQuietTo;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends the next day'**
+  String get notifQuietNextDay;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different times'**
+  String get notifQuietSame;
+
+  /// COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notifSettingsLink;
 }
 
 class _AppLocalizationsDelegate

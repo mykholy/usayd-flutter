@@ -60,8 +60,11 @@ import '../../features/memory_map/data/repositories/memory_map_repository_impl.d
 import '../../features/memory_map/domain/repositories/memory_map_repository.dart';
 import '../../features/memory_map/domain/usecases/get_memory_map_usecase.dart';
 import '../../features/memory_map/presentation/view_models/memory_map_view_model.dart';
+import '../../features/notifications/data/repositories/notification_settings_repository_impl.dart';
 import '../../features/notifications/data/repositories/notifications_repository_impl.dart';
+import '../../features/notifications/domain/repositories/notification_settings_repository.dart';
 import '../../features/notifications/domain/repositories/notifications_repository.dart';
+import '../../features/notifications/presentation/view_models/notification_settings_view_model.dart';
 import '../../features/notifications/presentation/view_models/notifications_badge.dart';
 import '../../features/notifications/presentation/view_models/notifications_view_model.dart';
 import '../../features/onboarding/presentation/cubits/onboarding_cubit.dart';

@@ -68,6 +68,7 @@ void _registerViewModels() {
     ..registerFactory(
       () => NotificationsViewModel(repository: sl(), badge: sl()),
     )
+    ..registerFactory(() => NotificationSettingsViewModel(repository: sl()))
     ..registerFactory(() => InboxViewModel(repository: sl(), badge: sl()))
     ..registerLazySingleton(() => ChatOutbox(sl()), dispose: (o) => o.close())
     ..registerFactory(

@@ -964,5 +964,16 @@
   "notifNew": "جديد",
   "notifFailed": "لم يتم ذلك. حاول مرة أخرى.",
   "notifUnread": "{count, plural, =1{إشعار غير مقروء} =2{إشعاران غير مقروءين} few{{shown} إشعارات غير مقروءة} other{{shown} إشعارًا غير مقروء}}",
-  "notifToday": "اليوم"
+  "notifToday": "اليوم",
+  "notifTopic": "{topic, select, lessonReminders{تذكير الحصص} homework{الواجبات} teacherMessages{رسائل المعلم} reports{التقارير} competitions{المسابقات} other{جديد المنصة}}",
+  "notifLead": "ذكّرني قبل الحصة",
+  "notifLeadMinutes": "قبلها بـ {minutes} دقيقة",
+  "notifPush": "الإشعارات على الجهاز",
+  "notifQuiet": "ساعات الهدوء",
+  "notifQuietZone": "بتوقيت {city}",
+  "notifQuietFrom": "من",
+  "notifQuietTo": "إلى",
+  "notifQuietNextDay": "تنتهي في اليوم التالي",
+  "notifQuietSame": "اختر وقتين مختلفين",
+  "notifSettingsLink": "إعدادات الإشعارات"
 }

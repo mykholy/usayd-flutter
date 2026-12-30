@@ -69,6 +69,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         title: l10n.notifTitle,
         onBack: () =>
             context.canPop() ? context.pop() : context.go(AppRoute.splash),
+        actions: [
+          GlassIconButton(
+            icon: UsaydIcons.settings,
+            label: l10n.notifSettingsLink,
+            onPressed: () =>
+                unawaited(context.push(AppRoute.notificationSettings)),
+          ),
+        ],
         hero: _NotificationFilters(viewModel: viewModel, viewer: viewer),
       ),
       body: CubitStateView<NotificationPage>(

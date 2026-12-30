@@ -24,6 +24,9 @@ abstract final class AppRoute {
   static const appStyle = '/settings/app-style';
   static const region = '/settings/region';
 
+  /// Notification preferences (USYD-760), behind `notificationsV1`.
+  static const notificationSettings = '/settings/notifications';
+
   /// My subscription and billing (USYD-779). Learners only, behind
   /// `checkoutV1`; Kids and teachers are sent home by the route guard.
   static const billing = '/settings/subscription';
