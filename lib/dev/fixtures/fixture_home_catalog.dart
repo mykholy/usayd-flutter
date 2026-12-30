@@ -57,6 +57,13 @@ const _ijazahTag = LocalizedText(ar: 'مسار الإجازة', en: 'Ijazah trac
 const sampleFeaturedTeachers = [
   FeaturedTeacher(
     id: 'teacher-1',
+    gender: TeacherGender.male,
+    specialtyKeys: {
+      TeacherSpecialty.tajweed,
+      TeacherSpecialty.hifz,
+      TeacherSpecialty.ijazah,
+    },
+    languageCodes: ['ar', 'en'],
     headline: LocalizedText(
       ar: 'معلّم قرآن · تجويد وحفظ',
       en: 'Quran teacher · Tajweed and memorization',
@@ -84,6 +91,9 @@ const sampleFeaturedTeachers = [
   ),
   FeaturedTeacher(
     id: 'teacher-2',
+    gender: TeacherGender.female,
+    specialtyKeys: {TeacherSpecialty.tajweed},
+    languageCodes: ['ar'],
     headline: LocalizedText(
       ar: 'معلّمة قرآن للأطفال · تأسيس وقراءة',
       en: 'Quran teacher for children · Foundations and reading',
@@ -106,6 +116,9 @@ const sampleFeaturedTeachers = [
   ),
   FeaturedTeacher(
     id: 'teacher-3',
+    gender: TeacherGender.male,
+    specialtyKeys: {TeacherSpecialty.hifz},
+    languageCodes: ['ar'],
     headline: LocalizedText(
       ar: 'معلّم قرآن للكبار · حفظ ومراجعة',
       en: 'Quran teacher for adults · Memorization and revision',
@@ -131,6 +144,9 @@ const sampleFeaturedTeachers = [
   ),
   FeaturedTeacher(
     id: 'teacher-4',
+    gender: TeacherGender.female,
+    specialtyKeys: {TeacherSpecialty.tajweed, TeacherSpecialty.ijazah},
+    languageCodes: ['ar', 'en'],
     headline: LocalizedText(
       ar: 'معلّمة قرآن · تجويد وقراءات',
       en: 'Quran teacher · Tajweed and qiraʾat',

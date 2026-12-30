@@ -27,8 +27,11 @@ class _LoginOptions extends StatelessWidget {
               constraints: BoxConstraints(maxWidth: box.maxWidth / 2),
               child: UsaydLink(
                 label: l10n.loginForgot,
-                onPressed: () =>
-                    context.push(AppRoute.web(WebDestination.passwordRecovery)),
+                onPressed: () => context.push(
+                  sl<FeatureFlags>().accountRecoveryV1
+                      ? AppRoute.recover
+                      : AppRoute.web(WebDestination.passwordRecovery),
+                ),
               ),
             ),
           ],
