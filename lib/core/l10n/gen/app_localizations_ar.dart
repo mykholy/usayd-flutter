@@ -3496,4 +3496,39 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookTitle => 'احجز حصة';
+
+  @override
+  String get teachersSearch => 'ابحث عن معلم';
+
+  @override
+  String get teachersNoMatch => 'لا يوجد معلم مطابق. قلّل الفلاتر.';
+
+  @override
+  String teachersNextSlot(String time) {
+    return 'أقرب موعد: $time';
+  }
+
+  @override
+  String get teachersTajweed => 'تجويد';
+
+  @override
+  String get teachersHifz => 'حفظ';
+
+  @override
+  String get teachersIjazah => 'إجازة';
+
+  @override
+  String get teachersFemale => 'معلمة';
+
+  @override
+  String get teachersMale => 'معلم';
+
+  @override
+  String get teachersArabic => 'العربية';
+
+  @override
+  String get teachersEnglish => 'الإنجليزية';
+
+  @override
+  String get teachersThisWeek => 'متاح هذا الأسبوع';
 }

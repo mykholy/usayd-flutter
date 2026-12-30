@@ -974,5 +974,16 @@
   "bookAddCalendar": "إضافة إلى التقويم",
   "bookCalendar": "{outcome, select, added{أُضيفت إلى تقويمك.} denied{لم يُسمح بالوصول إلى التقويم.} unavailable{لا يمكن الوصول إلى التقويم من التطبيق بعد.} other{تعذّرت الإضافة إلى التقويم.}}",
   "bookToSchedule": "الذهاب إلى جدولي",
-  "bookTitle": "احجز حصة"
+  "bookTitle": "احجز حصة",
+  "teachersSearch": "ابحث عن معلم",
+  "teachersNoMatch": "لا يوجد معلم مطابق. قلّل الفلاتر.",
+  "teachersNextSlot": "أقرب موعد: {time}",
+  "teachersTajweed": "تجويد",
+  "teachersHifz": "حفظ",
+  "teachersIjazah": "إجازة",
+  "teachersFemale": "معلمة",
+  "teachersMale": "معلم",
+  "teachersArabic": "العربية",
+  "teachersEnglish": "الإنجليزية",
+  "teachersThisWeek": "متاح هذا الأسبوع"
 }

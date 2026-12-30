@@ -47,6 +47,7 @@ import 'fixture_chat_data_source.dart';
 import 'fixture_chat_media_picker.dart';
 import 'fixture_chat_playback.dart';
 import 'fixture_chat_recorder.dart';
+import 'fixture_coach_data_source.dart';
 import 'fixture_consultation_data_source.dart';
 import 'fixture_guardian_data_source.dart';
 import 'fixture_learning_data_sources.dart';

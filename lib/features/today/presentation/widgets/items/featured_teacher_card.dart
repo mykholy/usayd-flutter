@@ -9,10 +9,16 @@ class FeaturedTeacherCard extends StatelessWidget {
     super.key,
     required this.teacher,
     required this.onViewProfile,
+    this.onBook,
+    this.nextSlot,
   });
 
   final FeaturedTeacher teacher;
   final VoidCallback onViewProfile;
+
+  /// Book and the next free time, when booking is on (USYD-761).
+  final VoidCallback? onBook;
+  final String? nextSlot;
 
   static const double _band = 84;
   static const double _portrait = 84;
@@ -110,6 +116,20 @@ class FeaturedTeacherCard extends StatelessWidget {
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
                       style: context.type.bodyS.copyWith(color: c.tx2),
+                    ),
+                  if (nextSlot != null)
+                    _TeacherFact(
+                      icon: UsaydIcons.calendarPlus,
+                      text: nextSlot!,
+                      tone: c.warnBg,
+                    ),
+                  if (onBook != null)
+                    UsaydButton(
+                      key: ValueKey('book-${teacher.id}'),
+                      label: l10n.bookTitle,
+                      variant: UsaydButtonVariant.accent,
+                      expand: true,
+                      onPressed: onBook,
                     ),
                   UsaydButton(
                     label: l10n.homeTeacherViewProfile,

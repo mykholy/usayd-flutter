@@ -79,6 +79,11 @@ class PlanOffer {
 /// Who a teacher teaches (UX-MOBILE-016 “Teaches: …”).
 enum TeacherAudience { children, adults, all }
 
+enum TeacherGender { female, male }
+
+/// Specialties the list can be filtered by (USYD-761).
+enum TeacherSpecialty { tajweed, hifz, ijazah }
+
 /// A teacher chosen by academic supervision (UX-MOBILE-016). No ratings or
 /// learner counts by design. Without an approved [photoUrl] the UI shows a
 /// painted placeholder.
@@ -100,7 +105,15 @@ class FeaturedTeacher {
     this.specialtyTags = const [],
     this.ijazahDetail,
     this.safeguardingDone = true,
+    this.gender,
+    this.specialtyKeys = const {},
+    this.languageCodes = const [],
   });
+
+  @ApiGap('Teacher filters are not in an approved operation yet (USYD-346).')
+  final TeacherGender? gender;
+  final Set<TeacherSpecialty> specialtyKeys;
+  final List<String> languageCodes;
 
   /// Profile headline (“Quran teacher · Tajweed and memorization”).
   @ApiGap('Teacher profile projection is not in an approved operation yet.')
@@ -152,6 +165,8 @@ class TodayView {
     this.suggestion,
     this.plans = const [],
     this.featuredTeachers = const [],
+    this.nextSlots = const {},
+    this.zoneId,
   });
 
   /// From the signed-in profile.
@@ -171,6 +186,13 @@ class TodayView {
 
   @ApiGap('No approved operation returns supervision-featured teachers.')
   final List<FeaturedTeacher> featuredTeachers;
+
+  /// Each teacher's next free time, by teacher id.
+  @ApiGap('Availability is not in an approved operation yet (USYD-347).')
+  final Map<String, DateTime> nextSlots;
+
+  /// The learner's IANA zone, for [nextSlots].
+  final String? zoneId;
 
   /// The learner's active plan, if the catalogue marks one.
   PlanOffer? get currentPlan {

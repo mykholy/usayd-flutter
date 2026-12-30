@@ -5947,6 +5947,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Book a lesson'**
   String get bookTitle;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Search teachers'**
+  String get teachersSearch;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'No teacher matches. Try fewer filters.'**
+  String get teachersNoMatch;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Next free time: {time}'**
+  String teachersNextSlot(String time);
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed'**
+  String get teachersTajweed;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorization'**
+  String get teachersHifz;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Ijazah'**
+  String get teachersIjazah;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Female teacher'**
+  String get teachersFemale;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Male teacher'**
+  String get teachersMale;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get teachersArabic;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get teachersEnglish;
+
+  /// COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Free this week'**
+  String get teachersThisWeek;
 }
 
 class _AppLocalizationsDelegate

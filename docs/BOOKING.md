@@ -14,3 +14,8 @@ elsewhere.
 
 Screen: `/book/:teacherId` — type and time, review, done. Book on the teacher
 profile opens it; Book on the schedule opens the teachers list first.
+
+Teachers list (UX-MOBILE-016): search, filters (specialty, gender, language,
+free this week), next free time and Book, only with `booking_v1`. The fields are
+proposed (USYD-346, 347). No ratings or lesson counts: the approved design
+excludes them, so adding them is an owner decision.
