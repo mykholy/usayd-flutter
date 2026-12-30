@@ -218,7 +218,7 @@ class FixtureTeacherDataSource implements TeacherRemoteDataSource {
         _drafts[lessonId] ??
         ReportDraft(
           lessonId: lessonId,
-          learnerLabel: 'Learner A',
+          learnerLabel: lessonId == 'lesson-b' ? 'Learner B' : 'Learner A',
           segments: const [
             ReportSegment(
               id: 'mulk-1-5',
