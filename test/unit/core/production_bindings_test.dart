@@ -7,7 +7,9 @@ import 'package:usayd_flutter/features/consultation/data/datasources/consultatio
 import 'package:usayd_flutter/features/consultation/data/datasources/teacher_consultation_remote_data_source.dart';
 import 'package:usayd_flutter/features/guardian/data/datasources/guardian_remote_data_source.dart';
 import 'package:usayd_flutter/features/guardian/domain/entities/guardian_entities.dart';
+import 'package:usayd_flutter/features/notifications/data/datasources/notification_settings_remote_data_source.dart';
 import 'package:usayd_flutter/features/notifications/data/datasources/notifications_remote_data_source.dart';
+import 'package:usayd_flutter/features/notifications/domain/entities/notification_settings.dart';
 import 'package:usayd_flutter/features/schedule/data/datasources/lesson_change_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/activation_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/billing_remote_data_source.dart';
@@ -199,6 +201,17 @@ void main() {
       'markRead': () => data.markRead(const ['n']),
       'markAllRead': data.markAllRead,
       'dismiss': () => data.dismiss('n'),
+    });
+  });
+
+  test('notification preferences', () {
+    final data = sl<NotificationSettingsRemoteDataSource>();
+    return notIntegrated({
+      'load': data.load,
+      'save': () => data.save(
+        const NotificationSettings(topics: {}, reminderLeadMinutes: 30),
+        idempotencyKey: 'k',
+      ),
     });
   });
 

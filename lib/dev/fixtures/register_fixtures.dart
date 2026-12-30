@@ -22,6 +22,7 @@ import '../../features/guardian/data/datasources/guardian_remote_data_source.dar
 import '../../features/kids/data/datasources/kids_remote_data_source.dart';
 import '../../features/kids/domain/repositories/kids_repository.dart';
 import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
+import '../../features/notifications/data/datasources/notification_settings_remote_data_source.dart';
 import '../../features/notifications/data/datasources/notifications_remote_data_source.dart';
 import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
 import '../../features/onboarding/domain/repositories/onboarding_store.dart';
@@ -52,6 +53,7 @@ import 'fixture_guardian_data_source.dart';
 import 'fixture_learning_data_sources.dart';
 import 'fixture_lesson_change_data_source.dart';
 import 'fixture_network.dart';
+import 'fixture_notification_settings_data_source.dart';
 import 'fixture_notifications_data_source.dart';
 import 'fixture_profile_data_sources.dart';
 import 'fixture_refund_data_source.dart';
@@ -165,6 +167,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<KidsRemoteDataSource>(FixtureKidsDataSource(s, time))
       ..registerSingleton<NotificationsRemoteDataSource>(
         FixtureNotificationsDataSource(s, time),
+      )
+      ..registerSingleton<NotificationSettingsRemoteDataSource>(
+        FixtureNotificationSettingsDataSource(s),
       )
       ..registerSingleton<ChatRemoteDataSource>(chat)
       ..registerSingleton<ChatRealtime>(chat)

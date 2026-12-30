@@ -51,6 +51,7 @@ abstract final class RouteGuard {
       location == AppRoute.appStyle ||
       location == AppRoute.region ||
       location == AppRoute.notifications ||
+      location == AppRoute.notificationSettings ||
       location.startsWith('/web/');
 
   /// Billing and every step of the subscribe journey that shows money.

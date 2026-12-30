@@ -3939,5 +3939,64 @@
   "notifToday": "Today",
   "@notifToday": {
     "description": "COPY-PENDING (USYD-760): notification centre group heading."
+  },
+  "notifTopic": "{topic, select, lessonReminders{Lesson reminders} homework{Homework} teacherMessages{Teacher messages} reports{Reports} competitions{Competitions} other{Product news}}",
+  "@notifTopic": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "notifLead": "Remind me before the lesson",
+  "@notifLead": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifLeadMinutes": "{minutes} minutes before",
+  "@notifLeadMinutes": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPush": "Push notifications",
+  "@notifPush": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifQuiet": "Quiet hours",
+  "@notifQuiet": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifQuietZone": "{city} time",
+  "@notifQuietZone": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "notifQuietFrom": "From",
+  "@notifQuietFrom": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifQuietTo": "To",
+  "@notifQuietTo": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifQuietNextDay": "Ends the next day",
+  "@notifQuietNextDay": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifQuietSame": "Choose two different times",
+  "@notifQuietSame": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifSettingsLink": "Notification settings",
+  "@notifSettingsLink": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
   }
 }

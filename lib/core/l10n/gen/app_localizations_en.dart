@@ -3558,4 +3558,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifToday => 'Today';
+
+  @override
+  String notifTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'lessonReminders': 'Lesson reminders',
+      'homework': 'Homework',
+      'teacherMessages': 'Teacher messages',
+      'reports': 'Reports',
+      'competitions': 'Competitions',
+      'other': 'Product news',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notifLead => 'Remind me before the lesson';
+
+  @override
+  String notifLeadMinutes(String minutes) {
+    return '$minutes minutes before';
+  }
+
+  @override
+  String get notifPush => 'Push notifications';
+
+  @override
+  String get notifQuiet => 'Quiet hours';
+
+  @override
+  String notifQuietZone(String city) {
+    return '$city time';
+  }
+
+  @override
+  String get notifQuietFrom => 'From';
+
+  @override
+  String get notifQuietTo => 'To';
+
+  @override
+  String get notifQuietNextDay => 'Ends the next day';
+
+  @override
+  String get notifQuietSame => 'Choose two different times';
+
+  @override
+  String get notifSettingsLink => 'Notification settings';
 }

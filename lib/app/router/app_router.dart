@@ -31,6 +31,7 @@ import '../../features/kids/presentation/kids_mission_screen.dart';
 import '../../features/kids/presentation/kids_path_screen.dart';
 import '../../features/kids/presentation/kids_stars_screen.dart';
 import '../../features/memory_map/presentation/memory_map_screen.dart';
+import '../../features/notifications/presentation/notification_settings_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/onboarding/presentation/cubits/onboarding_cubit.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
