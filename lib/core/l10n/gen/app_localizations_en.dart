@@ -3546,4 +3546,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get teachersThisWeek => 'Free this week';
+
+  @override
+  String get plansCompare => 'Compare plans';
+
+  @override
+  String get plansLessonsPerMonth => 'Lessons a month';
+
+  @override
+  String get plansMinutes => 'Minutes per lesson';
+
+  @override
+  String get plansPrice => 'Price';
+
+  @override
+  String get plansFaq => 'Common questions';
 }

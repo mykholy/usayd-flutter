@@ -108,6 +108,7 @@ class FixtureTodayDataSource implements TodayRemoteDataSource {
         plans: samplePlans(time),
         featuredTeachers: sampleFeaturedTeachers,
         nextSlots: sampleNextSlots(time),
+        planQuestions: samplePlanQuestions,
       ),
       empty: () => TodayView(learnerName: sampleLearnerName, summary: summary),
     );

@@ -6013,6 +6013,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free this week'**
   String get teachersThisWeek;
+
+  /// COPY-PENDING (USYD-761): plan comparison copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare plans'**
+  String get plansCompare;
+
+  /// COPY-PENDING (USYD-761): plan comparison copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons a month'**
+  String get plansLessonsPerMonth;
+
+  /// COPY-PENDING (USYD-761): plan comparison copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes per lesson'**
+  String get plansMinutes;
+
+  /// COPY-PENDING (USYD-761): plan comparison copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get plansPrice;
+
+  /// COPY-PENDING (USYD-761): plan comparison copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Common questions'**
+  String get plansFaq;
 }
 
 class _AppLocalizationsDelegate

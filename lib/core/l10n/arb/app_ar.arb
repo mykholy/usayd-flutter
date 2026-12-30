@@ -985,5 +985,10 @@
   "teachersMale": "معلم",
   "teachersArabic": "العربية",
   "teachersEnglish": "الإنجليزية",
-  "teachersThisWeek": "متاح هذا الأسبوع"
+  "teachersThisWeek": "متاح هذا الأسبوع",
+  "plansCompare": "قارن الباقات",
+  "plansLessonsPerMonth": "الحصص في الشهر",
+  "plansMinutes": "دقائق كل حصة",
+  "plansPrice": "السعر",
+  "plansFaq": "أسئلة شائعة"
 }

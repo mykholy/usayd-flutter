@@ -2,6 +2,7 @@ import '../../core/common/models/failure.dart';
 import '../../core/contracts/api_contract.dart';
 import '../../features/booking/data/datasources/booking_remote_data_source.dart';
 import '../../features/booking/domain/entities/booking_entities.dart';
+import '../../features/today/domain/entities/today_entities.dart';
 import 'fixture_home_catalog.dart';
 import 'fixture_scenario.dart';
 import 'fixture_time.dart';
@@ -12,6 +13,30 @@ Map<String, DateTime> sampleNextSlots(FixtureTime time) => {
   'teacher-2': time.dayUtc(2, 14),
   'teacher-3': time.dayUtc(10, 16),
 };
+
+/// SAMPLE plan questions. The real answers are the owner's.
+const samplePlanQuestions = [
+  PlanQuestion(
+    question: LocalizedText(
+      ar: 'هل يمكنني تغيير باقتي؟',
+      en: 'Can I change my plan?',
+    ),
+    answer: LocalizedText(
+      ar: 'نص تجريبي: سيظهر الرد المعتمد هنا.',
+      en: 'Sample text: the approved answer will appear here.',
+    ),
+  ),
+  PlanQuestion(
+    question: LocalizedText(
+      ar: 'ماذا يحدث للحصص غير المستخدمة؟',
+      en: 'What happens to unused lessons?',
+    ),
+    answer: LocalizedText(
+      ar: 'نص تجريبي: سيظهر الرد المعتمد هنا.',
+      en: 'Sample text: the approved answer will appear here.',
+    ),
+  ),
+];
 
 /// SAMPLE booking (dev flavor only): the lessons, times and rules are made up.
 class FixtureBookingDataSource implements BookingRemoteDataSource {

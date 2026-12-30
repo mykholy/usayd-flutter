@@ -3531,4 +3531,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get teachersThisWeek => 'متاح هذا الأسبوع';
+
+  @override
+  String get plansCompare => 'قارن الباقات';
+
+  @override
+  String get plansLessonsPerMonth => 'الحصص في الشهر';
+
+  @override
+  String get plansMinutes => 'دقائق كل حصة';
+
+  @override
+  String get plansPrice => 'السعر';
+
+  @override
+  String get plansFaq => 'أسئلة شائعة';
 }
