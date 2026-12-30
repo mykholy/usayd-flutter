@@ -3938,4 +3938,60 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get supportYou => 'أنت';
+
+  @override
+  String get revisionTitle => 'مراجعة اليوم';
+
+  @override
+  String revisionRange(int from, int to) {
+    return 'الآيات من $from إلى $to';
+  }
+
+  @override
+  String revisionWhy(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'weak': 'تحتاج تثبيتًا',
+      'other': 'موعدها اليوم',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String revisionMinutes(int minutes) {
+    return 'حوالي $minutes دقيقة';
+  }
+
+  @override
+  String revisionProgress(int current, int total) {
+    return 'المهمة $current من $total';
+  }
+
+  @override
+  String get revisionHowDidItGo => 'كيف كان حفظك؟';
+
+  @override
+  String revisionRating(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'strong': 'قوي',
+      'ok': 'مقبول',
+      'other': 'ضعيف',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get revisionDone => 'تم';
+
+  @override
+  String get revisionNotSaved => 'لم يتم الحفظ. حاول مرة أخرى.';
+
+  @override
+  String get revisionAllDone => 'أنهيت مراجعة اليوم';
+
+  @override
+  String get revisionMapNote =>
+      'تتحدّث خريطة حفظك بناءً على ذلك، وتقييم المعلم هو المعتمد.';
+
+  @override
+  String get revisionToMap => 'عرض خريطة حفظي';
 }

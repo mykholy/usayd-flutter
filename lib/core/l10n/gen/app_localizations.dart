@@ -6601,6 +6601,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You'**
   String get supportYou;
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s revision'**
+  String get revisionTitle;
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayahs {from} to {to}'**
+  String revisionRange(int from, int to);
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason, select, weak{needs strengthening} other{due today}}'**
+  String revisionWhy(String reason);
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'About {minutes} min'**
+  String revisionMinutes(int minutes);
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Task {current} of {total}'**
+  String revisionProgress(int current, int total);
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'How did it go?'**
+  String get revisionHowDidItGo;
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating, select, strong{Strong} ok{OK} other{Weak}}'**
+  String revisionRating(String rating);
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get revisionDone;
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved. Try again.'**
+  String get revisionNotSaved;
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s revision is done'**
+  String get revisionAllDone;
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Your memory map updates from this. Your teacher’s checks come first.'**
+  String get revisionMapNote;
+
+  /// COPY-PENDING (USYD-762): revision copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'See my memory map'**
+  String get revisionToMap;
 }
 
 class _AppLocalizationsDelegate

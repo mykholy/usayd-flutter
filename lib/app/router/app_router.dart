@@ -42,6 +42,7 @@ import '../../features/preferences/presentation/region_screen.dart';
 import '../../features/privacy/presentation/permissions_screen.dart';
 import '../../features/privacy/presentation/privacy_screen.dart';
 import '../../features/recovery/presentation/recovery_screen.dart';
+import '../../features/revision/presentation/revision_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/subscription/presentation/activation_screen.dart';
@@ -97,6 +98,11 @@ GoRouter buildAppRouter({
     redirect: (context, state) {
       final location = state.matchedLocation;
       final value = session.state.data;
+      // With `revision_v1`, “Review now” stays in the app (USYD-762).
+      if (flags.revisionV1 &&
+          location == AppRoute.web(WebDestination.revision)) {
+        return AppRoute.revision;
+      }
       // Every “Help & support” link asks for the web page; with `support_v1`
       // the native help centre answers it (USYD-763).
       if (flags.supportV1 && location == AppRoute.web(WebDestination.support)) {

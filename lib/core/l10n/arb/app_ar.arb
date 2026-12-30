@@ -1083,5 +1083,17 @@
   "supportNotSent": "لم يتم الإرسال. حاول مرة أخرى.",
   "supportReply": "ردك",
   "supportTeam": "فريق الدعم",
-  "supportYou": "أنت"
+  "supportYou": "أنت",
+  "revisionTitle": "مراجعة اليوم",
+  "revisionRange": "الآيات من {from} إلى {to}",
+  "revisionWhy": "{reason, select, weak{تحتاج تثبيتًا} other{موعدها اليوم}}",
+  "revisionMinutes": "حوالي {minutes} دقيقة",
+  "revisionProgress": "المهمة {current} من {total}",
+  "revisionHowDidItGo": "كيف كان حفظك؟",
+  "revisionRating": "{rating, select, strong{قوي} ok{مقبول} other{ضعيف}}",
+  "revisionDone": "تم",
+  "revisionNotSaved": "لم يتم الحفظ. حاول مرة أخرى.",
+  "revisionAllDone": "أنهيت مراجعة اليوم",
+  "revisionMapNote": "تتحدّث خريطة حفظك بناءً على ذلك، وتقييم المعلم هو المعتمد.",
+  "revisionToMap": "عرض خريطة حفظي"
 }
