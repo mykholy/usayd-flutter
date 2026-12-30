@@ -66,7 +66,11 @@ class TeacherProfileScreen extends StatelessWidget {
               expand: true,
               onPressed: () {
                 if (!choosing) {
-                  context.push(AppRoute.web(WebDestination.booking));
+                  context.push(
+                    sl<FeatureFlags>().bookingV1
+                        ? AppRoute.book(t.id)
+                        : AppRoute.web(WebDestination.booking),
+                  );
                   return;
                 }
                 // Subscribing: this teacher takes the plan (USYD-775).

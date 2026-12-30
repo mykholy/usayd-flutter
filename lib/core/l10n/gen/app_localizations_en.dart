@@ -3421,4 +3421,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianInvDone => 'Done';
+
+  @override
+  String get bookLesson => 'Lesson';
+
+  @override
+  String bookLength(int minutes, int credits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      credits,
+      locale: localeName,
+      other: '$credits credits',
+      one: '1 credit',
+    );
+    return '$minutes min · $_temp0';
+  }
+
+  @override
+  String bookCreditsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lesson credits left',
+      one: '1 lesson credit left',
+      zero: 'No lesson credits left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookDay => 'Day';
+
+  @override
+  String get bookTime => 'Time';
+
+  @override
+  String bookTeacherTime(String time) {
+    return 'Teacher: $time';
+  }
+
+  @override
+  String get bookNoSlot => 'No free times in the coming days.';
+
+  @override
+  String get bookSlotTaken => 'That time was just taken. Choose another.';
+
+  @override
+  String get bookNoCredits => 'Not enough lesson credits for this lesson.';
+
+  @override
+  String get bookAskGuardian => 'Ask your guardian to add lessons.';
+
+  @override
+  String get bookSeePlans => 'See plans';
+
+  @override
+  String get bookReview => 'Review';
+
+  @override
+  String get bookReviewTitle => 'Check your booking';
+
+  @override
+  String get bookConfirm => 'Confirm booking';
+
+  @override
+  String get bookChange => 'Change the time';
+
+  @override
+  String get bookFailed => 'We could not book it. Try again.';
+
+  @override
+  String get bookDone => 'Your lesson is booked';
+
+  @override
+  String get bookAddCalendar => 'Add to calendar';
+
+  @override
+  String bookCalendar(String outcome) {
+    String _temp0 = intl.Intl.selectLogic(outcome, {
+      'added': 'Added to your calendar.',
+      'denied': 'Calendar access was not allowed.',
+      'unavailable': 'The calendar cannot be reached from this app yet.',
+      'other': 'We could not add it to your calendar.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bookToSchedule => 'Go to my schedule';
+
+  @override
+  String get bookTitle => 'Book a lesson';
 }

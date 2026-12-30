@@ -140,7 +140,7 @@ class _Hours extends StatelessWidget {
               runSpacing: UsaydSpace.s8,
               children: [
                 for (final s in slots)
-                  _BookingPill(
+                  ChoicePill(
                     key: ValueKey(
                       'consult-hour-${s.startUtc.toIso8601String()}',
                     ),
