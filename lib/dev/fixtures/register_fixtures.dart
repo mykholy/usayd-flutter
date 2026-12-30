@@ -36,6 +36,7 @@ import '../../features/subscription/data/datasources/subscription_remote_data_so
 import '../../features/subscription/data/url_invoice_opener.dart';
 import '../../features/subscription/domain/invoice_opener.dart';
 import '../../features/subscription/domain/repositories/lesson_calendar.dart';
+import '../../features/support/data/datasources/support_remote_data_source.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
 import 'fixture_activation_data_source.dart';
@@ -58,6 +59,7 @@ import 'fixture_renewal_data_source.dart';
 import 'fixture_scenario.dart';
 import 'fixture_session_data_sources.dart';
 import 'fixture_subscription_data_source.dart';
+import 'fixture_support_data_source.dart';
 import 'fixture_teacher_consultation_data_source.dart';
 import 'fixture_time.dart';
 
@@ -139,6 +141,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<LessonChangeRemoteDataSource>(lessonChanges)
       ..registerSingleton<RecoveryRemoteDataSource>(
         FixtureRecoveryDataSource(s),
+      )
+      ..registerSingleton<SupportRemoteDataSource>(
+        FixtureSupportDataSource(s, time),
       )
       ..registerSingleton<ScheduleRemoteDataSource>(
         FixtureScheduleDataSource(s, time, lessonChanges.changes),

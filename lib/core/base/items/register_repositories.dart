@@ -31,6 +31,9 @@ void _registerRepositories() {
     ..registerLazySingleton<RecoveryRepository>(
       () => RecoveryRepositoryImpl(sl()),
     )
+    ..registerLazySingleton<SupportRepository>(
+      () => SupportRepositoryImpl(sl()),
+    )
     ..registerLazySingleton<TodayRepository>(() => TodayRepositoryImpl(sl()))
     ..registerLazySingleton<ScheduleRepository>(
       () => ScheduleRepositoryImpl(sl()),
