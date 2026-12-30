@@ -64,5 +64,8 @@ void _registerRepositories() {
     )
     ..registerLazySingleton<NotificationSettingsRepository>(
       () => NotificationSettingsRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<PrivacyRepository>(
+      () => PrivacyRepositoryImpl(sl()),
     );
 }

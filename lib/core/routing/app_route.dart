@@ -27,6 +27,10 @@ abstract final class AppRoute {
   /// Notification preferences (USYD-760), behind `notificationsV1`.
   static const notificationSettings = '/settings/notifications';
 
+  /// Device permissions and privacy (USYD-760), behind `privacySettingsV1`.
+  static const permissions = '/settings/permissions';
+  static const privacy = '/settings/privacy';
+
   /// My subscription and billing (USYD-779). Learners only, behind
   /// `checkoutV1`; Kids and teachers are sent home by the route guard.
   static const billing = '/settings/subscription';

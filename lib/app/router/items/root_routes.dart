@@ -186,6 +186,21 @@ List<RouteBase> _rootRoutes(
       parent: root,
     ),
   ],
+  if (flags.privacySettingsV1) ...[
+    // No approved screen ids yet.
+    _screen(
+      AppRoute.permissions,
+      'DEVICE-PERMISSIONS',
+      (_) => const PermissionsScreen(),
+      parent: root,
+    ),
+    _screen(
+      AppRoute.privacy,
+      'PRIVACY-DATA',
+      (_) => const PrivacyScreen(),
+      parent: root,
+    ),
+  ],
   if (flags.chatV1) ...[
     _screen(
       AppRoute.messages,

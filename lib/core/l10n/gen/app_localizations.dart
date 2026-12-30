@@ -6097,6 +6097,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notification settings'**
   String get notifSettingsLink;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{permission, select, microphone{Microphone} camera{Camera} other{Notifications}}'**
+  String permissionName(String permission);
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{state, select, granted{Allowed} denied{Not allowed} notAsked{Not asked yet} other{Cannot be checked in this version}}'**
+  String permissionState(String state);
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{permission, select, microphone{So your teacher can hear you.} camera{So your teacher can see you.} other{To remind you of lessons.}}'**
+  String permissionWhy(String permission);
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'Open system settings'**
+  String get permissionsOpenSettings;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your device settings to change this.'**
+  String get permissionsOpenFailed;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, export{Request my data} other{Request account deletion}}'**
+  String privacyAsk(String kind);
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, export{Your data request was received.} other{Your deletion request was received.}}'**
+  String privacyReceived(String kind);
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'This sends a request. Nothing changes in your account now.'**
+  String get privacyAskBody;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get privacySend;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your guardian to make data requests for you.'**
+  String get privacyChild;
+
+  /// COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.
+  ///
+  /// In en, this message translates to:
+  /// **'The privacy policy will be linked here.'**
+  String get privacyPolicySoon;
 }
 
 class _AppLocalizationsDelegate

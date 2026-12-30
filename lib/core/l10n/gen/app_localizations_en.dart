@@ -3605,4 +3605,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifSettingsLink => 'Notification settings';
+
+  @override
+  String permissionName(String permission) {
+    String _temp0 = intl.Intl.selectLogic(permission, {
+      'microphone': 'Microphone',
+      'camera': 'Camera',
+      'other': 'Notifications',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String permissionState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'granted': 'Allowed',
+      'denied': 'Not allowed',
+      'notAsked': 'Not asked yet',
+      'other': 'Cannot be checked in this version',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String permissionWhy(String permission) {
+    String _temp0 = intl.Intl.selectLogic(permission, {
+      'microphone': 'So your teacher can hear you.',
+      'camera': 'So your teacher can see you.',
+      'other': 'To remind you of lessons.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get permissionsOpenSettings => 'Open system settings';
+
+  @override
+  String get permissionsOpenFailed =>
+      'Open your device settings to change this.';
+
+  @override
+  String privacyAsk(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'export': 'Request my data',
+      'other': 'Request account deletion',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyReceived(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'export': 'Your data request was received.',
+      'other': 'Your deletion request was received.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyAskBody =>
+      'This sends a request. Nothing changes in your account now.';
+
+  @override
+  String get privacySend => 'Send request';
+
+  @override
+  String get privacyChild => 'Ask your guardian to make data requests for you.';
+
+  @override
+  String get privacyPolicySoon => 'The privacy policy will be linked here.';
 }

@@ -26,6 +26,9 @@ import '../../features/notifications/data/datasources/notifications_remote_data_
 import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
 import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
+import '../../features/privacy/data/datasources/privacy_remote_data_source.dart';
+import '../../features/privacy/data/unavailable_device_permissions.dart';
+import '../../features/privacy/domain/device_permissions.dart';
 import '../../features/schedule/data/datasources/lesson_change_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/subscription/data/datasources/activation_remote_data_source.dart';
@@ -161,6 +164,12 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<NotificationSettingsRemoteDataSource>(
       () => const PendingNotificationSettingsRemoteDataSource(),
+    )
+    ..registerLazySingleton<PrivacyRemoteDataSource>(
+      () => const PendingPrivacyRemoteDataSource(),
+    )
+    ..registerLazySingleton<DevicePermissions>(
+      () => const UnavailableDevicePermissions(),
     )
     ..registerLazySingleton<ChatRemoteDataSource>(
       () => const PendingChatRemoteDataSource(),

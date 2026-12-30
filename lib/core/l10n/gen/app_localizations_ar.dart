@@ -3591,4 +3591,71 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifSettingsLink => 'إعدادات الإشعارات';
+
+  @override
+  String permissionName(String permission) {
+    String _temp0 = intl.Intl.selectLogic(permission, {
+      'microphone': 'الميكروفون',
+      'camera': 'الكاميرا',
+      'other': 'الإشعارات',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String permissionState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'granted': 'مسموح',
+      'denied': 'غير مسموح',
+      'notAsked': 'لم يُطلب بعد',
+      'other': 'لا يمكن معرفته في هذه النسخة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String permissionWhy(String permission) {
+    String _temp0 = intl.Intl.selectLogic(permission, {
+      'microphone': 'ليسمعك معلمك.',
+      'camera': 'ليراك معلمك.',
+      'other': 'لتذكيرك بالحصص.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get permissionsOpenSettings => 'فتح إعدادات الجهاز';
+
+  @override
+  String get permissionsOpenFailed => 'غيّر ذلك من إعدادات جهازك.';
+
+  @override
+  String privacyAsk(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'export': 'طلب نسخة من بياناتي',
+      'other': 'طلب حذف حسابي',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyReceived(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'export': 'استلمنا طلب بياناتك.',
+      'other': 'استلمنا طلب الحذف.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyAskBody => 'سيُرسل طلب فقط. لن يتغير شيء في حسابك الآن.';
+
+  @override
+  String get privacySend => 'إرسال الطلب';
+
+  @override
+  String get privacyChild => 'اطلب من ولي أمرك تقديم طلبات البيانات.';
+
+  @override
+  String get privacyPolicySoon => 'سيظهر رابط سياسة الخصوصية هنا.';
 }

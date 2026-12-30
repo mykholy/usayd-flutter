@@ -68,6 +68,10 @@ class _AccountRows extends StatelessWidget {
                     size: 48,
                   ),
                   title: l10n.accountPermissions,
+                  showChevron: sl<FeatureFlags>().privacySettingsV1,
+                  onTap: sl<FeatureFlags>().privacySettingsV1
+                      ? () => context.push(AppRoute.permissions)
+                      : null,
                 ),
                 ListRow(
                   leading: DoodleBadge(
@@ -76,6 +80,10 @@ class _AccountRows extends StatelessWidget {
                     size: 48,
                   ),
                   title: l10n.accountPrivacy,
+                  showChevron: sl<FeatureFlags>().privacySettingsV1,
+                  onTap: sl<FeatureFlags>().privacySettingsV1
+                      ? () => context.push(AppRoute.privacy)
+                      : null,
                   showDivider: false,
                 ),
               ],

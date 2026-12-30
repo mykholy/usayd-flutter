@@ -10,6 +10,9 @@ import 'package:usayd_flutter/features/guardian/domain/entities/guardian_entitie
 import 'package:usayd_flutter/features/notifications/data/datasources/notification_settings_remote_data_source.dart';
 import 'package:usayd_flutter/features/notifications/data/datasources/notifications_remote_data_source.dart';
 import 'package:usayd_flutter/features/notifications/domain/entities/notification_settings.dart';
+import 'package:usayd_flutter/features/privacy/data/datasources/privacy_remote_data_source.dart';
+import 'package:usayd_flutter/features/privacy/domain/device_permissions.dart';
+import 'package:usayd_flutter/features/privacy/domain/repositories/privacy_repository.dart';
 import 'package:usayd_flutter/features/schedule/data/datasources/lesson_change_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/activation_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/billing_remote_data_source.dart';
@@ -58,6 +61,7 @@ void main() {
     expect(flags.fiqhConsultationV1, isFalse);
     expect(flags.guardianConsentV1, isFalse);
     expect(flags.notificationsV1, isFalse);
+    expect(flags.privacySettingsV1, isFalse);
   });
 
   test('plans, availability, hold and quote', () {
@@ -212,6 +216,21 @@ void main() {
         const NotificationSettings(topics: {}, reminderLeadMinutes: 30),
         idempotencyKey: 'k',
       ),
+    });
+  });
+
+  test('data requests and device permissions', () async {
+    final data = sl<PrivacyRemoteDataSource>();
+    final permissions = sl<DevicePermissions>();
+    expect(
+      (await permissions.statuses()).values,
+      everyElement(PermissionState.unknown),
+    );
+    expect(await permissions.openSettings(), isFalse);
+    await notIntegrated({
+      'pending': data.pending,
+      'request': () =>
+          data.request(DataRequestKind.deletion, idempotencyKey: 'k'),
     });
   });
 

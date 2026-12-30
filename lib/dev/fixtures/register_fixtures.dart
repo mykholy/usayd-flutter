@@ -27,6 +27,8 @@ import '../../features/notifications/data/datasources/notifications_remote_data_
 import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
 import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
+import '../../features/privacy/data/datasources/privacy_remote_data_source.dart';
+import '../../features/privacy/domain/device_permissions.dart';
 import '../../features/schedule/data/datasources/lesson_change_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/subscription/data/datasources/activation_remote_data_source.dart';
@@ -55,6 +57,7 @@ import 'fixture_lesson_change_data_source.dart';
 import 'fixture_network.dart';
 import 'fixture_notification_settings_data_source.dart';
 import 'fixture_notifications_data_source.dart';
+import 'fixture_privacy.dart';
 import 'fixture_profile_data_sources.dart';
 import 'fixture_refund_data_source.dart';
 import 'fixture_renewal_data_source.dart';
@@ -171,6 +174,8 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<NotificationSettingsRemoteDataSource>(
         FixtureNotificationSettingsDataSource(s),
       )
+      ..registerSingleton<PrivacyRemoteDataSource>(FixturePrivacyDataSource(s))
+      ..registerSingleton<DevicePermissions>(FixtureDevicePermissions())
       ..registerSingleton<ChatRemoteDataSource>(chat)
       ..registerSingleton<ChatRealtime>(chat)
       ..registerSingleton<ChatPlayback>(FixtureChatPlayback())
