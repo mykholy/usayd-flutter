@@ -14,6 +14,7 @@ class FeatureFlags {
     this.checkoutV1 = false,
     this.lessonChangesV1 = false,
     this.accountRecoveryV1 = false,
+    this.supportV1 = false,
     this.bookingV1 = false,
     this.notificationsV1 = false,
     this.privacySettingsV1 = false,
@@ -33,6 +34,7 @@ class FeatureFlags {
       chatV1 = true,
       checkoutV1 = true,
       accountRecoveryV1 = true,
+      supportV1 = true,
       lessonChangesV1 = true,
       bookingV1 = true,
       notificationsV1 = true,
@@ -85,6 +87,10 @@ class FeatureFlags {
   /// `account_recovery_v1` (USYD-763; recovery was web-only in the design
   /// and needs the owner's sign-off). Off: “Forgot password?” opens the web.
   final bool accountRecoveryV1;
+
+  /// `support_v1` (USYD-763; the help centre was web-only in the design).
+  /// Off: “Help & support” opens the web.
+  final bool supportV1;
 
   /// `booking_v1` (USYD-761; native booking was web-only in the design and
   /// needs the owner's sign-off). Off in production: “Book” opens the web.

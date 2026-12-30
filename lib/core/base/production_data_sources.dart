@@ -41,6 +41,7 @@ import '../../features/subscription/data/datasources/subscription_remote_data_so
 import '../../features/subscription/data/url_invoice_opener.dart';
 import '../../features/subscription/domain/invoice_opener.dart';
 import '../../features/subscription/domain/repositories/lesson_calendar.dart';
+import '../../features/support/data/datasources/support_remote_data_source.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
 import '../../features/teacher_classroom/data/datasources/teacher_session_remote_data_source.dart';
 import '../../features/today/data/datasources/today_remote_data_source.dart';
@@ -130,6 +131,9 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<RecoveryRemoteDataSource>(
       () => const PendingRecoveryRemoteDataSource(),
+    )
+    ..registerLazySingleton<SupportRemoteDataSource>(
+      () => const PendingSupportRemoteDataSource(),
     )
     ..registerLazySingleton<BookingRemoteDataSource>(
       () => const PendingBookingRemoteDataSource(),

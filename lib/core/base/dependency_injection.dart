@@ -112,6 +112,8 @@ import '../../features/subscription/presentation/view_models/refunds_view_model.
 import '../../features/subscription/presentation/view_models/renew_now_view_model.dart';
 import '../../features/subscription/presentation/view_models/renewal_view_model.dart';
 import '../../features/subscription/presentation/view_models/schedule_builder_view_model.dart';
+import '../../features/support/data/repositories/support_repository_impl.dart';
+import '../../features/support/domain/repositories/support_repository.dart';
 import '../../features/teacher/data/repositories/teacher_repository_impl.dart';
 import '../../features/teacher/domain/repositories/teacher_repository.dart';
 import '../../features/teacher/domain/usecases/get_teacher_day_usecase.dart';
