@@ -30,3 +30,17 @@ Production binds `PendingNotificationsRemoteDataSource` (NOT_INTEGRATED).
 * Default topics and the reminder times offered (the app's are samples).
 * Whether a lesson reminder may break quiet hours.
 * Channels besides push.
+
+## Permissions and privacy
+
+Behind `privacy_settings_v1` (off in production).
+
+* `DevicePermissions` only reads states and opens the system settings. No
+  permission package is added: production reports "cannot be checked". A
+  package needs review first.
+* Data and deletion requests are **requests only**
+  (`GET`/`POST /api/v1/me/data-requests`, PROPOSED, no backend task). The app
+  never signs out or says anything was deleted.
+* A child cannot send a request; the guardian rule is an owner decision (O-04).
+* The privacy policy link is an owner content slot (`legal.privacy_policy`,
+  not yet in the content register).

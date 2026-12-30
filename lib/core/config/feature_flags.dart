@@ -14,6 +14,7 @@ class FeatureFlags {
     this.checkoutV1 = false,
     this.lessonChangesV1 = false,
     this.notificationsV1 = false,
+    this.privacySettingsV1 = false,
   });
 
   /// Dev builds: show every designed experience; integrations stay off.
@@ -29,7 +30,8 @@ class FeatureFlags {
       chatV1 = true,
       checkoutV1 = true,
       lessonChangesV1 = true,
-      notificationsV1 = true;
+      notificationsV1 = true,
+      privacySettingsV1 = true;
 
   /// `kids_mode` — Kids app style (D-35, D-36, D-37).
   /// Off → Professional mode for everyone.
@@ -78,6 +80,10 @@ class FeatureFlags {
   /// production: the bell opens Settings as before, because the inbox
   /// operations (USYD-481, USYD-482) are not approved.
   final bool notificationsV1;
+
+  /// Device permissions and privacy screens (USYD-760). Off in production:
+  /// the two Account rows do nothing, as before.
+  final bool privacySettingsV1;
 }
 
 /// Age bands for the default app style (D-35 proposal, remote config).
