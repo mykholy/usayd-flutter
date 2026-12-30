@@ -10,6 +10,7 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/l10n/usayd_format.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
+import '../../../shared/widgets/choice_pill.dart';
 import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../domain/entities/consultation_entities.dart';
@@ -19,7 +20,6 @@ import 'view_models/consultation_booking_view_model.dart';
 part 'items/booking_day_strip.dart';
 part 'items/booking_hours.dart';
 part 'items/booking_lengths.dart';
-part 'items/booking_pill.dart';
 
 /// UX-MOBILE-019 · /consultation/:teacherId: pick the length, the day and
 /// the hour, add an optional question, then hold the slot and go to pay.

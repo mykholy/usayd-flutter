@@ -15,6 +15,9 @@ List<RouteBase> _rootRoutes(
   ),
   _screen(AppRoute.auth, 'UX-MOBILE-001', (_) => const LoginScreen()),
   _screen(AppRoute.register, 'UX-AUTH-001', (_) => const RegisterScreen()),
+  ..._helpAndAccountRoutes(root, flags),
+  if (flags.accountRecoveryV1)
+    _screen(AppRoute.recover, 'UX-AUTH-004', (_) => const RecoveryScreen()),
   _screen(
     AppRoute.verify,
     'UX-AUTH-001-OTP',
@@ -26,6 +29,13 @@ List<RouteBase> _rootRoutes(
     (s) => ClassroomScreen(lessonId: s.pathParameters['id']!),
     parent: root,
   ),
+  if (flags.teacherClassroomV1)
+    _screen(
+      '/teacher/lesson/:lessonId/classroom',
+      'UX-TEACHER-006',
+      (s) => TeacherClassroomScreen(lessonId: s.pathParameters['lessonId']!),
+      parent: root,
+    ),
   _screen(
     '/exam/:attemptId',
     'UX-MOBILE-007',
@@ -145,6 +155,13 @@ List<RouteBase> _rootRoutes(
       AppRoute.revision,
       'UX-LEARNER-014',
       (_) => const RevisionScreen(),
+      parent: root,
+    ),
+  if (flags.bookingV1)
+    _screen(
+      '/book/:teacherId',
+      'UX-LEARNER-008',
+      (s) => BookingScreen(teacherId: s.pathParameters['teacherId']!),
       parent: root,
     ),
   _screen(

@@ -1,9 +1,11 @@
-part of '../consultation_booking_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
-/// A selectable pill (length, hour). Ink when chosen; a disabled one stays
+import '../../core/design_system/design_system.dart';
+
+/// A selectable pill (length, hour, slot). Ink when chosen; a disabled one stays
 /// visible, struck out, and says why to screen readers.
-class _BookingPill extends StatelessWidget {
-  const _BookingPill({
+class ChoicePill extends StatelessWidget {
+  const ChoicePill({
     super.key,
     required this.label,
     required this.selected,

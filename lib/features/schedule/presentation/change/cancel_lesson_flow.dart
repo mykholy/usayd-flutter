@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/base/dependency_injection.dart';
 import '../../../../core/blocs/generic_cubit/generic_cubit.dart';
+import '../../../../core/config/feature_flags.dart';
 import '../../../../core/design_system/design_system.dart';
 import '../../../../core/routing/app_route.dart';
 import '../../../../shared/widgets/context_format.dart';
@@ -206,7 +207,13 @@ class _Done extends StatelessWidget {
           onPressed: () {
             final router = GoRouter.of(context);
             Navigator.of(context).pop();
-            unawaited(router.push(AppRoute.web(WebDestination.booking)));
+            unawaited(
+              router.push(
+                sl<FeatureFlags>().bookingV1
+                    ? AppRoute.teachers
+                    : AppRoute.web(WebDestination.booking),
+              ),
+            );
           },
         ),
         UsaydButton(

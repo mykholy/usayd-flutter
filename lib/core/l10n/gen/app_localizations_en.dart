@@ -3423,6 +3423,536 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianInvDone => 'Done';
 
   @override
+  String get tcTitle => 'Lesson';
+
+  @override
+  String get tcLearnerVideo => 'Learner’s video';
+
+  @override
+  String get tcQuality => 'Connection: good';
+
+  @override
+  String tcElapsed(String time) {
+    return 'Lesson time $time';
+  }
+
+  @override
+  String get tcEnd => 'End lesson';
+
+  @override
+  String get tcEndConfirm => 'End the lesson and write the report?';
+
+  @override
+  String get tcLeaveConfirm => 'Leave now? Your marks and notes will be lost.';
+
+  @override
+  String get tcPlan => 'Lesson plan';
+
+  @override
+  String get tcToday => 'Today’s range';
+
+  @override
+  String get tcPrevious => 'Previous range';
+
+  @override
+  String get tcNext => 'Next range';
+
+  @override
+  String get tcChooseAyah => 'Choose an ayah, then the kind of mistake';
+
+  @override
+  String tcAyah(String number) {
+    return 'Ayah $number';
+  }
+
+  @override
+  String tcMistake(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'tajweed': 'Tajweed',
+      'other': 'Memorization',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get tcMarks => 'Mistakes marked';
+
+  @override
+  String get tcNoMarks => 'None yet';
+
+  @override
+  String tcPlace(String surah, String number) {
+    return '$surah, ayah $number';
+  }
+
+  @override
+  String get tcRemove => 'Remove';
+
+  @override
+  String get tcNotes => 'Quick notes';
+
+  @override
+  String get tcHomework => 'Homework draft';
+
+  @override
+  String tcHomeworkLine(String text) {
+    return 'Homework: $text';
+  }
+
+  @override
+  String get tcRecord => 'Record';
+
+  @override
+  String get tcStopRecording => 'Stop recording';
+
+  @override
+  String get tcNotSaved => 'The report was not prepared. Try again.';
+
+  @override
+  String get notifTitle => 'Notifications';
+
+  @override
+  String notifFilter(String filter) {
+    String _temp0 = intl.Intl.selectLogic(filter, {
+      'lessons': 'Lessons',
+      'homework': 'Homework',
+      'messages': 'Messages',
+      'competitions': 'Competitions',
+      'account': 'Account',
+      'other': 'All',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notifEarlier => 'Earlier';
+
+  @override
+  String get notifMarkAll => 'Mark all read';
+
+  @override
+  String get notifDismiss => 'Dismiss';
+
+  @override
+  String get notifEmpty => 'No notifications here';
+
+  @override
+  String get notifMore => 'Show more';
+
+  @override
+  String get notifNew => 'New';
+
+  @override
+  String get notifFailed => 'That did not go through. Try again.';
+
+  @override
+  String notifUnread(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown unread',
+      one: '1 unread',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifToday => 'Today';
+
+  @override
+  String notifTopic(String topic) {
+    String _temp0 = intl.Intl.selectLogic(topic, {
+      'lessonReminders': 'Lesson reminders',
+      'homework': 'Homework',
+      'teacherMessages': 'Teacher messages',
+      'reports': 'Reports',
+      'competitions': 'Competitions',
+      'other': 'Product news',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notifLead => 'Remind me before the lesson';
+
+  @override
+  String notifLeadMinutes(String minutes) {
+    return '$minutes minutes before';
+  }
+
+  @override
+  String get notifPush => 'Push notifications';
+
+  @override
+  String get notifQuiet => 'Quiet hours';
+
+  @override
+  String notifQuietZone(String city) {
+    return '$city time';
+  }
+
+  @override
+  String get notifQuietFrom => 'From';
+
+  @override
+  String get notifQuietTo => 'To';
+
+  @override
+  String get notifQuietNextDay => 'Ends the next day';
+
+  @override
+  String get notifQuietSame => 'Choose two different times';
+
+  @override
+  String get notifSettingsLink => 'Notification settings';
+
+  @override
+  String permissionName(String permission) {
+    String _temp0 = intl.Intl.selectLogic(permission, {
+      'microphone': 'Microphone',
+      'camera': 'Camera',
+      'other': 'Notifications',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String permissionState(String state) {
+    String _temp0 = intl.Intl.selectLogic(state, {
+      'granted': 'Allowed',
+      'denied': 'Not allowed',
+      'notAsked': 'Not asked yet',
+      'other': 'Cannot be checked in this version',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String permissionWhy(String permission) {
+    String _temp0 = intl.Intl.selectLogic(permission, {
+      'microphone': 'So your teacher can hear you.',
+      'camera': 'So your teacher can see you.',
+      'other': 'To remind you of lessons.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get permissionsOpenSettings => 'Open system settings';
+
+  @override
+  String get permissionsOpenFailed =>
+      'Open your device settings to change this.';
+
+  @override
+  String privacyAsk(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'export': 'Request my data',
+      'other': 'Request account deletion',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String privacyReceived(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'export': 'Your data request was received.',
+      'other': 'Your deletion request was received.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get privacyAskBody =>
+      'This sends a request. Nothing changes in your account now.';
+
+  @override
+  String get privacySend => 'Send request';
+
+  @override
+  String get privacyChild => 'Ask your guardian to make data requests for you.';
+
+  @override
+  String get privacyPolicySoon => 'The privacy policy will be linked here.';
+
+  @override
+  String get privacyConsentTitle => 'Guardian consent';
+
+  @override
+  String privacyConsent(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'pending': 'Waiting for your guardian to answer.',
+      'approved': 'Your guardian agreed.',
+      'declined': 'Your guardian has not agreed for now.',
+      'expired': 'The request to your guardian expired.',
+      'other': 'No request has been sent to your guardian yet.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bookLesson => 'Lesson';
+
+  @override
+  String bookLength(int minutes, int credits) {
+    String _temp0 = intl.Intl.pluralLogic(
+      credits,
+      locale: localeName,
+      other: '$credits credits',
+      one: '1 credit',
+    );
+    return '$minutes min · $_temp0';
+  }
+
+  @override
+  String bookCreditsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lesson credits left',
+      one: '1 lesson credit left',
+      zero: 'No lesson credits left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookDay => 'Day';
+
+  @override
+  String get bookTime => 'Time';
+
+  @override
+  String bookTeacherTime(String time) {
+    return 'Teacher: $time';
+  }
+
+  @override
+  String get bookNoSlot => 'No free times in the coming days.';
+
+  @override
+  String get bookSlotTaken => 'That time was just taken. Choose another.';
+
+  @override
+  String get bookNoCredits => 'Not enough lesson credits for this lesson.';
+
+  @override
+  String get bookAskGuardian => 'Ask your guardian to add lessons.';
+
+  @override
+  String get bookSeePlans => 'See plans';
+
+  @override
+  String get bookReview => 'Review';
+
+  @override
+  String get bookReviewTitle => 'Check your booking';
+
+  @override
+  String get bookConfirm => 'Confirm booking';
+
+  @override
+  String get bookChange => 'Change the time';
+
+  @override
+  String get bookFailed => 'We could not book it. Try again.';
+
+  @override
+  String get bookDone => 'Your lesson is booked';
+
+  @override
+  String get bookAddCalendar => 'Add to calendar';
+
+  @override
+  String bookCalendar(String outcome) {
+    String _temp0 = intl.Intl.selectLogic(outcome, {
+      'added': 'Added to your calendar.',
+      'denied': 'Calendar access was not allowed.',
+      'unavailable': 'The calendar cannot be reached from this app yet.',
+      'other': 'We could not add it to your calendar.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get bookToSchedule => 'Go to my schedule';
+
+  @override
+  String get bookTitle => 'Book a lesson';
+
+  @override
+  String get teachersSearch => 'Search teachers';
+
+  @override
+  String get teachersNoMatch => 'No teacher matches. Try fewer filters.';
+
+  @override
+  String teachersNextSlot(String time) {
+    return 'Next free time: $time';
+  }
+
+  @override
+  String get teachersTajweed => 'Tajweed';
+
+  @override
+  String get teachersHifz => 'Memorization';
+
+  @override
+  String get teachersIjazah => 'Ijazah';
+
+  @override
+  String get teachersFemale => 'Female teacher';
+
+  @override
+  String get teachersMale => 'Male teacher';
+
+  @override
+  String get teachersArabic => 'Arabic';
+
+  @override
+  String get teachersEnglish => 'English';
+
+  @override
+  String get teachersThisWeek => 'Free this week';
+
+  @override
+  String get plansCompare => 'Compare plans';
+
+  @override
+  String get plansLessonsPerMonth => 'Lessons a month';
+
+  @override
+  String get plansMinutes => 'Minutes per lesson';
+
+  @override
+  String get plansPrice => 'Price';
+
+  @override
+  String get plansFaq => 'Common questions';
+
+  @override
+  String get recoverTitle => 'Reset your password';
+
+  @override
+  String get recoverIntro =>
+      'Enter the e-mail or phone number you signed up with.';
+
+  @override
+  String get recoverContact => 'E-mail or phone number';
+
+  @override
+  String get recoverSend => 'Send the code';
+
+  @override
+  String recoverSent(String contact) {
+    return 'If an account uses $contact, we sent it a code.';
+  }
+
+  @override
+  String get recoverResend => 'Send the code again';
+
+  @override
+  String get recoverNewPassword => 'New password';
+
+  @override
+  String get recoverSave => 'Save the password';
+
+  @override
+  String get recoverDone =>
+      'Your password was changed. Sign in with the new one.';
+
+  @override
+  String get recoverToSignIn => 'Back to sign in';
+
+  @override
+  String get recoverContactInvalid => 'Check the e-mail or phone number.';
+
+  @override
+  String get recoverCodeWrong => 'That code is not right.';
+
+  @override
+  String get recoverCodeExpired => 'The code expired. Ask for a new one.';
+
+  @override
+  String get recoverTooMany => 'Too many tries. Wait a little and try again.';
+
+  @override
+  String get recoverFailed => 'Something went wrong. Try again.';
+
+  @override
+  String get supportReplyTime => 'We reply as soon as we can.';
+
+  @override
+  String get supportFaq => 'Common questions';
+
+  @override
+  String get supportSearch => 'Search the questions';
+
+  @override
+  String get supportNoMatch => 'No question matches.';
+
+  @override
+  String supportCategory(String category) {
+    String _temp0 = intl.Intl.selectLogic(category, {
+      'lessons': 'Lessons',
+      'payments': 'Payments',
+      'technical': 'Technical',
+      'account': 'Account',
+      'other': 'Kids',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String supportStatus(String status) {
+    String _temp0 = intl.Intl.selectLogic(status, {
+      'open': 'Open',
+      'waitingForYou': 'Waiting for you',
+      'other': 'Solved',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get supportContact => 'Contact us';
+
+  @override
+  String get supportTickets => 'My requests';
+
+  @override
+  String get supportNoTickets => 'You have no requests yet.';
+
+  @override
+  String get supportSignIn => 'Sign in to contact us and follow your requests.';
+
+  @override
+  String get supportAskGuardian => 'Ask your guardian to contact us for you.';
+
+  @override
+  String get supportSubject => 'Subject';
+
+  @override
+  String get supportMessage => 'Your message';
+
+  @override
+  String get supportSend => 'Send';
+
+  @override
+  String get supportFillBoth => 'Write a subject and a message.';
+
+  @override
+  String get supportNotSent => 'It was not sent. Try again.';
+
+  @override
+  String get supportReply => 'Reply';
+
+  @override
+  String get supportTeam => 'Support team';
+
+  @override
+  String get supportYou => 'You';
+
+  @override
   String get revisionTitle => 'Today’s revision';
 
   @override

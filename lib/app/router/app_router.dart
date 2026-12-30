@@ -12,6 +12,7 @@ import '../../features/auth/presentation/cubits/session_cubit.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
+import '../../features/booking/presentation/booking_screen.dart';
 import '../../features/chat/presentation/chat_thread_screen.dart';
 import '../../features/chat/presentation/inbox_screen.dart';
 import '../../features/classroom/presentation/classroom_screen.dart';
@@ -33,11 +34,16 @@ import '../../features/kids/presentation/kids_mission_screen.dart';
 import '../../features/kids/presentation/kids_path_screen.dart';
 import '../../features/kids/presentation/kids_stars_screen.dart';
 import '../../features/memory_map/presentation/memory_map_screen.dart';
+import '../../features/notifications/presentation/notification_settings_screen.dart';
+import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/onboarding/presentation/cubits/onboarding_cubit.dart';
 import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/preferences/presentation/account_screen.dart';
 import '../../features/preferences/presentation/app_style_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';
+import '../../features/privacy/presentation/permissions_screen.dart';
+import '../../features/privacy/presentation/privacy_screen.dart';
+import '../../features/recovery/presentation/recovery_screen.dart';
 import '../../features/revision/presentation/revision_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
@@ -46,8 +52,11 @@ import '../../features/subscription/presentation/billing_screen.dart';
 import '../../features/subscription/presentation/checkout_review_screen.dart';
 import '../../features/subscription/presentation/child_money_gate.dart';
 import '../../features/subscription/presentation/schedule_builder_screen.dart';
+import '../../features/support/presentation/support_screen.dart';
+import '../../features/support/presentation/ticket_screens.dart';
 import '../../features/teacher/presentation/teacher_report_screen.dart';
 import '../../features/teacher/presentation/teacher_today_screen.dart';
+import '../../features/teacher_classroom/presentation/teacher_classroom_screen.dart';
 import '../../features/today/domain/entities/today_entities.dart';
 import '../../features/today/presentation/plans_screen.dart';
 import '../../features/today/presentation/teacher_profile_screen.dart';
@@ -58,6 +67,7 @@ import 'cubit_listenable.dart';
 import 'route_guard.dart';
 import 'tab_shell.dart';
 
+part 'items/account_routes.dart';
 part 'items/kids_shell.dart';
 part 'items/learner_shell.dart';
 part 'items/root_routes.dart';
@@ -98,6 +108,11 @@ GoRouter buildAppRouter({
       if (flags.revisionV1 &&
           location == AppRoute.web(WebDestination.revision)) {
         return AppRoute.revision;
+      }
+      // Every “Help & support” link asks for the web page; with `support_v1`
+      // the native help centre answers it (USYD-763).
+      if (flags.supportV1 && location == AppRoute.web(WebDestination.support)) {
+        return AppRoute.support;
       }
       // A guardian link opened while signed out: sign in, then come back.
       // Signing out drops it, even from the link's own screen: whoever signs
