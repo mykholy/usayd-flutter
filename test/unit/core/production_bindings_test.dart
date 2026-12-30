@@ -7,6 +7,12 @@ import 'package:usayd_flutter/features/consultation/data/datasources/consultatio
 import 'package:usayd_flutter/features/consultation/data/datasources/teacher_consultation_remote_data_source.dart';
 import 'package:usayd_flutter/features/guardian/data/datasources/guardian_remote_data_source.dart';
 import 'package:usayd_flutter/features/guardian/domain/entities/guardian_entities.dart';
+import 'package:usayd_flutter/features/notifications/data/datasources/notification_settings_remote_data_source.dart';
+import 'package:usayd_flutter/features/notifications/data/datasources/notifications_remote_data_source.dart';
+import 'package:usayd_flutter/features/notifications/domain/entities/notification_settings.dart';
+import 'package:usayd_flutter/features/privacy/data/datasources/privacy_remote_data_source.dart';
+import 'package:usayd_flutter/features/privacy/domain/device_permissions.dart';
+import 'package:usayd_flutter/features/privacy/domain/repositories/privacy_repository.dart';
 import 'package:usayd_flutter/features/schedule/data/datasources/lesson_change_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/activation_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/billing_remote_data_source.dart';
@@ -54,6 +60,8 @@ void main() {
     expect(flags.lessonChangesV1, isFalse);
     expect(flags.fiqhConsultationV1, isFalse);
     expect(flags.guardianConsentV1, isFalse);
+    expect(flags.notificationsV1, isFalse);
+    expect(flags.privacySettingsV1, isFalse);
   });
 
   test('plans, availability, hold and quote', () {
@@ -187,6 +195,42 @@ void main() {
       'requests': teacher.requests,
       'accept': () => teacher.accept(id: 'c', idempotencyKey: 'k'),
       'decline': () => teacher.decline(id: 'c', idempotencyKey: 'k'),
+    });
+  });
+
+  test('the notification inbox', () {
+    final data = sl<NotificationsRemoteDataSource>();
+    return notIntegrated({
+      'list': data.list,
+      'markRead': () => data.markRead(const ['n']),
+      'markAllRead': data.markAllRead,
+      'dismiss': () => data.dismiss('n'),
+    });
+  });
+
+  test('notification preferences', () {
+    final data = sl<NotificationSettingsRemoteDataSource>();
+    return notIntegrated({
+      'load': data.load,
+      'save': () => data.save(
+        const NotificationSettings(topics: {}, reminderLeadMinutes: 30),
+        idempotencyKey: 'k',
+      ),
+    });
+  });
+
+  test('data requests and device permissions', () async {
+    final data = sl<PrivacyRemoteDataSource>();
+    final permissions = sl<DevicePermissions>();
+    expect(
+      (await permissions.statuses()).values,
+      everyElement(PermissionState.unknown),
+    );
+    expect(await permissions.openSettings(), isFalse);
+    await notIntegrated({
+      'pending': data.pending,
+      'request': () =>
+          data.request(DataRequestKind.deletion, idempotencyKey: 'k'),
     });
   });
 
