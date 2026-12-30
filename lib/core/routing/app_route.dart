@@ -69,6 +69,9 @@ abstract final class AppRoute {
   /// The guardian's children and what they agreed to (USYD-783).
   static const guardianChildren = '/guardian/children';
 
+  /// The inbox behind the bell (USYD-760), behind `notificationsV1`.
+  static const notifications = '/notifications';
+
   /// Learner–teacher chat (USYD-756), behind `chatV1`.
   static const messages = '/messages';
   static String chatThread(String conversationId) =>

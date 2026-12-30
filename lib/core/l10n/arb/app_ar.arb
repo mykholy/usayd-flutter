@@ -977,5 +977,16 @@
   "tcHomeworkLine": "الواجب: {text}",
   "tcRecord": "تسجيل",
   "tcStopRecording": "إيقاف التسجيل",
-  "tcNotSaved": "لم يتم تجهيز التقرير. حاول مرة أخرى."
+  "tcNotSaved": "لم يتم تجهيز التقرير. حاول مرة أخرى.",
+  "notifTitle": "الإشعارات",
+  "notifFilter": "{filter, select, lessons{الحصص} homework{الواجبات} messages{الرسائل} competitions{المسابقات} account{الحساب} other{الكل}}",
+  "notifEarlier": "سابقًا",
+  "notifMarkAll": "تحديد الكل كمقروء",
+  "notifDismiss": "إزالة",
+  "notifEmpty": "لا توجد إشعارات هنا",
+  "notifMore": "عرض المزيد",
+  "notifNew": "جديد",
+  "notifFailed": "لم يتم ذلك. حاول مرة أخرى.",
+  "notifUnread": "{count, plural, =1{إشعار غير مقروء} =2{إشعاران غير مقروءين} few{{shown} إشعارات غير مقروءة} other{{shown} إشعارًا غير مقروء}}",
+  "notifToday": "اليوم"
 }

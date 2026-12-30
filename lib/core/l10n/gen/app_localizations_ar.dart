@@ -3491,4 +3491,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tcNotSaved => 'لم يتم تجهيز التقرير. حاول مرة أخرى.';
+
+  @override
+  String get notifTitle => 'الإشعارات';
+
+  @override
+  String notifFilter(String filter) {
+    String _temp0 = intl.Intl.selectLogic(filter, {
+      'lessons': 'الحصص',
+      'homework': 'الواجبات',
+      'messages': 'الرسائل',
+      'competitions': 'المسابقات',
+      'account': 'الحساب',
+      'other': 'الكل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notifEarlier => 'سابقًا';
+
+  @override
+  String get notifMarkAll => 'تحديد الكل كمقروء';
+
+  @override
+  String get notifDismiss => 'إزالة';
+
+  @override
+  String get notifEmpty => 'لا توجد إشعارات هنا';
+
+  @override
+  String get notifMore => 'عرض المزيد';
+
+  @override
+  String get notifNew => 'جديد';
+
+  @override
+  String get notifFailed => 'لم يتم ذلك. حاول مرة أخرى.';
+
+  @override
+  String notifUnread(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown إشعارًا غير مقروء',
+      few: '$shown إشعارات غير مقروءة',
+      two: 'إشعاران غير مقروءين',
+      one: 'إشعار غير مقروء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifToday => 'اليوم';
 }

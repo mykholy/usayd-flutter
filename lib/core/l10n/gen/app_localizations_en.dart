@@ -3507,4 +3507,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tcNotSaved => 'The report was not prepared. Try again.';
+
+  @override
+  String get notifTitle => 'Notifications';
+
+  @override
+  String notifFilter(String filter) {
+    String _temp0 = intl.Intl.selectLogic(filter, {
+      'lessons': 'Lessons',
+      'homework': 'Homework',
+      'messages': 'Messages',
+      'competitions': 'Competitions',
+      'account': 'Account',
+      'other': 'All',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get notifEarlier => 'Earlier';
+
+  @override
+  String get notifMarkAll => 'Mark all read';
+
+  @override
+  String get notifDismiss => 'Dismiss';
+
+  @override
+  String get notifEmpty => 'No notifications here';
+
+  @override
+  String get notifMore => 'Show more';
+
+  @override
+  String get notifNew => 'New';
+
+  @override
+  String get notifFailed => 'That did not go through. Try again.';
+
+  @override
+  String notifUnread(int count, String shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$shown unread',
+      one: '1 unread',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifToday => 'Today';
 }

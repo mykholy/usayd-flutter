@@ -5965,6 +5965,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The report was not prepared. Try again.'**
   String get tcNotSaved;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifTitle;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{filter, select, lessons{Lessons} homework{Homework} messages{Messages} competitions{Competitions} account{Account} other{All}}'**
+  String notifFilter(String filter);
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get notifEarlier;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get notifMarkAll;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get notifDismiss;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications here'**
+  String get notifEmpty;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get notifMore;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get notifNew;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not go through. Try again.'**
+  String get notifFailed;
+
+  /// COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 unread} other{{shown} unread}}'**
+  String notifUnread(int count, String shown);
+
+  /// COPY-PENDING (USYD-760): notification centre group heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get notifToday;
 }
 
 class _AppLocalizationsDelegate

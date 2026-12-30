@@ -13,6 +13,7 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/context_format.dart';
+import '../../../shared/widgets/glass_filter_chip.dart';
 import '../../../shared/widgets/header_actions.dart';
 import '../domain/entities/chat_entities.dart';
 import 'view_models/inbox_view_model.dart';
