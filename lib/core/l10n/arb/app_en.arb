@@ -3758,5 +3758,70 @@
   "guardianInvDone": "Done",
   "@guardianInvDone": {
     "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "recoverTitle": "Reset your password",
+  "@recoverTitle": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverIntro": "Enter the e-mail or phone number you signed up with.",
+  "@recoverIntro": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverContact": "E-mail or phone number",
+  "@recoverContact": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverSend": "Send the code",
+  "@recoverSend": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverSent": "If an account uses {contact}, we sent it a code.",
+  "@recoverSent": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports.",
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "recoverResend": "Send the code again",
+  "@recoverResend": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverNewPassword": "New password",
+  "@recoverNewPassword": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverSave": "Save the password",
+  "@recoverSave": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverDone": "Your password was changed. Sign in with the new one.",
+  "@recoverDone": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverToSignIn": "Back to sign in",
+  "@recoverToSignIn": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverContactInvalid": "Check the e-mail or phone number.",
+  "@recoverContactInvalid": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverCodeWrong": "That code is not right.",
+  "@recoverCodeWrong": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverCodeExpired": "The code expired. Ask for a new one.",
+  "@recoverCodeExpired": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverTooMany": "Too many tries. Wait a little and try again.",
+  "@recoverTooMany": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
+  },
+  "recoverFailed": "Something went wrong. Try again.",
+  "@recoverFailed": {
+    "description": "COPY-PENDING (USYD-763): password recovery copy, not in the design exports."
   }
 }

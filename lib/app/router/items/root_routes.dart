@@ -15,6 +15,8 @@ List<RouteBase> _rootRoutes(
   ),
   _screen(AppRoute.auth, 'UX-MOBILE-001', (_) => const LoginScreen()),
   _screen(AppRoute.register, 'UX-AUTH-001', (_) => const RegisterScreen()),
+  if (flags.accountRecoveryV1)
+    _screen(AppRoute.recover, 'UX-AUTH-004', (_) => const RecoveryScreen()),
   _screen(
     AppRoute.verify,
     'UX-AUTH-001-OTP',

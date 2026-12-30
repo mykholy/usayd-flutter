@@ -5821,6 +5821,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get guardianInvDone;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get recoverTitle;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the e-mail or phone number you signed up with.'**
+  String get recoverIntro;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'E-mail or phone number'**
+  String get recoverContact;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the code'**
+  String get recoverSend;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account uses {contact}, we sent it a code.'**
+  String recoverSent(String contact);
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the code again'**
+  String get recoverResend;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get recoverNewPassword;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the password'**
+  String get recoverSave;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password was changed. Sign in with the new one.'**
+  String get recoverDone;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get recoverToSignIn;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the e-mail or phone number.'**
+  String get recoverContactInvalid;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not right.'**
+  String get recoverCodeWrong;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'The code expired. Ask for a new one.'**
+  String get recoverCodeExpired;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a little and try again.'**
+  String get recoverTooMany;
+
+  /// COPY-PENDING (USYD-763): password recovery copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get recoverFailed;
 }
 
 class _AppLocalizationsDelegate

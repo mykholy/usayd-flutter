@@ -13,6 +13,7 @@ class FeatureFlags {
     this.chatV1 = false,
     this.checkoutV1 = false,
     this.lessonChangesV1 = false,
+    this.accountRecoveryV1 = false,
   });
 
   /// Dev builds: show every designed experience; integrations stay off.
@@ -27,6 +28,7 @@ class FeatureFlags {
       proposedApiV1 = false,
       chatV1 = true,
       checkoutV1 = true,
+      accountRecoveryV1 = true,
       lessonChangesV1 = true;
 
   /// `kids_mode` — Kids app style (D-35, D-36, D-37).
@@ -71,6 +73,10 @@ class FeatureFlags {
   /// operations behind them are not approved yet. Dev builds show them on
   /// sample data.
   final bool lessonChangesV1;
+
+  /// `account_recovery_v1` (USYD-763; recovery was web-only in the design
+  /// and needs the owner's sign-off). Off: “Forgot password?” opens the web.
+  final bool accountRecoveryV1;
 }
 
 /// Age bands for the default app style (D-35 proposal, remote config).

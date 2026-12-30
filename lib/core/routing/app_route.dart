@@ -9,6 +9,9 @@ abstract final class AppRoute {
   static const auth = '/auth';
   static const register = '/auth/register';
   static const verify = '/auth/verify';
+
+  /// Password recovery (UX-AUTH-004), behind `account_recovery_v1`.
+  static const recover = '/auth/recover';
   static String verifyContact(String contact) =>
       Uri(path: verify, queryParameters: {'contact': contact}).toString();
 

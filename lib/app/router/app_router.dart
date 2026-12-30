@@ -36,6 +36,7 @@ import '../../features/onboarding/presentation/onboarding_screen.dart';
 import '../../features/preferences/presentation/account_screen.dart';
 import '../../features/preferences/presentation/app_style_screen.dart';
 import '../../features/preferences/presentation/region_screen.dart';
+import '../../features/recovery/presentation/recovery_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
 import '../../features/subscription/presentation/activation_screen.dart';
