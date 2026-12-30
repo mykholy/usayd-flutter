@@ -3477,4 +3477,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get revisionToMap => 'See my memory map';
+
+  @override
+  String get compWhoCanJoin => 'Who can join';
+
+  @override
+  String get compRules => 'Rules';
+
+  @override
+  String get compSchedule => 'Schedule';
+
+  @override
+  String get compJudging => 'Judging';
+
+  @override
+  String get compRegister => 'Register';
+
+  @override
+  String get compRegistered => 'You are registered';
+
+  @override
+  String get compClosed => 'Registration is closed';
+
+  @override
+  String get compAskGuardian => 'Ask your guardian to register you.';
+
+  @override
+  String get compNotRegistered => 'You were not registered. Try again.';
 }

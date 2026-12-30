@@ -53,6 +53,9 @@ abstract final class AppRoute {
   /// Today's revision (UX-LEARNER-014), behind `revision_v1`.
   static const revision = '/revision';
 
+  /// One competition (UX-LEARNER-021), behind `competition_native_v1`.
+  static String competitionDetail(String id) => '/competitions/$id';
+
   /// Subscription journey (USYD-772): the weekly schedule of the plan.
   static const subscribeSchedule = '/subscribe/schedule';
 

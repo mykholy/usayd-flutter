@@ -14,6 +14,7 @@ import '../../features/chat/domain/chat_media_picker.dart';
 import '../../features/chat/domain/chat_playback.dart';
 import '../../features/chat/domain/chat_recorder.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
+import '../../features/competition/data/datasources/competition_detail_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
 import '../../features/consultation/data/datasources/consultation_remote_data_source.dart';
 import '../../features/consultation/data/datasources/teacher_consultation_remote_data_source.dart';
@@ -46,6 +47,7 @@ import 'fixture_chat_data_source.dart';
 import 'fixture_chat_media_picker.dart';
 import 'fixture_chat_playback.dart';
 import 'fixture_chat_recorder.dart';
+import 'fixture_competition_detail_data_source.dart';
 import 'fixture_consultation_data_source.dart';
 import 'fixture_guardian_data_source.dart';
 import 'fixture_learning_data_sources.dart';
@@ -139,6 +141,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<LessonChangeRemoteDataSource>(lessonChanges)
       ..registerSingleton<RevisionRemoteDataSource>(
         FixtureRevisionDataSource(s),
+      )
+      ..registerSingleton<CompetitionDetailRemoteDataSource>(
+        FixtureCompetitionDetailDataSource(s, time),
       )
       ..registerSingleton<ScheduleRemoteDataSource>(
         FixtureScheduleDataSource(s, time, lessonChanges.changes),

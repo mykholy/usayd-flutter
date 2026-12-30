@@ -24,8 +24,11 @@ class _CompetitionCardView extends StatelessWidget {
           UsaydButton(
             label: l10n.compDetails,
             expand: true,
-            onPressed: () =>
-                context.push(AppRoute.web(WebDestination.competitionDetail)),
+            onPressed: () => context.push(
+              sl<FeatureFlags>().competitionNativeV1
+                  ? AppRoute.competitionDetail(card.competition.id)
+                  : AppRoute.web(WebDestination.competitionDetail),
+            ),
           ),
         ],
       ),

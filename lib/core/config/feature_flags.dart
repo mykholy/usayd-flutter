@@ -14,6 +14,7 @@ class FeatureFlags {
     this.checkoutV1 = false,
     this.lessonChangesV1 = false,
     this.revisionV1 = false,
+    this.competitionNativeV1 = false,
   });
 
   /// Dev builds: show every designed experience; integrations stay off.
@@ -29,6 +30,7 @@ class FeatureFlags {
       chatV1 = true,
       checkoutV1 = true,
       revisionV1 = true,
+      competitionNativeV1 = true,
       lessonChangesV1 = true;
 
   /// `kids_mode` — Kids app style (D-35, D-36, D-37).
@@ -77,6 +79,10 @@ class FeatureFlags {
   /// `revision_v1` (USYD-762; the session was web-only in the design). Off:
   /// “Review now” opens the web.
   final bool revisionV1;
+
+  /// `competition_native_v1` (USYD-762; details and appeal were web-only in
+  /// the design). Off: both open the web.
+  final bool competitionNativeV1;
 }
 
 /// Age bands for the default app style (D-35 proposal, remote config).

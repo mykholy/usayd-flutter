@@ -5893,6 +5893,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See my memory map'**
   String get revisionToMap;
+
+  /// COPY-PENDING (USYD-762): competition copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can join'**
+  String get compWhoCanJoin;
+
+  /// COPY-PENDING (USYD-762): competition copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get compRules;
+
+  /// COPY-PENDING (USYD-762): competition copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get compSchedule;
+
+  /// COPY-PENDING (USYD-762): competition copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Judging'**
+  String get compJudging;
+
+  /// COPY-PENDING (USYD-762): competition copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get compRegister;
+
+  /// COPY-PENDING (USYD-762): competition copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'You are registered'**
+  String get compRegistered;
+
+  /// COPY-PENDING (USYD-762): competition copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration is closed'**
+  String get compClosed;
+
+  /// COPY-PENDING (USYD-762): competition copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your guardian to register you.'**
+  String get compAskGuardian;
+
+  /// COPY-PENDING (USYD-762): competition copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'You were not registered. Try again.'**
+  String get compNotRegistered;
 }
 
 class _AppLocalizationsDelegate

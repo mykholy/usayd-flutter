@@ -124,6 +124,15 @@ List<RouteBase> _rootRoutes(
     (_) => const ChildMoneyGate(child: ActivationScreen()),
     parent: root,
   ),
+  if (flags.competitionNativeV1)
+    _screen(
+      '/competitions/:competitionId',
+      'UX-LEARNER-021',
+      (s) => CompetitionDetailScreen(
+        competitionId: s.pathParameters['competitionId']!,
+      ),
+      parent: root,
+    ),
   if (flags.revisionV1)
     _screen(
       AppRoute.revision,
