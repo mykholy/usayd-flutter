@@ -21,6 +21,7 @@ import '../../features/guardian/data/datasources/guardian_remote_data_source.dar
 import '../../features/kids/data/datasources/kids_remote_data_source.dart';
 import '../../features/kids/domain/repositories/kids_repository.dart';
 import '../../features/memory_map/data/datasources/memory_map_remote_data_source.dart';
+import '../../features/notifications/data/datasources/notifications_remote_data_source.dart';
 import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
 import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
@@ -153,6 +154,9 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<KidsRemoteDataSource>(
       () => const PendingKidsRemoteDataSource(),
+    )
+    ..registerLazySingleton<NotificationsRemoteDataSource>(
+      () => const PendingNotificationsRemoteDataSource(),
     )
     ..registerLazySingleton<ChatRemoteDataSource>(
       () => const PendingChatRemoteDataSource(),
