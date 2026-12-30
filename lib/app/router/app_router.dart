@@ -49,6 +49,7 @@ import '../../features/subscription/presentation/child_money_gate.dart';
 import '../../features/subscription/presentation/schedule_builder_screen.dart';
 import '../../features/teacher/presentation/teacher_report_screen.dart';
 import '../../features/teacher/presentation/teacher_today_screen.dart';
+import '../../features/teacher_classroom/presentation/teacher_classroom_screen.dart';
 import '../../features/today/domain/entities/today_entities.dart';
 import '../../features/today/presentation/plans_screen.dart';
 import '../../features/today/presentation/teacher_profile_screen.dart';
