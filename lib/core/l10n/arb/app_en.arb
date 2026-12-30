@@ -3758,5 +3758,327 @@
   "guardianInvDone": "Done",
   "@guardianInvDone": {
     "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "tcTitle": "Lesson",
+  "@tcTitle": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcLearnerVideo": "Learner’s video",
+  "@tcLearnerVideo": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcQuality": "Connection: good",
+  "@tcQuality": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcElapsed": "Lesson time {time}",
+  "@tcElapsed": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tcEnd": "End lesson",
+  "@tcEnd": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcEndConfirm": "End the lesson and write the report?",
+  "@tcEndConfirm": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcLeaveConfirm": "Leave now? Your marks and notes will be lost.",
+  "@tcLeaveConfirm": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcPlan": "Lesson plan",
+  "@tcPlan": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcToday": "Today’s range",
+  "@tcToday": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcPrevious": "Previous range",
+  "@tcPrevious": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcNext": "Next range",
+  "@tcNext": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcChooseAyah": "Choose an ayah, then the kind of mistake",
+  "@tcChooseAyah": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcAyah": "Ayah {number}",
+  "@tcAyah": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tcMistake": "{kind, select, tajweed{Tajweed} other{Memorization}}",
+  "@tcMistake": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "tcMarks": "Mistakes marked",
+  "@tcMarks": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcNoMarks": "None yet",
+  "@tcNoMarks": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcPlace": "{surah}, ayah {number}",
+  "@tcPlace": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.",
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tcRemove": "Remove",
+  "@tcRemove": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcNotes": "Quick notes",
+  "@tcNotes": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcHomework": "Homework draft",
+  "@tcHomework": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcHomeworkLine": "Homework: {text}",
+  "@tcHomeworkLine": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "tcRecord": "Record",
+  "@tcRecord": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcStopRecording": "Stop recording",
+  "@tcStopRecording": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "tcNotSaved": "The report was not prepared. Try again.",
+  "@tcNotSaved": {
+    "description": "COPY-PENDING (USYD-764): teacher classroom copy, not in the design exports."
+  },
+  "notifTitle": "Notifications",
+  "@notifTitle": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifFilter": "{filter, select, lessons{Lessons} homework{Homework} messages{Messages} competitions{Competitions} account{Account} other{All}}",
+  "@notifFilter": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
+  "notifEarlier": "Earlier",
+  "@notifEarlier": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifMarkAll": "Mark all read",
+  "@notifMarkAll": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifDismiss": "Dismiss",
+  "@notifDismiss": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifEmpty": "No notifications here",
+  "@notifEmpty": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifMore": "Show more",
+  "@notifMore": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifNew": "New",
+  "@notifNew": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifFailed": "That did not go through. Try again.",
+  "@notifFailed": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review."
+  },
+  "notifUnread": "{count, plural, =1{1 unread} other{{shown} unread}}",
+  "@notifUnread": {
+    "description": "COPY-PENDING (USYD-760): notification centre copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "shown": {
+        "type": "String"
+      }
+    }
+  },
+  "notifToday": "Today",
+  "@notifToday": {
+    "description": "COPY-PENDING (USYD-760): notification centre group heading."
+  },
+  "notifTopic": "{topic, select, lessonReminders{Lesson reminders} homework{Homework} teacherMessages{Teacher messages} reports{Reports} competitions{Competitions} other{Product news}}",
+  "@notifTopic": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "topic": {
+        "type": "String"
+      }
+    }
+  },
+  "notifLead": "Remind me before the lesson",
+  "@notifLead": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifLeadMinutes": "{minutes} minutes before",
+  "@notifLeadMinutes": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPush": "Push notifications",
+  "@notifPush": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifQuiet": "Quiet hours",
+  "@notifQuiet": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifQuietZone": "{city} time",
+  "@notifQuietZone": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review.",
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "notifQuietFrom": "From",
+  "@notifQuietFrom": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifQuietTo": "To",
+  "@notifQuietTo": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifQuietNextDay": "Ends the next day",
+  "@notifQuietNextDay": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifQuietSame": "Choose two different times",
+  "@notifQuietSame": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "notifSettingsLink": "Notification settings",
+  "@notifSettingsLink": {
+    "description": "COPY-PENDING (USYD-760): notification preferences copy, not in the design exports; needs copy review."
+  },
+  "permissionName": "{permission, select, microphone{Microphone} camera{Camera} other{Notifications}}",
+  "@permissionName": {
+    "description": "COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.",
+    "placeholders": {
+      "permission": {
+        "type": "String"
+      }
+    }
+  },
+  "permissionState": "{state, select, granted{Allowed} denied{Not allowed} notAsked{Not asked yet} other{Cannot be checked in this version}}",
+  "@permissionState": {
+    "description": "COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "permissionWhy": "{permission, select, microphone{So your teacher can hear you.} camera{So your teacher can see you.} other{To remind you of lessons.}}",
+  "@permissionWhy": {
+    "description": "COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.",
+    "placeholders": {
+      "permission": {
+        "type": "String"
+      }
+    }
+  },
+  "permissionsOpenSettings": "Open system settings",
+  "@permissionsOpenSettings": {
+    "description": "COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s."
+  },
+  "permissionsOpenFailed": "Open your device settings to change this.",
+  "@permissionsOpenFailed": {
+    "description": "COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s."
+  },
+  "privacyAsk": "{kind, select, export{Request my data} other{Request account deletion}}",
+  "@privacyAsk": {
+    "description": "COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyReceived": "{kind, select, export{Your data request was received.} other{Your deletion request was received.}}",
+  "@privacyReceived": {
+    "description": "COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyAskBody": "This sends a request. Nothing changes in your account now.",
+  "@privacyAskBody": {
+    "description": "COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s."
+  },
+  "privacySend": "Send request",
+  "@privacySend": {
+    "description": "COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s."
+  },
+  "privacyChild": "Ask your guardian to make data requests for you.",
+  "@privacyChild": {
+    "description": "COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s."
+  },
+  "privacyPolicySoon": "The privacy policy will be linked here.",
+  "@privacyPolicySoon": {
+    "description": "COPY-PENDING (USYD-760): permissions and privacy copy, not in the design exports. The privacy wording and the request policy are the owner’s."
+  },
+  "privacyConsentTitle": "Guardian consent",
+  "@privacyConsentTitle": {
+    "description": "COPY-PENDING (USYD-760): consent status a minor sees; wording is the owner’s. No reason is shown for a no."
+  },
+  "privacyConsent": "{status, select, pending{Waiting for your guardian to answer.} approved{Your guardian agreed.} declined{Your guardian has not agreed for now.} expired{The request to your guardian expired.} other{No request has been sent to your guardian yet.}}",
+  "@privacyConsent": {
+    "description": "COPY-PENDING (USYD-760): consent status a minor sees; wording is the owner’s. No reason is shown for a no.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
   }
 }
