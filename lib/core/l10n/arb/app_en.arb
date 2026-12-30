@@ -3758,5 +3758,84 @@
   "guardianInvDone": "Done",
   "@guardianInvDone": {
     "description": "COPY-PENDING (USYD-783): minors and guardian copy, not in the design exports; needs copy review. The declaration and policy wording are the owner's (O-04); what withdrawal does to lessons is decision D11."
+  },
+  "revisionTitle": "Today’s revision",
+  "@revisionTitle": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports."
+  },
+  "revisionRange": "Ayahs {from} to {to}",
+  "@revisionRange": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports.",
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionWhy": "{reason, select, weak{needs strengthening} other{due today}}",
+  "@revisionWhy": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "revisionMinutes": "About {minutes} min",
+  "@revisionMinutes": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionProgress": "Task {current} of {total}",
+  "@revisionProgress": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "revisionHowDidItGo": "How did it go?",
+  "@revisionHowDidItGo": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports."
+  },
+  "revisionRating": "{rating, select, strong{Strong} ok{OK} other{Weak}}",
+  "@revisionRating": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports.",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "revisionDone": "Done",
+  "@revisionDone": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports."
+  },
+  "revisionNotSaved": "Not saved. Try again.",
+  "@revisionNotSaved": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports."
+  },
+  "revisionAllDone": "Today’s revision is done",
+  "@revisionAllDone": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports."
+  },
+  "revisionMapNote": "Your memory map updates from this. Your teacher’s checks come first.",
+  "@revisionMapNote": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports."
+  },
+  "revisionToMap": "See my memory map",
+  "@revisionToMap": {
+    "description": "COPY-PENDING (USYD-762): revision copy, not in the design exports."
   }
 }

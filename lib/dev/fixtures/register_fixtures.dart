@@ -25,6 +25,7 @@ import '../../features/memory_map/data/datasources/memory_map_remote_data_source
 import '../../features/onboarding/data/datasources/onboarding_local_store.dart';
 import '../../features/onboarding/domain/repositories/onboarding_store.dart';
 import '../../features/preferences/data/datasources/preferences_remote_data_source.dart';
+import '../../features/revision/data/datasources/revision_remote_data_source.dart';
 import '../../features/schedule/data/datasources/lesson_change_remote_data_source.dart';
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/subscription/data/datasources/activation_remote_data_source.dart';
@@ -53,6 +54,7 @@ import 'fixture_network.dart';
 import 'fixture_profile_data_sources.dart';
 import 'fixture_refund_data_source.dart';
 import 'fixture_renewal_data_source.dart';
+import 'fixture_revision_data_source.dart';
 import 'fixture_scenario.dart';
 import 'fixture_session_data_sources.dart';
 import 'fixture_subscription_data_source.dart';
@@ -135,6 +137,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
         FixtureTodayDataSource(s, time),
       )
       ..registerSingleton<LessonChangeRemoteDataSource>(lessonChanges)
+      ..registerSingleton<RevisionRemoteDataSource>(
+        FixtureRevisionDataSource(s),
+      )
       ..registerSingleton<ScheduleRemoteDataSource>(
         FixtureScheduleDataSource(s, time, lessonChanges.changes),
       )

@@ -3421,4 +3421,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianInvDone => 'Done';
+
+  @override
+  String get revisionTitle => 'Today’s revision';
+
+  @override
+  String revisionRange(int from, int to) {
+    return 'Ayahs $from to $to';
+  }
+
+  @override
+  String revisionWhy(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'weak': 'needs strengthening',
+      'other': 'due today',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String revisionMinutes(int minutes) {
+    return 'About $minutes min';
+  }
+
+  @override
+  String revisionProgress(int current, int total) {
+    return 'Task $current of $total';
+  }
+
+  @override
+  String get revisionHowDidItGo => 'How did it go?';
+
+  @override
+  String revisionRating(String rating) {
+    String _temp0 = intl.Intl.selectLogic(rating, {
+      'strong': 'Strong',
+      'ok': 'OK',
+      'other': 'Weak',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get revisionDone => 'Done';
+
+  @override
+  String get revisionNotSaved => 'Not saved. Try again.';
+
+  @override
+  String get revisionAllDone => 'Today’s revision is done';
+
+  @override
+  String get revisionMapNote =>
+      'Your memory map updates from this. Your teacher’s checks come first.';
+
+  @override
+  String get revisionToMap => 'See my memory map';
 }

@@ -50,6 +50,9 @@ abstract final class AppRoute {
   static const consultationDone = '/consultation/done';
   static const teachers = '/teachers';
 
+  /// Today's revision (UX-LEARNER-014), behind `revision_v1`.
+  static const revision = '/revision';
+
   /// Subscription journey (USYD-772): the weekly schedule of the plan.
   static const subscribeSchedule = '/subscribe/schedule';
 

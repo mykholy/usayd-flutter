@@ -124,6 +124,13 @@ List<RouteBase> _rootRoutes(
     (_) => const ChildMoneyGate(child: ActivationScreen()),
     parent: root,
   ),
+  if (flags.revisionV1)
+    _screen(
+      AppRoute.revision,
+      'UX-LEARNER-014',
+      (_) => const RevisionScreen(),
+      parent: root,
+    ),
   _screen(
     AppRoute.teachers,
     'UX-MOBILE-016',
