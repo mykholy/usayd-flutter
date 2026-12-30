@@ -3487,4 +3487,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get compNotRegistered => 'لم يتم تسجيلك. حاول مرة أخرى.';
+
+  @override
+  String get appealReasonTitle => 'ما الذي تريد مراجعته؟';
+
+  @override
+  String appealReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'scoring': 'الدرجة',
+      'technical': 'مشكلة تقنية',
+      'rules': 'تطبيق إحدى القواعد',
+      'other': 'سبب آخر',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get appealDetails => 'اشرح لنا ما حدث';
+
+  @override
+  String get appealSend => 'إرسال الطلب';
+
+  @override
+  String get appealConfirm => 'هل تريد إرسال طلب المراجعة؟';
+
+  @override
+  String get appealFill => 'اختر السبب واكتب التفاصيل.';
+
+  @override
+  String get appealNotSent => 'لم يتم الإرسال. حاول مرة أخرى.';
+
+  @override
+  String appealStage(String stage) {
+    String _temp0 = intl.Intl.selectLogic(stage, {
+      'received': 'تم الاستلام',
+      'inReview': 'قيد المراجعة',
+      'other': 'صدر القرار',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get appealReached => 'تم';
+
+  @override
+  String get appealWaiting => 'لم يحن بعد';
+
+  @override
+  String get appealAskGuardian => 'اطلب من ولي أمرك طلب المراجعة نيابة عنك.';
 }

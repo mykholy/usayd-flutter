@@ -15,6 +15,7 @@ import '../../features/auth/presentation/register_screen.dart';
 import '../../features/chat/presentation/chat_thread_screen.dart';
 import '../../features/chat/presentation/inbox_screen.dart';
 import '../../features/classroom/presentation/classroom_screen.dart';
+import '../../features/competition/presentation/appeal_screen.dart';
 import '../../features/competition/presentation/competition_detail_screen.dart';
 import '../../features/competition/presentation/competition_screen.dart';
 import '../../features/consultation/domain/entities/consultation_entities.dart';
@@ -89,6 +90,10 @@ GoRouter buildAppRouter({
     redirect: (context, state) {
       final location = state.matchedLocation;
       final value = session.state.data;
+      if (flags.competitionNativeV1 &&
+          location == AppRoute.web(WebDestination.competitionAppeal)) {
+        return AppRoute.competitionAppeal;
+      }
       // With `revision_v1`, “Review now” stays in the app (USYD-762).
       if (flags.revisionV1 &&
           location == AppRoute.web(WebDestination.revision)) {

@@ -133,6 +133,13 @@ List<RouteBase> _rootRoutes(
       ),
       parent: root,
     ),
+  if (flags.competitionNativeV1)
+    _screen(
+      AppRoute.competitionAppeal,
+      'UX-LEARNER-025',
+      (_) => const AppealScreen(),
+      parent: root,
+    ),
   if (flags.revisionV1)
     _screen(
       AppRoute.revision,

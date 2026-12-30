@@ -53,6 +53,9 @@ abstract final class AppRoute {
   /// Today's revision (UX-LEARNER-014), behind `revision_v1`.
   static const revision = '/revision';
 
+  /// Appeal of a result (UX-LEARNER-025), behind `competition_native_v1`.
+  static const competitionAppeal = '/competition-appeal';
+
   /// One competition (UX-LEARNER-021), behind `competition_native_v1`.
   static String competitionDetail(String id) => '/competitions/$id';
 

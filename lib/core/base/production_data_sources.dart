@@ -13,6 +13,7 @@ import '../../features/chat/domain/chat_media_picker.dart';
 import '../../features/chat/domain/chat_playback.dart';
 import '../../features/chat/domain/chat_recorder.dart';
 import '../../features/classroom/data/datasources/classroom_remote_data_source.dart';
+import '../../features/competition/data/datasources/appeal_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_detail_remote_data_source.dart';
 import '../../features/competition/data/datasources/competition_remote_data_source.dart';
 import '../../features/consultation/data/datasources/consultation_remote_data_source.dart';
@@ -127,6 +128,9 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<CompetitionDetailRemoteDataSource>(
       () => const PendingCompetitionDetailRemoteDataSource(),
+    )
+    ..registerLazySingleton<AppealRemoteDataSource>(
+      () => const PendingAppealRemoteDataSource(),
     )
     ..registerLazySingleton<TodayRemoteDataSource>(
       () => const PendingTodayRemoteDataSource(),

@@ -5947,6 +5947,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You were not registered. Try again.'**
   String get compNotRegistered;
+
+  /// COPY-PENDING (USYD-762): appeal copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'What should be looked at again?'**
+  String get appealReasonTitle;
+
+  /// COPY-PENDING (USYD-762): appeal copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason, select, scoring{The score} technical{A technical problem} rules{How a rule was applied} other{Something else}}'**
+  String appealReason(String reason);
+
+  /// COPY-PENDING (USYD-762): appeal copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what happened'**
+  String get appealDetails;
+
+  /// COPY-PENDING (USYD-762): appeal copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the request'**
+  String get appealSend;
+
+  /// COPY-PENDING (USYD-762): appeal copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this review request?'**
+  String get appealConfirm;
+
+  /// COPY-PENDING (USYD-762): appeal copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a reason and write the details.'**
+  String get appealFill;
+
+  /// COPY-PENDING (USYD-762): appeal copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'It was not sent. Try again.'**
+  String get appealNotSent;
+
+  /// COPY-PENDING (USYD-762): appeal copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'{stage, select, received{Received} inReview{In review} other{Decided}}'**
+  String appealStage(String stage);
+
+  /// COPY-PENDING (USYD-762): appeal copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get appealReached;
+
+  /// COPY-PENDING (USYD-762): appeal copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get appealWaiting;
+
+  /// COPY-PENDING (USYD-762): appeal copy, not in the design exports.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your guardian to request a review for you.'**
+  String get appealAskGuardian;
 }
 
 class _AppLocalizationsDelegate
