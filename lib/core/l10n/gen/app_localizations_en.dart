@@ -3779,4 +3779,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookTitle => 'Book a lesson';
+
+  @override
+  String get teachersSearch => 'Search teachers';
+
+  @override
+  String get teachersNoMatch => 'No teacher matches. Try fewer filters.';
+
+  @override
+  String teachersNextSlot(String time) {
+    return 'Next free time: $time';
+  }
+
+  @override
+  String get teachersTajweed => 'Tajweed';
+
+  @override
+  String get teachersHifz => 'Memorization';
+
+  @override
+  String get teachersIjazah => 'Ijazah';
+
+  @override
+  String get teachersFemale => 'Female teacher';
+
+  @override
+  String get teachersMale => 'Male teacher';
+
+  @override
+  String get teachersArabic => 'Arabic';
+
+  @override
+  String get teachersEnglish => 'English';
+
+  @override
+  String get teachersThisWeek => 'Free this week';
 }

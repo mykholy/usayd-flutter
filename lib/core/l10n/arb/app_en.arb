@@ -4187,5 +4187,54 @@
   "bookTitle": "Book a lesson",
   "@bookTitle": {
     "description": "COPY-PENDING (USYD-761): booking copy, not in the design exports."
+  },
+  "teachersSearch": "Search teachers",
+  "@teachersSearch": {
+    "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports."
+  },
+  "teachersNoMatch": "No teacher matches. Try fewer filters.",
+  "@teachersNoMatch": {
+    "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports."
+  },
+  "teachersNextSlot": "Next free time: {time}",
+  "@teachersNextSlot": {
+    "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "teachersTajweed": "Tajweed",
+  "@teachersTajweed": {
+    "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports."
+  },
+  "teachersHifz": "Memorization",
+  "@teachersHifz": {
+    "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports."
+  },
+  "teachersIjazah": "Ijazah",
+  "@teachersIjazah": {
+    "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports."
+  },
+  "teachersFemale": "Female teacher",
+  "@teachersFemale": {
+    "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports."
+  },
+  "teachersMale": "Male teacher",
+  "@teachersMale": {
+    "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports."
+  },
+  "teachersArabic": "Arabic",
+  "@teachersArabic": {
+    "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports."
+  },
+  "teachersEnglish": "English",
+  "@teachersEnglish": {
+    "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports."
+  },
+  "teachersThisWeek": "Free this week",
+  "@teachersThisWeek": {
+    "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports."
   }
 }

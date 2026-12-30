@@ -6,6 +6,13 @@ import 'fixture_home_catalog.dart';
 import 'fixture_scenario.dart';
 import 'fixture_time.dart';
 
+/// SAMPLE next free times: teacher-3 only after this week, teacher-4 none.
+Map<String, DateTime> sampleNextSlots(FixtureTime time) => {
+  'teacher-1': time.dayUtc(1, 17),
+  'teacher-2': time.dayUtc(2, 14),
+  'teacher-3': time.dayUtc(10, 16),
+};
+
 /// SAMPLE booking (dev flavor only): the lessons, times and rules are made up.
 class FixtureBookingDataSource implements BookingRemoteDataSource {
   FixtureBookingDataSource(this.scenario, this.time);
