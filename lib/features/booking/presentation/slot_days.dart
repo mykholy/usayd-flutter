@@ -1,5 +1,5 @@
 import '../../../core/l10n/usayd_format.dart';
-import 'entities/booking_entities.dart';
+import '../domain/entities/booking_entities.dart';
 
 /// Slots by calendar day in the learner's zone (keys are UTC midnights),
 /// soonest first. A late slot can fall on another day than the teacher's.

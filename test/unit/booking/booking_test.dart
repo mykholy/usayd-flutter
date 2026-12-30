@@ -9,7 +9,7 @@ import 'package:usayd_flutter/dev/fixtures/fixture_scenario.dart';
 import 'package:usayd_flutter/dev/fixtures/fixture_time.dart';
 import 'package:usayd_flutter/features/booking/data/datasources/booking_remote_data_source.dart';
 import 'package:usayd_flutter/features/booking/domain/entities/booking_entities.dart';
-import 'package:usayd_flutter/features/booking/domain/slot_days.dart';
+import 'package:usayd_flutter/features/booking/presentation/slot_days.dart';
 
 FixtureBookingDataSource _server() => FixtureBookingDataSource(
   FixtureScenario(),
