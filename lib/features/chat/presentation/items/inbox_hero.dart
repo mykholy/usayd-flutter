@@ -34,7 +34,7 @@ class _InboxHero extends StatelessWidget {
                       spacing: UsaydSpace.s8,
                       children: [
                         for (final f in InboxFilter.values)
-                          _FilterChip(
+                          GlassFilterChip(
                             label: l10n.chatFilter(f.name),
                             count: f == InboxFilter.unread ? unread : 0,
                             selected: selected.data == f,
@@ -118,90 +118,6 @@ class _InboxSearchState extends State<_InboxSearch> {
           border: edge(UsaydPalette.glassBorder),
           enabledBorder: edge(UsaydPalette.glassBorder),
           focusedBorder: edge(c.lamp, 1.5),
-        ),
-      ),
-    );
-  }
-}
-
-/// Glass pill; the selected one is lit with the lamp colour.
-class _FilterChip extends StatelessWidget {
-  const _FilterChip({
-    required this.label,
-    required this.count,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final int count;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.tokens;
-    final t = context.type;
-    final motion = context.motion;
-    final fg = selected ? c.onLamp : UsaydPalette.nightText;
-    return Semantics(
-      container: true,
-      button: true,
-      selected: selected,
-      label: count > 0
-          ? chatSpoken(context, [label, context.fmt.count(count)])
-          : label,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        excludeFromSemantics: true,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: context.mode.minTarget),
-          child: Center(
-            child: AnimatedContainer(
-              duration: motion.base,
-              curve: UsaydMotion.standardCurve,
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: UsaydSpace.s14,
-                vertical: UsaydSpace.s6,
-              ),
-              decoration: BoxDecoration(
-                color: selected ? c.lamp : UsaydPalette.glassFill,
-                borderRadius: BorderRadius.circular(UsaydRadius.full),
-                border: Border.all(
-                  color: selected ? c.lamp : UsaydPalette.glassBorder,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: UsaydSpace.s6,
-                children: [
-                  Text(label, style: t.label.copyWith(color: fg)),
-                  if (count > 0)
-                    Container(
-                      constraints: const BoxConstraints(minWidth: 20),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: UsaydSpace.s6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: selected ? c.onLamp : c.lamp,
-                        borderRadius: BorderRadius.circular(UsaydRadius.full),
-                      ),
-                      child: Text(
-                        context.fmt.count(count),
-                        textAlign: TextAlign.center,
-                        style: t.labelS.copyWith(
-                          color: selected ? c.lamp : c.onLamp,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
         ),
       ),
     );

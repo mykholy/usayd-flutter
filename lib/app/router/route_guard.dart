@@ -29,10 +29,16 @@ abstract final class RouteGuard {
   static InterfaceMode effectiveMode(InterfaceMode saved, bool kidsModeFlag) =>
       kidsModeFlag ? saved : InterfaceMode.pro;
 
+  static bool _isSupport(String location) =>
+      location == AppRoute.support ||
+      location.startsWith('${AppRoute.support}/');
+
   static bool _isPublic(String location) =>
       location == AppRoute.auth ||
       location == AppRoute.register ||
       location == AppRoute.verify ||
+      location == AppRoute.recover ||
+      _isSupport(location) ||
       location.startsWith('/web/');
 
   /// The guardian screens: an invitation by link, and the guardian's
@@ -50,6 +56,12 @@ abstract final class RouteGuard {
       location.startsWith('/subscribe/') ||
       location == AppRoute.appStyle ||
       location == AppRoute.region ||
+      location == AppRoute.recover ||
+      _isSupport(location) ||
+      location == AppRoute.notifications ||
+      location == AppRoute.notificationSettings ||
+      location == AppRoute.permissions ||
+      location == AppRoute.privacy ||
       location.startsWith('/web/');
 
   /// Billing and every step of the subscribe journey that shows money.
