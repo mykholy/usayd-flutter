@@ -4236,5 +4236,25 @@
   "teachersThisWeek": "Free this week",
   "@teachersThisWeek": {
     "description": "COPY-PENDING (USYD-761): teachers search and filter copy, not in the design exports."
+  },
+  "plansCompare": "Compare plans",
+  "@plansCompare": {
+    "description": "COPY-PENDING (USYD-761): plan comparison copy, not in the design exports."
+  },
+  "plansLessonsPerMonth": "Lessons a month",
+  "@plansLessonsPerMonth": {
+    "description": "COPY-PENDING (USYD-761): plan comparison copy, not in the design exports."
+  },
+  "plansMinutes": "Minutes per lesson",
+  "@plansMinutes": {
+    "description": "COPY-PENDING (USYD-761): plan comparison copy, not in the design exports."
+  },
+  "plansPrice": "Price",
+  "@plansPrice": {
+    "description": "COPY-PENDING (USYD-761): plan comparison copy, not in the design exports."
+  },
+  "plansFaq": "Common questions",
+  "@plansFaq": {
+    "description": "COPY-PENDING (USYD-761): plan comparison copy, not in the design exports."
   }
 }

@@ -76,6 +76,14 @@ class PlanOffer {
   final DateTime? renewsOn;
 }
 
+/// A common question about the plans (USYD-761). The text is the server's.
+class PlanQuestion {
+  const PlanQuestion({required this.question, required this.answer});
+
+  final LocalizedText question;
+  final LocalizedText answer;
+}
+
 /// Who a teacher teaches (UX-MOBILE-016 “Teaches: …”).
 enum TeacherAudience { children, adults, all }
 
@@ -164,6 +172,7 @@ class TodayView {
     this.wird = const [],
     this.suggestion,
     this.plans = const [],
+    this.planQuestions = const [],
     this.featuredTeachers = const [],
     this.nextSlots = const {},
     this.zoneId,
@@ -186,6 +195,9 @@ class TodayView {
 
   @ApiGap('No approved operation returns supervision-featured teachers.')
   final List<FeaturedTeacher> featuredTeachers;
+
+  @ApiGap('Plan questions are not in an approved operation yet.')
+  final List<PlanQuestion> planQuestions;
 
   /// Each teacher's next free time, by teacher id.
   @ApiGap('Availability is not in an approved operation yet (USYD-347).')
