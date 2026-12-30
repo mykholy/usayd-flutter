@@ -55,5 +55,8 @@ void _registerRepositories() {
     )
     ..registerLazySingleton<ChatRepository>(
       () => ChatRepositoryImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<NotificationsRepository>(
+      () => NotificationsRepositoryImpl(sl()),
     );
 }
