@@ -10,6 +10,7 @@ import '../../features/app_status/presentation/app_gate_host.dart';
 import '../../features/app_status/presentation/cubits/app_gate_cubit.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
 import '../../features/onboarding/presentation/cubits/onboarding_cubit.dart';
+import '../../features/subscription/domain/payment_ports.dart';
 import '../../features/subscription/presentation/view_models/plan_sheet_view_model.dart';
 import '../../shared/connection/connection_frame.dart';
 import '../../shared/role_scope/role_scope.dart';
@@ -69,7 +70,11 @@ class _UsaydAppState extends State<UsaydApp> {
     onboarding: onboarding,
     flags: sl<FeatureFlags>(),
     initialLocation: location,
-    onSignedOut: () => sl<SubscribeDraft>().reset(),
+    onSignedOut: () {
+      sl<SubscribeDraft>().reset();
+      // The server still knows an open payment (findPending).
+      unawaited(sl<PendingPaymentStore>().clear());
+    },
   );
 
   @override

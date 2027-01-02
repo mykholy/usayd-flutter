@@ -38,11 +38,15 @@ import '../../features/schedule/data/datasources/lesson_change_remote_data_sourc
 import '../../features/schedule/data/datasources/schedule_remote_data_source.dart';
 import '../../features/subscription/data/datasources/activation_remote_data_source.dart';
 import '../../features/subscription/data/datasources/billing_remote_data_source.dart';
+import '../../features/subscription/data/datasources/payment_remote_data_source.dart';
 import '../../features/subscription/data/datasources/refund_remote_data_source.dart';
 import '../../features/subscription/data/datasources/renewal_remote_data_source.dart';
 import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
+import '../../features/subscription/data/secure_pending_payment_store.dart';
 import '../../features/subscription/data/url_invoice_opener.dart';
+import '../../features/subscription/data/url_payment_handoff.dart';
 import '../../features/subscription/domain/invoice_opener.dart';
+import '../../features/subscription/domain/payment_ports.dart';
 import '../../features/subscription/domain/repositories/lesson_calendar.dart';
 import '../../features/support/data/datasources/support_remote_data_source.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
@@ -116,6 +120,14 @@ void registerProductionDataSources(GetIt sl) {
     ..registerLazySingleton<RenewalRemoteDataSource>(
       () => const PendingRenewalRemoteDataSource(),
     )
+    ..registerLazySingleton<PaymentRemoteDataSource>(
+      () => const PendingPaymentRemoteDataSource(),
+    )
+    ..registerLazySingleton<PaymentHandoff>(() => const UrlPaymentHandoff())
+    ..registerLazySingleton<PendingPaymentStore>(
+      () => const SecurePendingPaymentStore(),
+    )
+    ..registerLazySingleton<PaymentUpdates>(() => const NoPaymentUpdates())
     ..registerLazySingleton<ActivationRemoteDataSource>(
       () => const PendingActivationRemoteDataSource(),
     )
