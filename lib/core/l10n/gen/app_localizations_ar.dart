@@ -2437,6 +2437,91 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reviewPayPlain => 'ادفع';
 
   @override
+  String get assessTitle => 'التقييم المجاني';
+
+  @override
+  String get assessGoal => 'هدفك';
+
+  @override
+  String get assessGoalHifz => 'الحفظ';
+
+  @override
+  String get assessGoalTajweed => 'التجويد';
+
+  @override
+  String get assessGoalIjazah => 'الإجازة';
+
+  @override
+  String get assessGoalRecitation => 'التلاوة';
+
+  @override
+  String get assessLevel => 'مستواك الآن';
+
+  @override
+  String get assessLanguage => 'لغة الحصة';
+
+  @override
+  String get assessTeacher => 'المعلّم';
+
+  @override
+  String get assessTeacherAny => 'بلا تفضيل';
+
+  @override
+  String get assessTeacherFemale => 'معلّمة';
+
+  @override
+  String get assessTeacherMale => 'معلّم';
+
+  @override
+  String get assessShowTimes => 'اعرض المواعيد المتاحة';
+
+  @override
+  String get assessNoTimes => 'لا يوجد موعد متاح الآن';
+
+  @override
+  String get assessWaitlist => 'انضم إلى قائمة الانتظار';
+
+  @override
+  String get assessWaitlisted => 'أنت في قائمة الانتظار.';
+
+  @override
+  String get assessContact => 'سنتواصل معك على';
+
+  @override
+  String get assessContinue => 'متابعة';
+
+  @override
+  String get assessConfirm => 'احجز التقييم المجاني';
+
+  @override
+  String get assessNoPay => 'مجاني. لا يُخصم أي مبلغ.';
+
+  @override
+  String get assessBooked => 'تم حجز تقييمك';
+
+  @override
+  String get assessSlotTaken => 'حُجز هذا الموعد للتو. اختر غيره.';
+
+  @override
+  String get assessCheckFailed =>
+      'لم ينجح فحص الأمان. حاول لاحقًا أو تواصل مع الدعم.';
+
+  @override
+  String get assessFailed => 'حدث خطأ. حاول مرة أخرى.';
+
+  @override
+  String get assessResult => 'يوصي معلّمك';
+
+  @override
+  String get assessSubscribe => 'اشترك في هذه الباقة';
+
+  @override
+  String get assessGuardian => 'اطلب من وليّ أمرك حجز التقييم.';
+
+  @override
+  String get assessStart => 'ابدأ بتقييم مجاني';
+
+  @override
   String get reviewPayOffline => 'أنت غير متصل. اتصل بالإنترنت للدفع.';
 
   @override

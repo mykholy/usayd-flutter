@@ -4118,6 +4118,174 @@ abstract class AppLocalizations {
   /// **'Pay'**
   String get reviewPayPlain;
 
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Free assessment'**
+  String get assessTitle;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal'**
+  String get assessGoal;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorisation'**
+  String get assessGoalHifz;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed'**
+  String get assessGoalTajweed;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Ijazah'**
+  String get assessGoalIjazah;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitation'**
+  String get assessGoalRecitation;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your level now'**
+  String get assessLevel;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson language'**
+  String get assessLanguage;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get assessTeacher;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No preference'**
+  String get assessTeacherAny;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'A woman'**
+  String get assessTeacherFemale;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'A man'**
+  String get assessTeacherMale;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Show free times'**
+  String get assessShowTimes;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'No free time right now'**
+  String get assessNoTimes;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the waiting list'**
+  String get assessWaitlist;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the waiting list.'**
+  String get assessWaitlisted;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'We will reach you on'**
+  String get assessContact;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get assessContinue;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Book the free assessment'**
+  String get assessConfirm;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Free. No payment is taken.'**
+  String get assessNoPay;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your assessment is booked'**
+  String get assessBooked;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'That time was just taken. Choose another.'**
+  String get assessSlotTaken;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'The safety check did not pass. Try again later or contact support.'**
+  String get assessCheckFailed;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get assessFailed;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your teacher recommends'**
+  String get assessResult;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe to this plan'**
+  String get assessSubscribe;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your guardian to book the assessment.'**
+  String get assessGuardian;
+
+  /// COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with a free assessment'**
+  String get assessStart;
+
   /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
   ///
   /// In en, this message translates to:

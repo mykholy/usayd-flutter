@@ -18,6 +18,8 @@ class _TodayBody extends StatelessWidget {
       spacing: UsaydSpace.s32,
       children: [
         const SampleDataTag(),
+        if (view.plans.isNotEmpty && !view.plans.any((p) => p.isCurrent))
+          const AssessmentEntry(),
         if (start != null)
           RiseIn(
             index: i++,

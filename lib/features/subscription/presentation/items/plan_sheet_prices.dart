@@ -110,7 +110,11 @@ class _Prices extends StatelessWidget {
                 onPressed: () {
                   viewModel.choose(plan);
                   Navigator.of(context).pop();
-                  context.push(AppRoute.teachers);
+                  context.push(
+                    viewModel.hasTeacher
+                        ? AppRoute.subscribeSchedule
+                        : AppRoute.teachers,
+                  );
                 },
               ),
           ],
