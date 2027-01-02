@@ -51,6 +51,7 @@ import '../../features/subscription/presentation/activation_screen.dart';
 import '../../features/subscription/presentation/billing_screen.dart';
 import '../../features/subscription/presentation/checkout_review_screen.dart';
 import '../../features/subscription/presentation/child_money_gate.dart';
+import '../../features/subscription/presentation/payment_confirm_screen.dart';
 import '../../features/subscription/presentation/schedule_builder_screen.dart';
 import '../../features/support/presentation/support_screen.dart';
 import '../../features/support/presentation/ticket_screens.dart';

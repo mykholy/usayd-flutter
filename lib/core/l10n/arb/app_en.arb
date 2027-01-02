@@ -2359,12 +2359,48 @@
   "@reviewPayPlain": {
     "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
   },
+  "paymentTitle": "Payment",
+  "@paymentTitle": {
+    "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
+  },
+  "paymentConfirming": "Confirming your payment…",
+  "@paymentConfirming": {
+    "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
+  },
+  "paymentConfirmingBody": "This can take a minute. You will not be charged twice.",
+  "@paymentConfirmingBody": {
+    "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
+  },
+  "paymentPending": "Your bank is still confirming",
+  "@paymentPending": {
+    "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
+  },
+  "paymentPendingBody": "You can leave this screen. Your times stay with this payment until the answer arrives.",
+  "@paymentPendingBody": {
+    "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
+  },
+  "paymentCheckAgain": "Check again",
+  "@paymentCheckAgain": {
+    "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
+  },
+  "paymentDeclined": "The payment did not go through",
+  "@paymentDeclined": {
+    "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
+  },
+  "paymentNotStarted": "We could not open the payment page",
+  "@paymentNotStarted": {
+    "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
+  },
+  "paymentNotStartedBody": "Trying again is safe: it continues the same payment.",
+  "@paymentNotStartedBody": {
+    "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
+  },
+  "paymentBackToReview": "Back to review",
+  "@paymentBackToReview": {
+    "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
+  },
   "reviewPayOffline": "You are offline. Connect to pay.",
   "@reviewPayOffline": {
-    "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
-  },
-  "reviewPayNext": "Payment opens in the next step.",
-  "@reviewPayNext": {
     "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
   },
   "scheduleSaved": "Your times are saved.",

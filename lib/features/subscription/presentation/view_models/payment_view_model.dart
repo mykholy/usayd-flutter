@@ -29,15 +29,14 @@ class PaymentViewModel {
     required PendingPaymentStore store,
     required PaymentUpdates updates,
     required String? Function() accountId,
-    Future<void> Function(Duration) wait = Future<void>.delayed,
+    Timer Function(Duration, void Function()) timer = Timer.new,
   }) : _repository = repository,
        _handoff = handoff,
        _store = store,
        _accountId = accountId,
-       _wait = wait {
+       _timer = timer {
     _updates = updates.paymentIds.listen((id) {
-      if (id == _paymentId) _nudge?.complete();
-      if (id == _paymentId) _nudge = null;
+      if (id == _paymentId) _wake();
     });
   }
 
@@ -48,7 +47,7 @@ class PaymentViewModel {
   final PaymentHandoff _handoff;
   final PendingPaymentStore _store;
   final String? Function() _accountId;
-  final Future<void> Function(Duration) _wait;
+  final Timer Function(Duration, void Function()) _timer;
   late final StreamSubscription<String> _updates;
   Completer<void>? _nudge;
   String? _paymentId;
@@ -114,6 +113,18 @@ class PaymentViewModel {
     if (id != null) await _poll(id);
   });
 
+  void _wake() {
+    final nudge = _nudge;
+    if (nudge != null && !nudge.isCompleted) nudge.complete();
+  }
+
+  /// Asks again about the same payment: “Check again”, back online, or the
+  /// app returning to the foreground.
+  Future<void> recheck() => _once(() async {
+    final id = _paymentId;
+    if (id != null) await _poll(id);
+  });
+
   Future<PendingPayment?> _record(String account) async {
     final record = await _store.read();
     return record?.accountId == account ? record : null;
@@ -132,7 +143,9 @@ class PaymentViewModel {
         // Offline or a server fault: the payment is still open.
       }
       if (i >= backoff.length) break;
-      await Future.any([_wait(Duration(seconds: backoff[i])), nudge.future]);
+      final timer = _timer(Duration(seconds: backoff[i]), _wake);
+      await nudge.future;
+      timer.cancel();
     }
     _set(PaymentPhase.stillPending);
   }
@@ -165,6 +178,7 @@ class PaymentViewModel {
   void dispose() {
     if (_isDisposed) return;
     _isDisposed = true;
+    _wake();
     unawaited(_updates.cancel());
     phase.close();
   }

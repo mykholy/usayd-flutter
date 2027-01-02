@@ -192,6 +192,15 @@ class _PayButton extends StatelessWidget {
 
   final CheckoutReviewViewModel viewModel;
 
+  Future<void> _pay(BuildContext context, String quoteId) async {
+    viewModel.handOver();
+    final notPaid = await context.push<bool>(
+      AppRoute.subscribeConfirm,
+      extra: quoteId,
+    );
+    if (notPaid ?? false) viewModel.takeBack();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -215,7 +224,7 @@ class _PayButton extends StatelessWidget {
           expand: true,
           disabledReason: offline ? l10n.reviewPayOffline : null,
           onPressed: ready.data && !offline
-              ? () => context.toast.info(l10n.reviewPayNext)
+              ? () => unawaited(_pay(context, q!.id))
               : null,
         );
       },
