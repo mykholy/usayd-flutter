@@ -132,7 +132,10 @@ List<RouteBase> _rootRoutes(
     AppRoute.subscribeConfirm,
     'UX-MOBILE-018-CONFIRM',
     (s) => ChildMoneyGate(
-      child: PaymentConfirmScreen(quoteId: s.extra as String?),
+      child: PaymentConfirmScreen(
+        quoteId: s.extra as String?,
+        paymentId: s.uri.queryParameters['payment'],
+      ),
     ),
     parent: root,
   ),

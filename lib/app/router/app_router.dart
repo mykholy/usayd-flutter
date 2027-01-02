@@ -47,6 +47,7 @@ import '../../features/recovery/presentation/recovery_screen.dart';
 import '../../features/revision/presentation/revision_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/splash/presentation/splash_screen.dart';
+import '../../features/subscription/domain/payment_return_policy.dart';
 import '../../features/subscription/presentation/activation_screen.dart';
 import '../../features/subscription/presentation/billing_screen.dart';
 import '../../features/subscription/presentation/checkout_review_screen.dart';
@@ -85,6 +86,7 @@ GoRouter buildAppRouter({
   String initialLocation = AppRoute.splash,
   PendingLink? pendingLink,
   VoidCallback? onSignedOut,
+  PaymentReturnPolicy returnPolicy = const PaymentReturnPolicy(),
 }) {
   final pending = pendingLink ?? PendingLink();
   final rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -101,6 +103,17 @@ GoRouter buildAppRouter({
     redirect: (context, state) {
       final location = state.matchedLocation;
       final value = session.state.data;
+      // The way back from the pay page (USYD-777). A link that is not
+      // allowed goes home; the payment id only asks the server.
+      if (location == PaymentReturnPolicy.path) {
+        final id = returnPolicy.paymentIdIn(state.uri);
+        return id == null
+            ? AppRoute.splash
+            : Uri(
+                path: AppRoute.subscribeConfirm,
+                queryParameters: {'payment': id},
+              ).toString();
+      }
       if (flags.competitionNativeV1 &&
           location == AppRoute.web(WebDestination.competitionAppeal)) {
         return AppRoute.competitionAppeal;

@@ -8,6 +8,7 @@ void _registerViewModels() {
     ..registerFactory(() => ConsultationTeachersViewModel(repository: sl()))
     ..registerFactory(() => TeacherConsultationsViewModel(repository: sl()))
     ..registerLazySingleton(SubscribeDraft.new)
+    ..registerLazySingleton(PaymentResume.new)
     ..registerFactory(
       () =>
           LearnerSwitcherViewModel(repository: sl(), flags: sl(), draft: sl()),
@@ -58,6 +59,7 @@ void _registerViewModels() {
         store: sl(),
         updates: sl(),
         accountId: () => sl<SessionCubit>().state.data.user?.id.toString(),
+        onStarted: () => sl<PaymentResume>().done = true,
       ),
     )
     ..registerFactory(

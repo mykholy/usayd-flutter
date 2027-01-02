@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../core/contracts/api_contract.dart';
 import '../../features/subscription/data/datasources/payment_remote_data_source.dart';
 import '../../features/subscription/domain/entities/payment_entities.dart';
@@ -12,6 +14,9 @@ class FixturePaymentDataSource implements PaymentRemoteDataSource {
   FixturePaymentDataSource(this.scenario);
 
   final FixtureScenario scenario;
+
+  /// What the sample server does elsewhere once a payment succeeds.
+  void Function()? onSucceeded;
 
   /// Dev menu and tests.
   var outcome = FixturePaymentOutcome.success;
@@ -47,6 +52,7 @@ class FixturePaymentDataSource implements PaymentRemoteDataSource {
       FixturePaymentOutcome.cancel => PaymentStatus.cancelled,
     };
     if (status != PaymentStatus.pending) _open = null;
+    if (status == PaymentStatus.succeeded) onSucceeded?.call();
     return PaymentState(
       paymentId: paymentId,
       status: status,
@@ -80,13 +86,23 @@ class FixturePaymentHandoff implements PaymentHandoff {
 
 class InMemoryPendingPaymentStore implements PendingPaymentStore {
   PendingPayment? payment;
+  final _changes = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get changes => _changes.stream;
 
   @override
   Future<PendingPayment?> read() async => payment;
 
   @override
-  Future<void> write(PendingPayment next) async => payment = next;
+  Future<void> write(PendingPayment next) async {
+    payment = next;
+    _changes.add(null);
+  }
 
   @override
-  Future<void> clear() async => payment = null;
+  Future<void> clear() async {
+    payment = null;
+    _changes.add(null);
+  }
 }

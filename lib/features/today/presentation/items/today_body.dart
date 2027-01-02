@@ -18,6 +18,8 @@ class _TodayBody extends StatelessWidget {
       spacing: UsaydSpace.s32,
       children: [
         const SampleDataTag(),
+        if (sl<FeatureFlags>().checkoutV1 && !context.isChildAccount)
+          const PendingPaymentBanner(),
         if (start != null)
           RiseIn(
             index: i++,

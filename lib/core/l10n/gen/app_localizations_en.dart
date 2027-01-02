@@ -2450,6 +2450,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can leave this screen. Your times stay with this payment until the answer arrives.';
 
   @override
+  String get paymentContinue => 'Continue payment';
+
+  @override
   String get paymentCheckAgain => 'Check again';
 
   @override
