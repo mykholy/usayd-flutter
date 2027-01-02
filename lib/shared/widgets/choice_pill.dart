@@ -24,7 +24,7 @@ class ChoicePill extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.tokens;
     final enabled = onTap != null;
-    final fg = selected ? c.txOnBrand : (enabled ? c.tx : c.tx2);
+    final fg = selected ? c.onAct : (enabled ? c.tx : c.tx2);
     return Semantics(
       button: true,
       enabled: enabled,
