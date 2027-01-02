@@ -102,6 +102,7 @@ import '../../features/subscription/data/repositories/payment_repository_impl.da
 import '../../features/subscription/data/repositories/refund_repository_impl.dart';
 import '../../features/subscription/data/repositories/renewal_repository_impl.dart';
 import '../../features/subscription/data/repositories/subscription_repository_impl.dart';
+import '../../features/subscription/domain/payment_ports.dart';
 import '../../features/subscription/domain/repositories/activation_repository.dart';
 import '../../features/subscription/domain/repositories/billing_repository.dart';
 import '../../features/subscription/domain/repositories/payment_repository.dart';

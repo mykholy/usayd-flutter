@@ -17,6 +17,11 @@ abstract interface class PendingPaymentStore {
   Future<void> clear();
 }
 
+/// Whether this launch already reopened its pending payment.
+class PaymentResume {
+  bool done = false;
+}
+
 /// Payment ids whose status changed, from a push. Only a nudge to ask the
 /// server again.
 abstract interface class PaymentUpdates {

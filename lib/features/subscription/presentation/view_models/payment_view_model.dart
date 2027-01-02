@@ -152,7 +152,10 @@ class PaymentViewModel {
 
   Future<void> _finish(PaymentState state) async {
     lastState = state;
-    await _store.clear();
+    // A link can name any payment: only its own record is forgotten.
+    if ((await _store.read())?.paymentId == state.paymentId) {
+      await _store.clear();
+    }
     _set(switch (state.status) {
       PaymentStatus.succeeded => PaymentPhase.succeeded,
       PaymentStatus.failed => PaymentPhase.failed,

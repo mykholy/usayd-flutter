@@ -70,8 +70,10 @@ class _UsaydAppState extends State<UsaydApp> {
     onboarding: onboarding,
     flags: sl<FeatureFlags>(),
     initialLocation: location,
+    returnPolicy: sl(),
     onSignedOut: () {
       sl<SubscribeDraft>().reset();
+      sl<PaymentResume>().done = false;
       // The server still knows an open payment (findPending).
       unawaited(sl<PendingPaymentStore>().clear());
     },

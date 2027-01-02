@@ -16,10 +16,13 @@ import 'view_models/payment_view_model.dart';
 /// Pops `true` when the payment ended without money taken, so the review
 /// takes its held times back.
 class PaymentConfirmScreen extends StatefulWidget {
-  const PaymentConfirmScreen({super.key, this.quoteId});
+  const PaymentConfirmScreen({super.key, this.quoteId, this.paymentId});
 
   /// The quote to pay; null to carry on with an open payment.
   final String? quoteId;
+
+  /// From a return link: only used to ask the server.
+  final String? paymentId;
 
   @override
   State<PaymentConfirmScreen> createState() => _PaymentConfirmScreenState();
@@ -39,7 +42,14 @@ class _PaymentConfirmScreenState extends State<PaymentConfirmScreen> {
 
   Future<void> _start() async {
     final quote = widget.quoteId;
-    await (quote == null ? viewModel.resume() : viewModel.pay(quote));
+    final payment = widget.paymentId;
+    if (quote != null) {
+      await viewModel.pay(quote);
+    } else if (payment != null) {
+      await viewModel.confirm(payment);
+    } else {
+      await viewModel.resume();
+    }
     // Nothing open: there is nothing to wait for.
     if (mounted && viewModel.phase.state.data == PaymentPhase.idle) {
       context.go(AppRoute.home);

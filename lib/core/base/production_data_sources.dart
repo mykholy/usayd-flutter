@@ -47,6 +47,7 @@ import '../../features/subscription/data/url_invoice_opener.dart';
 import '../../features/subscription/data/url_payment_handoff.dart';
 import '../../features/subscription/domain/invoice_opener.dart';
 import '../../features/subscription/domain/payment_ports.dart';
+import '../../features/subscription/domain/payment_return_policy.dart';
 import '../../features/subscription/domain/repositories/lesson_calendar.dart';
 import '../../features/support/data/datasources/support_remote_data_source.dart';
 import '../../features/teacher/data/datasources/teacher_remote_data_source.dart';
@@ -127,6 +128,7 @@ void registerProductionDataSources(GetIt sl) {
     ..registerLazySingleton<PendingPaymentStore>(
       () => const SecurePendingPaymentStore(),
     )
+    ..registerLazySingleton(() => const PaymentReturnPolicy())
     ..registerLazySingleton<PaymentUpdates>(() => const NoPaymentUpdates())
     ..registerLazySingleton<ActivationRemoteDataSource>(
       () => const PendingActivationRemoteDataSource(),
