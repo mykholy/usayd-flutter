@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/app_status/data/datasources/app_status_local_store.dart';
 import '../../features/app_status/data/datasources/app_status_remote_data_source.dart';
+import '../../features/assessment/data/assessment_data.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/booking/data/datasources/booking_remote_data_source.dart';
 import '../../features/chat/data/datasources/chat_media_picker_unavailable.dart';
@@ -120,6 +121,9 @@ void registerProductionDataSources(GetIt sl) {
     )
     ..registerLazySingleton<RenewalRemoteDataSource>(
       () => const PendingRenewalRemoteDataSource(),
+    )
+    ..registerLazySingleton<AssessmentRemoteDataSource>(
+      () => const PendingAssessmentRemoteDataSource(),
     )
     ..registerLazySingleton<PaymentRemoteDataSource>(
       () => const PendingPaymentRemoteDataSource(),

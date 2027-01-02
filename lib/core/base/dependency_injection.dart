@@ -8,6 +8,8 @@ import '../../features/app_status/data/repositories/app_status_repository_impl.d
 import '../../features/app_status/domain/entities/app_version.dart';
 import '../../features/app_status/domain/repositories/app_status_repository.dart';
 import '../../features/app_status/presentation/cubits/app_gate_cubit.dart';
+import '../../features/assessment/data/assessment_data.dart';
+import '../../features/assessment/domain/assessment_repository.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/bootstrap_session_usecase.dart';
