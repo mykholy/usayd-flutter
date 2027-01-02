@@ -23,6 +23,25 @@ class _DevMenuJourney extends StatelessWidget {
               ActionChip(label: Text(a.name), onPressed: () => onAccount(a)),
           ],
         ),
+        Text('Sample payment result', style: context.type.title),
+        StatefulBuilder(
+          builder: (context, refresh) {
+            final payments =
+                sl<PaymentRemoteDataSource>() as FixturePaymentDataSource;
+            return Wrap(
+              spacing: UsaydSpace.s8,
+              runSpacing: UsaydSpace.s8,
+              children: [
+                for (final o in FixturePaymentOutcome.values)
+                  ChoiceChip(
+                    label: Text(o.name),
+                    selected: payments.outcome == o,
+                    onSelected: (_) => refresh(() => payments.outcome = o),
+                  ),
+              ],
+            );
+          },
+        ),
         if (clock is DevClock) ...[
           Text(
             'Clock: ${clock.ahead.inMinutes} min ahead. A hold lasts 10 min, '

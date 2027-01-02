@@ -125,9 +125,7 @@ void registerProductionDataSources(GetIt sl) {
       () => const PendingPaymentRemoteDataSource(),
     )
     ..registerLazySingleton<PaymentHandoff>(() => const UrlPaymentHandoff())
-    ..registerLazySingleton<PendingPaymentStore>(
-      () => const SecurePendingPaymentStore(),
-    )
+    ..registerLazySingleton<PendingPaymentStore>(SecurePendingPaymentStore.new)
     ..registerLazySingleton(() => const PaymentReturnPolicy())
     ..registerLazySingleton<PaymentUpdates>(() => const NoPaymentUpdates())
     ..registerLazySingleton<ActivationRemoteDataSource>(

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -112,6 +114,7 @@ void main() {
     router.go(AppRoute.plans);
     await tester.pumpAndSettle();
     router.go(AppRoute.home);
+    await tester.pump();
     for (var i = 0; i < 160; i++) {
       await tester.pump(const Duration(seconds: 1));
     }
@@ -120,5 +123,38 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('payment-secondary')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('today-pending-payment')), findsOneWidget);
+  });
+
+  testWidgets('a mounted Today shows the payment left behind', (tester) async {
+    await TestHarness.pumpApp(tester);
+    (sl<PaymentRemoteDataSource>() as FixturePaymentDataSource).outcome =
+        FixturePaymentOutcome.pending;
+    final router = GoRouter.of(
+      tester.element(find.byType(UsaydMobileScaffold).first),
+    );
+    // Pushed over Today, as the journey is.
+    unawaited(router.push(AppRoute.subscribeConfirm, extra: 'q1'));
+    for (var i = 0; i < 160; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(find.byKey(const ValueKey('payment-continue')), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('today-pending-payment')), findsOneWidget);
+    expect(find.byKey(const ValueKey('payment-pending')), findsNothing);
+  });
+
+  testWidgets('system back from a decline returns `true`', (tester) async {
+    await TestHarness.pumpApp(tester);
+    (sl<PaymentRemoteDataSource>() as FixturePaymentDataSource).outcome =
+        FixturePaymentOutcome.decline;
+    final router = GoRouter.of(
+      tester.element(find.byType(UsaydMobileScaffold).first),
+    );
+    final result = router.push<bool>(AppRoute.subscribeConfirm, extra: 'q1');
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(await result, isTrue);
   });
 }

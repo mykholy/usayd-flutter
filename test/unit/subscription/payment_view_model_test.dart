@@ -39,7 +39,12 @@ class _Repo implements PaymentRepository {
   }
 
   @override
-  Future<PaymentState?> findPending() async => pending;
+  Future<PaymentState?> findPending() async {
+    if (findFails) throw const Failure.offline();
+    return pending;
+  }
+
+  var findFails = false;
 }
 
 class _Updates implements PaymentUpdates {
@@ -129,6 +134,40 @@ void main() {
     await Future.wait([vm.pay('q1'), vm.pay('q1')]);
     expect(repo.keys, hasLength(1));
     expect(handoff.opened, hasLength(1));
+  });
+
+  test('a closed pay page opens again, for the same payment', () async {
+    repo.statuses = [PaymentStatus.pending];
+    await make().pay('q1');
+    await make().pay('q1');
+    expect(handoff.opened, hasLength(2));
+    expect(repo.keys.toSet(), hasLength(1));
+    final vm = make();
+    await vm.resume();
+    expect(vm.canContinue, isTrue);
+    await vm.continuePayment();
+    expect(handoff.opened, hasLength(3));
+    expect(repo.keys.toSet(), hasLength(1));
+  });
+
+  test('without a record, the server is asked before paying', () async {
+    repo
+      ..pending = const PaymentState(
+        paymentId: 'p9',
+        status: PaymentStatus.pending,
+      )
+      ..statuses = [PaymentStatus.pending];
+    await make().pay('q1'); // as after signing out and in again
+    expect(repo.keys, isEmpty);
+    expect(repo.asked, contains('p9'));
+  });
+
+  test('no payment starts when that lookup fails', () async {
+    repo.findFails = true;
+    final vm = make();
+    await vm.pay('q1');
+    expect(vm.phase.state.data, PaymentPhase.notStarted);
+    expect(repo.keys, isEmpty);
   });
 
   test('an open payment is answered, not started again', () async {

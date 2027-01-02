@@ -15,6 +15,9 @@ abstract interface class PendingPaymentStore {
   Future<void> write(PendingPayment payment);
 
   Future<void> clear();
+
+  /// Fires after every write and clear.
+  Stream<void> get changes;
 }
 
 /// Whether this launch already reopened its pending payment.

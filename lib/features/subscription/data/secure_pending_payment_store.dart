@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -7,9 +8,14 @@ import '../domain/payment_ports.dart';
 
 /// Ids only: no amount, card or personal data.
 class SecurePendingPaymentStore implements PendingPaymentStore {
-  const SecurePendingPaymentStore({
+  SecurePendingPaymentStore({
     FlutterSecureStorage storage = const FlutterSecureStorage(),
   }) : _storage = storage;
+
+  final _changes = StreamController<void>.broadcast();
+
+  @override
+  Stream<void> get changes => _changes.stream;
 
   static const _key = 'usayd_pending_payment_v1';
   final FlutterSecureStorage _storage;
@@ -33,16 +39,22 @@ class SecurePendingPaymentStore implements PendingPaymentStore {
   }
 
   @override
-  Future<void> write(PendingPayment p) => _storage.write(
-    key: _key,
-    value: jsonEncode({
-      'account': p.accountId,
-      'quote': p.quoteId,
-      'key': p.idempotencyKey,
-      'payment': p.paymentId,
-    }),
-  );
+  Future<void> write(PendingPayment p) async {
+    await _storage.write(
+      key: _key,
+      value: jsonEncode({
+        'account': p.accountId,
+        'quote': p.quoteId,
+        'key': p.idempotencyKey,
+        'payment': p.paymentId,
+      }),
+    );
+    _changes.add(null);
+  }
 
   @override
-  Future<void> clear() => _storage.delete(key: _key);
+  Future<void> clear() async {
+    await _storage.delete(key: _key);
+    _changes.add(null);
+  }
 }

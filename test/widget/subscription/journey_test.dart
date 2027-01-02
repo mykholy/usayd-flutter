@@ -102,7 +102,6 @@ void main() {
     await _tap(t, _key('review-agree-renewal'));
     expect(t.widget<UsaydButton>(pay).onPressed, isNotNull);
     // The welcome opens only after the server answers that it was paid.
-    _serverConfirmed();
     await _tap(t, pay);
     expect(_screen('UX-MOBILE-018-WELCOME'), findsOneWidget);
   });

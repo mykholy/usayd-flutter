@@ -675,6 +675,7 @@
   "paymentConfirmingBody": "قد يستغرق دقيقة. لن يُخصم المبلغ مرتين.",
   "paymentPending": "ما زال البنك يؤكد العملية",
   "paymentPendingBody": "يمكنك مغادرة الشاشة. تبقى مواعيدك مرتبطة بهذه العملية حتى يصل الرد.",
+  "paymentContinue": "أكمل الدفع",
   "paymentCheckAgain": "تحقّق مرة أخرى",
   "paymentDeclined": "لم تتم عملية الدفع",
   "paymentNotStarted": "تعذّر فتح صفحة الدفع",

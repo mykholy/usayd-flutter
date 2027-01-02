@@ -2453,6 +2453,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'يمكنك مغادرة الشاشة. تبقى مواعيدك مرتبطة بهذه العملية حتى يصل الرد.';
 
   @override
+  String get paymentContinue => 'أكمل الدفع';
+
+  @override
   String get paymentCheckAgain => 'تحقّق مرة أخرى';
 
   @override

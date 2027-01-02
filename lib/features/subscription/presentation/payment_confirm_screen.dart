@@ -72,6 +72,14 @@ class _PaymentConfirmScreenState extends State<PaymentConfirmScreen> {
   void _backToReview() =>
       context.canPop() ? context.pop(true) : context.go(AppRoute.plans);
 
+  /// Nothing was paid and nothing is open: the review gets its times back.
+  bool get _unpaid => switch (viewModel.phase.state.data) {
+    PaymentPhase.failed || PaymentPhase.notStarted => true,
+    _ => false,
+  };
+
+  void _leave() => _unpaid ? _backToReview() : context.go(AppRoute.home);
+
   void _onPhase(PaymentPhase phase) {
     if (phase == PaymentPhase.succeeded) context.go(AppRoute.subscribeWelcome);
     if (phase == PaymentPhase.cancelled) _backToReview();
@@ -89,19 +97,22 @@ class _PaymentConfirmScreenState extends State<PaymentConfirmScreen> {
           >(
             bloc: viewModel.phase,
             listener: (_, state) => _onPhase(state.data),
-            builder: (context, state) => UsaydMobileScaffold(
-              screenId: 'UX-MOBILE-018-CONFIRM',
-              header: NightHeader(
-                title: l10n.paymentTitle,
-                onBack: () => context.go(AppRoute.home),
+            builder: (context, state) => PopScope(
+              canPop: !_unpaid,
+              onPopInvokedWithResult: (didPop, _) {
+                if (!didPop) _backToReview();
+              },
+              child: UsaydMobileScaffold(
+                screenId: 'UX-MOBILE-018-CONFIRM',
+                header: NightHeader(title: l10n.paymentTitle, onBack: _leave),
+                body: blocked
+                    ? InlineAlert(
+                        title: l10n.planSoonTitle,
+                        body: l10n.planSoonBody,
+                        tone: AlertTone.lock,
+                      )
+                    : _body(context, state.data),
               ),
-              body: blocked
-                  ? InlineAlert(
-                      title: l10n.planSoonTitle,
-                      body: l10n.planSoonBody,
-                      tone: AlertTone.lock,
-                    )
-                  : _body(context, state.data),
             ),
           ),
     );
@@ -118,6 +129,8 @@ class _PaymentConfirmScreenState extends State<PaymentConfirmScreen> {
         body: l10n.paymentPendingBody,
         primary: l10n.paymentCheckAgain,
         onPrimary: _recheck,
+        extra: viewModel.canContinue ? l10n.paymentContinue : null,
+        onExtra: () => unawaited(viewModel.continuePayment()),
         secondary: l10n.activationDone,
         onSecondary: () => context.go(AppRoute.home),
       ),
@@ -179,6 +192,8 @@ class _Answer extends StatelessWidget {
     this.body,
     this.secondary,
     this.onSecondary,
+    this.extra,
+    this.onExtra,
     super.key,
   });
 
@@ -189,6 +204,8 @@ class _Answer extends StatelessWidget {
   final VoidCallback onPrimary;
   final String? secondary;
   final VoidCallback? onSecondary;
+  final String? extra;
+  final VoidCallback? onExtra;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -205,6 +222,14 @@ class _Answer extends StatelessWidget {
         expand: true,
         onPressed: onPrimary,
       ),
+      if (extra case final label?)
+        UsaydButton(
+          key: const ValueKey('payment-continue'),
+          label: label,
+          variant: UsaydButtonVariant.secondary,
+          expand: true,
+          onPressed: onExtra,
+        ),
       if (secondary case final label?)
         UsaydButton(
           key: const ValueKey('payment-secondary'),

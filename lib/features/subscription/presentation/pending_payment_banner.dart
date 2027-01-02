@@ -20,30 +20,36 @@ class PendingPaymentBanner extends StatefulWidget {
 
 class _PendingPaymentBannerState extends State<PendingPaymentBanner> {
   bool _pending = false;
+  late final StreamSubscription<void> _changes;
 
   @override
   void initState() {
     super.initState();
-    unawaited(_load());
+    // Today stays mounted under the journey: follow the record.
+    _changes = sl<PendingPaymentStore>().changes.listen((_) => _load());
+    unawaited(_load(reopen: true));
   }
 
-  Future<void> _load() async {
+  @override
+  void dispose() {
+    unawaited(_changes.cancel());
+    super.dispose();
+  }
+
+  Future<void> _load({bool reopen = false}) async {
     final record = await sl<PendingPaymentStore>().read();
     if (!mounted) return;
     final account = sl<SessionCubit>().state.data.user?.id.toString();
     final open = record?.paymentId != null && record?.accountId == account;
     setState(() => _pending = open);
     final resumed = sl<PaymentResume>();
-    if (open && !resumed.done) {
+    if (reopen && open && !resumed.done) {
       resumed.done = true;
       unawaited(_open());
     }
   }
 
-  Future<void> _open() async {
-    await context.push(AppRoute.subscribeConfirm);
-    if (mounted) unawaited(_load());
-  }
+  Future<void> _open() => context.push(AppRoute.subscribeConfirm);
 
   @override
   Widget build(BuildContext context) {

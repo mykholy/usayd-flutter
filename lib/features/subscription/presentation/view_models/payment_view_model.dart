@@ -29,16 +29,20 @@ class PaymentViewModel {
     required PendingPaymentStore store,
     required PaymentUpdates updates,
     required String? Function() accountId,
+    void Function()? onStarted,
     Timer Function(Duration, void Function()) timer = Timer.new,
   }) : _repository = repository,
        _handoff = handoff,
        _store = store,
        _accountId = accountId,
+       _onStarted = onStarted ?? _nothing,
        _timer = timer {
     _updates = updates.paymentIds.listen((id) {
       if (id == _paymentId) _wake();
     });
   }
+
+  static void _nothing() {}
 
   /// Waits between status reads: about two minutes in all.
   static const backoff = [1, 2, 3, 5, 8, 13, 15, 15, 15, 15, 15, 15];
@@ -47,6 +51,7 @@ class PaymentViewModel {
   final PaymentHandoff _handoff;
   final PendingPaymentStore _store;
   final String? Function() _accountId;
+  final void Function() _onStarted;
   final Timer Function(Duration, void Function()) _timer;
   late final StreamSubscription<String> _updates;
   Completer<void>? _nudge;
@@ -56,6 +61,9 @@ class PaymentViewModel {
 
   final GenericCubit<PaymentPhase> phase = GenericCubit(PaymentPhase.idle);
 
+  /// The pending payment was started here, so its page can be opened again.
+  bool canContinue = false;
+
   /// The server's reason for the last decline.
   PaymentState? lastState;
 
@@ -63,17 +71,53 @@ class PaymentViewModel {
   Future<void> pay(String quoteId) => _once(() async {
     final account = _accountId();
     if (account == null) return _set(PaymentPhase.notStarted);
+    _onStarted();
     var record = await _record(account);
     final openId = record?.paymentId;
-    // A payment that is still open is answered before another starts.
-    if (openId != null) return _poll(openId);
+    if (record != null && openId != null) {
+      // A payment that is still open is answered before another starts.
+      if (record.quoteId != quoteId) return _poll(openId);
+      // Same quote: the learner closed the page, or never finished on it.
+      return _reopen(record);
+    }
     if (record == null || record.quoteId != quoteId) {
+      // No record here does not mean no payment: signing out forgets it.
+      try {
+        final open = await _repository.findPending();
+        if (open != null) return await _poll(open.paymentId);
+      } on Failure {
+        return _set(PaymentPhase.notStarted);
+      }
       record = PendingPayment(
         accountId: account,
         quoteId: quoteId,
         idempotencyKey: newIdempotencyKey(),
       );
     }
+    await _start(record);
+  });
+
+  /// “Continue payment”: the page again, for the same payment.
+  Future<void> continuePayment() => _once(() async {
+    final account = _accountId();
+    final record = account == null ? null : await _record(account);
+    if (record?.paymentId != null) await _reopen(record!);
+  });
+
+  Future<void> _reopen(PendingPayment record) async {
+    try {
+      final state = await _repository.getStatus(record.paymentId!);
+      if (state.status != PaymentStatus.pending) {
+        _paymentId = state.paymentId;
+        return await _finish(state);
+      }
+    } on Failure {
+      // Unknown: the same key can only give back the same payment.
+    }
+    await _start(record);
+  }
+
+  Future<void> _start(PendingPayment record) async {
     _set(PaymentPhase.starting);
     await _store.write(record);
     final CheckoutSession session;
@@ -88,12 +132,11 @@ class PaymentViewModel {
     // Stored before the page opens: the app may be killed while away.
     await _store.write(record.withPayment(session.paymentId));
     if (!await _handoff.open(session.payUrl)) {
-      // Nothing was shown. The same key gives the same payment next time.
-      await _store.write(record);
+      // The same key gives the same payment next time.
       return _set(PaymentPhase.notStarted);
     }
     await _poll(session.paymentId);
-  });
+  }
 
   /// Reads the answer for [paymentId]: a return link, or the app coming back.
   Future<void> confirm(String paymentId) => _once(() => _poll(paymentId));
@@ -132,6 +175,10 @@ class PaymentViewModel {
 
   Future<void> _poll(String paymentId) async {
     _paymentId = paymentId;
+    _onStarted();
+    final account = _accountId();
+    canContinue =
+        account != null && (await _record(account))?.paymentId == paymentId;
     _set(PaymentPhase.confirming);
     for (var i = 0; !_isDisposed; i++) {
       // Made before the read, so a push during it is not lost.

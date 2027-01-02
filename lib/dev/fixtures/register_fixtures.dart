@@ -43,6 +43,7 @@ import '../../features/subscription/data/datasources/refund_remote_data_source.d
 import '../../features/subscription/data/datasources/renewal_remote_data_source.dart';
 import '../../features/subscription/data/datasources/subscription_remote_data_source.dart';
 import '../../features/subscription/data/url_invoice_opener.dart';
+import '../../features/subscription/domain/entities/billing_entities.dart';
 import '../../features/subscription/domain/invoice_opener.dart';
 import '../../features/subscription/domain/payment_ports.dart';
 import '../../features/subscription/domain/payment_return_policy.dart';
@@ -145,7 +146,16 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<RenewalRemoteDataSource>(
         FixtureRenewalDataSource(s, time, billing),
       )
-      ..registerSingleton<PaymentRemoteDataSource>(FixturePaymentDataSource(s))
+      ..registerSingleton<PaymentRemoteDataSource>(
+        FixturePaymentDataSource(s)
+          ..onSucceeded = () {
+            billing.status = BillingStatus.active;
+            (sl<SubscriptionRemoteDataSource>()
+                        as FixtureSubscriptionDataSource)
+                    .hasPlan =
+                true;
+          },
+      )
       ..registerSingleton<PaymentHandoff>(FixturePaymentHandoff())
       ..registerSingleton<PendingPaymentStore>(InMemoryPendingPaymentStore())
       ..registerSingleton(

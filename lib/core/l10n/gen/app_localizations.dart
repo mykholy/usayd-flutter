@@ -4151,6 +4151,12 @@ abstract class AppLocalizations {
   /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
   ///
   /// In en, this message translates to:
+  /// **'Continue payment'**
+  String get paymentContinue;
+
+  /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
   /// **'Check again'**
   String get paymentCheckAgain;
 

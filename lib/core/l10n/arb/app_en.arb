@@ -2379,6 +2379,10 @@
   "@paymentPendingBody": {
     "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
   },
+  "paymentContinue": "Continue payment",
+  "@paymentContinue": {
+    "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."
+  },
   "paymentCheckAgain": "Check again",
   "@paymentCheckAgain": {
     "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."

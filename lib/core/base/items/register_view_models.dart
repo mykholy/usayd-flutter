@@ -59,6 +59,7 @@ void _registerViewModels() {
         store: sl(),
         updates: sl(),
         accountId: () => sl<SessionCubit>().state.data.user?.id.toString(),
+        onStarted: () => sl<PaymentResume>().done = true,
       ),
     )
     ..registerFactory(
