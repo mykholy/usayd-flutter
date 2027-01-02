@@ -154,6 +154,7 @@ class _Result extends StatelessWidget {
           expand: true,
           onPressed: () {
             sl<SubscribeDraft>().recommendedTeacher = (
+              planId: result.planId,
               id: result.teacherId,
               name: result.teacherName,
             );

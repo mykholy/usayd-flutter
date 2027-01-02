@@ -111,7 +111,7 @@ class _Prices extends StatelessWidget {
                   viewModel.choose(plan);
                   Navigator.of(context).pop();
                   context.push(
-                    viewModel.hasTeacher
+                    viewModel.hasTeacher(plan.id)
                         ? AppRoute.subscribeSchedule
                         : AppRoute.teachers,
                   );
