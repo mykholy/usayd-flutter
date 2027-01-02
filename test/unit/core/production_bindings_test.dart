@@ -3,6 +3,8 @@ import 'package:get_it/get_it.dart';
 import 'package:usayd_flutter/core/base/production_data_sources.dart';
 import 'package:usayd_flutter/core/common/models/failure.dart';
 import 'package:usayd_flutter/core/config/feature_flags.dart';
+import 'package:usayd_flutter/features/assessment/data/assessment_data.dart';
+import 'package:usayd_flutter/features/assessment/domain/assessment_entities.dart';
 import 'package:usayd_flutter/features/consultation/data/datasources/consultation_remote_data_source.dart';
 import 'package:usayd_flutter/features/consultation/data/datasources/teacher_consultation_remote_data_source.dart';
 import 'package:usayd_flutter/features/guardian/data/datasources/guardian_remote_data_source.dart';
@@ -80,6 +82,18 @@ void main() {
       ),
       'releaseHold': () => data.releaseHold('h'),
       'requestQuote': () => data.requestQuote(holdId: 'h', idempotencyKey: 'k'),
+    });
+  });
+
+  test('free assessment', () {
+    final data = sl<AssessmentRemoteDataSource>();
+    const answers = AssessmentAnswers();
+    return notIntegrated({
+      'getStatus': data.getStatus,
+      'getSlots': () => data.getSlots(answers: answers),
+      'joinWaitlist': () => data.joinWaitlist(answers),
+      'book': () =>
+          data.book(answers: answers, slotId: 's', idempotencyKey: 'k'),
     });
   });
 

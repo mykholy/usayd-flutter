@@ -8,6 +8,7 @@ import '../../core/connection/network_signals.dart';
 import '../../features/ai_coach/data/datasources/coach_remote_data_source.dart';
 import '../../features/app_status/data/datasources/app_status_local_store.dart';
 import '../../features/app_status/data/datasources/app_status_remote_data_source.dart';
+import '../../features/assessment/data/assessment_data.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/booking/data/datasources/booking_remote_data_source.dart';
 import '../../features/chat/data/datasources/chat_remote_data_source.dart';
@@ -51,6 +52,7 @@ import '../../features/today/data/datasources/today_remote_data_source.dart';
 import 'fixture_activation_data_source.dart';
 import 'fixture_app_status_data_source.dart';
 import 'fixture_appeal_data_source.dart';
+import 'fixture_assessment_data_source.dart';
 import 'fixture_auth_data_source.dart';
 import 'fixture_billing_data_source.dart';
 import 'fixture_booking_data_source.dart';
@@ -140,6 +142,9 @@ DataSourceRegistrarFn registerFixtureDataSources({
       ..registerSingleton<BillingRemoteDataSource>(billing)
       ..registerSingleton<RenewalRemoteDataSource>(
         FixtureRenewalDataSource(s, time, billing),
+      )
+      ..registerSingleton<AssessmentRemoteDataSource>(
+        FixtureAssessmentDataSource(s, time),
       )
       ..registerSingleton<ActivationRemoteDataSource>(
         FixtureActivationDataSource(s, time),
