@@ -12,6 +12,7 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/screen_state/cubit_state_view.dart';
 import '../../../shared/widgets/header_actions.dart';
+import '../../assessment/presentation/assessment_entry.dart';
 import '../../auth/presentation/child_account.dart';
 import '../../auth/presentation/cubits/session_cubit.dart';
 import '../../subscription/domain/entities/learner_ref.dart';
@@ -120,6 +121,7 @@ class _PlansScreenState extends State<PlansScreen> {
                 spacing: UsaydSpace.s16,
                 children: [
                   if (guardian) const LearnerSwitcher(),
+                  if (own && current == null) const AssessmentEntry(),
                   PlansStack(
                     plans: view.plans,
                     showCurrent: own,

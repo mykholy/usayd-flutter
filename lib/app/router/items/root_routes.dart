@@ -170,6 +170,13 @@ List<RouteBase> _rootRoutes(
     ),
   if (flags.bookingV1)
     _screen(
+      AppRoute.assessment,
+      'UX-LEARNER-004',
+      (s) => AssessmentScreen(teacherId: s.uri.queryParameters['teacher']),
+      parent: root,
+    ),
+  if (flags.bookingV1)
+    _screen(
       '/book/:teacherId',
       'UX-LEARNER-008',
       (s) => BookingScreen(teacherId: s.pathParameters['teacherId']!),

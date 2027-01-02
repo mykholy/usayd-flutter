@@ -16,6 +16,10 @@ class SubscribeDraft {
   String? teacherId;
   String? teacherName;
 
+  /// The teacher who assessed the learner (USYD-774): Subscribe goes straight
+  /// to their times.
+  ({String planId, String id, String name})? recommendedTeacher;
+
   /// Times the review step found taken: the schedule marks them busy.
   Set<DateTime> takenStarts = {};
 
@@ -47,6 +51,7 @@ class SubscribeDraft {
     selection = null;
     teacherId = null;
     teacherName = null;
+    recommendedTeacher = null;
     takenStarts = {};
     pattern = null;
     lessons = const [];
@@ -106,7 +111,15 @@ class PlanSheetViewModel {
       term: term.state.data,
       planName: plan.name,
     );
+    if (_draft.recommendedTeacher case final t? when t.planId == plan.id) {
+      _draft
+        ..teacherId = t.id
+        ..teacherName = t.name;
+    }
   }
+
+  /// The recommendation is for its own plan only.
+  bool hasTeacher(String planId) => _draft.recommendedTeacher?.planId == planId;
 
   /// Returns true when the learner is on the waitlist.
   Future<bool> notifyMe(String planId) async {

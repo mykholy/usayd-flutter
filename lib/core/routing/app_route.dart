@@ -77,6 +77,9 @@ abstract final class AppRoute {
   /// Book a lesson with a teacher (UX-LEARNER-008), behind `booking_v1`.
   static String book(String teacherId) => '/book/$teacherId';
 
+  /// The free first assessment (USYD-774), behind `booking_v1`.
+  static const assessment = '/assessment';
+
   /// Subscription journey (USYD-772): the weekly schedule of the plan.
   static const subscribeSchedule = '/subscribe/schedule';
 

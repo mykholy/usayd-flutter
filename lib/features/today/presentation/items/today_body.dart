@@ -20,6 +20,8 @@ class _TodayBody extends StatelessWidget {
         const SampleDataTag(),
         if (sl<FeatureFlags>().checkoutV1 && !context.isChildAccount)
           const PendingPaymentBanner(),
+        if (view.plans.isNotEmpty && !view.plans.any((p) => p.isCurrent))
+          const AssessmentEntry(),
         if (start != null)
           RiseIn(
             index: i++,

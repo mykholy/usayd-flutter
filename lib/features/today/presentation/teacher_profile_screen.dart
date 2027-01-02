@@ -8,6 +8,7 @@ import '../../../core/design_system/design_system.dart';
 import '../../../core/routing/app_route.dart';
 import '../../../shared/widgets/context_format.dart';
 import '../../../shared/widgets/header_actions.dart';
+import '../../assessment/presentation/assessment_entry.dart';
 import '../../subscription/presentation/view_models/plan_sheet_view_model.dart';
 import '../domain/entities/today_entities.dart';
 import 'widgets/home_showcase.dart';
@@ -55,7 +56,15 @@ class TeacherProfileScreen extends StatelessWidget {
               title: l10n.stateErrorTitle,
               body: l10n.stateErrorBody('TEACHER_NOT_FOUND'),
             )
-          : _TeacherProfileBody(teacher: t),
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: UsaydSpace.s16,
+              children: [
+                _TeacherProfileBody(teacher: t),
+                // Not while choosing a teacher for a plan.
+                if (!choosing) AssessmentEntry(teacherId: t.id),
+              ],
+            ),
       stickyCta: t == null
           ? null
           : UsaydButton(

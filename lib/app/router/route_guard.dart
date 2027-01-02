@@ -55,6 +55,7 @@ abstract final class RouteGuard {
       location == AppRoute.teachers ||
       location.startsWith('/subscribe/') ||
       location == AppRoute.appStyle ||
+      location == AppRoute.assessment ||
       location == AppRoute.region ||
       location == AppRoute.recover ||
       _isSupport(location) ||
@@ -157,6 +158,8 @@ abstract final class RouteGuard {
       // rule (O-04, USYD-808 F7).
       return session.isTeacher || isChildAccount(session, mode) ? home : null;
     }
+    // Teachers do not assess themselves (USYD-774).
+    if (location == AppRoute.assessment && session.isTeacher) return home;
     if (_isShared(location)) return null;
     if (_isChat(location)) {
       // No chat in Kids mode until the safeguarding policy decides (USYD-31).

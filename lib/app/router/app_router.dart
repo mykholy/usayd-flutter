@@ -8,6 +8,7 @@ import '../../core/routing/pending_link.dart';
 import '../../features/ai_coach/presentation/coach_screen.dart';
 import '../../features/app_status/presentation/app_gate_screen.dart';
 import '../../features/app_status/presentation/cubits/app_gate_cubit.dart';
+import '../../features/assessment/presentation/assessment_screen.dart';
 import '../../features/auth/presentation/cubits/session_cubit.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/otp_screen.dart';
@@ -135,8 +136,11 @@ GoRouter buildAppRouter({
       if (wasSignedIn && !signedIn) {
         pending.location = null;
         onSignedOut?.call();
-      } else if (!signedIn && RouteGuard.isGuardianRoute(location)) {
-        pending.location = location;
+      } else if (!signedIn &&
+          (RouteGuard.isGuardianRoute(location) ||
+              location == AppRoute.assessment)) {
+        // The full address: the chosen teacher travels in the query.
+        pending.location = state.uri.toString();
       }
       wasSignedIn = signedIn;
       final target = RouteGuard.gate(

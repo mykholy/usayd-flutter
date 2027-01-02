@@ -2359,6 +2359,118 @@
   "@reviewPayPlain": {
     "description": "COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server."
   },
+  "assessTitle": "Free assessment",
+  "@assessTitle": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessGoal": "Your goal",
+  "@assessGoal": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessGoalHifz": "Memorisation",
+  "@assessGoalHifz": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessGoalTajweed": "Tajweed",
+  "@assessGoalTajweed": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessGoalIjazah": "Ijazah",
+  "@assessGoalIjazah": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessGoalRecitation": "Recitation",
+  "@assessGoalRecitation": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessLevel": "Your level now",
+  "@assessLevel": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessLanguage": "Lesson language",
+  "@assessLanguage": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessTeacher": "Teacher",
+  "@assessTeacher": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessTeacherAny": "No preference",
+  "@assessTeacherAny": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessTeacherFemale": "A woman",
+  "@assessTeacherFemale": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessTeacherMale": "A man",
+  "@assessTeacherMale": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessShowTimes": "Show free times",
+  "@assessShowTimes": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessNoTimes": "No free time right now",
+  "@assessNoTimes": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessWaitlist": "Join the waiting list",
+  "@assessWaitlist": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessWaitlisted": "You are on the waiting list.",
+  "@assessWaitlisted": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessContact": "We will reach you on",
+  "@assessContact": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessContinue": "Continue",
+  "@assessContinue": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessConfirm": "Book the free assessment",
+  "@assessConfirm": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessNoPay": "Free. No payment is taken.",
+  "@assessNoPay": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessBooked": "Your assessment is booked",
+  "@assessBooked": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessSlotTaken": "That time was just taken. Choose another.",
+  "@assessSlotTaken": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessCheckFailed": "The safety check did not pass. Try again later or contact support.",
+  "@assessCheckFailed": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessFailed": "Something went wrong. Try again.",
+  "@assessFailed": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessResult": "Your teacher recommends",
+  "@assessResult": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessSubscribe": "Subscribe to this plan",
+  "@assessSubscribe": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessGuardian": "Ask your guardian to book the assessment.",
+  "@assessGuardian": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
+  "assessStart": "Start with a free assessment",
+  "@assessStart": {
+    "description": "COPY-PENDING (USYD-774): free assessment copy, not in the design exports; needs copy review."
+  },
   "paymentTitle": "Payment",
   "@paymentTitle": {
     "description": "COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review."

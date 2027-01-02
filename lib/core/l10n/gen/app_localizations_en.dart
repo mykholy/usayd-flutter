@@ -2433,6 +2433,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewPayPlain => 'Pay';
 
   @override
+  String get assessTitle => 'Free assessment';
+
+  @override
+  String get assessGoal => 'Your goal';
+
+  @override
+  String get assessGoalHifz => 'Memorisation';
+
+  @override
+  String get assessGoalTajweed => 'Tajweed';
+
+  @override
+  String get assessGoalIjazah => 'Ijazah';
+
+  @override
+  String get assessGoalRecitation => 'Recitation';
+
+  @override
+  String get assessLevel => 'Your level now';
+
+  @override
+  String get assessLanguage => 'Lesson language';
+
+  @override
+  String get assessTeacher => 'Teacher';
+
+  @override
+  String get assessTeacherAny => 'No preference';
+
+  @override
+  String get assessTeacherFemale => 'A woman';
+
+  @override
+  String get assessTeacherMale => 'A man';
+
+  @override
+  String get assessShowTimes => 'Show free times';
+
+  @override
+  String get assessNoTimes => 'No free time right now';
+
+  @override
+  String get assessWaitlist => 'Join the waiting list';
+
+  @override
+  String get assessWaitlisted => 'You are on the waiting list.';
+
+  @override
+  String get assessContact => 'We will reach you on';
+
+  @override
+  String get assessContinue => 'Continue';
+
+  @override
+  String get assessConfirm => 'Book the free assessment';
+
+  @override
+  String get assessNoPay => 'Free. No payment is taken.';
+
+  @override
+  String get assessBooked => 'Your assessment is booked';
+
+  @override
+  String get assessSlotTaken => 'That time was just taken. Choose another.';
+
+  @override
+  String get assessCheckFailed =>
+      'The safety check did not pass. Try again later or contact support.';
+
+  @override
+  String get assessFailed => 'Something went wrong. Try again.';
+
+  @override
+  String get assessResult => 'Your teacher recommends';
+
+  @override
+  String get assessSubscribe => 'Subscribe to this plan';
+
+  @override
+  String get assessGuardian => 'Ask your guardian to book the assessment.';
+
+  @override
+  String get assessStart => 'Start with a free assessment';
+
+  @override
   String get paymentTitle => 'Payment';
 
   @override
