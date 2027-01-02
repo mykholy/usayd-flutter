@@ -137,6 +137,17 @@ final _starts = [
 void main() {
   tzdata.initializeTimeZones();
 
+  test('a payment keeps the held times until it ends unpaid', () async {
+    final (vm, repo, _) = _make();
+    await vm.start();
+    vm.handOver();
+    await vm.leave();
+    expect(repo.released, isEmpty);
+    vm.takeBack();
+    await vm.leave();
+    expect(repo.released, hasLength(1));
+  });
+
   test('holds every time, then shows the quote', () async {
     final (vm, _, _) = _make();
     await vm.start();
