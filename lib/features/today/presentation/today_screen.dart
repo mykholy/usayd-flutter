@@ -19,6 +19,7 @@ import '../../../shared/widgets/next_lesson_summary.dart';
 import '../../assessment/presentation/assessment_entry.dart';
 import '../../auth/presentation/child_account.dart';
 import '../../chat/presentation/widgets/messages_button.dart';
+import '../../subscription/presentation/pending_payment_banner.dart';
 import '../domain/entities/today_entities.dart';
 import 'view_models/today_view_model.dart';
 import 'widgets/home_showcase.dart';

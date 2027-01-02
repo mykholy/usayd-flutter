@@ -17,7 +17,9 @@ import '../../core/localization/app_locale.dart';
 import '../../core/telemetry/telemetry.dart';
 import '../../features/app_status/data/datasources/app_status_local_store.dart';
 import '../../features/app_status/presentation/cubits/app_gate_cubit.dart';
+import '../../features/subscription/data/datasources/payment_remote_data_source.dart';
 import '../fixtures/dev_clock.dart';
+import '../fixtures/fixture_payment_data_source.dart';
 import '../fixtures/fixture_scenario.dart';
 import '../fixtures/sample_accounts.dart';
 

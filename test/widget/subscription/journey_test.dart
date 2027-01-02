@@ -101,10 +101,9 @@ void main() {
     await _tap(t, _key('review-agree-terms'));
     await _tap(t, _key('review-agree-renewal'));
     expect(t.widget<UsaydButton>(pay).onPressed, isNotNull);
-    // Pressing Pay must not look like a payment: there is no pay step yet.
+    // The welcome opens only after the server answers that it was paid.
     await _tap(t, pay);
-    expect(_screen('UX-MOBILE-018-WELCOME'), findsNothing);
-    expect(find.text('You\'re subscribed'), findsNothing);
+    expect(_screen('UX-MOBILE-018-WELCOME'), findsOneWidget);
   });
 
   testWidgets('after a confirmed payment: welcome, cancel in time, credit '

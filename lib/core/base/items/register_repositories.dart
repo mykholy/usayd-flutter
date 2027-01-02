@@ -21,6 +21,9 @@ void _registerRepositories() {
     ..registerLazySingleton<AssessmentRepository>(
       () => AssessmentRepositoryImpl(sl()),
     )
+    ..registerLazySingleton<PaymentRepository>(
+      () => PaymentRepositoryImpl(sl()),
+    )
     ..registerLazySingleton<ActivationRepository>(
       () => ActivationRepositoryImpl(sl()),
     )

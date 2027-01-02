@@ -2518,10 +2518,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get assessStart => 'Start with a free assessment';
 
   @override
-  String get reviewPayOffline => 'You are offline. Connect to pay.';
+  String get paymentTitle => 'Payment';
 
   @override
-  String get reviewPayNext => 'Payment opens in the next step.';
+  String get paymentConfirming => 'Confirming your payment…';
+
+  @override
+  String get paymentConfirmingBody =>
+      'This can take a minute. You will not be charged twice.';
+
+  @override
+  String get paymentPending => 'Your bank is still confirming';
+
+  @override
+  String get paymentPendingBody =>
+      'You can leave this screen. Your times stay with this payment until the answer arrives.';
+
+  @override
+  String get paymentContinue => 'Continue payment';
+
+  @override
+  String get paymentCheckAgain => 'Check again';
+
+  @override
+  String get paymentDeclined => 'The payment did not go through';
+
+  @override
+  String get paymentNotStarted => 'We could not open the payment page';
+
+  @override
+  String get paymentNotStartedBody =>
+      'Trying again is safe: it continues the same payment.';
+
+  @override
+  String get paymentBackToReview => 'Back to review';
+
+  @override
+  String get reviewPayOffline => 'You are offline. Connect to pay.';
 
   @override
   String get scheduleSaved => 'Your times are saved.';

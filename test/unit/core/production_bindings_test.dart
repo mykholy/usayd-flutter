@@ -18,6 +18,7 @@ import 'package:usayd_flutter/features/privacy/domain/repositories/privacy_repos
 import 'package:usayd_flutter/features/schedule/data/datasources/lesson_change_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/activation_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/billing_remote_data_source.dart';
+import 'package:usayd_flutter/features/subscription/data/datasources/payment_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/refund_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/renewal_remote_data_source.dart';
 import 'package:usayd_flutter/features/subscription/data/datasources/subscription_remote_data_source.dart';
@@ -94,6 +95,16 @@ void main() {
       'joinWaitlist': () => data.joinWaitlist(answers),
       'book': () =>
           data.book(answers: answers, slotId: 's', idempotencyKey: 'k'),
+    });
+  });
+
+  test('paying', () {
+    final data = sl<PaymentRemoteDataSource>();
+    return notIntegrated({
+      'startCheckout': () =>
+          data.startCheckout(quoteId: 'q', idempotencyKey: 'k'),
+      'getStatus': () => data.getStatus('p'),
+      'findPending': data.findPending,
     });
   });
 
