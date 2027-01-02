@@ -129,6 +129,14 @@ List<RouteBase> _rootRoutes(
     parent: root,
   ),
   _screen(
+    AppRoute.subscribeConfirm,
+    'UX-MOBILE-018-CONFIRM',
+    (s) => ChildMoneyGate(
+      child: PaymentConfirmScreen(quoteId: s.extra as String?),
+    ),
+    parent: root,
+  ),
+  _screen(
     AppRoute.subscribeWelcome,
     'UX-MOBILE-018-WELCOME',
     (_) => const ChildMoneyGate(child: ActivationScreen()),

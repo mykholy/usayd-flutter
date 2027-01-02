@@ -4118,17 +4118,71 @@ abstract class AppLocalizations {
   /// **'Pay'**
   String get reviewPayPlain;
 
+  /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get paymentTitle;
+
+  /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming your payment…'**
+  String get paymentConfirming;
+
+  /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take a minute. You will not be charged twice.'**
+  String get paymentConfirmingBody;
+
+  /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bank is still confirming'**
+  String get paymentPending;
+
+  /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave this screen. Your times stay with this payment until the answer arrives.'**
+  String get paymentPendingBody;
+
+  /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get paymentCheckAgain;
+
+  /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment did not go through'**
+  String get paymentDeclined;
+
+  /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not open the payment page'**
+  String get paymentNotStarted;
+
+  /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying again is safe: it continues the same payment.'**
+  String get paymentNotStartedBody;
+
+  /// COPY-PENDING (USYD-777): payment copy, not in the design exports; needs copy review.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to review'**
+  String get paymentBackToReview;
+
   /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
   ///
   /// In en, this message translates to:
   /// **'You are offline. Connect to pay.'**
   String get reviewPayOffline;
-
-  /// COPY-PENDING (USYD-776): checkout copy, not in the design exports; needs copy review. Legal text comes from the server.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment opens in the next step.'**
-  String get reviewPayNext;
 
   /// COPY-PENDING (USYD-775): subscription copy, not in the design exports; needs copy review.
   ///

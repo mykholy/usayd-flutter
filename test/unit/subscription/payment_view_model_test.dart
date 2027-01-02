@@ -58,14 +58,19 @@ void main() {
 
   PaymentViewModel make({
     String? account = 'a1',
-    Future<void> Function(Duration)? wait,
+    Timer Function(Duration, void Function())? timer,
   }) => PaymentViewModel(
     repository: repo,
     handoff: handoff,
     store: store,
     updates: updates,
     accountId: () => account,
-    wait: wait ?? (d) async => waits.add(d),
+    timer:
+        timer ??
+        (d, done) {
+          waits.add(d);
+          return Timer(Duration.zero, done);
+        },
   );
 
   setUp(() {
@@ -171,9 +176,9 @@ void main() {
     repo.statuses = [PaymentStatus.pending, PaymentStatus.succeeded];
     final waiting = Completer<void>();
     final vm = make(
-      wait: (_) {
+      timer: (_, _) {
         waiting.complete();
-        return Completer<void>().future; // never ends by itself
+        return Timer(const Duration(days: 1), () {}); // never in this test
       },
     );
     final paying = vm.pay('q1');

@@ -2437,10 +2437,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reviewPayPlain => 'ادفع';
 
   @override
-  String get reviewPayOffline => 'أنت غير متصل. اتصل بالإنترنت للدفع.';
+  String get paymentTitle => 'الدفع';
 
   @override
-  String get reviewPayNext => 'يفتح الدفع في الخطوة التالية.';
+  String get paymentConfirming => 'جارٍ تأكيد الدفع…';
+
+  @override
+  String get paymentConfirmingBody => 'قد يستغرق دقيقة. لن يُخصم المبلغ مرتين.';
+
+  @override
+  String get paymentPending => 'ما زال البنك يؤكد العملية';
+
+  @override
+  String get paymentPendingBody =>
+      'يمكنك مغادرة الشاشة. تبقى مواعيدك مرتبطة بهذه العملية حتى يصل الرد.';
+
+  @override
+  String get paymentCheckAgain => 'تحقّق مرة أخرى';
+
+  @override
+  String get paymentDeclined => 'لم تتم عملية الدفع';
+
+  @override
+  String get paymentNotStarted => 'تعذّر فتح صفحة الدفع';
+
+  @override
+  String get paymentNotStartedBody =>
+      'إعادة المحاولة آمنة: تكمل العملية نفسها.';
+
+  @override
+  String get paymentBackToReview => 'العودة إلى المراجعة';
+
+  @override
+  String get reviewPayOffline => 'أنت غير متصل. اتصل بالإنترنت للدفع.';
 
   @override
   String get scheduleSaved => 'حُفظت أوقاتك.';

@@ -30,6 +30,14 @@ class CheckoutReviewViewModel {
   final SubscribeDraft _draft;
   bool _isDisposed = false;
 
+  /// A payment owns the held times: leaving must not give them back.
+  bool _handedOver = false;
+
+  void handOver() => _handedOver = true;
+
+  /// The payment ended without paying: the times are the learner's again.
+  void takeBack() => _handedOver = false;
+
   String _holdKey = newIdempotencyKey();
   String _quoteKey = newIdempotencyKey();
 
@@ -212,7 +220,7 @@ class CheckoutReviewViewModel {
     final h = hold.state.data;
     // A partial hold keeps the times that are free while the learner picks
     // new ones for the rest.
-    if (h == null || h.isPartial) return;
+    if (h == null || h.isPartial || _handedOver) return;
     hold.onUpdateData(null);
     try {
       await _repository.releaseHold(h.id);

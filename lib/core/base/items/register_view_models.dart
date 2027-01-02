@@ -52,6 +52,15 @@ void _registerViewModels() {
           RefundsViewModel(repository: sl(), learnerId: learnerId),
     )
     ..registerFactory(
+      () => PaymentViewModel(
+        repository: sl(),
+        handoff: sl(),
+        store: sl(),
+        updates: sl(),
+        accountId: () => sl<SessionCubit>().state.data.user?.id.toString(),
+      ),
+    )
+    ..registerFactory(
       () => ActivationViewModel(repository: sl(), calendar: sl()),
     )
     ..registerFactoryParam<RefundViewModel, String, String?>(
